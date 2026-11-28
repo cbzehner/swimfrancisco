@@ -129,8 +129,58 @@ sessions = []
 closures = []
 effective_start = "2026-11-27"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-10"
+effective_end = "2026-11-27"
 last_verified_at = "2026-11-27"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "06:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "06:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "06:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "06:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "06:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-11-28"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-11"
+last_verified_at = "2026-11-28"
 
 [[extra.schedules.access_hours]]
 day = "monday"

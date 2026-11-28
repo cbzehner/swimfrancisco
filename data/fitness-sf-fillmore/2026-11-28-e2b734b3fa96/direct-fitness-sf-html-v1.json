@@ -14,9 +14,9 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-11-27",
+      "observed_on": "2026-11-28",
       "requested_url": "https://fitnesssf.com/location/fillmore",
-      "sha256": "878b9ce3a6d5e77fd1036f91874ee68fa27d067a856e44a698181bf928a5c0ce",
+      "sha256": "e2b734b3fa96d267e9c25e63b7146b21a17cfd4ffe2f5a179106d5562df72c03",
       "url": "https://fitnesssf.com/location/fillmore"
     },
     "source_coverage": {
@@ -24,7 +24,7 @@
       "ok": true
     }
   },
-  "extracted_at": "2026-11-27T23:55:36.224433+00:00",
+  "extracted_at": "2026-11-28T22:25:25.700077+00:00",
   "model": "fitness-sf-html-v1",
   "payload": {
     "access_exceptions": [],
@@ -80,12 +80,12 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-10",
-    "effective_start": "2026-11-27",
+    "effective_end": "2026-12-11",
+    "effective_start": "2026-11-28",
     "schedule_basis": "facility_hours",
     "sessions": []
   },
-  "pdf_sha256": "878b9ce3a6d5e77fd1036f91874ee68fa27d067a856e44a698181bf928a5c0ce",
+  "pdf_sha256": "e2b734b3fa96d267e9c25e63b7146b21a17cfd4ffe2f5a179106d5562df72c03",
   "prompt_sha256": "2529b3401aac7f9b94d213be7af2b27264162b7f0941f293330790026c3b8ae7",
   "provider": "direct",
   "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",

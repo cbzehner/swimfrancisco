@@ -1,6 +1,6 @@
 {
-  "pdf_sha256": "878b9ce3a6d5e77fd1036f91874ee68fa27d067a856e44a698181bf928a5c0ce",
-  "source_pdf_url": "https://fitnesssf.com/location/fillmore",
+  "pdf_sha256": "132b25ac97a84e11dcf1558a38006b76e87f58bf7291393907fe99bdf6d3318e",
+  "source_pdf_url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco",
   "direct_source": {
     "configuration": {
       "freshness_days": 14,
@@ -14,70 +14,70 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-11-27",
-    "requested_url": "https://fitnesssf.com/location/fillmore",
-    "sha256": "878b9ce3a6d5e77fd1036f91874ee68fa27d067a856e44a698181bf928a5c0ce",
-    "url": "https://fitnesssf.com/location/fillmore"
+    "observed_on": "2026-11-28",
+    "requested_url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco",
+    "sha256": "132b25ac97a84e11dcf1558a38006b76e87f58bf7291393907fe99bdf6d3318e",
+    "url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco"
   },
-  "slug": "fitness-sf-fillmore",
-  "reviewed_at": "2026-11-27",
+  "slug": "equinox-sports-club-sf",
+  "reviewed_at": "2026-11-28",
   "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
     "access_hours": [
       {
         "day": "monday",
-        "end": "23:59",
-        "evidence": "Mon - Thu: 5 am - 12 am",
+        "end": "22:00",
+        "evidence": "Monday: 05:00\u201322:00",
         "label": "Club hours",
         "start": "05:00"
       },
       {
         "day": "tuesday",
-        "end": "23:59",
-        "evidence": "Mon - Thu: 5 am - 12 am",
+        "end": "22:00",
+        "evidence": "Tuesday: 05:00\u201322:00",
         "label": "Club hours",
         "start": "05:00"
       },
       {
         "day": "wednesday",
-        "end": "23:59",
-        "evidence": "Mon - Thu: 5 am - 12 am",
+        "end": "22:00",
+        "evidence": "Wednesday: 05:00\u201322:00",
         "label": "Club hours",
         "start": "05:00"
       },
       {
         "day": "thursday",
-        "end": "23:59",
-        "evidence": "Mon - Thu: 5 am - 12 am",
+        "end": "22:00",
+        "evidence": "Thursday: 05:00\u201322:00",
         "label": "Club hours",
         "start": "05:00"
       },
       {
         "day": "friday",
-        "end": "23:00",
-        "evidence": "Fri: 5 am - 11 pm",
+        "end": "21:00",
+        "evidence": "Friday: 05:00\u201321:00",
         "label": "Club hours",
         "start": "05:00"
       },
       {
         "day": "saturday",
-        "end": "20:00",
-        "evidence": "Sat - Sun: 7 am - 8 pm",
+        "end": "19:00",
+        "evidence": "Saturday: 07:00\u201319:00",
         "label": "Club hours",
         "start": "07:00"
       },
       {
         "day": "sunday",
-        "end": "20:00",
-        "evidence": "Sat - Sun: 7 am - 8 pm",
+        "end": "19:00",
+        "evidence": "Sunday: 07:00\u201319:00",
         "label": "Club hours",
         "start": "07:00"
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-10",
-    "effective_start": "2026-11-27",
+    "effective_end": "2026-12-11",
+    "effective_start": "2026-11-28",
     "schedule_basis": "facility_hours",
     "sessions": []
   }

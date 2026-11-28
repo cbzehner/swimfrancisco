@@ -14,9 +14,9 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-11-27",
+      "observed_on": "2026-11-28",
       "requested_url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco",
-      "sha256": "56b241e032ac9be90cbd21acaf863f6d52056b5a6523c75eb9a4a69e4ae3ed94",
+      "sha256": "132b25ac97a84e11dcf1558a38006b76e87f58bf7291393907fe99bdf6d3318e",
       "url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco"
     },
     "source_coverage": {
@@ -24,7 +24,7 @@
       "ok": true
     }
   },
-  "extracted_at": "2026-11-27T23:55:38.518464+00:00",
+  "extracted_at": "2026-11-28T22:25:27.758943+00:00",
   "model": "equinox-html-v1",
   "payload": {
     "access_exceptions": [],
@@ -80,12 +80,12 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-10",
-    "effective_start": "2026-11-27",
+    "effective_end": "2026-12-11",
+    "effective_start": "2026-11-28",
     "schedule_basis": "facility_hours",
     "sessions": []
   },
-  "pdf_sha256": "56b241e032ac9be90cbd21acaf863f6d52056b5a6523c75eb9a4a69e4ae3ed94",
+  "pdf_sha256": "132b25ac97a84e11dcf1558a38006b76e87f58bf7291393907fe99bdf6d3318e",
   "prompt_sha256": "ba8a702335cf62f72261e6eb250e340652b6897710e6976a608e93a50f2cdb81",
   "provider": "direct",
   "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",

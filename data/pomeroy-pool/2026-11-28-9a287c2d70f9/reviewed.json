@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "ca82ea5447656c3baa541de51ec5f4528c0893283e59a53a90991e525027263e",
+  "pdf_sha256": "9a287c2d70f930315c206b68f58d2e42f4392a8903a1bfd7b129556b4710ab91",
   "source_pdf_url": "https://www.prrcsf.org/therapeutic-swim",
   "direct_source": {
     "configuration": {
@@ -14,13 +14,13 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-11-27",
+    "observed_on": "2026-11-28",
     "requested_url": "https://www.prrcsf.org/therapeutic-swim",
-    "sha256": "ca82ea5447656c3baa541de51ec5f4528c0893283e59a53a90991e525027263e",
+    "sha256": "9a287c2d70f930315c206b68f58d2e42f4392a8903a1bfd7b129556b4710ab91",
     "url": "https://www.prrcsf.org/therapeutic-swim"
   },
   "slug": "pomeroy-pool",
-  "reviewed_at": "2026-11-27",
+  "reviewed_at": "2026-11-28",
   "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
@@ -33,8 +33,8 @@
         "start": "2026-11-26"
       }
     ],
-    "effective_end": "2026-12-10",
-    "effective_start": "2026-11-27",
+    "effective_end": "2026-12-11",
+    "effective_start": "2026-11-28",
     "schedule_basis": "swim_schedule",
     "sessions": [
       {

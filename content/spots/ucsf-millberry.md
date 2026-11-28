@@ -139,7 +139,7 @@ sessions = []
 closures = []
 effective_start = "2026-11-27"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-10"
+effective_end = "2026-11-27"
 last_verified_at = "2026-11-27"
 
 [[extra.schedules.access_hours]]
@@ -191,6 +191,56 @@ end = "14:00"
 label = "Holiday facility hours"
 reason = "November 27 (Post-Thanksgiving Day): 8:00 am-2:00 pm"
 reason_code = "holiday_hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-11-28"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-11"
+last_verified_at = "2026-11-28"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "16:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "16:00"
+label = "Facility hours"
 +++
 
 UCSF Millberry is the Parnassus campus fitness-center pool entry for the opt-in membership layer.

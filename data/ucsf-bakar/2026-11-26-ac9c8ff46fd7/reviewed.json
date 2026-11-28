@@ -14,26 +14,16 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-11-27",
+    "observed_on": "2026-11-28",
     "requested_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
     "sha256": "ac9c8ff46fd701c3bc91ecd1cd31ee909be109eb3b80356cf6a13aac8159dc66",
     "url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule"
   },
   "slug": "ucsf-bakar",
-  "reviewed_at": "2026-11-27",
+  "reviewed_at": "2026-11-28",
   "attested_by": "ci",
   "payload": {
-    "access_exceptions": [
-      {
-        "date": "2026-11-27",
-        "end": "14:00",
-        "evidence": "November 27 (Post-Thanksgiving Day): 8:00 am-2:00 pm",
-        "label": "Holiday facility hours",
-        "reason": "November 27 (Post-Thanksgiving Day): 8:00 am-2:00 pm",
-        "reason_code": "holiday_hours",
-        "start": "08:00"
-      }
-    ],
+    "access_exceptions": [],
     "access_hours": [
       {
         "day": "monday",
@@ -86,8 +76,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-10",
-    "effective_start": "2026-11-27",
+    "effective_end": "2026-12-11",
+    "effective_start": "2026-11-28",
     "schedule_basis": "facility_hours",
     "sessions": []
   }
