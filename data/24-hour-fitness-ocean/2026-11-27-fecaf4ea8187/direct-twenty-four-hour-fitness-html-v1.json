@@ -14,14 +14,14 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-11-28",
+      "observed_on": "2026-11-29",
       "requested_url": "https://www.24hourfitness.com/gyms/san-francisco-ca/ocean-sport",
       "sha256": "fecaf4ea8187b4fdc07b52b957fdf695de78cb3583de1bbaad8f49e589a4fb0f",
       "url": "https://www.24hourfitness.com/gyms/san-francisco-ca/ocean-sport"
     },
     "source_coverage": null
   },
-  "extracted_at": "2026-11-28T22:25:27.287025+00:00",
+  "extracted_at": "2026-11-29T22:29:25.944355+00:00",
   "model": "twenty-four-hour-fitness-html-v1",
   "payload": {
     "access_exceptions": [],
@@ -77,8 +77,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-11",
-    "effective_start": "2026-11-28",
+    "effective_end": "2026-12-12",
+    "effective_start": "2026-11-29",
     "schedule_basis": "facility_hours",
     "sessions": []
   },

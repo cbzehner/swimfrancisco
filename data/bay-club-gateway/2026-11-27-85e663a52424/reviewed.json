@@ -14,13 +14,13 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-11-28",
+    "observed_on": "2026-11-29",
     "requested_url": "https://www.bayclubs.com/clubs/thegateway",
     "sha256": "85e663a5242471e3517d428c21381bf7b988c0ff46e63b6c4522db95353c0aea",
     "url": "https://www.bayclubs.com/clubs/thegateway"
   },
   "slug": "bay-club-gateway",
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-11-29",
   "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
@@ -76,8 +76,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-11",
-    "effective_start": "2026-11-28",
+    "effective_end": "2026-12-12",
+    "effective_start": "2026-11-29",
     "schedule_basis": "facility_hours",
     "sessions": []
   }

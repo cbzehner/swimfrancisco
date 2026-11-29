@@ -150,7 +150,7 @@ sessions = []
 closures = []
 effective_start = "2026-11-27"
 schedule_basis = "pool_hours"
-effective_end = "2026-12-10"
+effective_end = "2026-11-28"
 last_verified_at = "2026-11-27"
 
 [[extra.schedules.access_hours]]
@@ -202,6 +202,56 @@ end = "13:30"
 label = "Holiday pool hours"
 reason = "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, November 27 (Holiday Hours) Pool Hours: 8:00 a.m. – 1:30 p.m."
 reason_code = "holiday_hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-11-29"
+schedule_basis = "pool_hours"
+effective_end = "2026-12-12"
+last_verified_at = "2026-11-29"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "08:00"
+end = "14:00"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "08:00"
+end = "13:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "08:00"
+end = "13:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "15:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "15:30"
+label = "Pool hours"
 +++
 
 Chinatown YMCA is a membership pool option near Portsmouth Square and the Financial District.

@@ -1,54 +1,50 @@
 {
-  "cost_estimate": "deterministic",
-  "details": {
-    "direct_source": {
-      "configuration": {
-        "capture": {
-          "browser_version": "152.0.7977.64",
-          "captured_at": "2026-11-28T22:24:51.429Z",
-          "configuration": {
-            "playwright_version": "1.61.1",
-            "script_sha256": "8e5c24db09d052cd63888ed77acc3a6a5273434b12f71ed7a2ac03e786535ae4"
-          },
-          "hashes": {
-            "rendered": "0e76d93edc1aa0da3eeff028568ec6e86fa92e23e22cbed7b073e4894a8aeb3c",
-            "screenshot": "7f9a23e336ba97c278920b43224139d27531ce7eba6cb8683084349f8641e194",
-            "source": "0e56c212ac817d8cec973dead54904a58b70d918373a12a7bd170b5c51b72457"
-          },
-          "method": "cloudflare_browser",
-          "requested_url": "https://www.jccsf.org/fitness/aquatics/",
-          "status": 200,
-          "url": "https://www.jccsf.org/fitness/aquatics/"
+  "pdf_sha256": "9c5c5fd8121e730f0f686a7133fde1866e0f38ec261682b6ad66e3fca97aaf57",
+  "source_pdf_url": "https://www.jccsf.org/fitness/aquatics/",
+  "direct_source": {
+    "configuration": {
+      "capture": {
+        "browser_version": "152.0.7977.64",
+        "captured_at": "2026-11-29T22:28:39.403Z",
+        "configuration": {
+          "playwright_version": "1.61.1",
+          "script_sha256": "8e5c24db09d052cd63888ed77acc3a6a5273434b12f71ed7a2ac03e786535ae4"
         },
-        "freshness_days": 14,
-        "libraries": {
-          "httpx": "0.28.1",
-          "openpyxl": "3.1.5"
+        "hashes": {
+          "rendered": "6d0c623357fcb9bfb9b99ffecf75688a0c9c86d0dbe4ea4eb423a47ec190b69d",
+          "screenshot": "38ca87a5a7a762b2f9deea0fac0465e4163c5266601b79f76bf45f4638d8e9ef",
+          "source": "9c5c5fd8121e730f0f686a7133fde1866e0f38ec261682b6ad66e3fca97aaf57"
         },
-        "parser_sha256": "321d8c79d41d8a81e48bad93e270a838989bcf432bd8da56b82cbd1312da9091",
-        "python": "3.13.18",
-        "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
-        "source_identity": "original_bytes"
+        "method": "cloudflare_browser",
+        "requested_url": "https://www.jccsf.org/fitness/aquatics/",
+        "status": 200,
+        "url": "https://www.jccsf.org/fitness/aquatics/"
       },
       "freshness_days": 14,
-      "observed_on": "2026-11-28",
-      "requested_url": "https://www.jccsf.org/fitness/aquatics/",
-      "sha256": "0e56c212ac817d8cec973dead54904a58b70d918373a12a7bd170b5c51b72457",
-      "url": "https://www.jccsf.org/fitness/aquatics/"
+      "libraries": {
+        "httpx": "0.28.1",
+        "openpyxl": "3.1.5"
+      },
+      "parser_sha256": "321d8c79d41d8a81e48bad93e270a838989bcf432bd8da56b82cbd1312da9091",
+      "python": "3.13.18",
+      "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
+      "source_identity": "original_bytes"
     },
-    "source_coverage": {
-      "issues": [],
-      "ok": true
-    }
+    "freshness_days": 14,
+    "observed_on": "2026-11-29",
+    "requested_url": "https://www.jccsf.org/fitness/aquatics/",
+    "sha256": "9c5c5fd8121e730f0f686a7133fde1866e0f38ec261682b6ad66e3fca97aaf57",
+    "url": "https://www.jccsf.org/fitness/aquatics/"
   },
-  "extracted_at": "2026-11-28T22:25:22.591566+00:00",
-  "model": "browser-html",
+  "slug": "jccsf",
+  "reviewed_at": "2026-11-29",
+  "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
     "access_hours": [],
     "closures": [],
-    "effective_end": "2026-12-11",
-    "effective_start": "2026-11-28",
+    "effective_end": "2026-12-12",
+    "effective_start": "2026-11-29",
     "schedule_basis": "swim_schedule",
     "sessions": [
       {
@@ -238,11 +234,5 @@
         "type": "lap_swim"
       }
     ]
-  },
-  "pdf_sha256": "0e56c212ac817d8cec973dead54904a58b70d918373a12a7bd170b5c51b72457",
-  "prompt_sha256": "721bb09111c5997215222e098b067ddc7bac48be9fdc5beb8d11299be165e512",
-  "provider": "direct",
-  "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
-  "source_pdf_url": "https://www.jccsf.org/fitness/aquatics/",
-  "usage": {}
+  }
 }

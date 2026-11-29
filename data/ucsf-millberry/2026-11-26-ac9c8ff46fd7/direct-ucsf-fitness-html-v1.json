@@ -14,7 +14,7 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-11-28",
+      "observed_on": "2026-11-29",
       "requested_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
       "sha256": "ac9c8ff46fd701c3bc91ecd1cd31ee909be109eb3b80356cf6a13aac8159dc66",
       "url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule"
@@ -24,7 +24,7 @@
       "ok": true
     }
   },
-  "extracted_at": "2026-11-28T22:25:27.912332+00:00",
+  "extracted_at": "2026-11-29T22:29:26.795265+00:00",
   "model": "ucsf-fitness-html-v1",
   "payload": {
     "access_exceptions": [],
@@ -80,8 +80,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-11",
-    "effective_start": "2026-11-28",
+    "effective_end": "2026-12-12",
+    "effective_start": "2026-11-29",
     "schedule_basis": "facility_hours",
     "sessions": []
   },
