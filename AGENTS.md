@@ -1,33 +1,16 @@
-# Repository instructions
+# Swim Francisco (`cbzehner/swimfrancisco`)
 
-Swim Francisco is a Zola site with plain JavaScript, a Cloudflare Worker,
-and Python schedule tools. See [README.md](README.md) for layout and commands.
+- Brand: `cbzehner` (Linear team: `CBZ`).
+- Check: `devenv test` (wraps `just check`: i18n, Python, JS, Worker typecheck, browser, e2e, and build).
+- Preview mode: `provider` (Cloudflare Workers Builds branch previews; locally run `devenv up` for `http://localhost:8787`).
+- Global principles & blueprint (workstation-local): `~/Developer/cbzehner/config/PRINCIPLES.md` and `~/Developer/cbzehner/config/docs/repo-blueprint.md`.
 
-- Keep tools in `devenv.nix` and dependencies in the project lockfiles.
-- Spot content lives in `content/spots/`; translations come from `i18n/`.
-  Regenerate localized pages instead of editing generated files.
-- Use reviewed official sources for schedules. Facility access hours are
-  distinct from swim sessions; membership-only spots remain opt-in. See
-  [the content schema](docs/spec.md) and [schedule workflow](docs/schedules.md).
-- Prefer TOML for authored configuration, JSON for generated data, and
-  vendor-required formats where necessary.
+Zola static site with plain JavaScript, a Cloudflare Worker, and Python schedule tools. See [README.md](README.md) for layout and commands.
 
-## Sandbox and validation
-
-Use the [project sandbox](docs/sandboxes.md) for code execution and testing.
-It provides a disposable checkout, devenv, a shared browser, and proxied
-Cloudflare access. If already inside it, use that workspace; do not nest
-sandboxes. Report unavailable prerequisites rather than claiming validation.
-
-Run focused checks while editing and `devenv shell -- just check` before
-delivering code changes. For UI changes, run `devenv up` and inspect
-`http://localhost:8787` in the shared guest browser so the Worker is included.
-Let the user enter passwords and MFA directly in that browser.
-
-Changes to sandbox setup, devenv, or dependency installation also require
-the [fresh-sandbox validation](docs/sandboxes.md#validate-sandbox-changes),
-including restart, access controls, export, and removal. Documentation-only
-changes need link and command checks. Report what actually ran.
-
-Export guest changes before removal. Deployment follows
-[docs/deploy.md](docs/deploy.md) when included in the user's request.
+- Keep tools in `devenv.nix` and dependencies in project lockfiles. Use TOML for authored config and JSON for generated data.
+- Edit spot content in `content/spots/` and translations in `i18n/`. Regenerate localized pages instead of editing generated files.
+- Derive schedules from reviewed official sources ([spec](docs/spec.md), [schedules](docs/schedules.md)). Keep facility access hours separate from swim sessions, and keep membership-only spots opt-in.
+- Use the [project sandbox](docs/sandboxes.md) when outside it, and do not nest sandboxes.
+- Run focused checks while editing and `devenv test` (`just check`) before delivering code. For UI changes, run `devenv up` and inspect `http://localhost:8787` in the shared guest browser so the Worker is included.
+- Let the user enter passwords and MFA directly in the browser. Report what actually ran and any unavailable prerequisites.
+- Validate devenv, sandbox, or dependency changes with a [fresh sandbox](docs/sandboxes.md#validate-sandbox-changes) and export guest changes before removal. Follow [docs/deploy.md](docs/deploy.md) only when deployment is requested.
