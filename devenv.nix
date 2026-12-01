@@ -22,6 +22,10 @@
   dotenv.enable = false;
   dotenv.disableHint = true;
 
+  enterTest = ''
+    just check
+  '';
+
   # Pre-push gate: fast suite (~7s) plus the real-browser integration tests
   # (~20s, WebKit + Chromium — the engine-behavior regressions nothing else
   # catches; see docs/testing-webkit.md). One-time per machine: `just
@@ -32,6 +36,11 @@
     pass_filenames = false;
     stages = [ "pre-push" ];
   };
+
+  # Dev watchers target `public/` and :8787, colliding with `just check`'s build.
+  processes.zola.start.enable = !config.devenv.isTesting;
+  processes.worker.start.enable = !config.devenv.isTesting;
+  processes.seed-conditions.start.enable = !config.devenv.isTesting;
 
   # Agent JSON under static/agent is a gitignored build artifact derived from
   # content/spots, so regenerate it before each Zola build.
