@@ -1,9 +1,9 @@
 {
-  "cost_estimate": "input_tokens=3974, output_tokens=4051",
+  "cost_estimate": "input_tokens=3974, output_tokens=3084",
   "details": {
     "attempts": [
       {
-        "elapsed_seconds": 38.828,
+        "elapsed_seconds": 28.385,
         "http_status": 200,
         "status": "completed"
       }
@@ -15,7 +15,7 @@
         "artifacts.py": "734a53acbbd4c4436a6287cd2471b7ded359daa629cac786984acf50e0286c9d",
         "grounding.py": "9791c5f175cfdcec92058a5d2bbbb327c2a0a2adb1dbe833658a8f2199ad1f31",
         "providers/openai_provider.py": "8a4d9e2a5d8f4151ed4b4fa3f560619eeae04ca589a4dd9b639365220ea02834",
-        "schema.py": "b4a7307f43667e00ea7408112b180aed1e48851621022eeb690a6971c87719c6",
+        "schema.py": "d6f0af4ecac4172f065a0ccbbdbc54cb31874d6369d30e2976ff6e0c1e52ba81",
         "signals.py": "6a1a57bfadd13674c02e89ee60b2012c6b47963796af71e312380a580192f1de",
         "window_dates.py": "a0389c04375b84df9b8c5d120e2c58ddab4ddf789c480707df756a24cfce9ae9"
       },
@@ -32,7 +32,7 @@
       "render_dpi": 150,
       "schema_sha256": "d2839c7fa22768d3b11935bd0e7103d9424f7d0d93813349e0c63e91e7ed6629"
     },
-    "final_response": "{\"effective_start\":\"2026-08-18\",\"schedule_basis\":\"swim_schedule\",\"effective_end\":\"2026-12-12\",\"sessions\":[{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"07:00\",\"end\":\"08:30\",\"evidence\":\"Lap Swim 7:00am-8:30am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"08:45\",\"end\":\"10:00\",\"evidence\":\"Senior/Therapy Swim 8:45am-10:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"11:30\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:30am-1:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"14:00\",\"end\":\"16:00\",\"evidence\":\"Senior Swim (4 lanes; may vary) 2:00pm-4:00pm\",\"notes\":\"4 lanes; may vary\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"family_swim\",\"start\":\"14:00\",\"end\":\"16:00\",\"evidence\":\"Family Swim (2 lanes) 2:00pm-4:00pm\",\"notes\":\"2 lanes\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:30\",\"evidence\":\"Senior Swim/ Self-Guided Exercise 9:00am-10:30am\",\"notes\":\"Shared with Self-Guided Exercise.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"11:00\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:00am-1:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"family_swim\",\"start\":\"13:30\",\"end\":\"14:30\",\"evidence\":\"Sfusd/Rec Swim 1:30pm-2:30pm\",\"notes\":\"Shared with Sfusd.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"family_swim\",\"start\":\"18:00\",\"end\":\"19:00\",\"evidence\":\"Family Swim 6:00pm-7:00pm (3 lanes)\",\"notes\":\"3 lanes\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"18:00\",\"end\":\"19:00\",\"evidence\":\"Lap Swim 6:00pm-7:00pm (3 lanes)\",\"notes\":\"3 lanes\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"07:00\",\"end\":\"08:30\",\"evidence\":\"Lap Swim 7:00am-8:30am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"senior_swim\",\"start\":\"08:45\",\"end\":\"10:00\",\"evidence\":\"Senior/Therapy Swim 8:45am-10:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"11:30\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22\",\"notes\":\"Closed on listed training dates.\",\"pool_label_raw\":null,\"excluded_dates\":[\"2026-08-27\",\"2026-09-24\",\"2026-10-22\"]},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"14:30\",\"end\":\"16:00\",\"evidence\":\"Lap Swim 2:30pm-4:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:30\",\"evidence\":\"Senior Swim/ Self-Guided Exercise 9:00am-10:30am\",\"notes\":\"Shared with Self-Guided Exercise.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"11:00\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:00am-1:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"family_swim\",\"start\":\"14:00\",\"end\":\"15:00\",\"evidence\":\"Rec Swim 2:00pm-3:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"senior_swim\",\"start\":\"11:45\",\"end\":\"12:45\",\"evidence\":\"Senior Swim 11:45am-12:45pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"13:00\",\"end\":\"14:00\",\"evidence\":\"Parent and Tots Family Swim 1:00pm-2:00pm\",\"notes\":\"Shared with Parent and Tots.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"14:30\",\"end\":\"15:45\",\"evidence\":\"Family Swim 2:30pm-3:45pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"lap_swim\",\"start\":\"16:00\",\"end\":\"17:00\",\"evidence\":\"Lap Swim 4:00pm-5:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null}],\"access_hours\":null,\"access_exceptions\":null,\"closures\":[{\"start\":\"2026-08-22\",\"end\":\"2026-08-22\",\"reason\":\"In-Service\",\"start_time\":\"09:00\",\"end_time\":\"13:00\",\"physical_pool\":null},{\"start\":\"2026-12-12\",\"end\":\"2026-12-12\",\"reason\":\"In-Service\",\"start_time\":\"09:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-11-11\",\"end\":\"2026-11-11\",\"reason\":\"Veterans Day\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-11-26\",\"end\":\"2026-11-27\",\"reason\":\"Thanksgiving\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null}]}",
+    "final_response": "{\"effective_start\":\"2026-08-18\",\"schedule_basis\":\"swim_schedule\",\"effective_end\":\"2026-12-12\",\"sessions\":[{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"07:00\",\"end\":\"08:30\",\"evidence\":\"Lap Swim 7:00am-8:30am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"08:45\",\"end\":\"10:00\",\"evidence\":\"Senior/Therapy Swim 8:45am-10:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"11:30\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:30am-1:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"14:00\",\"end\":\"16:00\",\"evidence\":\"Senior Swim (4 lanes; may vary) 2:00pm-4:00pm\",\"notes\":\"Printed lane count only; no pool allocation label.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"family_swim\",\"start\":\"14:00\",\"end\":\"16:00\",\"evidence\":\"Family Swim (2 lanes) 2:00pm-4:00pm\",\"notes\":\"Printed lane count only; no pool allocation label.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:30\",\"evidence\":\"Senior Swim/ Self-Guided Exercise 9:00am-10:30am\",\"notes\":\"Shared cell also includes Self-Guided Exercise.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"11:00\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:00am-1:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"family_swim\",\"start\":\"13:30\",\"end\":\"14:30\",\"evidence\":\"Sfusd/Rec Swim 1:30pm-2:30pm\",\"notes\":\"Shared cell also includes Sfusd.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"family_swim\",\"start\":\"18:00\",\"end\":\"19:00\",\"evidence\":\"Family Swim 6:00pm-7:00pm (3 lanes)\",\"notes\":\"Printed lane count only; no pool allocation label.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"18:00\",\"end\":\"19:00\",\"evidence\":\"Lap Swim 6:00pm-7:00pm (3 lanes)\",\"notes\":\"Printed lane count only; no pool allocation label.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"07:00\",\"end\":\"08:30\",\"evidence\":\"Lap Swim 7:00am-8:30am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"senior_swim\",\"start\":\"08:45\",\"end\":\"10:00\",\"evidence\":\"Senior/Therapy Swim 8:45am-10:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"11:30\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:30am-1:00pm Closed every 4th Thursday of t he Month for Training 8/27, 9/24, 10/22\",\"notes\":\"Session cell states closed every 4th Thursday of the month for Training and lists the printed dates.\",\"pool_label_raw\":null,\"excluded_dates\":[\"2026-08-27\",\"2026-09-24\",\"2026-10-22\"]},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"14:30\",\"end\":\"16:00\",\"evidence\":\"Lap Swim 2:30pm-4:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:30\",\"evidence\":\"Senior Swim/ Self-Guided Exercise 9:00am-10:30am\",\"notes\":\"Shared cell also includes Self-Guided Exercise.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"11:00\",\"end\":\"13:00\",\"evidence\":\"Lap Swim 11:00am-1:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"family_swim\",\"start\":\"14:00\",\"end\":\"15:00\",\"evidence\":\"Rec Swim 2:00pm-3:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"senior_swim\",\"start\":\"11:45\",\"end\":\"12:45\",\"evidence\":\"Senior Swim 11:45am-12:45pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"13:00\",\"end\":\"14:00\",\"evidence\":\"Parent and Tots Family Swim 1:00pm-2:00pm\",\"notes\":\"Cell also includes Parent and Tots.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"14:30\",\"end\":\"15:45\",\"evidence\":\"Family Swim 2:30pm-3:45pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"lap_swim\",\"start\":\"16:00\",\"end\":\"17:00\",\"evidence\":\"Lap Swim 4:00pm-5:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null}],\"access_hours\":null,\"access_exceptions\":null,\"closures\":[{\"start\":\"2026-08-22\",\"end\":\"2026-08-22\",\"reason\":\"Closed for In-Service\",\"start_time\":\"09:00\",\"end_time\":\"13:00\",\"physical_pool\":null},{\"start\":\"2026-11-11\",\"end\":\"2026-11-11\",\"reason\":\"Veterans Day\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-11-26\",\"end\":\"2026-11-27\",\"reason\":\"Thanksgiving\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-12-12\",\"end\":\"2026-12-12\",\"reason\":\"Closed for In-Service\",\"start_time\":\"09:00\",\"end_time\":\"14:00\",\"physical_pool\":null}]}",
     "image_sha256": {},
     "request_sha256": "beaee3add85e79334841921b1d4f6fd33e7b7f668654fcc3ad2b5957aee65267",
     "response_status": "completed",
@@ -158,15 +158,8 @@
         {
           "end": "2026-08-22",
           "end_time": "13:00",
-          "reason": "In-Service",
+          "reason": "Closed for In-Service",
           "start": "2026-08-22",
-          "start_time": "09:00"
-        },
-        {
-          "end": "2026-12-12",
-          "end_time": "14:00",
-          "reason": "In-Service",
-          "start": "2026-12-12",
           "start_time": "09:00"
         },
         {
@@ -178,6 +171,13 @@
           "end": "2026-11-27",
           "reason": "Thanksgiving",
           "start": "2026-11-26"
+        },
+        {
+          "end": "2026-12-12",
+          "end_time": "14:00",
+          "reason": "Closed for In-Service",
+          "start": "2026-12-12",
+          "start_time": "09:00"
         }
       ],
       "effective_end": "2026-12-12",
@@ -212,7 +212,7 @@
           "day": "tuesday",
           "end": "16:00",
           "evidence": "Senior Swim (4 lanes; may vary) 2:00pm-4:00pm",
-          "notes": "4 lanes; may vary",
+          "notes": "Printed lane count only; no pool allocation label.",
           "pool_label_raw": null,
           "start": "14:00",
           "type": "senior_swim"
@@ -221,7 +221,7 @@
           "day": "tuesday",
           "end": "16:00",
           "evidence": "Family Swim (2 lanes) 2:00pm-4:00pm",
-          "notes": "2 lanes",
+          "notes": "Printed lane count only; no pool allocation label.",
           "pool_label_raw": null,
           "start": "14:00",
           "type": "family_swim"
@@ -230,7 +230,7 @@
           "day": "wednesday",
           "end": "10:30",
           "evidence": "Senior Swim/ Self-Guided Exercise 9:00am-10:30am",
-          "notes": "Shared with Self-Guided Exercise.",
+          "notes": "Shared cell also includes Self-Guided Exercise.",
           "pool_label_raw": null,
           "start": "09:00",
           "type": "senior_swim"
@@ -247,7 +247,7 @@
           "day": "wednesday",
           "end": "14:30",
           "evidence": "Sfusd/Rec Swim 1:30pm-2:30pm",
-          "notes": "Shared with Sfusd.",
+          "notes": "Shared cell also includes Sfusd.",
           "pool_label_raw": null,
           "start": "13:30",
           "type": "family_swim"
@@ -256,7 +256,7 @@
           "day": "wednesday",
           "end": "19:00",
           "evidence": "Family Swim 6:00pm-7:00pm (3 lanes)",
-          "notes": "3 lanes",
+          "notes": "Printed lane count only; no pool allocation label.",
           "pool_label_raw": null,
           "start": "18:00",
           "type": "family_swim"
@@ -265,7 +265,7 @@
           "day": "wednesday",
           "end": "19:00",
           "evidence": "Lap Swim 6:00pm-7:00pm (3 lanes)",
-          "notes": "3 lanes",
+          "notes": "Printed lane count only; no pool allocation label.",
           "pool_label_raw": null,
           "start": "18:00",
           "type": "lap_swim"
@@ -289,13 +289,13 @@
         {
           "day": "thursday",
           "end": "13:00",
-          "evidence": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
+          "evidence": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of t he Month for Training 8/27, 9/24, 10/22",
           "excluded_dates": [
             "2026-08-27",
             "2026-09-24",
             "2026-10-22"
           ],
-          "notes": "Closed on listed training dates.",
+          "notes": "Session cell states closed every 4th Thursday of the month for Training and lists the printed dates.",
           "pool_label_raw": null,
           "start": "11:30",
           "type": "lap_swim"
@@ -312,7 +312,7 @@
           "day": "friday",
           "end": "10:30",
           "evidence": "Senior Swim/ Self-Guided Exercise 9:00am-10:30am",
-          "notes": "Shared with Self-Guided Exercise.",
+          "notes": "Shared cell also includes Self-Guided Exercise.",
           "pool_label_raw": null,
           "start": "09:00",
           "type": "senior_swim"
@@ -345,7 +345,7 @@
           "day": "saturday",
           "end": "14:00",
           "evidence": "Parent and Tots Family Swim 1:00pm-2:00pm",
-          "notes": "Shared with Parent and Tots.",
+          "notes": "Cell also includes Parent and Tots.",
           "pool_label_raw": null,
           "start": "13:00",
           "type": "family_swim"
@@ -812,14 +812,14 @@
     },
     "visual_pages": []
   },
-  "extracted_at": "2026-11-08T20:11:30.676314+00:00",
+  "extracted_at": "2026-12-01T06:27:30.471696+00:00",
   "model": "gpt-5.5-2026-04-23",
   "payload": {
     "closures": [
       {
         "end": "2026-08-22",
         "end_time": "13:00",
-        "reason": "In-Service",
+        "reason": "Closed for In-Service",
         "reason_code": "staff_training",
         "source_notices": [
           {
@@ -828,20 +828,6 @@
           }
         ],
         "start": "2026-08-22",
-        "start_time": "09:00"
-      },
-      {
-        "end": "2026-12-12",
-        "end_time": "14:00",
-        "reason": "In-Service",
-        "reason_code": "staff_training",
-        "source_notices": [
-          {
-            "id": "p1-c5-b27-notice",
-            "text": "Closed for In-Service\nAugust 22, 9am-1pm\nDecember 12, 9am- 2pm"
-          }
-        ],
-        "start": "2026-12-12",
         "start_time": "09:00"
       },
       {
@@ -867,6 +853,20 @@
           }
         ],
         "start": "2026-11-26"
+      },
+      {
+        "end": "2026-12-12",
+        "end_time": "14:00",
+        "reason": "Closed for In-Service",
+        "reason_code": "staff_training",
+        "source_notices": [
+          {
+            "id": "p1-c5-b27-notice",
+            "text": "Closed for In-Service\nAugust 22, 9am-1pm\nDecember 12, 9am- 2pm"
+          }
+        ],
+        "start": "2026-12-12",
+        "start_time": "09:00"
       }
     ],
     "effective_end": "2026-12-12",
@@ -898,7 +898,7 @@
         "day": "tuesday",
         "end": "16:00",
         "evidence": "Senior Swim (4 lanes; may vary) 2:00pm-4:00pm",
-        "notes": "4 lanes; may vary",
+        "notes": "Printed lane count only; no pool allocation label.",
         "start": "14:00",
         "type": "senior_swim"
       },
@@ -906,7 +906,7 @@
         "day": "tuesday",
         "end": "16:00",
         "evidence": "Family Swim (2 lanes) 2:00pm-4:00pm",
-        "notes": "2 lanes",
+        "notes": "Printed lane count only; no pool allocation label.",
         "start": "14:00",
         "type": "family_swim"
       },
@@ -914,7 +914,7 @@
         "day": "wednesday",
         "end": "10:30",
         "evidence": "Senior Swim/ Self-Guided Exercise 9:00am-10:30am",
-        "notes": "Shared with Self-Guided Exercise.",
+        "notes": "Shared cell also includes Self-Guided Exercise.",
         "start": "09:00",
         "type": "senior_swim"
       },
@@ -929,7 +929,7 @@
         "day": "wednesday",
         "end": "14:30",
         "evidence": "Sfusd/Rec Swim 1:30pm-2:30pm",
-        "notes": "Shared with Sfusd.",
+        "notes": "Shared cell also includes Sfusd.",
         "start": "13:30",
         "type": "family_swim"
       },
@@ -937,7 +937,7 @@
         "day": "wednesday",
         "end": "19:00",
         "evidence": "Family Swim 6:00pm-7:00pm (3 lanes)",
-        "notes": "3 lanes",
+        "notes": "Printed lane count only; no pool allocation label.",
         "start": "18:00",
         "type": "family_swim"
       },
@@ -945,7 +945,7 @@
         "day": "wednesday",
         "end": "19:00",
         "evidence": "Lap Swim 6:00pm-7:00pm (3 lanes)",
-        "notes": "3 lanes",
+        "notes": "Printed lane count only; no pool allocation label.",
         "start": "18:00",
         "type": "lap_swim"
       },
@@ -966,13 +966,13 @@
       {
         "day": "thursday",
         "end": "13:00",
-        "evidence": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
+        "evidence": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of t he Month for Training 8/27, 9/24, 10/22",
         "excluded_dates": [
           "2026-08-27",
           "2026-09-24",
           "2026-10-22"
         ],
-        "notes": "Closed on listed training dates.",
+        "notes": "Session cell states closed every 4th Thursday of the month for Training and lists the printed dates.",
         "start": "11:30",
         "type": "lap_swim"
       },
@@ -987,7 +987,7 @@
         "day": "friday",
         "end": "10:30",
         "evidence": "Senior Swim/ Self-Guided Exercise 9:00am-10:30am",
-        "notes": "Shared with Self-Guided Exercise.",
+        "notes": "Shared cell also includes Self-Guided Exercise.",
         "start": "09:00",
         "type": "senior_swim"
       },
@@ -1016,7 +1016,7 @@
         "day": "saturday",
         "end": "14:00",
         "evidence": "Parent and Tots Family Swim 1:00pm-2:00pm",
-        "notes": "Shared with Parent and Tots.",
+        "notes": "Cell also includes Parent and Tots.",
         "start": "13:00",
         "type": "family_swim"
       },
@@ -1039,18 +1039,22 @@
   "pdf_sha256": "0345cb25881bf830cc0da365d669c36410bf6ac3cebcd9a83cb0910459e3e457",
   "prompt_sha256": "fc1ba7fba37a6326844c9b48b2b31530dab6e4f6059024897a32aa478a43802b",
   "provider": "openai",
-  "schema_sha256": "987dbc4e2feff8d5edb6362ff40bd7a0ed6b093a4fbef21dcfc9a51e10832bcc",
+  "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
   "source_pdf_url": "https://sfrecpark.org/DocumentCenter/View/29798",
   "usage": {
     "input_tokens": 3974,
     "input_tokens_details": {
       "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
       "cached_tokens": 0
     },
-    "output_tokens": 4051,
+    "output_tokens": 3084,
     "output_tokens_details": {
-      "reasoning_tokens": 2570
+      "reasoning_tokens": 1552
     },
-    "total_tokens": 8025
+    "total_tokens": 7058
   }
 }

@@ -1,9 +1,9 @@
 {
-  "cost_estimate": "input_tokens=4264, output_tokens=3436",
+  "cost_estimate": "input_tokens=4264, output_tokens=3177",
   "details": {
     "attempts": [
       {
-        "elapsed_seconds": 29.042,
+        "elapsed_seconds": 28.441,
         "http_status": 200,
         "status": "completed"
       }
@@ -15,7 +15,7 @@
         "artifacts.py": "734a53acbbd4c4436a6287cd2471b7ded359daa629cac786984acf50e0286c9d",
         "grounding.py": "9791c5f175cfdcec92058a5d2bbbb327c2a0a2adb1dbe833658a8f2199ad1f31",
         "providers/openai_provider.py": "8a4d9e2a5d8f4151ed4b4fa3f560619eeae04ca589a4dd9b639365220ea02834",
-        "schema.py": "b4a7307f43667e00ea7408112b180aed1e48851621022eeb690a6971c87719c6",
+        "schema.py": "d6f0af4ecac4172f065a0ccbbdbc54cb31874d6369d30e2976ff6e0c1e52ba81",
         "signals.py": "6a1a57bfadd13674c02e89ee60b2012c6b47963796af71e312380a580192f1de",
         "window_dates.py": "a0389c04375b84df9b8c5d120e2c58ddab4ddf789c480707df756a24cfce9ae9"
       },
@@ -32,7 +32,7 @@
       "render_dpi": 150,
       "schema_sha256": "d2839c7fa22768d3b11935bd0e7103d9424f7d0d93813349e0c63e91e7ed6629"
     },
-    "final_response": "{\"effective_start\":\"2026-09-01\",\"schedule_basis\":\"swim_schedule\",\"effective_end\":\"2026-12-12\",\"sessions\":[{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"07:30\",\"end\":\"09:00\",\"evidence\":\"Lap Swim (Lap/ Therapy) 7:30am-9:00am\",\"notes\":null,\"pool_label_raw\":\"Lap/ Therapy\",\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Senior Swim (Lap/Therapy) 9:00am-10:15am\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"12:00\",\"end\":\"15:00\",\"evidence\":\"Lap Swim (Lap/Therapy) 12:00pm-3:00pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"family_swim\",\"start\":\"15:30\",\"end\":\"17:30\",\"evidence\":\"Rec/Family Swim 3:30pm-5:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"17:30\",\"end\":\"18:30\",\"evidence\":\"Lap Swim 5:30pm-6:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Senior Swim (Lap/Therapy) 9:00am-10:15am\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"12:50\",\"end\":\"15:15\",\"evidence\":\"Lap Swim (Lap/Therapy) 12:50pm-3:15pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"family_swim\",\"start\":\"17:30\",\"end\":\"18:30\",\"evidence\":\"Rec/Family Swim 5:30pm-6:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"07:30\",\"end\":\"09:00\",\"evidence\":\"Lap Swim (Lap/ Therapy) 7:30am-9:00am\",\"notes\":null,\"pool_label_raw\":\"Lap/ Therapy\",\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"11:00\",\"evidence\":\"Senior Swim (Lap/Therapy) 9:00am-11:00am\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"11:15\",\"end\":\"14:00\",\"evidence\":\"Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 9/24 & 10/22)\",\"notes\":\"Cell states CLOSED 9/24 & 10/22.\",\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":[\"2026-09-24\",\"2026-10-22\"]},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"14:15\",\"end\":\"15:15\",\"evidence\":\"Lap Swim 2:15pm-3:15pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"family_swim\",\"start\":\"16:00\",\"end\":\"17:30\",\"evidence\":\"Rec/Family Swim 4:00pm-5:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"family_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am\",\"notes\":\"Shared cell also contains Senior Swim; (1) is not retained as a pool allocation.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am\",\"notes\":\"Shared cell also contains Rec/Family Swim; (1) is not retained as a pool allocation.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"12:50\",\"end\":\"15:15\",\"evidence\":\"Lap Swim (Lap/Therapy) 12:50pm-3:15pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"family_swim\",\"start\":\"17:30\",\"end\":\"19:00\",\"evidence\":\"Rec/Family Swim 5:30pm-7:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"12:00\",\"end\":\"13:15\",\"evidence\":\"Rec/Family Swim 12:00pm-1:15pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"lap_swim\",\"start\":\"13:45\",\"end\":\"15:00\",\"evidence\":\"Lap Swim (Lap/Therapy) 1:45pm-3:00pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"15:30\",\"end\":\"17:00\",\"evidence\":\"Rec/Family Swim 3:30pm-5:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null}],\"access_hours\":null,\"access_exceptions\":null,\"closures\":[{\"start\":\"2026-10-13\",\"end\":\"2026-10-31\",\"reason\":\"ANNUAL MAINTENCE\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-09-24\",\"end\":\"2026-09-24\",\"reason\":\"Aquatics Division Training\",\"start_time\":\"12:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-10-22\",\"end\":\"2026-10-22\",\"reason\":\"Aquatics Division Training\",\"start_time\":\"12:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-11-26\",\"end\":\"2026-11-26\",\"reason\":\"Aquatics Division Training\",\"start_time\":\"12:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-11-11\",\"end\":\"2026-11-11\",\"reason\":\"Veteran's Day\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-11-26\",\"end\":\"2026-11-27\",\"reason\":\"Thanksgiving\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-12-12\",\"end\":\"2026-12-12\",\"reason\":\"Aquatics In-service Training\",\"start_time\":\"09:00\",\"end_time\":\"12:00\",\"physical_pool\":null}]}",
+    "final_response": "{\"effective_start\":\"2026-09-01\",\"schedule_basis\":\"swim_schedule\",\"effective_end\":\"2026-12-12\",\"sessions\":[{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"07:30\",\"end\":\"09:00\",\"evidence\":\"Lap Swim (Lap/ Therapy) 7:30am-9:00am\",\"notes\":null,\"pool_label_raw\":\"Lap/ Therapy\",\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Senior Swim (Lap/Therapy) 9:00am-10:15am\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"12:00\",\"end\":\"15:00\",\"evidence\":\"Lap Swim (Lap/Therapy) 12:00pm-3:00pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"family_swim\",\"start\":\"15:30\",\"end\":\"17:30\",\"evidence\":\"Rec/Family Swim 3:30pm-5:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"17:30\",\"end\":\"18:30\",\"evidence\":\"Lap Swim 5:30pm-6:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Senior Swim (Lap/Therapy) 9:00am-10:15am\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"12:50\",\"end\":\"15:15\",\"evidence\":\"Lap Swim (Lap/Therapy) 12:50pm-3:15pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"family_swim\",\"start\":\"17:30\",\"end\":\"18:30\",\"evidence\":\"Rec/Family Swim 5:30pm-6:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"07:30\",\"end\":\"09:00\",\"evidence\":\"Lap Swim (Lap/ Therapy) 7:30am-9:00am\",\"notes\":null,\"pool_label_raw\":\"Lap/ Therapy\",\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"11:00\",\"evidence\":\"Senior Swim (Lap/Therapy) 9:00am-11:00am\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"11:15\",\"end\":\"14:00\",\"evidence\":\"Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 9/24 & 10/22)\",\"notes\":\"Session cell states CLOSED 9/24 & 10/22.\",\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":[\"2026-09-24\",\"2026-10-22\"]},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"14:15\",\"end\":\"15:15\",\"evidence\":\"Lap Swim 2:15pm-3:15pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"family_swim\",\"start\":\"16:00\",\"end\":\"17:30\",\"evidence\":\"Rec/Family Swim 4:00pm-5:30pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"family_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am\",\"notes\":\"Shared cell with Senior Swim; numeric (1) is not a pool allocation.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"senior_swim\",\"start\":\"09:00\",\"end\":\"10:15\",\"evidence\":\"Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am\",\"notes\":\"Shared cell with Rec/Family Swim; numeric (1) is not a pool allocation.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"12:50\",\"end\":\"15:15\",\"evidence\":\"Lap Swim (Lap/Therapy) 12:50pm-3:15pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"family_swim\",\"start\":\"17:30\",\"end\":\"19:00\",\"evidence\":\"Rec/Family Swim 5:30pm-7:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"12:00\",\"end\":\"13:15\",\"evidence\":\"Rec/Family Swim 12:00pm-1:15pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"lap_swim\",\"start\":\"13:45\",\"end\":\"15:00\",\"evidence\":\"Lap Swim (Lap/Therapy) 1:45pm-3:00pm\",\"notes\":null,\"pool_label_raw\":\"Lap/Therapy\",\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"15:30\",\"end\":\"17:00\",\"evidence\":\"Rec/Family Swim 3:30pm-5:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null}],\"access_hours\":null,\"access_exceptions\":null,\"closures\":[{\"start\":\"2026-12-12\",\"end\":\"2026-12-12\",\"reason\":\"Aquatics In-service Training\",\"start_time\":\"09:00\",\"end_time\":\"12:00\",\"physical_pool\":null},{\"start\":\"2026-10-13\",\"end\":\"2026-10-31\",\"reason\":\"ANNUAL MAINTENCE\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-09-24\",\"end\":\"2026-09-24\",\"reason\":\"Aquatics Division Training\",\"start_time\":\"12:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-10-22\",\"end\":\"2026-10-22\",\"reason\":\"Aquatics Division Training\",\"start_time\":\"12:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-11-26\",\"end\":\"2026-11-26\",\"reason\":\"Aquatics Division Training\",\"start_time\":\"12:00\",\"end_time\":\"14:00\",\"physical_pool\":null},{\"start\":\"2026-11-11\",\"end\":\"2026-11-11\",\"reason\":\"Veteran's Day\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null},{\"start\":\"2026-11-26\",\"end\":\"2026-11-27\",\"reason\":\"Thanksgiving\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null}]}",
     "image_sha256": {},
     "request_sha256": "c206bdab049e157ab912eee5a5f0eabf0a042516faba4cf749fd789bc4621b8d",
     "response_status": "completed",
@@ -204,6 +204,13 @@
     "source_facts": {
       "closures": [
         {
+          "end": "2026-12-12",
+          "end_time": "12:00",
+          "reason": "Aquatics In-service Training",
+          "start": "2026-12-12",
+          "start_time": "09:00"
+        },
+        {
           "end": "2026-10-31",
           "reason": "ANNUAL MAINTENCE",
           "start": "2026-10-13"
@@ -238,13 +245,6 @@
           "end": "2026-11-27",
           "reason": "Thanksgiving",
           "start": "2026-11-26"
-        },
-        {
-          "end": "2026-12-12",
-          "end_time": "12:00",
-          "reason": "Aquatics In-service Training",
-          "start": "2026-12-12",
-          "start_time": "09:00"
         }
       ],
       "effective_end": "2026-12-12",
@@ -339,7 +339,7 @@
             "2026-09-24",
             "2026-10-22"
           ],
-          "notes": "Cell states CLOSED 9/24 & 10/22.",
+          "notes": "Session cell states CLOSED 9/24 & 10/22.",
           "pool_label_raw": "Lap/Therapy",
           "start": "11:15",
           "type": "lap_swim"
@@ -364,7 +364,7 @@
           "day": "friday",
           "end": "10:15",
           "evidence": "Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am",
-          "notes": "Shared cell also contains Senior Swim; (1) is not retained as a pool allocation.",
+          "notes": "Shared cell with Senior Swim; numeric (1) is not a pool allocation.",
           "pool_label_raw": null,
           "start": "09:00",
           "type": "family_swim"
@@ -373,7 +373,7 @@
           "day": "friday",
           "end": "10:15",
           "evidence": "Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am",
-          "notes": "Shared cell also contains Rec/Family Swim; (1) is not retained as a pool allocation.",
+          "notes": "Shared cell with Rec/Family Swim; numeric (1) is not a pool allocation.",
           "pool_label_raw": null,
           "start": "09:00",
           "type": "senior_swim"
@@ -906,10 +906,24 @@
     },
     "visual_pages": []
   },
-  "extracted_at": "2026-11-08T20:14:08.463799+00:00",
+  "extracted_at": "2026-12-01T06:30:12.186016+00:00",
   "model": "gpt-5.5-2026-04-23",
   "payload": {
     "closures": [
+      {
+        "end": "2026-12-12",
+        "end_time": "12:00",
+        "reason": "Aquatics In-service Training",
+        "reason_code": "staff_training",
+        "source_notices": [
+          {
+            "id": "p1-c5-b28-notice",
+            "text": "All city pools will be CLOSED\nDecember 12 from 9am-12pm\nfor Aquatics In-service Training"
+          }
+        ],
+        "start": "2026-12-12",
+        "start_time": "09:00"
+      },
       {
         "end": "2026-10-31",
         "reason": "ANNUAL MAINTENCE",
@@ -987,20 +1001,6 @@
           }
         ],
         "start": "2026-11-26"
-      },
-      {
-        "end": "2026-12-12",
-        "end_time": "12:00",
-        "reason": "Aquatics In-service Training",
-        "reason_code": "staff_training",
-        "source_notices": [
-          {
-            "id": "p1-c5-b28-notice",
-            "text": "All city pools will be CLOSED\nDecember 12 from 9am-12pm\nfor Aquatics In-service Training"
-          }
-        ],
-        "start": "2026-12-12",
-        "start_time": "09:00"
       }
     ],
     "effective_end": "2026-12-12",
@@ -1092,7 +1092,7 @@
           "2026-09-24",
           "2026-10-22"
         ],
-        "notes": "Cell states CLOSED 9/24 & 10/22.",
+        "notes": "Session cell states CLOSED 9/24 & 10/22.",
         "pool": "lap/therapy",
         "start": "11:15",
         "type": "lap_swim"
@@ -1115,7 +1115,7 @@
         "day": "friday",
         "end": "10:15",
         "evidence": "Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am",
-        "notes": "Shared cell also contains Senior Swim; (1) is not retained as a pool allocation.",
+        "notes": "Shared cell with Senior Swim; numeric (1) is not a pool allocation.",
         "start": "09:00",
         "type": "family_swim"
       },
@@ -1123,7 +1123,7 @@
         "day": "friday",
         "end": "10:15",
         "evidence": "Rec/Family Swim (1) Senior Swim (1) 9:00am-10:15am",
-        "notes": "Shared cell also contains Rec/Family Swim; (1) is not retained as a pool allocation.",
+        "notes": "Shared cell with Rec/Family Swim; numeric (1) is not a pool allocation.",
         "start": "09:00",
         "type": "senior_swim"
       },
@@ -1169,18 +1169,22 @@
   "pdf_sha256": "ac196df42a14a71cd86fbb13972706e22b5e5cf8dcc5820f660d57882bfd25c8",
   "prompt_sha256": "fc1ba7fba37a6326844c9b48b2b31530dab6e4f6059024897a32aa478a43802b",
   "provider": "openai",
-  "schema_sha256": "987dbc4e2feff8d5edb6362ff40bd7a0ed6b093a4fbef21dcfc9a51e10832bcc",
+  "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
   "source_pdf_url": "https://sfrecpark.org/DocumentCenter/View/29954",
   "usage": {
     "input_tokens": 4264,
     "input_tokens_details": {
       "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
       "cached_tokens": 0
     },
-    "output_tokens": 3436,
+    "output_tokens": 3177,
     "output_tokens_details": {
-      "reasoning_tokens": 1808
+      "reasoning_tokens": 1552
     },
-    "total_tokens": 7700
+    "total_tokens": 7441
   }
 }
