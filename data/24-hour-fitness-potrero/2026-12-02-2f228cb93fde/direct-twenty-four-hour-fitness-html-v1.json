@@ -14,14 +14,14 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-12-02",
+      "observed_on": "2026-12-03",
       "requested_url": "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport",
       "sha256": "2f228cb93fdec3178055b2b8ac7452ccbcc7fcd71a597ce76ae662b786b81444",
       "url": "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport"
     },
     "source_coverage": null
   },
-  "extracted_at": "2026-12-02T13:44:18.345771+00:00",
+  "extracted_at": "2026-12-03T17:58:27.313921+00:00",
   "model": "twenty-four-hour-fitness-html-v1",
   "payload": {
     "access_exceptions": [],
@@ -77,8 +77,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-15",
-    "effective_start": "2026-12-02",
+    "effective_end": "2026-12-16",
+    "effective_start": "2026-12-03",
     "schedule_basis": "facility_hours",
     "sessions": []
   },
