@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "29a9cfe9ad3fa4d39c0596ca11536be969b1a945d2798c9f9151452c38c51007",
+  "pdf_sha256": "8661c2446bab861c1d1d366f9ccc54da48a880c9391b7f39b901fd8b18ab8fe7",
   "source_pdf_url": "https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914",
   "direct_source": {
     "configuration": {
@@ -14,13 +14,13 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-12-04",
+    "observed_on": "2026-12-05",
     "requested_url": "https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914",
-    "sha256": "29a9cfe9ad3fa4d39c0596ca11536be969b1a945d2798c9f9151452c38c51007",
+    "sha256": "8661c2446bab861c1d1d366f9ccc54da48a880c9391b7f39b901fd8b18ab8fe7",
     "url": "https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914"
   },
   "slug": "city-sports-20th-ave",
-  "reviewed_at": "2026-12-04",
+  "reviewed_at": "2026-12-05",
   "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
@@ -76,8 +76,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-17",
-    "effective_start": "2026-12-04",
+    "effective_end": "2026-12-18",
+    "effective_start": "2026-12-05",
     "schedule_basis": "facility_hours",
     "sessions": []
   }
