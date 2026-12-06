@@ -18,65 +18,6 @@ access_summary = "Stonestown Family YMCA is a membership YMCA branch with lap sw
 
 [[extra.schedules]]
 sessions = []
-effective_start = "2026-11-08"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-21"
-last_verified_at = "2026-11-08"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "17:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "17:00"
-label = "Facility hours"
-
-[[extra.schedules.closures]]
-start = "2026-11-11"
-end = "2026-11-11"
-reason = "Wednesday, November 11 (All Staff Training) CLOSED"
-reason_code = "staff_training"
-
-[[extra.schedules.closures.source_notices]]
-id = "040041ec621a0bb6-1"
-text = "Wednesday, November 11 (All Staff Training) CLOSED"
-
-[[extra.schedules]]
-sessions = []
 closures = []
 effective_start = "2026-11-26"
 schedule_basis = "facility_hours"
@@ -454,8 +395,58 @@ sessions = []
 closures = []
 effective_start = "2026-12-05"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-18"
+effective_end = "2026-12-05"
 last_verified_at = "2026-12-05"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "17:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "17:00"
+label = "Facility hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-06"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-19"
+last_verified_at = "2026-12-06"
 
 [[extra.schedules.access_hours]]
 day = "monday"
