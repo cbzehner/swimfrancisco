@@ -14,9 +14,9 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-12-06",
+      "observed_on": "2026-12-07",
       "requested_url": "https://www.prrcsf.org/therapeutic-swim",
-      "sha256": "7e7ea9942d078347b044f7fb09a4ea59155e344e74081c8f73cef590a888ac08",
+      "sha256": "4f28ea57d786fcb70bd359df3a8e9c885d273e164c4f734cae26f8f1906e00b5",
       "url": "https://www.prrcsf.org/therapeutic-swim"
     },
     "source_coverage": {
@@ -235,14 +235,14 @@
       ]
     }
   },
-  "extracted_at": "2026-12-06T22:39:07.659666+00:00",
+  "extracted_at": "2026-12-08T04:48:10.998086+00:00",
   "model": "pomeroy-html-v1",
   "payload": {
     "access_exceptions": [],
     "access_hours": [],
     "closures": [],
-    "effective_end": "2026-12-19",
-    "effective_start": "2026-12-06",
+    "effective_end": "2026-12-20",
+    "effective_start": "2026-12-07",
     "schedule_basis": "swim_schedule",
     "sessions": [
       {
@@ -359,7 +359,7 @@
       }
     ]
   },
-  "pdf_sha256": "7e7ea9942d078347b044f7fb09a4ea59155e344e74081c8f73cef590a888ac08",
+  "pdf_sha256": "4f28ea57d786fcb70bd359df3a8e9c885d273e164c4f734cae26f8f1906e00b5",
   "prompt_sha256": "17455ef18b4009e05dffed688558aedf9301b6029346d3ed79f165a4fcb32ed5",
   "provider": "direct",
   "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",

@@ -458,8 +458,58 @@ sessions = []
 closures = []
 effective_start = "2026-12-06"
 schedule_basis = "pool_hours"
-effective_end = "2026-12-19"
+effective_end = "2026-12-06"
 last_verified_at = "2026-12-06"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "08:00"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "15:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "15:30"
+label = "Pool hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-07"
+schedule_basis = "pool_hours"
+effective_end = "2026-12-20"
+last_verified_at = "2026-12-07"
 
 [[extra.schedules.access_hours]]
 day = "monday"

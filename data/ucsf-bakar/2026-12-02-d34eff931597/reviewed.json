@@ -14,13 +14,13 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-12-06",
+    "observed_on": "2026-12-07",
     "requested_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
     "sha256": "d34eff931597df16c7dd401d007572cd1d736476ae92a8009d19a6f7d4f3e016",
     "url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule"
   },
   "slug": "ucsf-bakar",
-  "reviewed_at": "2026-12-06",
+  "reviewed_at": "2026-12-07",
   "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
@@ -76,8 +76,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-19",
-    "effective_start": "2026-12-06",
+    "effective_end": "2026-12-20",
+    "effective_start": "2026-12-07",
     "schedule_basis": "facility_hours",
     "sessions": []
   }

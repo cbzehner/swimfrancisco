@@ -5,13 +5,13 @@
       "configuration": {
         "capture": {
           "browser_version": "152.0.7977.64",
-          "captured_at": "2026-12-06T22:38:49.982Z",
+          "captured_at": "2026-12-08T04:47:56.530Z",
           "configuration": {
             "playwright_version": "1.61.1",
             "script_sha256": "8e5c24db09d052cd63888ed77acc3a6a5273434b12f71ed7a2ac03e786535ae4"
           },
           "hashes": {
-            "rendered": "ec337eff40bc7afc639d3469a172799b0099ce335e0b4984be505b0239997442",
+            "rendered": "3e86182a0492054b2b655fc08fd5d14ccbb4505963767bb87d79ce5b8c690b4e",
             "screenshot": "c92ddb0f34e082a5b4419df26fe17775dcc6a7ed2ec6d574d06e172c877fa565",
             "source": "826a18fee21f2735bf06c75fbea5e4dd531020efe3f65fe26b81c224d17216ba"
           },
@@ -31,7 +31,7 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-12-06",
+      "observed_on": "2026-12-07",
       "requested_url": "https://www.ymcasf.org/location/presidio-community-ymca/letterman-pool-gym/",
       "sha256": "826a18fee21f2735bf06c75fbea5e4dd531020efe3f65fe26b81c224d17216ba",
       "url": "https://www.ymcasf.org/location/presidio-community-ymca/letterman-pool-gym/"
@@ -41,7 +41,7 @@
       "ok": true
     }
   },
-  "extracted_at": "2026-12-06T22:39:08.889869+00:00",
+  "extracted_at": "2026-12-08T04:48:12.196440+00:00",
   "model": "browser-html",
   "payload": {
     "access_exceptions": [],
@@ -97,8 +97,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-19",
-    "effective_start": "2026-12-06",
+    "effective_end": "2026-12-20",
+    "effective_start": "2026-12-07",
     "schedule_basis": "facility_hours",
     "sessions": []
   },
