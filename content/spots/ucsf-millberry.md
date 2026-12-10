@@ -19,56 +19,6 @@ access_summary = "UCSF Millberry Fitness Center is the Parnassus UCSF fitness lo
 
 [[extra.schedules]]
 sessions = []
-closures = []
-effective_start = "2026-11-11"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-24"
-last_verified_at = "2026-11-11"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "16:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "16:00"
-label = "Facility hours"
-
-[[extra.schedules]]
-sessions = []
 effective_start = "2026-11-26"
 schedule_basis = "facility_hours"
 effective_end = "2026-11-26"
@@ -547,8 +497,58 @@ sessions = []
 closures = []
 effective_start = "2026-12-07"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-20"
+effective_end = "2026-12-08"
 last_verified_at = "2026-12-07"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "16:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "16:00"
+label = "Facility hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-09"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-22"
+last_verified_at = "2026-12-09"
 
 [[extra.schedules.access_hours]]
 day = "monday"

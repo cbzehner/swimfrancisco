@@ -19,56 +19,6 @@ access_summary = "FITNESS SF Fillmore is the FITNESS SF location with a 25-yard,
 [[extra.schedules]]
 sessions = []
 closures = []
-effective_start = "2026-11-11"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-24"
-last_verified_at = "2026-11-11"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:59"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "23:59"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "23:59"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "23:59"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-11-26"
 schedule_basis = "facility_hours"
 effective_end = "2026-11-26"
@@ -521,8 +471,58 @@ sessions = []
 closures = []
 effective_start = "2026-12-07"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-20"
+effective_end = "2026-12-08"
 last_verified_at = "2026-12-07"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:00"
+end = "23:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-09"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-22"
+last_verified_at = "2026-12-09"
 
 [[extra.schedules.access_hours]]
 day = "monday"
