@@ -14,13 +14,13 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-12-09",
+    "observed_on": "2026-12-10",
     "requested_url": "https://fitnesssf.com/location/fillmore",
     "sha256": "9d323f4e2f62820cc192dc654d6359ca8def1c7483bb3b795b1c5ebc10e2556c",
     "url": "https://fitnesssf.com/location/fillmore"
   },
   "slug": "fitness-sf-fillmore",
-  "reviewed_at": "2026-12-09",
+  "reviewed_at": "2026-12-10",
   "attested_by": "ci",
   "payload": {
     "access_exceptions": [],
@@ -76,8 +76,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-22",
-    "effective_start": "2026-12-09",
+    "effective_end": "2026-12-23",
+    "effective_start": "2026-12-10",
     "schedule_basis": "facility_hours",
     "sessions": []
   }
