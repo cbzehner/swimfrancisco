@@ -19,130 +19,6 @@ access_summary = "Stonestown Family YMCA is a membership YMCA branch with lap sw
 [[extra.schedules]]
 sessions = []
 closures = []
-effective_start = "2026-11-26"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-26"
-last_verified_at = "2026-11-26"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "07:00"
-end = "14:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "07:00"
-end = "14:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "17:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "17:00"
-label = "Facility hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-26"
-start = "07:00"
-end = "14:00"
-label = "Holiday facility hours"
-reason = "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m."
-reason_code = "holiday_hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-27"
-start = "07:00"
-end = "14:00"
-label = "Holiday facility hours"
-reason = "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m."
-reason_code = "holiday_hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-27"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-27"
-last_verified_at = "2026-11-27"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:30"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "07:00"
-end = "14:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "07:00"
-end = "14:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "17:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "17:00"
-label = "Facility hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-27"
-start = "07:00"
-end = "14:00"
-label = "Holiday facility hours"
-reason = "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m."
-reason_code = "holiday_hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-11-28"
 schedule_basis = "facility_hours"
 effective_end = "2026-11-28"
@@ -595,7 +471,7 @@ sessions = []
 closures = []
 effective_start = "2026-12-10"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-23"
+effective_end = "2026-12-11"
 last_verified_at = "2026-12-10"
 
 [[extra.schedules.access_hours]]
@@ -639,6 +515,73 @@ day = "sunday"
 start = "07:00"
 end = "17:00"
 label = "Facility hours"
+
+[[extra.schedules]]
+sessions = []
+effective_start = "2026-12-12"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-25"
+last_verified_at = "2026-12-12"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:30"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "17:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "17:00"
+label = "Facility hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-24"
+start = "07:00"
+end = "14:00"
+label = "Holiday facility hours"
+reason = "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m."
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Friday, December 25 (Christmas Day) CLOSED"
+reason_code = "holiday"
+
+[[extra.schedules.closures.source_notices]]
+id = "41e5edb20febf453-1"
+text = "Friday, December 25 (Christmas Day) CLOSED"
 
 [[extra.pricing]]
 label = "YMCA member"
