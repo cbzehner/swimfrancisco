@@ -1,0 +1,129 @@
+{
+  "cost_estimate": "deterministic",
+  "details": {
+    "direct_source": {
+      "configuration": {
+        "freshness_days": 14,
+        "libraries": {
+          "httpx": "0.28.1",
+          "openpyxl": "3.1.5"
+        },
+        "parser_sha256": "321d8c79d41d8a81e48bad93e270a838989bcf432bd8da56b82cbd1312da9091",
+        "python": "3.13.18",
+        "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
+        "source_identity": "original_bytes"
+      },
+      "freshness_days": 14,
+      "observed_on": "2026-12-13",
+      "requested_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
+      "sha256": "f8641455d477e944761bf8802193ba657fc270e90a6b90a57e95a42346f614fb",
+      "url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule"
+    },
+    "source_coverage": {
+      "issues": [],
+      "ok": true
+    }
+  },
+  "extracted_at": "2026-12-14T06:04:51.855670+00:00",
+  "model": "ucsf-fitness-html-v1",
+  "payload": {
+    "access_exceptions": [
+      {
+        "date": "2026-12-26",
+        "end": "14:00",
+        "evidence": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "label": "Holiday facility hours",
+        "reason": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      }
+    ],
+    "access_hours": [
+      {
+        "day": "monday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "tuesday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "wednesday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "thursday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "friday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "saturday",
+        "end": "16:00",
+        "evidence": "Saturday-Sunday 8:00 am-4:00 pm (Millberry)",
+        "label": "Facility hours",
+        "start": "08:00"
+      },
+      {
+        "day": "sunday",
+        "end": "16:00",
+        "evidence": "Saturday-Sunday 8:00 am-4:00 pm (Millberry)",
+        "label": "Facility hours",
+        "start": "08:00"
+      }
+    ],
+    "closures": [
+      {
+        "end": "2026-12-24",
+        "reason": "December 24 (Christmas Eve): Closed",
+        "reason_code": "holiday",
+        "source_notices": [
+          {
+            "id": "holiday-14",
+            "text": "December 24 (Christmas Eve): Closed"
+          }
+        ],
+        "start": "2026-12-24"
+      },
+      {
+        "end": "2026-12-25",
+        "reason": "December 25 (Christmas Day): Closed",
+        "reason_code": "holiday",
+        "source_notices": [
+          {
+            "id": "holiday-15",
+            "text": "December 25 (Christmas Day): Closed"
+          }
+        ],
+        "start": "2026-12-25"
+      }
+    ],
+    "effective_end": "2026-12-26",
+    "effective_start": "2026-12-13",
+    "schedule_basis": "facility_hours",
+    "sessions": []
+  },
+  "pdf_sha256": "f8641455d477e944761bf8802193ba657fc270e90a6b90a57e95a42346f614fb",
+  "prompt_sha256": "f06afb94b556370f708cdd9aeb55856314c460037982430d77b4639024d077ab",
+  "provider": "direct",
+  "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
+  "source_pdf_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
+  "usage": {}
+}
