@@ -1,0 +1,137 @@
+{
+  "pdf_sha256": "ec1a94d5f1440062922a5dbf7fb5022382b871cf89acee96cf818a1066bfd722",
+  "source_pdf_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
+  "direct_source": {
+    "configuration": {
+      "freshness_days": 14,
+      "libraries": {
+        "httpx": "0.28.1",
+        "openpyxl": "3.1.5"
+      },
+      "parser_sha256": "321d8c79d41d8a81e48bad93e270a838989bcf432bd8da56b82cbd1312da9091",
+      "python": "3.13.18",
+      "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
+      "source_identity": "original_bytes"
+    },
+    "freshness_days": 14,
+    "observed_on": "2026-12-15",
+    "requested_url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
+    "sha256": "ec1a94d5f1440062922a5dbf7fb5022382b871cf89acee96cf818a1066bfd722",
+    "url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule"
+  },
+  "slug": "ucsf-bakar",
+  "reviewed_at": "2026-12-15",
+  "attested_by": "ci",
+  "payload": {
+    "access_exceptions": [
+      {
+        "date": "2026-12-26",
+        "end": "14:00",
+        "evidence": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "label": "Holiday facility hours",
+        "reason": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      },
+      {
+        "date": "2026-12-27",
+        "end": "14:00",
+        "evidence": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "label": "Holiday facility hours",
+        "reason": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      },
+      {
+        "date": "2026-12-28",
+        "end": "14:00",
+        "evidence": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "label": "Holiday facility hours",
+        "reason": "December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      }
+    ],
+    "access_hours": [
+      {
+        "day": "monday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "tuesday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "wednesday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "thursday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "friday",
+        "end": "21:00",
+        "evidence": "Monday-Friday 6:00 am-9:00 pm (Bakar and Millberry)",
+        "label": "Facility hours",
+        "start": "06:00"
+      },
+      {
+        "day": "saturday",
+        "end": "18:00",
+        "evidence": "Saturday-Sunday 8:00 am-6:00 pm (Bakar)",
+        "label": "Facility hours",
+        "start": "08:00"
+      },
+      {
+        "day": "sunday",
+        "end": "18:00",
+        "evidence": "Saturday-Sunday 8:00 am-6:00 pm (Bakar)",
+        "label": "Facility hours",
+        "start": "08:00"
+      }
+    ],
+    "closures": [
+      {
+        "end": "2026-12-24",
+        "reason": "December 24 (Christmas Eve): Closed",
+        "reason_code": "holiday",
+        "source_notices": [
+          {
+            "id": "holiday-14",
+            "text": "December 24 (Christmas Eve): Closed"
+          }
+        ],
+        "start": "2026-12-24"
+      },
+      {
+        "end": "2026-12-25",
+        "reason": "December 25 (Christmas Day): Closed",
+        "reason_code": "holiday",
+        "source_notices": [
+          {
+            "id": "holiday-15",
+            "text": "December 25 (Christmas Day): Closed"
+          }
+        ],
+        "start": "2026-12-25"
+      }
+    ],
+    "effective_end": "2026-12-28",
+    "effective_start": "2026-12-15",
+    "schedule_basis": "facility_hours",
+    "sessions": []
+  }
+}
