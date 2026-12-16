@@ -4,16 +4,16 @@
     "direct_source": {
       "configuration": {
         "capture": {
-          "browser_version": "152.0.7977.64",
-          "captured_at": "2026-12-11T07:56:55.314Z",
+          "browser_version": "159.0.8154.59",
+          "captured_at": "2026-12-16T22:55:15.742Z",
           "configuration": {
             "playwright_version": "1.61.1",
             "script_sha256": "8e5c24db09d052cd63888ed77acc3a6a5273434b12f71ed7a2ac03e786535ae4"
           },
           "hashes": {
-            "rendered": "e22c238a00e733a3b7212bd3a08abe115a1f3c19e5ae28b1814cb625b3636021",
+            "rendered": "28e7a94513f0e41fca28c093d76e9de4d1576b5901103a18650650d545fe660e",
             "screenshot": "74af23b663e26cecd0a8435e066ce3144d3e635c7bc85a982dcf8fc6629be590",
-            "source": "003c1f463260cd2a90dee3f89d574234e3baaa3cd769f51ff665becfcc8a0482"
+            "source": "02503734c4fde496133a410a34bcaecce95409057b3cee4f458e81605d5b7de9"
           },
           "method": "cloudflare_browser",
           "requested_url": "https://www.ymcasf.org/location/stonestown-family-ymca/",
@@ -31,7 +31,7 @@
         "source_identity": "original_bytes"
       },
       "freshness_days": 14,
-      "observed_on": "2026-12-10",
+      "observed_on": "2026-12-16",
       "requested_url": "https://www.ymcasf.org/location/stonestown-family-ymca/",
       "sha256": "5c864c7ed16263e211524115727658b0e4a8811ae4689b4c74c5c57c855fd221",
       "url": "https://www.ymcasf.org/location/stonestown-family-ymca/"
@@ -41,10 +41,20 @@
       "ok": true
     }
   },
-  "extracted_at": "2026-12-11T07:57:12.325983+00:00",
+  "extracted_at": "2026-12-16T22:55:31.650565+00:00",
   "model": "browser-html",
   "payload": {
-    "access_exceptions": [],
+    "access_exceptions": [
+      {
+        "date": "2026-12-24",
+        "end": "14:00",
+        "evidence": "Thursday, December 24 (Christmas Eve) 7:00 a.m. \u2013 2:00 p.m.",
+        "label": "Holiday facility hours",
+        "reason": "Thursday, December 24 (Christmas Eve) 7:00 a.m. \u2013 2:00 p.m.",
+        "reason_code": "holiday_hours",
+        "start": "07:00"
+      }
+    ],
     "access_hours": [
       {
         "day": "monday",
@@ -96,9 +106,22 @@
         "start": "07:00"
       }
     ],
-    "closures": [],
-    "effective_end": "2026-12-23",
-    "effective_start": "2026-12-10",
+    "closures": [
+      {
+        "end": "2026-12-25",
+        "reason": "Friday, December 25 (Christmas Day) CLOSED",
+        "reason_code": "holiday",
+        "source_notices": [
+          {
+            "id": "41e5edb20febf453-1",
+            "text": "Friday, December 25 (Christmas Day) CLOSED"
+          }
+        ],
+        "start": "2026-12-25"
+      }
+    ],
+    "effective_end": "2026-12-29",
+    "effective_start": "2026-12-16",
     "schedule_basis": "facility_hours",
     "sessions": []
   },
