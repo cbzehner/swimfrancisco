@@ -19,230 +19,6 @@ access_summary = "Chinatown YMCA is a membership YMCA branch with a saltwater po
 [[extra.schedules]]
 sessions = []
 closures = []
-effective_start = "2026-11-26"
-schedule_basis = "pool_hours"
-effective_end = "2026-11-26"
-last_verified_at = "2026-11-26"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "08:00"
-end = "14:00"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "08:00"
-end = "13:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "08:00"
-end = "13:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-26"
-start = "08:00"
-end = "13:30"
-label = "Holiday pool hours"
-reason = "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Thursday, November 26 (Thanksgiving) Pool Hours: 8:00 a.m. – 1:30 p.m."
-reason_code = "holiday_hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-27"
-start = "08:00"
-end = "13:30"
-label = "Holiday pool hours"
-reason = "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, November 27 (Holiday Hours) Pool Hours: 8:00 a.m. – 1:30 p.m."
-reason_code = "holiday_hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-27"
-schedule_basis = "pool_hours"
-effective_end = "2026-11-28"
-last_verified_at = "2026-11-27"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "08:00"
-end = "14:00"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "08:00"
-end = "13:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "08:00"
-end = "13:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-27"
-start = "08:00"
-end = "13:30"
-label = "Holiday pool hours"
-reason = "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, November 27 (Holiday Hours) Pool Hours: 8:00 a.m. – 1:30 p.m."
-reason_code = "holiday_hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-29"
-schedule_basis = "pool_hours"
-effective_end = "2026-11-29"
-last_verified_at = "2026-11-29"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "08:00"
-end = "14:00"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "08:00"
-end = "13:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "08:00"
-end = "13:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-30"
-schedule_basis = "pool_hours"
-effective_end = "2026-12-01"
-last_verified_at = "2026-11-30"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "08:00"
-end = "19:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "15:30"
-label = "Pool hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-12-02"
 schedule_basis = "pool_hours"
 effective_end = "2026-12-03"
@@ -545,7 +321,7 @@ sessions = []
 closures = []
 effective_start = "2026-12-10"
 schedule_basis = "pool_hours"
-effective_end = "2026-12-23"
+effective_end = "2026-12-16"
 last_verified_at = "2026-12-10"
 
 [[extra.schedules.access_hours]]
@@ -589,6 +365,107 @@ day = "sunday"
 start = "08:00"
 end = "15:30"
 label = "Pool hours"
+
+[[extra.schedules]]
+sessions = []
+effective_start = "2026-12-17"
+schedule_basis = "pool_hours"
+effective_end = "2026-12-30"
+last_verified_at = "2026-12-17"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "08:00"
+end = "13:00"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "14:30"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "08:00"
+end = "13:00"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "14:30"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "08:00"
+end = "13:00"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "14:30"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "08:00"
+end = "13:00"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "14:30"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "08:00"
+end = "13:00"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "14:30"
+end = "19:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "15:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "15:30"
+label = "Pool hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-24"
+start = "08:00"
+end = "13:30"
+label = "Holiday pool hours"
+reason = "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Thursday, December 24 (Christmas Eve) Pool Hours: 8:00 a.m. – 1:30 p.m."
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Friday, December 25 (Christmas Day) CLOSED"
+reason_code = "holiday"
+
+[[extra.schedules.closures.source_notices]]
+id = "41e5edb20febf453-1"
+text = "Friday, December 25 (Christmas Day) CLOSED"
+
+[[extra.schedules.closures.source_notices]]
+id = "518f07e3420729e3-1"
+text = "Friday, December 25 (Christmas Day) CLOSED"
 +++
 
 Chinatown YMCA is a membership pool option near Portsmouth Square and the Financial District.

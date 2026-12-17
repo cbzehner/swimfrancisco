@@ -19,281 +19,6 @@ access_summary = "Bakar Fitness Center at UCSF Mission Bay is a membership fitne
 
 [[extra.schedules]]
 sessions = []
-effective_start = "2026-11-26"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-26"
-last_verified_at = "2026-11-26"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-27"
-start = "08:00"
-end = "14:00"
-label = "Holiday facility hours"
-reason = "November 27 (Post-Thanksgiving Day): 8:00 am-2:00 pm"
-reason_code = "holiday_hours"
-
-[[extra.schedules.closures]]
-start = "2026-11-26"
-end = "2026-11-26"
-reason = "November 26 (Thanksgiving Day): Closed"
-reason_code = "holiday"
-
-[[extra.schedules.closures.source_notices]]
-id = "holiday-11"
-text = "November 26 (Thanksgiving Day): Closed"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-27"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-27"
-last_verified_at = "2026-11-27"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-11-27"
-start = "08:00"
-end = "14:00"
-label = "Holiday facility hours"
-reason = "November 27 (Post-Thanksgiving Day): 8:00 am-2:00 pm"
-reason_code = "holiday_hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-28"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-28"
-last_verified_at = "2026-11-28"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-29"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-29"
-last_verified_at = "2026-11-29"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-30"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-01"
-last_verified_at = "2026-11-30"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "18:00"
-label = "Facility hours"
-
-[[extra.schedules]]
-sessions = []
 closures = []
 effective_start = "2026-12-02"
 schedule_basis = "facility_hours"
@@ -597,7 +322,7 @@ sessions = []
 closures = []
 effective_start = "2026-12-10"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-23"
+effective_end = "2026-12-16"
 last_verified_at = "2026-12-10"
 
 [[extra.schedules.access_hours]]
@@ -641,6 +366,115 @@ day = "sunday"
 start = "08:00"
 end = "18:00"
 label = "Facility hours"
+
+[[extra.schedules]]
+sessions = []
+effective_start = "2026-12-17"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-30"
+last_verified_at = "2026-12-17"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "06:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "18:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "18:00"
+label = "Facility hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-26"
+start = "08:00"
+end = "14:00"
+label = "Holiday facility hours"
+reason = "December 26-31 (Winter Holiday): 8:00 am-2:00 pm"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-27"
+start = "08:00"
+end = "14:00"
+label = "Holiday facility hours"
+reason = "December 26-31 (Winter Holiday): 8:00 am-2:00 pm"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-28"
+start = "08:00"
+end = "14:00"
+label = "Holiday facility hours"
+reason = "December 26-31 (Winter Holiday): 8:00 am-2:00 pm"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-29"
+start = "08:00"
+end = "14:00"
+label = "Holiday facility hours"
+reason = "December 26-31 (Winter Holiday): 8:00 am-2:00 pm"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-30"
+start = "08:00"
+end = "14:00"
+label = "Holiday facility hours"
+reason = "December 26-31 (Winter Holiday): 8:00 am-2:00 pm"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-24"
+end = "2026-12-24"
+reason = "December 24 (Christmas Eve): Closed"
+reason_code = "holiday"
+
+[[extra.schedules.closures.source_notices]]
+id = "holiday-14"
+text = "December 24 (Christmas Eve): Closed"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "December 25 (Christmas Day): Closed"
+reason_code = "holiday"
+
+[[extra.schedules.closures.source_notices]]
+id = "holiday-15"
+text = "December 25 (Christmas Day): Closed"
 
 [[extra.pricing]]
 label = "Member"
