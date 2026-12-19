@@ -19,306 +19,6 @@ access_summary = "Equinox Sports Club San Francisco lists an indoor pool and clu
 [[extra.schedules]]
 sessions = []
 closures = []
-effective_start = "2026-11-11"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-24"
-last_verified_at = "2026-11-11"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-27"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-27"
-last_verified_at = "2026-11-27"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-28"
-schedule_basis = "facility_hours"
-effective_end = "2026-11-28"
-last_verified_at = "2026-11-28"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-29"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-01"
-last_verified_at = "2026-11-29"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-02"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-03"
-last_verified_at = "2026-12-02"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-04"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-04"
-last_verified_at = "2026-12-04"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "19:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-12-05"
 schedule_basis = "facility_hours"
 effective_end = "2026-12-05"
@@ -371,7 +71,7 @@ sessions = []
 closures = []
 effective_start = "2026-12-06"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-19"
+effective_end = "2026-12-18"
 last_verified_at = "2026-12-06"
 
 [[extra.schedules.access_hours]]
@@ -415,6 +115,88 @@ day = "sunday"
 start = "07:00"
 end = "19:00"
 label = "Club hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-19"
+schedule_basis = "facility_hours"
+effective_end = "2027-01-01"
+last_verified_at = "2026-12-19"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "19:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "19:00"
+label = "Club hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-24"
+start = "05:00"
+end = "17:00"
+label = "Club hours"
+reason = "MODIFIED CLUB HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-25"
+start = "08:00"
+end = "14:00"
+label = "Club hours"
+reason = "CHRISTMAS HOLIDAY HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-31"
+start = "05:00"
+end = "21:00"
+label = "Club hours"
+reason = "HOLIDAY HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2027-01-01"
+start = "08:00"
+end = "18:00"
+label = "Club hours"
+reason = "NEW YEARS HOLIDAY HOURS"
+reason_code = "holiday_hours"
 +++
 
 Equinox Sports Club SF is a Market Street membership club with an indoor pool.
