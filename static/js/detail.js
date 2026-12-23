@@ -48,6 +48,7 @@ function formatStatusLine(result) {
     }
     case "CLOSED_TODAY": {
       const suffix = formatClosureSuffix(result);
+      if (result.closureStartTime && result.closureEndTime) return suffix;
       return suffix
         ? `${t("status_closed_today", "CLOSED TODAY")} — ${suffix}`
         : t("status_closed_today", "CLOSED TODAY");
@@ -76,27 +77,15 @@ function formatNextLine(result) {
 function presentDetail(schedule, now) {
   if (scheduleHasSessions(schedule, now) || !scheduleHasAccessSchedule(schedule, now)) {
     const result = computeDetailStatus(schedule, now);
-    const hideToday = new Set([
-      "CLOSED_TODAY",
-      "NOT_VERIFIED",
-      "NO_DROPIN_WEEK",
-      "NO_DROPIN_TODAY",
-    ]);
     return {
-      family: "sessions",
-      kind: result.kind,
       statusText: formatStatusLine(result),
       nextText: formatNextLine(result),
-      today: hideToday.has(result.kind) ? "hide" : "decorate",
     };
   }
   const result = computeAccessStatus(schedule, now);
   return {
-    family: "access",
-    status: result.status,
     statusText: statusLabel(result.status),
     nextText: statusNextLabel(result),
-    today: "hide",
   };
 }
 
@@ -106,15 +95,14 @@ function applyStatusSlab(root, schedule, now) {
   const nextEl = root.querySelector('[data-field="next"]');
   if (statusEl) statusEl.textContent = view.statusText;
   if (nextEl) nextEl.textContent = view.nextText;
-  return view;
 }
 
-function renderTodayBlock(root, schedule, now, view, day) {
+function renderTodayBlock(root, schedule, now, day) {
   const block = root.querySelector(".today-block");
   if (!block) return;
   const sessions = sessionsForDate(schedule, now).filter((session) => isDropInType(session.type));
   block.dataset.day = day;
-  block.hidden = view.today === "hide" || sessions.length === 0;
+  block.hidden = sessions.length === 0;
   const list = block.querySelector(".today-block-list");
   list.replaceChildren();
   if (block.hidden) return;
@@ -222,8 +210,8 @@ function refresh(root, schedule, now) {
   selectScheduleWindow(root, active);
   refreshWindowDates(root, active, now);
   const day = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"][now.getDay()];
-  const result = applyStatusSlab(root, schedule, now);
-  renderTodayBlock(root, schedule, now, result, day);
+  applyStatusSlab(root, schedule, now);
+  renderTodayBlock(root, schedule, now, day);
   const activeKey = `${active?.effective_start || ""}/${active?.effective_end || ""}`;
   for (const cell of root.querySelectorAll("[data-schedule-window] .weekly-grid [data-day]")) {
     const scheduleWindow = cell.closest("[data-schedule-window]");

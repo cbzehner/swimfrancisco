@@ -81,3 +81,36 @@ def test_verified_expired_grid_does_not_refresh_old_configuration(tmp_path, monk
     current = cached_source(tmp_path)
     monkeypatch.setattr("schedules.detection.verified_expired_grid_ids", lambda *args, **kwargs: {123})
     assert changed_sources([current], "new prompt", data_root=tmp_path) == []
+
+
+def test_preflight_recognizes_projected_grid(tmp_path, monkeypatch):
+    from datetime import date
+    import json
+    from pathlib import Path
+    from shutil import copytree
+    from schedules import merge, detection
+
+    today = date(2026, 12, 24)
+    monkeypatch.setattr("schedules._time.pacific_today", lambda: today)
+    monkeypatch.setattr(merge, "pacific_today", lambda: today)
+    monkeypatch.setattr(detection, "CONTENT_SPOTS_DIR", tmp_path)
+    slug = "balboa-pool"
+    name = "2026-12-22-90260d50f85c"
+    capture = copytree(Path(__file__).parents[1] / "data" / slug / name, tmp_path / slug / name)
+    review = json.loads((capture / "reviewed.json").read_text())
+    spot = tmp_path / f"{slug}.md"
+    spot.write_text("+++\n[extra]\n+++\n")
+    merge.merge(spot, review["payload"], today=today)
+    url = review["source_pdf_url"]
+    item = decision(review["pdf_sha256"])
+    doc = replace(item.candidates[0], link=DocumentLink(30649, url, "Schedule"))
+    current = replace(item, slug=slug, candidates=(doc,))
+    assert not changed_sources([current], "extract", data_root=tmp_path, today=today)
+    (capture / "source.pdf").write_bytes(b"changed")
+    assert changed_sources([current], "extract", data_root=tmp_path, today=today)
+
+
+def test_unrelated_band_hit_does_not_trigger_extraction(tmp_path):
+    current = cached_source(tmp_path)
+    unrelated = replace(current.candidates[0], kind="other", source="band", pdf_sha256="c" * 64)
+    assert not changed_sources([replace(current, extra_candidates=(unrelated,))], "extract", data_root=tmp_path)

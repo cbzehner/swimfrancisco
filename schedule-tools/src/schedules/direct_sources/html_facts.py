@@ -18,6 +18,7 @@ _IDENTITIES = {
     'presidio-ymca-letterman': 'Letterman Pool & Gym',
     'sfsu-mashouf': 'Natatorium Hours of Operation',
 }
+_POOL_RULE = 'Pool Hours: Opens 30 min after, closes 30 min before facility'
 _DAY = r'(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)'
 _DATE = rf'\b(?:{_DAY},?\s+)?(?:(?:0?[1-9]|1[0-2])/(?:0?[1-9]|[12][0-9]|3[01])(?:/\d{{4}})?|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{{1,2}}(?:,?\s+\d{{4}})?)\b'
 
@@ -184,7 +185,10 @@ def _parse_line(line: dict) -> dict:
         return fact
     if text.startswith(('View our current full', 'Pool capacity is 50 swimmers.')):
         return fact
-    if text == 'Pool Hours: Opens 30 min after, closes 30 min before facility':
+    if scope == 'pool' and section == 'Source notice' and re.fullmatch(
+            rf'Pool Closed {_DATE}\s*[-–—]\s*{_DATE}', text, re.I):
+        return fact | {'kind': 'closure', 'date_texts': re.findall(_DATE, text, re.I), 'pool_shutdown': True}
+    if text == _POOL_RULE:
         return fact | {'kind': 'rule'}
     if re.fullmatch(r'\*3rd Sunday of the Month:.*', text):
         return fact | {'kind': 'exception', 'days': ['sunday'], 'ranges': _ranges(text.split(':', 1)[1]), 'recurrence': 'third_sunday'}
@@ -277,8 +281,21 @@ def html_source_payload(inventory: dict, observed_on: date) -> dict:
 def _derive_payload(inventory: dict, observed: date) -> dict:
     if inventory['slug'] == 'chinatown-ymca':
         return _chinatown_payload(inventory, observed)
-    facts = [_parse_line(line) for line in inventory['lines']]
     slug = inventory['slug']
+    facts = []
+    for line in inventory['lines']:
+        # Embarcadero repeats the dated banner in its weekly offset rule.
+        # Require agreement before treating the suffix as redundant.
+        if slug == 'embarcadero-ymca' and line['section'] == 'Facility Hours':
+            rule, _, suffix = line['text'].partition('. POOL CLOSED ')
+            if suffix and rule == _POOL_RULE:
+                for month in range(1, 13):
+                    suffix = suffix.replace(calendar.month_abbr[month].upper() + '.', calendar.month_name[month])
+                banner = 'Pool Closed ' + suffix
+                if not any(row['section'] == 'Source notice' and row['text'] == banner for row in inventory['lines']):
+                    raise DirectSourceError('Conflicting or missing pool closure banner')
+                line = line | {'text': rule}
+        facts.append(_parse_line(line))
     lines = {line['id']: line for line in inventory['lines']}
     weekly_scopes = {fact['scope'] for fact in facts if fact['kind'] in {'weekly_hours', 'closed_day'}}
     if slug not in {'jccsf', 'sfsu-mashouf'} and weekly_scopes != {'facility'}:
@@ -324,7 +341,9 @@ def _derive_payload(inventory: dict, observed: date) -> dict:
                 if len(dates) == 2:
                     dated_closed.append((first, last))
                 if last >= observed and first <= end:
-                    closures.append({'start': max(first, observed).isoformat(), 'end': min(last, end).isoformat(), 'reason': text, 'reason_code': _closure_reason(text),
+                    reason = 'other' if fact.get('pool_shutdown') else _closure_reason(text)
+                    closures.append({'start': max(first, observed).isoformat(), 'end': min(last, end).isoformat(),
+                        'reason': text, 'reason_code': reason,
                         'source_notices': [{'id': line['id'], 'text': text}]})
             elif kind == 'exception' and observed <= first <= end:
                 window = fact['ranges'][0]
@@ -337,6 +356,12 @@ def _derive_payload(inventory: dict, observed: date) -> dict:
                 exceptions.append({'date': first.isoformat(), 'start': start, 'end': finish,
                     'label': 'Holiday pool hours' if basis == 'pool_hours' else 'Holiday facility hours',
                     'reason': text, 'reason_code': 'holiday_hours', 'evidence': text})
+    if any(fact.get('pool_shutdown') for fact in facts):
+        if basis != 'pool_hours':
+            raise DirectSourceError('Pool shutdown requires explicit pool hours')
+        exceptions = [row for row in exceptions if not any(
+            start.isoformat() <= row['date'] <= finish.isoformat() for start, finish in dated_closed
+        )]
     required_scopes = ['lap', 'rec'] if basis == 'swim_schedule' else ['pool' if slug == 'sfsu-mashouf' else 'facility']
     for scope in required_scopes:
         if sorted(seen_days.get(scope, [])) != sorted(DAY_ORDER):

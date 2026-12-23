@@ -572,13 +572,8 @@ function allClosures(schedule) {
 function nextOpenOffset(normalized, closures, now) {
   const todayKey = DAY_KEYS[now.getDay()];
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  const activeClosure = findActiveClosure(closures, now);
-  if (!activeClosure) {
-    const current = normalized.find(
-      (s) => s.day === todayKey && s.start <= nowMinutes && nowMinutes < s.end,
-    );
-    if (current) return 0;
-  }
+  const today = normalized.filter((session) => session.day === todayKey);
+  if (currentWindows(today, closures, now).length) return 0;
   const best = findNextSession(normalized, closures, now);
   if (!best) return Number.POSITIVE_INFINITY;
   return best.offset * 1440 + best.session.start - nowMinutes;
@@ -980,7 +975,6 @@ export function sessionsForDate(schedule, now) {
   if (!active) return [];
   const dateISO = formatISODate(now);
   const normalized = normalizeSessions(active.sessions || []).filter((session) => session.day === DAY_KEYS[now.getDay()]);
-  if (!active.sessions?.some((session) => session.physical_pool || session.excluded_dates?.length)) return normalized.sort((left, right) => left.start - right.start);
   return normalized
     .flatMap((session) => availableSegmentsAfterClosures(session.start, session.end, allClosures(active), dateISO, session)
       .map((segment) => ({ ...session, ...segment })))

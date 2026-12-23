@@ -457,3 +457,29 @@ def test_chinatown_missing_reopening_date_is_unsupported():
     source = reopened_chinatown(lambda text: corrected_chinatown(text).replace(' on Tuesday, September 8', ' soon'))
     with pytest.raises(HtmlClosureReviewRequired, match='annual closure and reopening'):
         html_source_payload(source, date(2026, 9, 9))
+
+
+def test_pool_shutdown_overrides_holiday_access_across_new_year():
+    def change(html):
+        return html.replace('closes 30 min before facility',
+                            'closes 30 min before facility. POOL CLOSED DEC. 28 – JAN. 3') + (
+            '<p>Pool Closed December 28 – January 3</p>'
+        )
+
+    result = payload('embarcadero-ymca', date(2026, 12, 22), change)
+    assert result['schedule_basis'] == 'pool_hours'
+    assert [(row['start'], row['end']) for row in result['closures']] == [
+        ('2026-12-25', '2026-12-25'), ('2026-12-28', '2027-01-03'),
+    ]
+    assert [row['date'] for row in result['access_exceptions']] == ['2026-12-24']
+    assert result['access_exceptions'][0]['end'] == '13:30'
+
+
+@pytest.mark.parametrize("banner", ["", "<p>Pool Closed December 29 – January 3</p>"])
+def test_pool_shutdown_requires_matching_banner(banner):
+    def change(html):
+        return html.replace('closes 30 min before facility',
+                            'closes 30 min before facility. POOL CLOSED DEC. 28 – JAN. 3') + banner
+
+    with pytest.raises(HtmlClosureReviewRequired, match="pool closure banner"):
+        payload('embarcadero-ymca', date(2026, 12, 22), change)

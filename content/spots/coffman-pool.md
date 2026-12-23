@@ -212,6 +212,271 @@ reason_code = "staff_training"
 [[extra.schedules.closures.source_notices]]
 id = "p1-c5-b27-notice"
 text = "Closed for In-Service\nAugust 22, 9am-1pm\nDecember 12, 9am- 2pm"
+
+[[extra.schedules]]
+effective_start = "2026-12-15"
+schedule_basis = "swim_schedule"
+effective_end = "2027-01-02"
+last_verified_at = "2026-12-23"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "lap_swim"
+start = "07:00"
+end = "08:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c1-b1"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "senior_swim"
+start = "08:45"
+end = "10:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c1-b2"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "lap_swim"
+start = "11:30"
+end = "13:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c1-b4"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "family_swim"
+start = "14:00"
+end = "16:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c1-b6"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "senior_swim"
+start = "14:00"
+end = "16:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c1-b5"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "senior_swim"
+start = "09:00"
+end = "10:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c2-b8"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "lap_swim"
+start = "11:00"
+end = "13:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c2-b9"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "13:30"
+end = "14:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c2-b10"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "15:30"
+end = "17:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c2-b11"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "18:00"
+end = "19:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c2-b12"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "lap_swim"
+start = "18:00"
+end = "19:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c2-b13"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "lap_swim"
+start = "07:00"
+end = "08:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c3-b14"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "senior_swim"
+start = "08:45"
+end = "10:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c3-b15"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "lap_swim"
+start = "11:30"
+end = "13:00"
+excluded_dates = [ "2026-12-24" ]
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c3-b17"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "lap_swim"
+start = "14:30"
+end = "16:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c3-b18"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "senior_swim"
+start = "09:00"
+end = "10:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c4-b20"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "lap_swim"
+start = "11:00"
+end = "13:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c4-b21"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "14:00"
+end = "15:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c4-b22"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "15:30"
+end = "17:30"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c4-b23"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "09:00"
+end = "11:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c5-b25"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "senior_swim"
+start = "11:45"
+end = "12:45"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c5-b26"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "13:00"
+end = "14:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c5-b27"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "14:30"
+end = "15:45"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c5-b28"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "lap_swim"
+start = "16:00"
+end = "17:00"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+source_cell = "p1-c5-b29"
+
+[[extra.schedules.closures]]
+start = "2026-12-24"
+end = "2026-12-24"
+reason = "Staff training"
+start_time = "11:00"
+end_time = "14:00"
+reason_code = "staff_training"
+
+[[extra.schedules.closures.source_notices]]
+id = "p1-notice-1"
+text = "All pools will be closed on 12/24/26\nfrom 11 am – 2 pm"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+
+[[extra.schedules.closures.source_notices]]
+id = "p1-c3-b17-notice"
+text = "Lap Swim\n11:30am-1:00pm\nClosed every 4th Thursday of\nthe Month for Training\n12/24/26"
+source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
+
+[[extra.schedules.closures]]
+start = "2026-12-24"
+end = "2026-12-24"
+reason = "Holiday Hours"
+start_time = "17:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures.source_notices]]
+id = "p1-notice-1"
+text = "All city pools will be CLOSED\nat 5 p.m. on\nDecember 24TH & 31ST"
+source_sha256 = "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday Closure"
+reason_code = "holiday_closure"
+
+[[extra.schedules.closures.source_notices]]
+id = "p1-notice-2"
+text = "All city pools will be CLOSED\nDecember 25TH for Christmas\n& January 1ST New Years"
+source_sha256 = "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday Hours"
+start_time = "17:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures.source_notices]]
+id = "p1-notice-1"
+text = "All city pools will be CLOSED\nat 5 p.m. on\nDecember 24TH & 31ST"
+source_sha256 = "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday Closure"
+reason_code = "holiday_closure"
+
+[[extra.schedules.closures.source_notices]]
+id = "p1-notice-2"
+text = "All city pools will be CLOSED\nDecember 25TH for Christmas\n& January 1ST New Years"
+source_sha256 = "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
 +++
 
 A 10,000-square-foot indoor pool in Herz Playground at the southeastern entrance of McLaren Park, serving the Visitacion Valley neighborhood. Programs include lap swim, senior swim, recreation swim, self-guided water exercise, and lessons.

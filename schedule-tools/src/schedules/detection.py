@@ -7,7 +7,10 @@ from datetime import date
 from ._time import pacific_today
 from .artifacts import find_review_dir_for_sha, skip_if_fresh
 from .discover import DiscoverDecision, _decision_to_json, collapse_grid_candidates
-from .paths import DATA_DIR
+from .paths import DATA_DIR, CONTENT_SPOTS_DIR
+from .merge import read_schedule_snapshot
+from .pipeline import already_displayed
+from .registry import load_registry
 from .providers.openai_provider import API_MODEL, extraction_configuration
 from .schema import EXTRACTION_SCHEMA
 from .window_dates import verified_expired_grid_ids
@@ -21,6 +24,7 @@ def changed_sources(decisions: list[DiscoverDecision], prompt: str, *, data_root
     reports and publication gates handle those cases. An unchanged PDF still
     needs extraction when its model, prompt, schema, or configuration changes.
     """
+    entries = {entry.slug: entry for entry in load_registry()}
     changes = []
     configuration = extraction_configuration(prompt)
     for decision in decisions:
@@ -45,6 +49,9 @@ def changed_sources(decisions: list[DiscoverDecision], prompt: str, *, data_root
             if not digest:
                 reasons.add("unverified_document")
                 continue
+            # Nearby document IDs also return unrelated city records.
+            if document.kind == "other" and document.source == "band" and decision.candidates:
+                continue
             capture = find_review_dir_for_sha(decision.slug, digest, root=data_root)
             if capture is None:
                 reasons.add("new_source")
@@ -53,6 +60,14 @@ def changed_sources(decisions: list[DiscoverDecision], prompt: str, *, data_root
                 provider="openai", model=API_MODEL, prompt=prompt,
                 schema=EXTRACTION_SCHEMA, configuration=configuration, root=data_root,
             ):
+                entry = entries.get(decision.slug)
+                spot = CONTENT_SPOTS_DIR / f"{decision.slug}.md"
+                if (entry and not entry.pool_sources and entry.source_kind == "sfrecpark_pdf"
+                        and entry.source_status == "published" and document.kind == "session_grid"
+                        and selected_grids - expired == {document.link.view_id}
+                        and document.link.href == entry.pdf_url and not reasons and spot.is_file()
+                        and already_displayed(entry, digest, capture / "reviewed.json", read_schedule_snapshot(spot))):
+                    continue
                 reasons.add("extraction_configuration_changed")
         if reasons:
             changes.append({"slug": decision.slug, "reasons": sorted(reasons)})

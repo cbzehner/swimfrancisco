@@ -1,29 +1,29 @@
 [[pool]]
 slug = "balboa-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/29796"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30649"
 official_page_url = "https://sfrecpark.org/facilities/facility/details/Balboa-Pool-212"
-
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30649, kind = "session_grid", origin = "table" }, { id = 29796, kind = "session_grid", origin = "table" }] }
 [[pool]]
 slug = "coffman-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/29798"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30658"
 official_page_url = "https://sfrecpark.org/facilities/facility/details/Coffman-Pool-213"
-
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30658, kind = "session_grid", origin = "table" }, { id = 29798, kind = "session_grid", origin = "table" }] }
 [[pool]]
 slug = "garfield-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/29799"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30659"
 official_page_url = "https://sfrecpark.org/facilities/facility/details/Garfield-Pool-214"
-
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30659, kind = "session_grid", origin = "table" }, { id = 29799, kind = "session_grid", origin = "table" }] }
 [[pool]]
 slug = "hamilton-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/29800"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30660"
 official_page_url = "https://sfrecpark.org/facilities/facility/details/Hamilton-Pool-215"
-
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30660, kind = "session_grid", origin = "table" }, { id = 29800, kind = "session_grid", origin = "table" }] }
 [[pool]]
 slug = "martin-luther-king-jr-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/30210"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30670"
 official_page_url = "https://sfrecpark.org/facilities/facility/details/Martin-Luther-King-Jr-Pool-216"
 notes = "Discovery state migrated from the 2026-08-21 record; sequential document identities remain structured below."
-discovery = { action = "unchanged", reason = "current_session_grid", documents = [{ id = 29803, kind = "session_grid", origin = "persisted" }] }
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30670, kind = "session_grid", origin = "table" }, { id = 30210, kind = "session_grid", origin = "table" }, { id = 29803, kind = "session_grid", origin = "persisted" }] }
 
 [[pool]]
 slug = "mission-community-pool"
@@ -40,15 +40,15 @@ notes = "Cool and Warm originals form one schedule; validate and publish both at
 
 [[pool]]
 slug = "rossi-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/29804"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30663"
 official_page_url = "https://sfrecpark.org/Facilities/Facility/Details/Rossi-Pool-219"
-
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30663, kind = "session_grid", origin = "table" }, { id = 29804, kind = "session_grid", origin = "table" }] }
 [[pool]]
 slug = "sava-pool"
-pdf_url = "https://sfrecpark.org/DocumentCenter/View/30037"
+pdf_url = "https://sfrecpark.org/DocumentCenter/View/30664"
 official_page_url = "https://sfrecpark.org/facilities/facility/details/Sava-Pool-220"
 notes = "Discovery state migrated from the 2026-09-09 record; sequential document identities remain structured below."
-discovery = { action = "flag", reason = "overlapping_windows", documents = [{ id = 30037, kind = "session_grid", origin = "table" }, { id = 30374, kind = "session_grid", origin = "table" }, { id = 29806, kind = "session_grid", origin = "persisted" }, { id = 29815, kind = "session_grid", origin = "persisted" }] }
+discovery = { action = "adopt", reason = "sequential_windows", documents = [{ id = 30664, kind = "session_grid", origin = "table" }, { id = 29806, kind = "session_grid", origin = "persisted" }, { id = 29815, kind = "session_grid", origin = "persisted" }] }
 
 [[pool]]
 slug = "jccsf"

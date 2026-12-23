@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildSpotRecord } from "./generate-agent-data.mjs";
 import { splitFrontMatter } from "./lib/spot-frontmatter.mjs";
-import { computeDetailStatus, sessionsForDate, formatHHMM, resolveActiveSchedule, scheduleHasAccessHours, scheduleHasSessions } from "../static/js/helpers/board.mjs";
+import { sessionsForDate, formatHHMM, resolveActiveSchedule } from "../static/js/helpers/board.mjs";
 import { pacificWallClockDate } from "../static/js/helpers/pacific.mjs";
 import { isDropInType } from "../static/js/helpers/programs.mjs";
 
@@ -119,9 +119,7 @@ export async function verifyPoolPage(page, expected, instant) {
   assert(actual.highlightedDays.every((value) => value === day), `${expected.slug} highlights the wrong weekday`);
   const active = resolveActiveSchedule(schedule, now);
   if (active) assert(actual.window === `${active.effective_start || ""}/${active.effective_end || ""}`, `${expected.slug} displays the wrong weekly window`);
-  const accessOnly = !scheduleHasSessions(schedule, now) && scheduleHasAccessHours(schedule, now);
-  const hide = accessOnly || ["CLOSED_TODAY", "NOT_VERIFIED", "NO_DROPIN_WEEK", "NO_DROPIN_TODAY"].includes(computeDetailStatus(schedule, now).kind);
-  const rows = hide ? [] : sessionsForDate(schedule, now)
+  const rows = sessionsForDate(schedule, now)
     .filter((session) => isDropInType(session.type))
     .map(({ start, end, type, physical_pool }) => ({ start: formatHHMM(start), end: formatHHMM(end), type, ...(physical_pool ? { physical_pool } : {}) }));
   assert(actual.hidden === (rows.length === 0), `${expected.slug} Today visibility is incorrect`);

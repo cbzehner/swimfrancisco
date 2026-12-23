@@ -124,6 +124,25 @@ def _provider_json_paths(review_dir: Path) -> list[Path]:
     )
 
 
+def _new_browser_observation(slug: str, reviewed: dict, artifact: dict) -> bool:
+    """Queue a later observation of the same page. Publication still verifies the live receipt."""
+    if (reviewed.get("attested_by") != "agent-reference" or reviewed.get("slug") != slug
+            or artifact.get("model") != "browser-html"):
+        return False
+    previous = reviewed.get("direct_source")
+    current = artifact["details"]["direct_source"]
+    try:
+        for source in (previous, current):
+            if (source["sha256"] != reviewed["pdf_sha256"] or source["sha256"] != artifact["pdf_sha256"]
+                    or source["requested_url"] != reviewed["source_pdf_url"]
+                    or source["requested_url"] != artifact["source_pdf_url"]
+                    or source["configuration"]["capture"]["method"] != "cloudflare_browser"):
+                return False
+        return _date.fromisoformat(previous["observed_on"]) < _date.fromisoformat(current["observed_on"])
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def find_review_candidates(
     *,
     data_root: Path = DATA_DIR,
@@ -164,7 +183,9 @@ def find_review_candidates(
                     continue
                 if not isinstance(reviewed, dict):
                     continue
-                if artifact.get("provider") == "direct" and artifact.get("details", {}).get("direct_source") and reviewed.get("attested_by") == "ci":
+                if artifact.get("provider") == "direct" and artifact.get("details", {}).get("direct_source") and (
+                    reviewed.get("attested_by") == "ci" or _new_browser_observation(slug, reviewed, artifact)
+                ):
                     if reviewed.get("direct_source") == artifact["details"]["direct_source"] and reviewed.get("payload") == artifact.get("payload"):
                         continue
                 elif artifact.get("provider") == "openai" and reviewed.get("attested_by") == "ci":

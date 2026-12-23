@@ -1,0 +1,534 @@
+{
+  "slug": "garfield-pool",
+  "pdf_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+  "source_pdf_url": "https://sfrecpark.org/DocumentCenter/View/30659",
+  "reviewed_at": "2026-12-23",
+  "payload": {
+    "effective_start": "2026-12-13",
+    "effective_end": "2026-12-31",
+    "schedule_basis": "swim_schedule",
+    "sessions": [
+      {
+        "day": "sunday",
+        "type": "family_swim",
+        "start": "08:30",
+        "end": "11:00",
+        "evidence": "Lap Swim\n(Main Pool)\nRec/Family Swim\n(Small Pool)\n8:30 am-11:00 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c1-b1",
+        "pool": "small"
+      },
+      {
+        "day": "sunday",
+        "type": "lap_swim",
+        "start": "08:30",
+        "end": "11:00",
+        "evidence": "Lap Swim\n(Main Pool)\nRec/Family Swim\n(Small Pool)\n8:30 am-11:00 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c1-b1",
+        "pool": "main"
+      },
+      {
+        "day": "sunday",
+        "type": "family_swim",
+        "start": "12:30",
+        "end": "14:00",
+        "evidence": "Lap Swim\n(Main Pool)\nRec/Family Swim W\n(Small Pool)\n12:30 pm-2:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c1-b2",
+        "pool": "small"
+      },
+      {
+        "day": "sunday",
+        "type": "lap_swim",
+        "start": "12:30",
+        "end": "14:00",
+        "evidence": "Lap Swim\n(Main Pool)\nRec/Family Swim W\n(Small Pool)\n12:30 pm-2:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c1-b2",
+        "pool": "main"
+      },
+      {
+        "day": "sunday",
+        "type": "family_swim",
+        "start": "14:30",
+        "end": "16:30",
+        "evidence": "Rec/Family Swim\n2:30 pm-4:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c1-b3"
+      },
+      {
+        "day": "monday",
+        "type": "family_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b4",
+        "pool": "small"
+      },
+      {
+        "day": "monday",
+        "type": "lap_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b4",
+        "pool": "main"
+      },
+      {
+        "day": "monday",
+        "type": "senior_swim",
+        "start": "09:00",
+        "end": "10:45",
+        "evidence": "Senior /Therapy Swim\n(Main Pool)\nSelf-Guided Exercise\n(Small Pool)\n9:00 am-10:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b5",
+        "pool": "main"
+      },
+      {
+        "day": "monday",
+        "type": "lap_swim",
+        "start": "11:00",
+        "end": "13:00",
+        "evidence": "Lap Swim (Main Pool)\n11:00 am-1:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b6",
+        "pool": "main"
+      },
+      {
+        "day": "monday",
+        "type": "family_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b8",
+        "pool": "small"
+      },
+      {
+        "day": "monday",
+        "type": "lap_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b8",
+        "pool": "main"
+      },
+      {
+        "day": "monday",
+        "type": "family_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b9",
+        "pool": "small"
+      },
+      {
+        "day": "monday",
+        "type": "lap_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b9",
+        "pool": "main"
+      },
+      {
+        "day": "monday",
+        "type": "family_swim",
+        "start": "17:30",
+        "end": "19:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n5:30 pm-7:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b10",
+        "pool": "small"
+      },
+      {
+        "day": "monday",
+        "type": "lap_swim",
+        "start": "17:30",
+        "end": "19:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n5:30 pm-7:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c2-b10",
+        "pool": "main"
+      },
+      {
+        "day": "tuesday",
+        "type": "family_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b11",
+        "pool": "small"
+      },
+      {
+        "day": "tuesday",
+        "type": "lap_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b11",
+        "pool": "main"
+      },
+      {
+        "day": "tuesday",
+        "type": "senior_swim",
+        "start": "09:00",
+        "end": "10:45",
+        "evidence": "Senior /Therapy Swim\n(Main Pool)\nRec/Family Swim\n(Small Pool)\n9:00 am-10:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b12",
+        "pool": "main"
+      },
+      {
+        "day": "tuesday",
+        "type": "family_swim",
+        "start": "09:00",
+        "end": "10:45",
+        "evidence": "Senior /Therapy Swim\n(Main Pool)\nRec/Family Swim\n(Small Pool)\n9:00 am-10:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b12",
+        "pool": "small"
+      },
+      {
+        "day": "tuesday",
+        "type": "lap_swim",
+        "start": "11:00",
+        "end": "13:00",
+        "evidence": "Lap Swim (Main Pool)\n11:00 am-1:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b13",
+        "pool": "main"
+      },
+      {
+        "day": "tuesday",
+        "type": "family_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b15",
+        "pool": "small"
+      },
+      {
+        "day": "tuesday",
+        "type": "lap_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b15",
+        "pool": "main"
+      },
+      {
+        "day": "tuesday",
+        "type": "family_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b16",
+        "pool": "small"
+      },
+      {
+        "day": "tuesday",
+        "type": "lap_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c3-b16",
+        "pool": "main"
+      },
+      {
+        "day": "wednesday",
+        "type": "family_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b18",
+        "pool": "small"
+      },
+      {
+        "day": "wednesday",
+        "type": "lap_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b18",
+        "pool": "main"
+      },
+      {
+        "day": "wednesday",
+        "type": "senior_swim",
+        "start": "09:00",
+        "end": "10:45",
+        "evidence": "Senior /Therapy Swim\n(Main Pool)\nSelf-Guided Exercise\n(Small Pool)\n9:00 am-10:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b19",
+        "pool": "main"
+      },
+      {
+        "day": "wednesday",
+        "type": "family_swim",
+        "start": "11:00",
+        "end": "13:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n11:00 am-1:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b20",
+        "pool": "small"
+      },
+      {
+        "day": "wednesday",
+        "type": "lap_swim",
+        "start": "11:00",
+        "end": "13:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n11:00 am-1:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b20",
+        "pool": "main"
+      },
+      {
+        "day": "wednesday",
+        "type": "family_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Rec/Family Swim\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b21"
+      },
+      {
+        "day": "wednesday",
+        "type": "family_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b22",
+        "pool": "small"
+      },
+      {
+        "day": "wednesday",
+        "type": "lap_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b22",
+        "pool": "main"
+      },
+      {
+        "day": "wednesday",
+        "type": "family_swim",
+        "start": "17:30",
+        "end": "19:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n5:30 pm-7:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b23",
+        "pool": "small"
+      },
+      {
+        "day": "wednesday",
+        "type": "lap_swim",
+        "start": "17:30",
+        "end": "19:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n5:30 pm-7:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c4-b23",
+        "pool": "main"
+      },
+      {
+        "day": "thursday",
+        "type": "family_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b24",
+        "pool": "small"
+      },
+      {
+        "day": "thursday",
+        "type": "lap_swim",
+        "start": "07:00",
+        "end": "08:45",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n7:00 am-8:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b24",
+        "pool": "main"
+      },
+      {
+        "day": "thursday",
+        "type": "senior_swim",
+        "start": "09:00",
+        "end": "10:45",
+        "evidence": "Senior /Therapy Swim\n9:00 am-10:45 am",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b25"
+      },
+      {
+        "day": "thursday",
+        "type": "family_swim",
+        "start": "11:00",
+        "end": "13:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n11:00 am-1:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b27",
+        "pool": "small"
+      },
+      {
+        "day": "thursday",
+        "type": "lap_swim",
+        "start": "11:00",
+        "end": "13:00",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n11:00 am-1:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b27",
+        "pool": "main"
+      },
+      {
+        "day": "thursday",
+        "type": "family_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b28",
+        "pool": "small"
+      },
+      {
+        "day": "thursday",
+        "type": "lap_swim",
+        "start": "14:00",
+        "end": "15:30",
+        "evidence": "Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n2:00 pm-3:30 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b28",
+        "pool": "main"
+      },
+      {
+        "day": "thursday",
+        "type": "family_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b29",
+        "pool": "small"
+      },
+      {
+        "day": "thursday",
+        "type": "lap_swim",
+        "start": "15:45",
+        "end": "17:00",
+        "evidence": "Youth Lap Swim (Main Pool)\nRec/Family Swim\n(Small Pool)\n3:45 pm-5:00 pm",
+        "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c",
+        "source_cell": "p1-c5-b29",
+        "pool": "main"
+      }
+    ],
+    "closures": [
+      {
+        "start": "2026-12-13",
+        "end": "2026-12-13",
+        "reason_code": "staff_training",
+        "reason": "Staff training",
+        "source_notices": [
+          {
+            "id": "p1-notice-1",
+            "text": "POOL CLOSED- 12/13 FROM\n8:30 AM-11:00 AM FOR\nINSERVICE TRAINING",
+            "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c"
+          }
+        ],
+        "start_time": "08:30",
+        "end_time": "11:00"
+      },
+      {
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "reason_code": "staff_training",
+        "reason": "Staff training",
+        "source_notices": [
+          {
+            "id": "p1-notice-1",
+            "text": "All pools will be closed on 12/24/26\nfrom 11 am \u2013 2 pm",
+            "source_sha256": "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+          },
+          {
+            "id": "p1-notice-3",
+            "text": "All city pools will be closed\nfrom 11 am to 2 pm on 12/24\nfor the staff meeting.\nPrograms will end at 5 pm on\n12/24 and 12/31",
+            "source_sha256": "23d705152c8015ab3bb254fade48908c5576dd3262746ef13d2d60d43c49ba6c"
+          }
+        ],
+        "start_time": "11:00",
+        "end_time": "14:00"
+      },
+      {
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "reason_code": "holiday_hours",
+        "reason": "Holiday Hours",
+        "source_notices": [
+          {
+            "id": "p1-notice-1",
+            "text": "All city pools will be CLOSED\nat 5 p.m. on\nDecember 24TH & 31ST",
+            "source_sha256": "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+          }
+        ],
+        "start_time": "17:00",
+        "end_time": "23:59"
+      },
+      {
+        "start": "2026-12-25",
+        "end": "2026-12-25",
+        "reason_code": "holiday_closure",
+        "reason": "Holiday Closure",
+        "source_notices": [
+          {
+            "id": "p1-notice-2",
+            "text": "All city pools will be CLOSED\nDecember 25TH for Christmas\n& January 1ST New Years",
+            "source_sha256": "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+          }
+        ]
+      },
+      {
+        "start": "2026-12-31",
+        "end": "2026-12-31",
+        "reason_code": "holiday_hours",
+        "reason": "Holiday Hours",
+        "source_notices": [
+          {
+            "id": "p1-notice-1",
+            "text": "All city pools will be CLOSED\nat 5 p.m. on\nDecember 24TH & 31ST",
+            "source_sha256": "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+          }
+        ],
+        "start_time": "17:00",
+        "end_time": "23:59"
+      },
+      {
+        "start": "2027-01-01",
+        "end": "2027-01-01",
+        "reason_code": "holiday_closure",
+        "reason": "Holiday Closure",
+        "source_notices": [
+          {
+            "id": "p1-notice-2",
+            "text": "All city pools will be CLOSED\nDecember 25TH for Christmas\n& January 1ST New Years",
+            "source_sha256": "39efe532dcd77ecb6cc8607b7f75255cc95a9e6cf81ad059c96345cc47e6985d"
+          }
+        ]
+      }
+    ]
+  },
+  "attested_by": "agent-reference"
+}

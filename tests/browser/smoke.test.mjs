@@ -571,7 +571,10 @@ for (const engine of ["webkit", "chromium"]) {
     assert.doesNotMatch(await page.locator('[data-field="status"]').textContent(), /OPEN/);
     assert.notEqual(await page.locator('[data-cell="status"]').getAttribute("data-status-value"), "OPEN");
     assert.match(await page.locator('[data-cell="next"]').textContent(), /16:00/);
-    await page.clock.fastForward(3 * 60 * 60_000);
+    await page.clock.fastForward(60 * 60_000);
+    assert.deepEqual(await rows(), [["16:00", "17:00"]], "training must leave later swim times visible");
+    assert.equal(await page.locator('[data-field="status"]').textContent(), "CLOSED 12:00–14:00");
+    await page.clock.fastForward(2 * 60 * 60_000);
     assert.deepEqual(await rows(), [["16:00", "17:00"]], "the excluded session must stay absent after the facility reopens at 14:00");
     assert.doesNotMatch(await page.locator('[data-field="status"]').textContent(), /OPEN/);
     assert.notEqual(await page.locator('[data-cell="status"]').getAttribute("data-status-value"), "OPEN");
@@ -640,7 +643,7 @@ for (const engine of ["webkit", "chromium"]) {
     assert.equal(await page.locator("tr.is-open").count(), 0);
   });
 
-  test(`[${engine}] detail restores today's sessions after a partial closure`, async (t) => {
+  test(`[${engine}] detail splits today's swim around a partial closure`, async (t) => {
     const schedule = {
       sessions: [{ day: "thursday", type: "lap_swim", start: "11:00", end: "15:00" }],
       closures: [{ start: "2026-09-24", end: "2026-09-24", start_time: "12:00", end_time: "14:00" }],
@@ -655,11 +658,13 @@ for (const engine of ["webkit", "chromium"]) {
     await page.goto(`${baseURL}/fixture`);
     assert.match(await page.locator('[data-field="status"]').textContent(), /UNTIL 12:00/);
     await page.clock.fastForward(60_000);
-    assert.equal(await page.locator(".today-block").isHidden(), true);
+    const rows = page.locator(".today-block-list li");
+    assert.deepEqual(await rows.locator(".time").allTextContents(), ["11:00–12:00", "14:00–15:00"]);
+    assert.deepEqual(await rows.locator(".row-label").allTextContents(), ["", "NEXT"]);
     await page.clock.fastForward(2 * 60 * 60_000);
     assert.equal(await page.locator(".today-block").isVisible(), true);
     assert.match(await page.locator('[data-field="status"]').textContent(), /UNTIL 15:00/);
-    assert.equal(await page.locator(".row-label").textContent(), "NOW");
+    assert.deepEqual(await rows.locator(".row-label").allTextContents(), ["", "NOW"]);
   });
 
   test(`[${engine}] detail replaces stale today rows and rolls over at Pacific midnight`, async (t) => {

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import traceback
 from dataclasses import dataclass, replace
@@ -19,8 +20,8 @@ from .discover import (
     rec_park_entries,
 )
 from .fetch import fetch_pdf
-from .grounding import source_publication_coverage
-from .merge import read_schedule_snapshot
+from .grounding import source_publication_coverage, source_window
+from .merge import _normalized_schedule_payload, read_schedule_snapshot
 from .models import Aborted, Extracted, PoolEntry, PoolResult, ReviewNote, Skipped, Unchanged, Violation
 from .paths import CONTENT_SPOTS_DIR, PROMPT_PATH, REPORT_PATHS, TMP_DIR, artifact_path, reviewed_path, relative_to_repo
 from .providers import extract as extract_with_provider
@@ -149,11 +150,43 @@ def _build_unchanged(entry: PoolEntry, *, pdf_sha256: str, page_count: int, revi
     )
 
 
+def already_displayed(entry: PoolEntry, digest: str, reviewed: Path, active: dict, raw: bytes | None = None) -> bool:
+    """Recognize unchanged projected cells without creating a publication candidate."""
+    from ._time import pacific_today
+
+    if not reviewed.is_file():
+        return False
+    if any(path.name != "reviewed.json" for path in reviewed.parent.glob("*.json")):
+        return False
+    try:
+        envelope = load_reviewed_snapshot_from_path(reviewed, expected_slug=entry.slug, expected_sha=digest)
+        if (envelope.get("attested_by") != "agent-reference" or "carried_from" in envelope
+                or envelope.get("source_pdf_url") != entry.pdf_url or envelope.get("pdf_sha256") != digest):
+            return False
+        payload = envelope["payload"]
+        if (payload["schedule_basis"] != "swim_schedule" or not payload["sessions"]
+                or not validate(payload).ok or _normalized_schedule_payload(payload) != active):
+            return False
+        if not all(row.get("source_sha256") == digest and row.get("source_cell")
+                   for row in active["sessions"]):
+            return False
+        if raw is None:
+            raw = reviewed.with_name("source.pdf").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            return False
+        window = source_window(inspect_pdf_source(raw))
+        return bool(window and window[0] <= pacific_today() <= window[1]
+                    and [day.isoformat() for day in window] == [active["effective_start"], active["effective_end"]])
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+
+
 def _process_entry(
     entry: PoolEntry,
     *,
     command: RunCommand,
     prompt: str,
+    single_grid: bool = False,
 ) -> PoolResult:
     prior_snapshot = read_schedule_snapshot(CONTENT_SPOTS_DIR / f"{entry.slug}.md")
     policy = reuse_policy(command)
@@ -189,7 +222,14 @@ def _process_entry(
             schema=EXTRACTION_SCHEMA, configuration=configuration,
         )
 
-        # Reviewed-snapshot fast path: SHA matches a hand-approved snapshot.
+        if (single_grid and policy.same_dir_reviewed and not use_cached
+                and fetch_result.from_cache and reviewed_file.parent == fetch_result.path.parent
+                and already_displayed(entry, fetch_result.sha256, reviewed_file, prior_snapshot, fetch_result.bytes)):
+            unchanged = _build_unchanged(entry, pdf_sha256=fetch_result.sha256,
+                                         page_count=fetch_result.page_count, reviewed_file=reviewed_file)
+            return replace(unchanged, model="agent-reference", provider="projected-grid")
+
+        # Provider-backed reviews still require independent artifact verification.
         reviewed_reusable = False
         if use_cached:
             cached = json.loads(artifact_path(entry.slug, date, fetch_result.sha256, provider, default_model).read_text())
@@ -534,10 +574,15 @@ def run_pipeline(command: RunCommand) -> tuple[int, Path, list[PoolResult]]:
             and entry.source_status == "published"
         ):
             hrefs = _session_grid_hrefs(entry, decisions)
+        decision = decisions.get(entry.slug)
+        single_grid = (expand_hrefs and not entry.pool_sources and hrefs == [entry.pdf_url]
+                       and entry.source_kind == "sfrecpark_pdf" and entry.source_status == "published"
+                       and decision is not None and decision.get("blocking") is False
+                       and decision.get("action") in {"adopt", "unchanged"})
         component_results = []
         for href in hrefs:
             work = entry if href == entry.pdf_url else replace(entry, pdf_url=href)
-            result = _process_entry(work, command=command, prompt=prompt)
+            result = _process_entry(work, command=command, prompt=prompt, single_grid=single_grid)
             results.append(result)
             component_results.append(result)
         if entry.pool_sources and source_mode == "openai" and all(isinstance(result, (Extracted, Unchanged)) and not _failed(result) for result in component_results):

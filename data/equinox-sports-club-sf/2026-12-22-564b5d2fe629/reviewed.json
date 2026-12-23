@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "6281114bf899465e22b48650988048b89c1c6c1423c61813eaf32f56d6488d18",
+  "pdf_sha256": "564b5d2fe629f86fad630375e151a9f847e86ea5f4e2d9d62002114496d93c44",
   "source_pdf_url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco",
   "direct_source": {
     "configuration": {
@@ -14,16 +14,53 @@
       "source_identity": "original_bytes"
     },
     "freshness_days": 14,
-    "observed_on": "2026-12-06",
+    "observed_on": "2026-12-22",
     "requested_url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco",
-    "sha256": "6281114bf899465e22b48650988048b89c1c6c1423c61813eaf32f56d6488d18",
+    "sha256": "564b5d2fe629f86fad630375e151a9f847e86ea5f4e2d9d62002114496d93c44",
     "url": "https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco"
   },
   "slug": "equinox-sports-club-sf",
-  "reviewed_at": "2026-12-06",
+  "reviewed_at": "2026-12-22",
   "attested_by": "ci",
   "payload": {
-    "access_exceptions": [],
+    "access_exceptions": [
+      {
+        "date": "2026-12-24",
+        "end": "17:00",
+        "evidence": "2026-12-24: 05:00\u201317:00; MODIFIED CLUB HOURS",
+        "label": "Club hours",
+        "reason": "MODIFIED CLUB HOURS",
+        "reason_code": "holiday_hours",
+        "start": "05:00"
+      },
+      {
+        "date": "2026-12-25",
+        "end": "14:00",
+        "evidence": "2026-12-25: 08:00\u201314:00; CHRISTMAS HOLIDAY HOURS",
+        "label": "Club hours",
+        "reason": "CHRISTMAS HOLIDAY HOURS",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      },
+      {
+        "date": "2026-12-31",
+        "end": "21:00",
+        "evidence": "2026-12-31: 05:00\u201321:00; HOLIDAY HOURS",
+        "label": "Club hours",
+        "reason": "HOLIDAY HOURS",
+        "reason_code": "holiday_hours",
+        "start": "05:00"
+      },
+      {
+        "date": "2027-01-01",
+        "end": "18:00",
+        "evidence": "2027-01-01: 08:00\u201318:00; NEW YEARS HOLIDAY HOURS",
+        "label": "Club hours",
+        "reason": "NEW YEARS HOLIDAY HOURS",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      }
+    ],
     "access_hours": [
       {
         "day": "monday",
@@ -76,8 +113,8 @@
       }
     ],
     "closures": [],
-    "effective_end": "2026-12-19",
-    "effective_start": "2026-12-06",
+    "effective_end": "2027-01-04",
+    "effective_start": "2026-12-22",
     "schedule_basis": "facility_hours",
     "sessions": []
   }

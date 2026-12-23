@@ -59,6 +59,12 @@ _NUMERIC_RANGE_RE = re.compile(
 _TRAILING_YEAR_RANGE_RE = re.compile(
     r"(?<![\d/])(\d{1,2})/(\d{1,2})/?\s*(?:to|[–—-])\s*(\d{1,2})/(\d{1,2})/(20\d{2})(?!\d)", re.IGNORECASE
 )
+# Winter titles print the start year, a season pair, or both endpoint years.
+_WINTER_TITLE = re.compile(
+    rf"(?i)\bwinter\s+holiday\s+(?:schedule\s+)?(20\d{{2}})(?:\s*[-–—]\s*(20\d{{2}}))?"
+    rf"(?:\s+schedule)?\s*\(december\s+(\d{{1,2}}){_ORDINAL}(?:,\s*(20\d{{2}}))?"
+    rf"\s*[-–—]\s*january\s+(\d{{1,2}}){_ORDINAL}(?:,\s*(20\d{{2}}))?\)"
+)
 _PAGE1_LINE_LIMIT = 40
 
 
@@ -116,6 +122,18 @@ def _page1_header(page_text: str | None) -> str:
 def _parse_window_text(text: str | None, year_default: int) -> tuple[date, date] | None:
     if not text:
         return None
+    winter = _WINTER_TITLE.search(text)
+    if winter:
+        year, season_end, first, printed_start, last, printed_end = winter.groups()
+        start_year = int(year)
+        if printed_start not in (None, year) or any(
+            value and int(value) != start_year + 1 for value in (season_end, printed_end)
+        ):
+            return None
+        try:
+            return date(start_year, 12, int(first)), date(start_year + 1, 1, int(last))
+        except ValueError:
+            return None
     hits: list[tuple[int, date, date]] = []
     for match in _TRAILING_YEAR_RANGE_RE.finditer(text):
         try:

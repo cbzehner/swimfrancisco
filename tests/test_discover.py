@@ -2742,3 +2742,24 @@ def test_discover_all_retries_a_transient_facility_page(tmp_path, monkeypatch) -
     assert decisions[0].action == "adopt"
     hamilton = next(item for item in load_registry(registry) if item.slug == "hamilton-pool")
     assert hamilton.pdf_url.endswith("/29800")
+
+
+@pytest.mark.parametrize("header,first", [
+    ("Winter Holiday 2026 Schedule (December 15-January 2)", 15),
+    ("Winter Holiday Schedule 2026-2027 (December 15-January 2)", 15),
+    ("Winter Holiday 2026 Schedule (December 15, 2026 – January 2, 2027)", 15),
+    ("WINTER HOLIDAY 2026 SCHEDULE (DECEMBER 22ND – JANUARY 2ND)", 22),
+])
+def test_winter_grid_uses_printed_season(header, first):
+    assert parse_window_dates(page_text=header, anchor_text=None, filename=None, year_default=2027) == (
+        date(2026, 12, first), date(2027, 1, 2)
+    )
+
+
+@pytest.mark.parametrize("header", [
+    "December 15-January 2",
+    "Winter Holiday 2026-2028 (December 15-January 2)",
+    "Winter Holiday 2026 (December 15, 2026 – January 2, 2026)",
+])
+def test_winter_grid_requires_consistent_years(header):
+    assert parse_window_dates(page_text=header, anchor_text=None, filename=None, year_default=2027) is None

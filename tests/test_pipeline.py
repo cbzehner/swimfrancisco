@@ -197,7 +197,7 @@ def test_each_source_mode_processes_its_partition_exactly_once(monkeypatch, tmp_
     monkeypatch.setattr("schedules.pipeline.PROMPT_PATH", tmp_path / "prompt.txt")
     (tmp_path / "prompt.txt").write_text("prompt")
 
-    def process(entry, *, command, prompt):
+    def process(entry, *, command, prompt, single_grid):
         provider = "direct" if isinstance(command, DirectRun) else command.provider
         calls.append((provider, entry.slug))
         return _skipped(entry.slug)
@@ -1146,3 +1146,72 @@ def test_expired_discovery_grid_requires_independent_retained_original(tmp_path,
     hrefs = _session_grid_hrefs(entry, DecisionSet.from_items([decision]))
     assert current['href'] in hrefs
     assert (old['href'] not in hrefs) is (damage is None)
+
+
+@pytest.mark.parametrize("change", [
+    "none", "bytes", "url", "withdrawal", "closure", "unbound", "force", "expired", "artifact", "origin",
+    "blocked", "window", "override", "invalid",
+])
+def test_identical_projected_grid_needs_no_new_extraction(tmp_path, monkeypatch, change):
+    from datetime import date
+    from schedules import merge, pipeline
+
+    original = Path(__file__).parents[1] / "data/balboa-pool/2026-12-22-90260d50f85c"
+    raw = (original / "source.pdf").read_bytes()
+    review = json.loads((original / "reviewed.json").read_text())
+    entry = _pdf_entry(review["slug"], review["source_pdf_url"])
+    today = date(2027, 1, 3) if change == "expired" else date(2026, 12, 24)
+    monkeypatch.setattr("schedules._time.pacific_today", lambda: today)
+    monkeypatch.setattr(merge, "pacific_today", lambda: today)
+    monkeypatch.setattr(pipeline, "CONTENT_SPOTS_DIR", tmp_path)
+    spot = tmp_path / "balboa-pool.md"
+    spot.write_text("+++\n[extra]\n+++\n")
+    if change == "unbound":
+        for row in review["payload"]["sessions"]:
+            del row["source_sha256"]
+    if change == "origin":
+        review["attested_by"] = "ci"
+    if change == "window":
+        review["payload"]["effective_end"] = "2027-01-04"
+    snapshot = tmp_path / "reviewed.json"
+    snapshot.write_text(json.dumps(review))
+    if change == "withdrawal":
+        review["payload"]["effective_end"] = "2026-12-23"
+    if change == "closure":
+        review["payload"]["closures"].pop()
+    merge.merge(spot, review["payload"], today=today)
+    if change == "invalid":
+        snapshot.write_text("{}")
+    if change == "artifact":
+        (tmp_path / "openai-test.json").write_text("{}")
+    if change == "url":
+        entry = replace(entry, pdf_url=OLD_URL)
+    if change == "bytes":
+        raw += b"\n"
+    pdf = tmp_path / "source.pdf"
+    pdf.write_bytes(raw)
+    fetched = FetchResult(pdf, review["pdf_sha256"], raw, True, 1)
+    monkeypatch.setattr(pipeline, "fetch_pdf", lambda *args: fetched)
+    monkeypatch.setattr(pipeline, "reviewed_path", lambda *args: snapshot)
+    calls = []
+
+    def extract(*args, **kwargs):
+        calls.append(1)
+        raise ValueError("normal extraction attempted")
+
+    monkeypatch.setattr(pipeline, "extract_with_provider", extract)
+    report = tmp_path / "reports" / "report.md"
+    report.parent.mkdir()
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir() if p.is_file()}
+    monkeypatch.setattr(pipeline, "load_registry", lambda: [entry])
+    monkeypatch.setattr(pipeline, "REPORT_PATHS", {"openai": report})
+    decisions = DecisionSet.from_items([{"slug": entry.slug, "action": "unchanged", "blocking": change == "blocked"}])
+    override = entry.pdf_url if change == "override" else None
+    _, _, [result] = run_pipeline(_pdf_run(slugs=[entry.slug], force=change == "force", decisions=decisions, url=override))
+    assert json.loads(report.with_suffix(".json").read_text())["ready_openai"] == []
+    if change == "none":
+        assert isinstance(result, Unchanged) and result.model == "agent-reference"
+        assert not calls
+    else:
+        assert calls == [1]
+    assert before == {p.name: p.read_bytes() for p in tmp_path.iterdir() if p.is_file()}

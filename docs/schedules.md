@@ -141,21 +141,20 @@ Do not run `schedules project koret-center` or save a stale review: projecting t
 old unbounded snapshot would overwrite the withdrawal. See the
 [dated correction](schedules-decision-log.md#koret-availability-withdrawal-november-7-2026).
 
-Sava's earlier recommendations end November 2, 2026, inclusive, because a
-second official grid overlaps from November 3 and lists different sessions.
-This withdraws recommendations, not a known pool closure or approval of the
-new grid. Retained explicit closures still apply; other unsupported dates show
-CHECK and a coverage gap. Do not run `schedules project sava-pool` or save the
-retained December 12 review without a new source comparison: it can overwrite
-the withdrawal in the working tree. Required canonical regressions reject that
-restoration at release; there is no command-level restoration guard. Later
-approval reuse must preserve the withdrawal before any automatic write. The
-current same-directory reuse path still requires a verified provider artifact;
-an envelope alone does not make Sava's source-specific exception reusable.
-See the [source-conflict decision](schedules-decision-log.md#sava-source-conflict-withdrawal-november-7-2026).
+Sava's winter schedule starts December 22, 2026. Its earlier recommendations
+stop after November 2 because two fall grids disagree. Keep both originals
+as evidence. Do not reproject the old review over the disputed dates.
+The [winter decisions](schedules-decision-log.md#winter-holiday-schedules-december-23-2026)
+record the citywide closures and the exceptions for each source.
 
-Review status is a filesystem predicate: `reviewed.json` present ⇒ attested;
-absent ⇒ not published. `--force` bypasses this fast-path.
+After a fresh fetch, extraction reports an unchanged `projected-grid` when
+discovery selects one unblocked, unpaired city PDF and its agent transcription
+already matches the active page. The URL, full source hash on every session,
+printed window, session details, exclusions and closures must agree. This
+check only applies to current schedules without a provider artifact. It
+writes no approval and creates no publication candidate. A changed document,
+a withdrawn schedule, a URL override or `--force` takes the normal path.
+Provider-backed reviews still require independent artifact verification.
 
 When a new capture extracts a payload identical to the pool's most recent
 attested one, the pipeline carries the attestation forward: it writes
@@ -401,7 +400,8 @@ repair.
 
 Human saves, automatic publication, closure notices, and sequential sittings
 share `publish_reviewed` in `publish.py`. Callers retain their eligibility and
-live-source checks and explicitly choose human or CI attestation. The shared
+live-source checks. Agent transcriptions use `agent-reference` and remain
+distinct from human and CI attestations. The shared
 boundary writes and projects the whole sitting; any write, validation, or
 projection failure restores both content and prior reviewed files byte for byte.
 Files newly created during a failed sitting are removed.

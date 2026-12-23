@@ -1064,3 +1064,29 @@ for (const answerCase of SEPTEMBER_14_ANSWER_CASES) {
     assert.equal(computeDetailStatus(schedule, now).kind, answerCase.expectedDetail);
   });
 }
+
+test("detail rows clip ordinary sessions to the day's actual swim times", () => {
+  const schedule = {
+    sessions: [{ day: "thursday", type: "lap_swim", start: "12:30", end: "15:45" }],
+    closures: [{ start: "2026-12-24", end: "2026-12-24", start_time: "12:00", end_time: "14:00" }],
+  };
+  const rows = sessionsForDate(schedule, new Date("2026-12-24T10:00:00"));
+  assert.deepEqual(rows.map(({ start, end }) => [start, end]), [[840, 945]]);
+});
+
+test("an excluded session cannot sort as open before the next swim", () => {
+  const schedule = { sessions: [
+    { day: "thursday", type: "lap_swim", start: "12:30", end: "15:30", excluded_dates: ["2026-12-24"] },
+    { day: "thursday", type: "lap_swim", start: "15:30", end: "17:30" },
+  ] };
+  assert.equal(computeNextOpenOffset(schedule, new Date("2026-12-24T14:30:00")), 60);
+});
+
+test("Rossi's training exception shortens only December 13 lap swim", () => {
+  const source = new URL("../../data/rossi-pool/2026-12-22-ecd93796d100/reviewed.json", import.meta.url);
+  const schedule = { schedules: [JSON.parse(readFileSync(source, "utf8")).payload] };
+  for (const [day, end] of [[13, 540], [20, 570], [27, 570]]) {
+    const morning = new Date(2026, 11, day, 8);
+    assert.equal(computeDetailStatus(schedule, morning).activeUntil, end);
+  }
+});

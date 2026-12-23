@@ -515,3 +515,24 @@ def test_provider_artifact_falls_back_to_the_newest_unpreferred_extraction(tmp_p
     os.utime(newer, (1_700_086_400, 1_700_086_400))
 
     assert _pick_provider_artifact(review_dir) == newer
+
+
+@pytest.mark.parametrize("change", ["fresh", "same_day", "different_source", "human", "missing_receipt"])
+def test_browser_refresh_after_agent_reference(tmp_path, change):
+    directory = _review_dir(tmp_path, "embarcadero-ymca", "2026-12-22", _OLD_SHA)
+    path = _write_provider_json(directory, _OLD_SHA, "direct")
+    artifact = json.loads(path.read_text())
+    url = artifact["source_pdf_url"]
+    source = {"requested_url": url, "sha256": _OLD_SHA, "observed_on": "2026-12-22",
+              "configuration": {"capture": {"method": "cloudflare_browser"}}}
+    _write_reviewed(directory, {"attested_by": "human" if change == "human" else "agent-reference",
+                                "slug": "embarcadero-ymca", "pdf_sha256": _OLD_SHA,
+                                "source_pdf_url": url, "direct_source": source})
+    fresh = source | {"observed_on": "2026-12-22" if change == "same_day" else "2026-12-23"}
+    if change == "different_source":
+        fresh["sha256"] = _NEW_SHA
+    if change == "missing_receipt":
+        fresh["configuration"] = {}
+    artifact.update(model="browser-html", details={"direct_source": fresh})
+    path.write_text(json.dumps(artifact))
+    assert bool(find_review_candidates(data_root=tmp_path)) == (change == "fresh")

@@ -1429,3 +1429,44 @@ warning prose. Raw-source tests preserve the separate identities and holds
 without transport. No parser, prompt, schema, configuration, cache, spending,
 or publication-policy change is made. No paid trial, workflow dispatch,
 facility contact, source correction, or new human attestation was made.
+
+## Winter holiday schedules, December 23, 2026
+
+Live discovery selected seven winter grids. Their full hashes match the
+December 22 captures and the originals in PRs #129–135. The December 13–31
+grids cover Garfield and Rossi. Balboa, Coffman, Hamilton and MLK run from
+December 15 through January 2. Sava runs from December 22 through January 2.
+Its new window leaves the disputed fall dates unverified.
+
+The city snapshots use `agent-reference`. I checked the source cells and
+notices against the PDFs and projected the snapshots with `publish_reviewed`.
+No new provider calls or human attestations were required for this review.
+A live replay recognized all seven projected grids without calling the provider.
+Changed PDFs still go through the extraction and closure checks.
+Sava keeps 29806 and 29815 alongside 30664 for sequential discovery.
+The conflicting fall grids 30037 and 30374 remain in the archive only.
+
+- [Hamilton](https://sfrecpark.org/DocumentCenter/View/30660) and
+  [Garfield](https://sfrecpark.org/DocumentCenter/View/30659) announce a
+  citywide December 24 closure from 11 a.m. to 2 p.m. Some individual
+  training notices start later. I withheld swims during the entire citywide
+  window and through 2:30 p.m. at [MLK](https://sfrecpark.org/DocumentCenter/View/30670).
+  MLK also cancels both 12:30–3:30 sessions in full that day.
+- [Sava](https://sfrecpark.org/DocumentCenter/View/30664) specifies a citywide
+  5 p.m. close on December 24 and 31 and full closures on December 25 and
+  January 1. The snapshots retain the source hashes for cross-pool notices.
+  Garfield and Rossi retain the January 1 closure without extending their
+  weekly hours into January. Early closes run through 23:59, the latest
+  supported clock value. Sava's
+  fourth-Thursday lap session starts at 2:30 p.m. on December 24 only.
+- [Balboa](https://sfrecpark.org/DocumentCenter/View/30649) assigns family and
+  lap swim to the small and main pools, respectively.
+  [Coffman](https://sfrecpark.org/DocumentCenter/View/30658) excludes the
+  fourth-Thursday 11:30 lap session. Garfield explicitly welcomes all ages
+  to youth lap swim. [Rossi](https://sfrecpark.org/DocumentCenter/View/30663)
+  ends lap swim at 9 a.m. on December 13.
+- The December 22 captures supersede the older evidence in #121, #123 and
+  #124. Equinox and Stonestown publish club and facility hours respectively.
+  Embarcadero publishes pool access hours. Its December 28–January 3 pool
+  closure overrides both New Year's holiday access windows. None of these
+  access windows establish a swim session or change membership eligibility.
