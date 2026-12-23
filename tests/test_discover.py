@@ -2329,7 +2329,7 @@ def test_apply_discover_decision_ignores_fetch_error(tmp_path) -> None:
 
 
 
-def test_north_beach_complete_original_pair_adopts(north_beach_pair, monkeypatch):
+def test_north_beach_complete_original_pair_adopts_and_survives_conflicts(north_beach_pair, monkeypatch, tmp_path):
     from schedules import discover
     from dataclasses import replace
     entry, components = north_beach_pair
@@ -2339,6 +2339,21 @@ def test_north_beach_complete_original_pair_adopts(north_beach_pair, monkeypatch
     decision = discover.choose_roll(replace(entry, source_status="missing_current_schedule"), documents)
     assert decision.reason == "north_beach_pair" and not decision.blocking
     assert {item.pool_identity for item in decision.candidates} == {"cool", "warm"}
+
+    path = _copy_registry(tmp_path)
+    apply_discover_decision(path, decision)
+    published = next(pool for pool in load_registry(path) if pool.slug == entry.slug)
+    assert published.source_status == "published"
+    assert published.pool_sources == entry.pool_sources
+
+    extra = [replace(doc, link=_link(30661 + i, "Winter schedule")) for i, doc in enumerate(documents)]
+    conflict = choose_roll(published, documents + extra)
+    assert conflict.blocking and conflict.reason == "incomplete_or_conflicting_pair"
+    apply_discover_decision(path, conflict)
+    held = next(pool for pool in load_registry(path) if pool.slug == entry.slug)
+    assert held.source_status == "missing_current_schedule"
+    assert held.pool_sources == entry.pool_sources
+
     for bad in (documents[:1], [documents[0], documents[0]], [documents[0], replace(documents[1], pool_identity="cool")],
                 [documents[0], replace(documents[1], window_end=date(2026, 12, 13))],
                 [documents[0], replace(documents[1], window_source="anchor")],

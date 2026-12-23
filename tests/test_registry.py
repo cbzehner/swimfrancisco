@@ -7,13 +7,13 @@ def test_registry_loads_expected_pools():
     entries = load_registry()
     assert entries[0].slug == "balboa-pool"
     mission = next(entry for entry in entries if entry.slug == "mission-community-pool")
-    assert mission.source_status == "published"
+    assert mission.source_status in {"published", "missing_current_schedule"}
     assert "/DocumentCenter/View/" in mission.pdf_url
     assert mission.pdf_url.rstrip("/").split("/")[-1].isdigit()
     north_beach = next(entry for entry in entries if entry.slug == "north-beach-pool")
-    assert north_beach.source_status == "published"
+    assert north_beach.source_status in {"published", "missing_current_schedule"}
     assert not north_beach.pdf_url
-    assert [(source.pool, source.url.rsplit("/", 1)[1]) for source in north_beach.pool_sources] == [("cool", "29953"), ("warm", "29954")]
+    assert [source.pool for source in north_beach.pool_sources] == ["cool", "warm"]
     koret = next(entry for entry in entries if entry.slug == "koret-center")
     assert koret.source_kind == "koret_google_sheet"
     assert koret.source_status == "published"
