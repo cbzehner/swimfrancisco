@@ -1,9 +1,9 @@
 {
-  "cost_estimate": "input_tokens=2829, output_tokens=1469",
+  "cost_estimate": "input_tokens=2829, output_tokens=1801",
   "details": {
     "attempts": [
       {
-        "elapsed_seconds": 14.881,
+        "elapsed_seconds": 20.391,
         "http_status": 200,
         "status": "completed"
       }
@@ -17,7 +17,7 @@
         "providers/openai_provider.py": "8a4d9e2a5d8f4151ed4b4fa3f560619eeae04ca589a4dd9b639365220ea02834",
         "schema.py": "d6f0af4ecac4172f065a0ccbbdbc54cb31874d6369d30e2976ff6e0c1e52ba81",
         "signals.py": "6a1a57bfadd13674c02e89ee60b2012c6b47963796af71e312380a580192f1de",
-        "window_dates.py": "a0389c04375b84df9b8c5d120e2c58ddab4ddf789c480707df756a24cfce9ae9"
+        "window_dates.py": "936ad42682e2572a87e52348fc30893f5407bb6565302522d60e141a5c8b5e34"
       },
       "libraries": {
         "pdfminer-six": "20260107",
@@ -32,7 +32,7 @@
       "render_dpi": 150,
       "schema_sha256": "d2839c7fa22768d3b11935bd0e7103d9424f7d0d93813349e0c63e91e7ed6629"
     },
-    "final_response": "{\"effective_start\":\"2026-10-20\",\"schedule_basis\":\"swim_schedule\",\"effective_end\":\"2026-11-21\",\"sessions\":[{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:00\",\"evidence\":\"Lap Swim 8:00am-9:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"09:15\",\"end\":\"10:15\",\"evidence\":\"Parent & Tot (1) / Senior Swim (3) 9:15am-10:15am CLOSED 10/20\",\"notes\":\"Shared cell also includes Parent & Tot, which is not emitted; CLOSED 10/20 is a session exclusion.\",\"pool_label_raw\":null,\"excluded_dates\":[\"2026-10-20\"]},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"10:30\",\"end\":\"12:00\",\"evidence\":\"Lap Swim 10:30am-12:00pm CLOSED 10/20\",\"notes\":\"CLOSED 10/20 is a session exclusion.\",\"pool_label_raw\":null,\"excluded_dates\":[\"2026-10-20\"]},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:00\",\"evidence\":\"Lap Swim 8:00am-9:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"senior_swim\",\"start\":\"09:15\",\"end\":\"10:15\",\"evidence\":\"Senior / Therapy Swim 9:15am-10:15am\",\"notes\":\"Senior / Therapy Swim treated as senior_swim.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"10:30\",\"end\":\"12:00\",\"evidence\":\"Lap Swim 10:30am-12:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:30\",\"evidence\":\"Lap Swim 8:00am-9:30am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"senior_swim\",\"start\":\"09:45\",\"end\":\"11:45\",\"evidence\":\"Parent & Tot (1) / Senior Swim (3) 9:45am \u2013 11:45am --\",\"notes\":\"Shared cell also includes Parent & Tot, which is not emitted.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:00\",\"evidence\":\"Lap Swim 8:00am-9:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"senior_swim\",\"start\":\"09:15\",\"end\":\"10:15\",\"evidence\":\"Senior / Therapy Swim 9:15am-10:15am\",\"notes\":\"Senior / Therapy Swim treated as senior_swim.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"10:30\",\"end\":\"12:00\",\"evidence\":\"Lap Swim 10:30am-12:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"lap_swim\",\"start\":\"10:00\",\"end\":\"11:15\",\"evidence\":\"-- Lap Swim 10:00am-11:15am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"11:30\",\"end\":\"14:00\",\"evidence\":\"Family Swim 11:30am-2:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null}],\"access_hours\":null,\"access_exceptions\":null,\"closures\":[{\"start\":\"2026-10-20\",\"end\":\"2026-10-20\",\"reason\":\"all-staff meeting\",\"start_time\":\"09:00\",\"end_time\":\"12:30\",\"physical_pool\":null},{\"start\":\"2026-11-11\",\"end\":\"2026-11-11\",\"reason\":\"Veterans Day\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null}]}",
+    "final_response": "{\"effective_start\":\"2026-10-20\",\"schedule_basis\":\"swim_schedule\",\"effective_end\":\"2026-11-21\",\"sessions\":[{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:00\",\"evidence\":\"Lap Swim 8:00am-9:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"tuesday\",\"type\":\"senior_swim\",\"start\":\"09:15\",\"end\":\"10:15\",\"evidence\":\"Parent & Tot (1) / Senior Swim (3) 9:15am-10:15am CLOSED 10/20\",\"notes\":\"Shared cell also includes Parent & Tot, which is not emitted. Cell marked CLOSED 10/20.\",\"pool_label_raw\":null,\"excluded_dates\":[\"2026-10-20\"]},{\"day\":\"tuesday\",\"type\":\"lap_swim\",\"start\":\"10:30\",\"end\":\"12:00\",\"evidence\":\"Lap Swim 10:30am-12:00pm CLOSED 10/20\",\"notes\":\"Cell marked CLOSED 10/20.\",\"pool_label_raw\":null,\"excluded_dates\":[\"2026-10-20\"]},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:00\",\"evidence\":\"Lap Swim 8:00am-9:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"senior_swim\",\"start\":\"09:15\",\"end\":\"10:15\",\"evidence\":\"Senior / Therapy Swim 9:15am-10:15am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"wednesday\",\"type\":\"lap_swim\",\"start\":\"10:30\",\"end\":\"12:00\",\"evidence\":\"Lap Swim 10:30am-12:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:30\",\"evidence\":\"Lap Swim 8:00am-9:30am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"thursday\",\"type\":\"senior_swim\",\"start\":\"09:45\",\"end\":\"11:45\",\"evidence\":\"Parent & Tot (1) / Senior Swim (3) 9:45am \u2013 11:45am --\",\"notes\":\"Shared cell also includes Parent & Tot, which is not emitted.\",\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"08:00\",\"end\":\"09:00\",\"evidence\":\"Lap Swim 8:00am-9:00am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"senior_swim\",\"start\":\"09:15\",\"end\":\"10:15\",\"evidence\":\"Senior / Therapy Swim 9:15am-10:15am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"friday\",\"type\":\"lap_swim\",\"start\":\"10:30\",\"end\":\"12:00\",\"evidence\":\"Lap Swim 10:30am-12:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"lap_swim\",\"start\":\"10:00\",\"end\":\"11:15\",\"evidence\":\"-- Lap Swim 10:00am-11:15am\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null},{\"day\":\"saturday\",\"type\":\"family_swim\",\"start\":\"11:30\",\"end\":\"14:00\",\"evidence\":\"Family Swim 11:30am-2:00pm\",\"notes\":null,\"pool_label_raw\":null,\"excluded_dates\":null}],\"access_hours\":null,\"access_exceptions\":null,\"closures\":[{\"start\":\"2026-10-20\",\"end\":\"2026-10-20\",\"reason\":\"all-staff meeting\",\"start_time\":\"09:00\",\"end_time\":\"12:30\",\"physical_pool\":null},{\"start\":\"2026-11-11\",\"end\":\"2026-11-11\",\"reason\":\"Veterans Day\",\"start_time\":null,\"end_time\":null,\"physical_pool\":null}]}",
     "image_sha256": {},
     "request_sha256": "c4ed514c596bd52a869fb17fc6579b0c4cd7c44dcb913912c26c0be6aa6187c9",
     "response_status": "completed",
@@ -156,7 +156,7 @@
           "excluded_dates": [
             "2026-10-20"
           ],
-          "notes": "Shared cell also includes Parent & Tot, which is not emitted; CLOSED 10/20 is a session exclusion.",
+          "notes": "Shared cell also includes Parent & Tot, which is not emitted. Cell marked CLOSED 10/20.",
           "pool_label_raw": null,
           "start": "09:15",
           "type": "senior_swim"
@@ -168,7 +168,7 @@
           "excluded_dates": [
             "2026-10-20"
           ],
-          "notes": "CLOSED 10/20 is a session exclusion.",
+          "notes": "Cell marked CLOSED 10/20.",
           "pool_label_raw": null,
           "start": "10:30",
           "type": "lap_swim"
@@ -185,7 +185,6 @@
           "day": "wednesday",
           "end": "10:15",
           "evidence": "Senior / Therapy Swim 9:15am-10:15am",
-          "notes": "Senior / Therapy Swim treated as senior_swim.",
           "pool_label_raw": null,
           "start": "09:15",
           "type": "senior_swim"
@@ -227,7 +226,6 @@
           "day": "friday",
           "end": "10:15",
           "evidence": "Senior / Therapy Swim 9:15am-10:15am",
-          "notes": "Senior / Therapy Swim treated as senior_swim.",
           "pool_label_raw": null,
           "start": "09:15",
           "type": "senior_swim"
@@ -483,7 +481,7 @@
     },
     "visual_pages": []
   },
-  "extracted_at": "2026-12-01T06:29:19.666436+00:00",
+  "extracted_at": "2026-12-23T21:05:41.421449+00:00",
   "model": "gpt-5.5-2026-04-23",
   "payload": {
     "closures": [
@@ -532,7 +530,7 @@
         "excluded_dates": [
           "2026-10-20"
         ],
-        "notes": "Shared cell also includes Parent & Tot, which is not emitted; CLOSED 10/20 is a session exclusion.",
+        "notes": "Shared cell also includes Parent & Tot, which is not emitted. Cell marked CLOSED 10/20.",
         "start": "09:15",
         "type": "senior_swim"
       },
@@ -543,7 +541,7 @@
         "excluded_dates": [
           "2026-10-20"
         ],
-        "notes": "CLOSED 10/20 is a session exclusion.",
+        "notes": "Cell marked CLOSED 10/20.",
         "start": "10:30",
         "type": "lap_swim"
       },
@@ -558,7 +556,6 @@
         "day": "wednesday",
         "end": "10:15",
         "evidence": "Senior / Therapy Swim 9:15am-10:15am",
-        "notes": "Senior / Therapy Swim treated as senior_swim.",
         "start": "09:15",
         "type": "senior_swim"
       },
@@ -595,7 +592,6 @@
         "day": "friday",
         "end": "10:15",
         "evidence": "Senior / Therapy Swim 9:15am-10:15am",
-        "notes": "Senior / Therapy Swim treated as senior_swim.",
         "start": "09:15",
         "type": "senior_swim"
       },
@@ -637,10 +633,10 @@
       },
       "cached_tokens": 0
     },
-    "output_tokens": 1469,
+    "output_tokens": 1801,
     "output_tokens_details": {
-      "reasoning_tokens": 516
+      "reasoning_tokens": 869
     },
-    "total_tokens": 4298
+    "total_tokens": 4630
   }
 }

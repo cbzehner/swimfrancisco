@@ -71,8 +71,90 @@ sessions = []
 closures = []
 effective_start = "2026-12-22"
 schedule_basis = "facility_hours"
-effective_end = "2027-01-04"
+effective_end = "2026-12-22"
 last_verified_at = "2026-12-22"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:00"
+end = "21:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "19:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "19:00"
+label = "Club hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-24"
+start = "05:00"
+end = "17:00"
+label = "Club hours"
+reason = "MODIFIED CLUB HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-25"
+start = "08:00"
+end = "14:00"
+label = "Club hours"
+reason = "CHRISTMAS HOLIDAY HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-31"
+start = "05:00"
+end = "21:00"
+label = "Club hours"
+reason = "HOLIDAY HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2027-01-01"
+start = "08:00"
+end = "18:00"
+label = "Club hours"
+reason = "NEW YEARS HOLIDAY HOURS"
+reason_code = "holiday_hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-23"
+schedule_basis = "facility_hours"
+effective_end = "2027-01-05"
+last_verified_at = "2026-12-23"
 
 [[extra.schedules.access_hours]]
 day = "monday"
