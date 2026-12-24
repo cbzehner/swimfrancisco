@@ -72,6 +72,11 @@ function formatWindowNext(result) {
   return `${program} ${formatHHMM(session.start)}\u2013${formatHHMM(session.end)}`;
 }
 
+function formatNowNext(result) {
+  const next = statusNextLabel(result, PLACEHOLDER);
+  return result.bestWindow?.audience ? `${sessionLabel(result.bestWindow)} · ${next}` : next;
+}
+
 function cell(row, name) {
   return row.querySelector(`[data-cell="${name}"]`);
 }
@@ -156,7 +161,7 @@ function presentEntry(entry, horizon) {
   const { result } = entry;
   const nextText = entry.type === "open_water"
     ? horizon.kind === "window" ? t("status_check_conditions", "CHECK CONDITIONS") : PLACEHOLDER
-    : horizon.kind === "window" && entry.sessionBased ? formatWindowNext(result) : statusNextLabel(result, PLACEHOLDER);
+    : horizon.kind === "window" && entry.sessionBased ? formatWindowNext(result) : formatNowNext(result);
   return { ...entry, status: result.status, nextText };
 }
 

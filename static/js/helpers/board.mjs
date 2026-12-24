@@ -367,6 +367,8 @@ function findNextSession(normalized, closures, now) {
     const dayKey = DAY_KEYS[date.getDay()];
     return normalized
       .filter((session) => session.day === dayKey)
+      // On a tie, lead with the swim that is open to everyone.
+      .toSorted((a, b) => Boolean(a.audience) - Boolean(b.audience))
       .map((session) => ({
         ...session,
         end: typeof session.end === "number" ? session.end : session.start + 1,
@@ -607,9 +609,8 @@ export function computeStatus(schedule, now, allowedTypes = null) {
 
   if (normalized.length === 0) return statusResult(PLACEHOLDER, PLACEHOLDER, "", {}, { openOffset });
 
-  const current = currentWindows(
-    normalized.filter((session) => session.day === todayKey), closures, now,
-  )[0];
+  const running = currentWindows(normalized.filter((session) => session.day === todayKey), closures, now);
+  const current = running.find((session) => !session.audience) ?? running[0];
   if (current) {
     return statusResult("OPEN", `Closes ${formatHHMM(current.end)}`, "closes", {
       time: formatHHMM(current.end),

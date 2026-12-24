@@ -1117,3 +1117,15 @@ test("an open pool reports who each running session is for", () => {
   assert.deepEqual(active(session("parent_tot"), session(), session()),
     [{ type: "family_swim", audience: "parent_tot" }, { type: "family_swim", audience: undefined }]);
 });
+
+test("the board prefers a swim open to everyone over a restricted one at the same time", () => {
+  const now = new Date(2026, 11, 30, 19);
+  const session = (type, audience) => ({ day: "wednesday", type, start: "18:30", end: "20:00", ...(audience ? { audience } : {}) });
+  const best = (...sessions) => computeStatus({ sessions }, now).bestWindow;
+  assert.equal(best(session("family_swim", "parent_tot"), session("lap_swim")).type, "lap_swim");
+  assert.equal(best(session("family_swim", "parent_tot")).audience, "parent_tot");
+  const before = new Date(2026, 11, 30, 18);
+  const next = computeStatus({ sessions: [session("family_swim", "parent_tot"), session("lap_swim")] }, before);
+  assert.equal(next.status, "CLOSED");
+  assert.equal(next.bestWindow.type, "lap_swim");
+});

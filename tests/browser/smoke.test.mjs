@@ -616,6 +616,19 @@ for (const engine of ["webkit", "chromium"]) {
     }
   });
 
+  test(`[${engine}] the Now view says when an open swim is only for parents and tots`, async (t) => {
+    const schedule = { effective_start: "2026-12-13", effective_end: "2026-12-31", schedule_basis: "swim_schedule", closures: [],
+      sessions: [{ day: "sunday", type: "family_swim", start: "11:00", end: "12:00", audience: "parent_tot" }] };
+    const page = await fixturePage(t, engine, `
+      <table class="board"><tbody><tr data-type="pool" data-slug="tot-pool" data-schedule='${JSON.stringify(schedule)}'>
+        <td data-cell="status"></td><td data-cell="next"></td>
+      </tr></tbody></table><script type="module" src="/js/app.js"></script>`, { time: "2026-12-27T19:30:00Z", timezoneId: "Asia/Tokyo" });
+    await page.goto(`${baseURL}/fixture`);
+    assert.equal(await page.locator('[data-cell="status"]').getAttribute("data-status-value"), "OPEN");
+    // Map popups show this same text.
+    assert.match(await page.locator('[data-cell="next"]').textContent(), /PARENT & TOT \(UP TO 6\).*12:00/);
+  });
+
   test(`[${engine}] undated source freshness expires at Pacific midnight in Tokyo`, async (t) => {
     const schedule = {
       effective_start: "2026-09-01", effective_end: "2026-09-14", schedule_basis: "swim_schedule",

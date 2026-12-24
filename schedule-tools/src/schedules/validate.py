@@ -73,6 +73,11 @@ def validate(payload: dict, *, prior_sessions_count: int | None = None) -> Valid
                     message=f"session #{index} repeats the same day, type, time range, and pool",
                 ))
             session_keys.add(key)
+        if session.get("audience") and session.get("type") != "family_swim":
+            violations.append(Violation(
+                code="audience_requires_family_swim",
+                message=f"session #{index} limits a program other than family swim to parents and tots",
+            ))
         start = session.get("start")
         end = session.get("end")
         if not isinstance(start, str) or not isinstance(end, str) or start >= end:

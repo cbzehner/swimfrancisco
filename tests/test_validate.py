@@ -371,3 +371,12 @@ def test_validate_rejects_malformed_time_string():
         v.code == "schema_violation" and "$.sessions[0].start" in v.message
         for v in result.violations
     )
+
+
+def test_only_family_swim_can_be_limited_to_parents_and_tots():
+    def codes(kind):
+        payload = {"schedule_basis": "swim_schedule", "effective_start": "2026-12-13", "effective_end": "2026-12-31", "closures": [],
+                   "sessions": [{"day": "sunday", "type": kind, "start": "11:00", "end": "12:00", "audience": "parent_tot"}]}
+        return {violation.code for violation in validate(payload).violations}
+    assert "audience_requires_family_swim" in codes("lap_swim")
+    assert "audience_requires_family_swim" not in codes("family_swim")
