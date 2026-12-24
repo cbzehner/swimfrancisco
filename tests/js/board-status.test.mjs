@@ -1099,3 +1099,21 @@ test("simultaneous lap swim in two pools lists the program once and keeps both r
   assert.deepEqual(computeDetailStatus(schedule, now).activePrograms, ["lap_swim"]);
   assert.deepEqual(sessionsForDate(schedule, now).map(row => row.physical_pool), ["cool", "warm"]);
 });
+
+test("the next session keeps its audience and stays in the family filter", () => {
+  const schedule = { sessions: [
+    { day: "wednesday", type: "family_swim", start: "16:30", end: "17:30", audience: "parent_tot" },
+  ] };
+  const now = new Date(2026, 11, 23, 12);
+  assert.equal(findNextDropIn(schedule, now, ["family_swim"]).audience, "parent_tot");
+  assert.equal("audience" in findNextDropIn({ sessions: [{ day: "wednesday", type: "lap_swim", start: "16:30", end: "17:30" }] }, now), false);
+});
+
+test("an open pool reports who each running session is for", () => {
+  const session = (audience) => ({ day: "sunday", type: "family_swim", start: "11:00", end: "12:00", ...(audience ? { audience } : {}) });
+  const now = new Date(2026, 11, 27, 11, 30);
+  const active = (...sessions) => computeDetailStatus({ sessions }, now).activeSessions;
+  assert.deepEqual(active(session("parent_tot")), [{ type: "family_swim", audience: "parent_tot" }]);
+  assert.deepEqual(active(session("parent_tot"), session(), session()),
+    [{ type: "family_swim", audience: "parent_tot" }, { type: "family_swim", audience: undefined }]);
+});

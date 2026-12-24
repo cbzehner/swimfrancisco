@@ -80,6 +80,13 @@ start = "09:00"
 end = "11:00"
 pool = "main"                      # optional sub-pool for multi-pool facilities
 
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
+start = "11:00"
+end = "12:00"
+audience = "parent_tot"            # optional, family_swim only: kids up to 6 with a parent
+
 # Date-scoped closures (holidays, maintenance). Single-day closures may
 # carry start_time/end_time for a partial-day closure.
 [[extra.schedules.closures]]

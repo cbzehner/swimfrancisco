@@ -235,6 +235,12 @@
           "type": "string",
           "description": "Optional sub-pool identifier for multi-pool venues (e.g. 'deep', 'shallow')."
         },
+        "audience": {
+          "enum": [
+            "parent_tot"
+          ],
+          "description": "Who a session is limited to. parent_tot is the city's family swim for kids up to 6 and their parents."
+        },
         "evidence": {
           "type": "string",
           "description": "Optional verbatim PDF line this session came from. Stripped on canonicalization."

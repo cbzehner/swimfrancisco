@@ -326,6 +326,16 @@ source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f9
 source_cell = "p1-c1-b4"
 
 [[extra.schedules.sessions]]
+day = "tuesday"
+type = "family_swim"
+start = "16:30"
+end = "17:30"
+pool = "small"
+audience = "parent_tot"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+source_cell = "p1-c1-b6"
+
+[[extra.schedules.sessions]]
 day = "wednesday"
 type = "lap_swim"
 start = "06:30"
@@ -357,6 +367,26 @@ end = "15:00"
 pool = "waterslide"
 source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
 source_cell = "p1-c2-b12"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "16:30"
+end = "17:30"
+pool = "small"
+audience = "parent_tot"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+source_cell = "p1-c2-b14"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "18:30"
+end = "20:00"
+pool = "small"
+audience = "parent_tot"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+source_cell = "p1-c2-b16"
 
 [[extra.schedules.sessions]]
 day = "wednesday"
@@ -398,6 +428,16 @@ start = "13:00"
 end = "15:00"
 source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
 source_cell = "p1-c3-b21"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "family_swim"
+start = "16:30"
+end = "17:30"
+pool = "small"
+audience = "parent_tot"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+source_cell = "p1-c3-b24"
 
 [[extra.schedules.sessions]]
 day = "friday"
@@ -450,6 +490,16 @@ source_cell = "p1-c4-b33"
 
 [[extra.schedules.sessions]]
 day = "saturday"
+type = "family_swim"
+start = "09:00"
+end = "12:00"
+pool = "small"
+audience = "parent_tot"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+source_cell = "p1-c5-b35"
+
+[[extra.schedules.sessions]]
+day = "saturday"
 type = "lap_swim"
 start = "09:00"
 end = "12:00"
@@ -464,6 +514,16 @@ end = "15:30"
 pool = "waterslide"
 source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
 source_cell = "p1-c5-b36"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "16:00"
+end = "17:00"
+pool = "small"
+audience = "parent_tot"
+source_sha256 = "09ac2fb78af5993163929f7ccab65d238446710ae0faf54ed7b6055a57738f95"
+source_cell = "p1-c5-b38"
 
 [[extra.schedules.sessions]]
 day = "saturday"

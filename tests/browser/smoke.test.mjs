@@ -584,6 +584,38 @@ for (const engine of ["webkit", "chromium"]) {
     assert.equal(await page.locator('[data-cell="status"]').getAttribute("data-status-value"), "OPEN");
   });
 
+  test(`[${engine}] a running Parent and Tot swim says who it is for and fits a phone`, async (t) => {
+    const schedule = { schedules: [{
+      effective_start: "2026-12-13", effective_end: "2026-12-31", schedule_basis: "swim_schedule",
+      sessions: [
+        { day: "sunday", type: "family_swim", start: "11:00", end: "12:00", audience: "parent_tot" },
+        { day: "sunday", type: "family_swim", start: "12:30", end: "14:00" },
+      ],
+      closures: [],
+    }] };
+    const context = await browsers[engine].newContext({ viewport: { width: 390, height: 844 } });
+    t.after(() => context.close());
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date("2026-12-27T19:30:00Z")); // Sunday 11:30 Pacific.
+    // The real page and styles in each language, with a fixed schedule.
+    await page.route("**/spots/balboa-pool/", async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/data-schedule=(["']).*?\1/s, () => `data-schedule="${JSON.stringify(schedule).replaceAll('"', "&quot;")}"`);
+      await route.fulfill({ response, body });
+    });
+    for (const lang of ["en", "es", "fil", "vi", "zh-Hant"]) {
+      const words = JSON.parse(readFileSync(join(ROOT, `data/i18n/${lang}.json`), "utf8"));
+      await page.goto(`${baseURL}${lang === "en" ? "" : `/${lang}`}/spots/balboa-pool/`);
+      const status = await page.locator('[data-field="status"]').textContent();
+      assert.ok(status.includes(words.parent_tot), `${lang}: ${status}`);
+      assert.ok(!status.includes(words.family), `${lang} must not say plain family swim: ${status}`);
+      assert.deepEqual(await page.locator(".today-block .program").allTextContents(), [words.parent_tot, words.family]);
+      const right = await page.locator(".today-block .row-label").first().evaluate((label) => label.getBoundingClientRect().right);
+      assert.ok(right <= 390, `${lang}: the NOW marker ends at ${right}px on a 390px phone`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, `${lang} scrolls sideways`);
+    }
+  });
+
   test(`[${engine}] undated source freshness expires at Pacific midnight in Tokyo`, async (t) => {
     const schedule = {
       effective_start: "2026-09-01", effective_end: "2026-09-14", schedule_basis: "swim_schedule",

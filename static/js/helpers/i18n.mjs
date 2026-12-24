@@ -39,6 +39,12 @@ export const programLabel = labelLookup(
   upperCase,
 );
 
+// "Parent and Tot" is family swim limited to kids up to 6 with a parent, so it
+// keeps the family type (and filter) but never shows as plain FAMILY.
+export function sessionLabel({ type, audience }) {
+  return audience === "parent_tot" ? t("parent_tot", "PARENT & TOT (UP TO 6)") : programLabel(type);
+}
+
 export const dayShortLabel = labelLookup(
   {
     monday: "day_monday_short",

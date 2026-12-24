@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { closureReasonLabel, formatLocalizedISODate, statusLabel } from "../../static/js/helpers/i18n.mjs";
+import { closureReasonLabel, formatLocalizedISODate, sessionLabel, statusLabel } from "../../static/js/helpers/i18n.mjs";
 
 test("NO SESSION uses each locale's runtime catalog", () => {
   const previousWindow = globalThis.window;
@@ -105,5 +105,22 @@ test("closureReasonLabel resolves cataloged dynamic labels before falling back",
     } else {
       globalThis.window = previousWindow;
     }
+  }
+});
+
+test("Parent and Tot is labeled by who may swim, not as plain family swim", () => {
+  const previousWindow = globalThis.window;
+  try {
+    for (const lang of ["en", "es", "fil", "vi", "zh-Hant"]) {
+      const catalog = JSON.parse(readFileSync(new URL(`../../data/i18n/${lang}.json`, import.meta.url), "utf8"));
+      globalThis.window = { SWIMFRANCISCO_I18N: catalog };
+      const label = sessionLabel({ type: "family_swim", audience: "parent_tot" });
+      assert.match(label, /6/, lang);
+      assert.notEqual(label, sessionLabel({ type: "family_swim" }), lang);
+      if (lang !== "en") assert.notEqual(label, "PARENT & TOT (UP TO 6)", lang);
+    }
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
   }
 });

@@ -393,6 +393,7 @@ day = "saturday"
 type = "family_swim"
 start = "13:00"
 end = "14:00"
+audience = "parent_tot"
 source_sha256 = "263aceb6f1abb9ebaa7f6515d259e50ecfad555dd2dbec935ff673afbfb097fb"
 source_cell = "p1-c5-b27"
 

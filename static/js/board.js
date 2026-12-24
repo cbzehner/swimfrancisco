@@ -4,7 +4,7 @@ import { OPEN_STATUSES, PLACEHOLDER, evaluateBoard, formatHHMM, getHorizonOption
   isBoardOpen, readNumberAttribute, readScheduleAttribute } from "./helpers/board.mjs";
 import { initialBoardState, serializeBoardHash, transitionBoard } from "./helpers/board-state.mjs";
 import { pacificWallClockDate } from "./helpers/pacific.mjs";
-import { dayShortLabel, programLabel, statusLabel, statusNextLabel, t } from "./helpers/i18n.mjs";
+import { dayShortLabel, sessionLabel, statusLabel, statusNextLabel, t } from "./helpers/i18n.mjs";
 import { capture } from "./helpers/analytics.mjs";
 import { initHorizonMenu } from "./helpers/horizon-menu.mjs";
 
@@ -68,7 +68,7 @@ function applyHorizonChrome(root, horizon, now) {
 function formatWindowNext(result) {
   const session = result.bestWindow;
   if (!session) return statusNextLabel(result, PLACEHOLDER);
-  const program = programLabel(session.type);
+  const program = sessionLabel(session);
   return `${program} ${formatHHMM(session.start)}\u2013${formatHHMM(session.end)}`;
 }
 

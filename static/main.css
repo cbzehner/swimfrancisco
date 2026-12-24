@@ -991,7 +991,8 @@ table.board tbody tr.flap td {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: max-content max-content max-content;
+  /* The program name wraps on a phone, so NOW and NEXT stay on screen. */
+  grid-template-columns: max-content fit-content(100%) max-content;
   gap: 6px 18px;
   font-family: var(--mono);
   font-size: 12px;

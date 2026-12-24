@@ -354,7 +354,7 @@ class _RecordSpec(NamedTuple):
 
 _SESSION_SPEC = _RecordSpec(
     required=("day", "type", "start", "end"),
-    optional=("pool", "notes", "physical_pool", "excluded_dates", "pool_label_raw", "source_sha256", "source_cell"),
+    optional=("pool", "audience", "notes", "physical_pool", "excluded_dates", "pool_label_raw", "source_sha256", "source_cell"),
     sort_key=lambda item: (
         _DAY_INDEX.get(item["day"], 99),
         item["start"],

@@ -61,6 +61,7 @@
   "now": "Now",
   "open_count_horizon": "%{unit} available %{horizon}",
   "open_count_now": "%{unit} open now",
+  "parent_tot": "PARENT & TOT (UP TO 6)",
   "place_plural": "places",
   "place_singular": "place",
   "program": "Program",

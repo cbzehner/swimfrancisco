@@ -448,6 +448,15 @@ source_cell = "p1-c1-b1"
 [[extra.schedules.sessions]]
 day = "sunday"
 type = "family_swim"
+start = "11:00"
+end = "12:00"
+audience = "parent_tot"
+source_sha256 = "ecd93796d1003869dac333dacc66c65ead691f743da8e883c82d85a18d509600"
+source_cell = "p1-c1-b2"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
 start = "12:30"
 end = "14:00"
 source_sha256 = "ecd93796d1003869dac333dacc66c65ead691f743da8e883c82d85a18d509600"

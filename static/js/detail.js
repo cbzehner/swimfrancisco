@@ -18,7 +18,7 @@ import {
   dayFullLabel,
   dayShortLabel,
   formatLocalizedISODate,
-  programLabel,
+  sessionLabel,
   statusLabel,
   statusNextLabel,
   t,
@@ -43,7 +43,7 @@ function formatClosureSuffix(result) {
 function formatStatusLine(result) {
   switch (result.kind) {
     case "OPEN": {
-      const programs = result.activePrograms.map((p) => programLabel(p)).join(" + ");
+      const programs = result.activeSessions.map(sessionLabel).join(" + ");
       return `${t("status_open", "OPEN")} — ${programs} ${t("status_until", "UNTIL")} ${formatHHMM(result.activeUntil)}`;
     }
     case "CLOSED_TODAY": {
@@ -69,7 +69,7 @@ function formatStatusLine(result) {
 function formatNextLine(result) {
   if (result.kind === "NOT_VERIFIED" && result.closureTransitionDate) return formatClosureSuffix(result);
   if (!result.nextDropIn) return "—";
-  const program = programLabel(result.nextDropIn.program);
+  const program = sessionLabel({ type: result.nextDropIn.program, audience: result.nextDropIn.audience });
   const day = dayShortLabel(result.nextDropIn.day);
   return `${program} · ${day} ${formatHHMM(result.nextDropIn.start)}`;
 }
@@ -122,7 +122,7 @@ function renderTodayBlock(root, schedule, now, day) {
       : session === nextSession ? t("next", "NEXT") : "";
     for (const [className, text] of [
       ["time", `${formatHHMM(start)}–${formatHHMM(end)}`],
-      ["program", programLabel(type) + (session.physical_pool ? ` (${session.physical_pool})` : "")],
+      ["program", sessionLabel(session) + (session.physical_pool ? ` (${session.physical_pool})` : "")],
       ["row-label", label],
     ]) {
       const span = document.createElement("span");

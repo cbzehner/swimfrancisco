@@ -37,7 +37,7 @@ def source_facts_schema() -> dict:
         del closure["properties"][field]
     del schema["properties"]["access_exceptions"]["items"]["properties"]["reason_code"]
     session = schema["properties"]["sessions"]["items"]
-    for field in ("pool", "physical_pool", "source_sha256", "source_cell"):
+    for field in ("pool", "audience", "physical_pool", "source_sha256", "source_cell"):
         del session["properties"][field]
     session["properties"]["pool_label_raw"] = {
         "type": ["string", "null"], "minLength": 1,

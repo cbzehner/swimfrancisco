@@ -61,6 +61,7 @@
   "now": "Ahora",
   "open_count_horizon": "%{unit} con disponibilidad %{horizon}",
   "open_count_now": "%{unit} con disponibilidad ahora",
+  "parent_tot": "PADRES Y NIÑOS (HASTA 6 AÑOS)",
   "place_plural": "lugares",
   "place_singular": "lugar",
   "program": "Programa",

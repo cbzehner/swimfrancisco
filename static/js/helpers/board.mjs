@@ -505,6 +505,7 @@ export function findNextDropIn(schedule, now, allowedTypes = null) {
     program: best.session.program,
     day: best.session.day,
     start: best.session.start,
+    ...(best.session.audience ? { audience: best.session.audience } : {}),
   };
 }
 
@@ -861,6 +862,7 @@ export function isBoardOpen(status, horizon) {
 const EMPTY_DETAIL = Object.freeze({
   kind: "NOT_VERIFIED",
   activePrograms: [],
+  activeSessions: [],
   activeUntil: null,
   nextDropIn: null,
   closureReason: null,
@@ -943,6 +945,9 @@ export function computeDetailStatus(schedule, now) {
       ...EMPTY_DETAIL,
       kind: "OPEN",
       activePrograms: [...new Set(activeDropIn.map((s) => s.type))],
+      activeSessions: activeDropIn
+        .map(({ type, audience }) => ({ type, audience }))
+        .filter((a, index, all) => index === all.findIndex((b) => b.type === a.type && b.audience === a.audience)),
       activeUntil: Math.min(...activeDropIn.map((s) => s.end)),
       is_drop_in: true,
       nextDropIn: findNextDropIn(schedule, now),
