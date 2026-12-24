@@ -58,7 +58,7 @@ test-python:
     TZ=America/Los_Angeles uv --project schedule-tools run pytest tests
 
 test-js:
-    TZ=America/Los_Angeles node --test tests/js/*.test.mjs
+    TZ=America/Los_Angeles node --test tests/js/*.test.mjs tests/schedules/*.test.mjs
 
 typecheck-worker:
     npm --prefix worker run typecheck
@@ -96,6 +96,11 @@ smoke-production *args:
 refresh-conditions:
     curl -fsS "http://localhost:8787/__scheduled" && echo
     @echo "cron handler invoked; fetch with: curl -s http://localhost:8787/api/conditions | jq"
+
+# Read every publisher with the agents and decide what the site shows.
+# See schedules/README.md. Add --preview to change no page.
+schedules-agents *args:
+    node schedules/run.mjs "$@"
 
 schedules *args:
     uv --project schedule-tools run schedules "$@"

@@ -1,0 +1,166 @@
+name: schedules
+
+# Agents read what each publisher prints, and code publishes what they agree on.
+# See docs/schedules.md. The jobs are separate on purpose: `read` runs agents over
+# untrusted pages and can only leave a record behind. `publish` runs no agent and is
+# the only job that can push.
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Publisher ids, separated by commas (default: all)"
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  # Shared with the older workflow, so the two never publish at the same time.
+  group: schedules-extract
+  cancel-in-progress: false
+
+env:
+  TZ: America/Los_Angeles
+
+jobs:
+  read:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Install the PDF tools and agents
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          npm install --global --no-fund --no-audit @openai/codex@0.180.0 @anthropic-ai/claude-code@2.1.357
+      - name: Capture and read
+        env:
+          CODEX_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          CLOUDFLARE_BROWSER_API_TOKEN: ${{ secrets.CLOUDFLARE_BROWSER_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          node schedules/run.mjs read ${ONLY:+--only "$ONLY"}
+          # Keep one artifact root even if no publisher has a first reading.
+          mkdir -p reading
+          cp tmp/schedule-run/state.json reading/
+          if [ -d schedules/record ]; then cp -R schedules/record reading/; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reading
+          path: reading/
+          if-no-files-found: error
+          retention-days: 90
+
+  publish:
+    needs: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      result: ${{ steps.publish.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          token: ${{ secrets.SCHEDULES_BOT_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: reading
+          path: reading
+      - name: Decide and publish
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          ONLY: ${{ inputs.only }}
+        shell: bash
+        run: |
+          # Take the record and nothing else from the job that ran the agents.
+          rm -rf schedules/record && mkdir -p tmp/schedule-run
+          [ ! -d reading/record ] || cp -R reading/record schedules/record
+          cp reading/state.json tmp/schedule-run/state.json
+          rm -rf reading
+          node schedules/run.mjs publish ${ONLY:+--only "$ONLY"} | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/generate-i18n.mjs generate
+          node scripts/generate-bulletin.mjs
+          staged="$(node scripts/check-build-ci.mjs stage)"
+          if [ "$(jq -r .changed <<< "$staged")" = false ]; then
+            echo "result=unchanged" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name='Schedule agents' -c user.email=schedules@swimfrancisco.com commit -q -m 'Update swim schedules'
+          node scripts/check-build-ci.mjs promote "$GITHUB_SHA" "auto/schedules/$RUN_ID-1" --receipt=tmp/promotion.json
+          commit="$(git rev-parse HEAD)"
+          for attempt in $(seq 40); do
+            if node scripts/smoke-production.mjs --expected-commit="$commit" > tmp/smoke.log 2>&1; then
+              echo "result=published" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 30
+          done
+          tail -20 tmp/smoke.log
+          echo "The site is not serving $commit after 20 minutes"
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decision
+          path: tmp/schedule-run/
+          retention-days: 90
+
+  alert:
+    needs: [read, publish]
+    # A run for some publishers knows nothing about the rest, so it leaves the alert alone.
+    if: always() && github.ref == 'refs/heads/main' && !inputs.only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: decision
+          path: decision
+      - uses: actions/github-script@v7
+        env:
+          READ: ${{ needs.read.result }}
+          PUBLISH: ${{ needs.publish.result }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const { reportOperatorIssue } = await import(process.cwd() + '/scripts/lib/operator-issue.mjs');
+            const { scheduleProblem } = await import(process.cwd() + '/schedules/alert.mjs');
+            let results = [];
+            let today = new Date().toISOString().slice(0, 10);
+            try { ({ results, today } = JSON.parse(fs.readFileSync('decision/results.json', 'utf8'))); } catch {}
+            const runUrl = context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
+            await reportOperatorIssue({ github, context, marker: '<!-- schedule-agents-status -->', title: 'Swim schedules need attention',
+              problem: scheduleProblem({ results, today, jobs: { read: process.env.READ, publish: process.env.PUBLISH }, runUrl }) });

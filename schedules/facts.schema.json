@@ -1,0 +1,282 @@
+{
+  "type": "object",
+  "properties": {
+    "pools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pool": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "swim_schedule",
+              "pool_hours",
+              "facility_hours",
+              "closed",
+              "unknown"
+            ]
+          },
+          "window": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "weekly": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ]
+                },
+                "program": {
+                  "type": "string",
+                  "enum": [
+                    "lap",
+                    "family",
+                    "parent_tot",
+                    "senior",
+                    "access"
+                  ]
+                },
+                "from": {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "pool": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "day",
+                "program",
+                "from",
+                "to",
+                "pool",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "closed_days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "day",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_date": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "end_date": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "effect": {
+                  "type": "string",
+                  "enum": [
+                    "closed",
+                    "hours",
+                    "added"
+                  ]
+                },
+                "program": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "lap",
+                    "family",
+                    "parent_tot",
+                    "senior",
+                    "access",
+                    null
+                  ]
+                },
+                "from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "pool": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start_date",
+                "end_date",
+                "effect",
+                "program",
+                "from",
+                "to",
+                "pool",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "not_applied": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quote",
+                "source",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "uncertain": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "pool",
+          "basis",
+          "window",
+          "weekly",
+          "closed_days",
+          "changes",
+          "not_applied",
+          "uncertain"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "other_pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "pools",
+    "other_pages"
+  ],
+  "additionalProperties": false
+}

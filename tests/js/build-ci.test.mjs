@@ -647,6 +647,15 @@ test("only regular schedule data skips the code tests; any doubt runs them all",
   assert.equal(deletion([`${capture}/reviewed.json`, `${capture}/source.html`], full), "data");
   assert.equal(deletion([`${capture}/reviewed.json`], full), "code");
   assert.equal(deletion(["content/spots/sava-pool.md"], full), "code");
+  // A publisher's record drops a document it no longer prints.
+  const record = "schedules/record/rec-park";
+  git(["checkout", "-q", "--detach", full]);
+  const read = commitFiles({ [`${record}/reader.json`]: "{}", [`${record}/document-30660.pdf`]: "pdf" });
+  assert.equal(changeScope(full, read, git), "data");
+  assert.equal(deletion([`${record}/document-30660.pdf`], read), "data");
+  assert.equal(deletion([`${record}/reader.json`], read), "code");
+  assert.equal(generatedSchedulePath("schedules/run.mjs"), false);
+  assert.equal(generatedSchedulePath("schedules/record/rec-park/run.mjs"), false);
   git(["checkout", "-q", "--detach", code]);
   const linked = commitFiles({}, "content/spots/rossi-pool.md");
   assert.equal(changeScope(code, linked, git), "code");

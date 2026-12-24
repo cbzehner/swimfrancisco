@@ -5,7 +5,7 @@ import sys
 import pytest
 
 from schedules import automation
-from schedules.automation import CommandFailure, hold_failing_pools
+from schedules.automation import CommandFailure, hold_failing_pools, leave_agent_pools
 
 CHECK = """
 import pathlib, sys
@@ -68,3 +68,26 @@ def test_a_fault_outside_the_pools_still_stops_the_run(repo):
     write("shared/labels.toml", "BROKEN")
     with pytest.raises(CommandFailure):
         hold_failing_pools(root)
+
+
+def test_the_old_pipeline_cannot_change_a_pool_the_agents_own(repo):
+    root, write = repo
+    write("schedules/publishers.toml", """
+[[publisher]]
+id = "city"
+live = true
+pools = [{ id = "bad-pool", name = "Bad" }]
+[[publisher]]
+id = "gym"
+pools = [{ id = "good-pool", name = "Good" }]
+""")
+    for slug in ("bad-pool", "good-pool"):
+        write(f"content/spots/{slug}.md", "old pipeline")
+    build = {"closure_reviews": [{"slug": "bad-pool"}, {"slug": "good-pool"}], "decisions": {
+        "published_slugs": ["bad-pool", "good-pool"], "flagged_set": ["bad-pool:x", "good-pool:y"],
+        "recovery_actions": [{"slug": "bad-pool"}, {"slug": "good-pool"}]}}
+    leave_agent_pools(root, build)
+    assert (root / "content/spots/bad-pool.md").read_text() == "published"
+    assert (root / "content/spots/good-pool.md").read_text() == "old pipeline"
+    assert build == {"closure_reviews": [{"slug": "good-pool"}], "decisions": {
+        "published_slugs": ["good-pool"], "flagged_set": ["good-pool:y"], "recovery_actions": [{"slug": "good-pool"}]}}

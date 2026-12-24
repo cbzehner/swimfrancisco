@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import tomllib
 from pathlib import Path
 
 from .publish import pager_job_payload
@@ -158,6 +159,27 @@ def hold_failing_pools(worktree: Path, command=run_command) -> list[str]:
             restore(slug)
             held.append(slug)
     return held
+
+
+def agent_owned_pools(root: Path) -> frozenset[str]:
+    """Pools whose pages now come from schedules/run.mjs. This pipeline must not touch them."""
+    path = root / "schedules/publishers.toml"
+    publishers = tomllib.loads(path.read_text())["publisher"] if path.is_file() else []
+    return frozenset(pool["id"] for publisher in publishers if publisher.get("live") for pool in publisher["pools"])
+
+
+def leave_agent_pools(worktree: Path, build: dict, command=run_command) -> None:
+    """Undo anything this run did to a pool the agents own, and stop reporting on it."""
+    owned = agent_owned_pools(worktree)
+    if not owned:
+        return
+    pages = [f"content/spots/{slug}.md" for slug in sorted(owned)]
+    checked(["git", "checkout", "HEAD", "--", *pages], worktree, command)
+    decisions = build["decisions"]
+    decisions["published_slugs"] = [slug for slug in decisions["published_slugs"] if slug not in owned]
+    decisions["flagged_set"] = [flag for flag in decisions["flagged_set"] if flag.split(":")[0] not in owned]
+    decisions["recovery_actions"] = [item for item in decisions["recovery_actions"] if item.get("slug") not in owned]
+    build["closure_reviews"] = [item for item in build["closure_reviews"] if item.get("slug") not in owned]
 
 
 def save_evidence(root: Path, destination: Path) -> None:
@@ -457,6 +479,7 @@ def automate(root: Path, *, mode: str, run_id: str, command=run_command, verify=
                 # those bytes back whatever retention decides about the dir.
                 save_evidence(worktree, evidence / f"build-{build_number}")
                 checked(schedules + ["prune"], worktree, command)
+                leave_agent_pools(worktree, build, command)
                 held = hold_failing_pools(worktree, command)
                 decisions = build["decisions"]
                 decisions["published_slugs"] = [slug for slug in decisions["published_slugs"] if slug not in held]

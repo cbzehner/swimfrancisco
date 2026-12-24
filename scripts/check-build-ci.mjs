@@ -18,6 +18,7 @@ const automationBranch = /^auto\/schedules\/\d+-\d+-[12]$/;
 export function generatedSchedulePath(path) {
   return /^(?:data\/bulletin\.json|data\/i18n\/(?:dynamic-labels|en|es|fil|vi|zh-Hant)\.json)$/.test(path)
     || /^schedule-tools\/src\/schedules\/(?:registry|quarantine)\.toml$/.test(path)
+    || /^schedules\/record\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:(?:record|reader|checker)\.json|[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/.test(path)
     || /^content\/spots\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.(?:es|fil|vi|zh-Hant))?\.md$/.test(path)
     || /^data\/[a-z0-9]+(?:-[a-z0-9]+)*\/\d{4}-\d{2}-\d{2}-[a-f\d]{12}\/(?:source\.(?:pdf|html|csv|xlsx|sha256)|reviewed\.json|source-bundle\.json|openai-[a-z0-9-]+\.json|direct-[a-z0-9-]+\.json)$/.test(path);
 }
@@ -30,6 +31,9 @@ export function generatedSchedulePath(path) {
 export function prunedSnapshotDir(path) {
   return /^(data\/[^/]+\/\d{4}-\d{2}-\d{2}-[0-9a-f]{12})\//.exec(path)?.[1] ?? null;
 }
+
+// A publisher's record keeps the documents it prints now. Git keeps the old ones.
+export const replacedDocument = (path) => /^schedules\/record\/[a-z0-9-]+\/[a-z0-9-]+\.pdf$/.test(path) && generatedSchedulePath(path);
 
 // Which checks a commit needs. Data that automation may publish gets the data
 // check: the code tests cannot find a fault in it, and one brittle test would
@@ -44,6 +48,7 @@ export function changeScope(base, head, git = (args) => execFileSync("git", args
       const [mode, path] = [entries[index], entries[index + 1]];
       if (!generatedSchedulePath(path)) return "code";
       if (/^:(?:000000|100644) 100644 /.test(mode)) continue;
+      if (/^:100644 000000 /.test(mode) && replacedDocument(path)) continue;
       const directory = /^:100644 000000 /.test(mode) ? prunedSnapshotDir(path) : null;
       if (!directory || git(["ls-tree", "-r", head, "--", `${directory}/`]).trim()) return "code";
     }
@@ -65,6 +70,7 @@ export function stageScheduleChanges({ git = (args) => execFileSync("git", args,
   for (const path of paths) {
     if (/^100644 [a-f\d]{40} 0\t[^\0]+\0$/.test(git(["ls-files", "--stage", "-z", "--", path]))) continue;
     const deleted = git(["diff", "--cached", "--name-status", "-z", "--", path]).split("\0")[0] === "D";
+    if (deleted && replacedDocument(path)) continue;
     const directory = deleted ? prunedSnapshotDir(path) : null;
     if (!directory) {
       throw new Error("Staging only permits regular generated files, without deletions");
@@ -296,6 +302,7 @@ export async function promoteScheduleCommit({
     if (/^100644 blob [a-f\d]{40}\t[^\0]+\0$/.test(entry)) continue;
     // Absent from the commit's tree while present in its diff: the path was
     // deleted, which only a whole pruned snapshot dir may be.
+    if (entry === "" && replacedDocument(path)) continue;
     const directory = entry === "" ? prunedSnapshotDir(path) : null;
     if (!directory) throw new Error("Promotion only permits regular generated files, without deletions");
     if (!emptied.has(directory)) {

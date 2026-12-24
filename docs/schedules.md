@@ -1,5 +1,9 @@
 # Pool Schedule Extraction
 
+> Publishers marked `live = true` in `schedules/publishers.toml` are read by agents.
+> See [`schedules/README.md`](../schedules/README.md). This page covers the older
+> pipeline, which handles the rest and will be removed.
+
 The schedule extractor is a local `uv`-managed Python CLI under
 `schedule-tools/`. It fetches direct sources once, asks OpenAI to extract SF
 Rec & Park schedule PDFs, and writes review reports without changing

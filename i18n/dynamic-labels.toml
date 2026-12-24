@@ -278,3 +278,8 @@ sources = ["FEDERAL HOLIDAY"]
 code = "other"
 translation_key = "status_closed_window"
 sources = ["Scheduled closure"]
+
+[[closure_reason]]
+code = "access_change"
+translation_key = "upcoming_access_changes"
+sources = ["Access hours change"]

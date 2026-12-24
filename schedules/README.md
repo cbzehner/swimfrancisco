@@ -1,0 +1,82 @@
+# Swim schedules
+
+Two agents read what each pool publishes. Code puts a date on the site only when both
+agree and every rule passes. Any other date shows CHECK with a link to the pool's own
+page. Only publishers marked `live = true` change swimmers’ pages.
+
+## One run
+
+`.github/workflows/schedules.yml` runs every morning in two jobs.
+
+1. **read** captures each publisher's pages and documents. It reuses a reading for up to 14 days if the sources, instructions and models stay the same. Otherwise a reader (OpenAI) and a checker (Claude) each return facts
+   with exact quotes. The checker also browses the official site for pages we missed.
+   A page it finds is captured, and both agents read again.
+2. **publish** runs no agent. It works out every date from the record, proves that each
+   page will show exactly that, and pushes the change.
+
+The agents read untrusted pages, so their job cannot push. The job that can push takes
+only `schedules/record/` from them.
+
+## Files
+
+| Path | What it holds |
+| --- | --- |
+| `publishers.toml` | Who prints hours and which pages to read. Written by hand |
+| `PLAYBOOK.md` | How the agents read. Settle a recurring disagreement here |
+| `record/<publisher>/` | What was printed and what each agent answered. Written by runs |
+| `calendar.mjs` | Turns facts into open times for a date |
+| `decide.mjs` | Every rule that can hold a date back |
+| `pages.mjs` | Writes `content/spots/`, and checks the result with the site's own code |
+
+## Why a date shows CHECK
+
+- The agents gave different times.
+- A quote is not on the page, or does not print the time.
+- It is a holiday, and the source does not state that day's hours.
+- A notice for all of the publisher's pools closes this one then.
+- A page is missing, or the checker found one that nobody could read.
+- Jev sees a possible closure that neither agent reported.
+- The source changed and could not be read. Its old hours come down.
+
+An unreachable site is different. Verified dates stay until they run out.
+
+## Commands
+
+You need `pdftotext` and `pdftoppm` (Poppler, in the devenv shell) and logged-in
+`codex` and `claude` commands.
+
+```sh
+just schedules-agents --preview                 # read everything, decide, change no page
+just schedules-agents --only rec-park --preview # one publisher
+just schedules-agents publish --preview         # decide again from the last reading
+```
+
+The report is in `tmp/schedule-run/report.md`. Each workflow run also shows it.
+
+## When you get an alert
+
+An issue assigned to you means one of these:
+
+- **A pool shows CHECK for three days.** Read the reasons in the report. If the agents
+  disagree about what a phrase means, add a line to `PLAYBOOK.md`.
+- **The checker found a page nobody reads.** Add it to `pages`, or to `ignore` if it
+  says nothing about public swimming.
+- **A page could not be captured.** Check whether the publisher moved it.
+- **The run stopped.** Check the deployed revision and the run. Promotion can succeed before the smoke check fails.
+
+- **A source may list a new swim program.** Open the publisher’s source in the record.
+  Either reader can flag a new program. A separate PDF text check also looks for
+  unfamiliar swim labels near times. It can miss labels or flag a class by mistake.
+  The alert alone leaves verified hours in place. An unfamiliar program never creates
+  a swim session automatically.
+
+For a new name for an existing program, update the playbook and the PDF check.
+For a new audience or activity, review the schema, calendar, page mapping, filters
+and translations together. Add a test that follows the new session to the displayed
+schedule. Keep simultaneous sessions distinct, as with lap swim and Parent and Tot.
+
+To take a publisher off the agents, remove `live = true`. Its pages then stay as they
+are, and the older pipeline may update them again.
+
+To correct wrong hours now, remove `live = true`, fix `content/spots/<pool>.md`, and
+push. Then find out which rule should have caught it.

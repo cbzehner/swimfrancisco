@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { parse } from "smol-toml";
+import { splitFrontMatter } from "./lib/spot-frontmatter.mjs";
 
 const root = process.cwd();
 const dataDir = path.join(root, "data");
@@ -19,6 +21,17 @@ async function reviewedSnapshotPaths(dir) {
   }
   return paths;
 }
+
+// Only pages controlled by live publishers contribute agent decisions.
+const config = await readFile(path.join(root, "schedules/publishers.toml"), "utf8")
+  .catch((error) => { if (error.code === "ENOENT") return ""; throw error; });
+const live = (parse(config).publisher ?? []).filter((item) => item.live)
+  .flatMap((item) => item.pools.map(({ id }) => id)).sort();
+const pages = await Promise.all(live.map(async (id) => {
+  const text = await readFile(path.join(root, "content/spots", id + ".md"), "utf8");
+  return [id, splitFrontMatter(text, id).front.extra.schedules ?? []];
+}));
+const agentFingerprint = live.length ? createHash("sha256").update(JSON.stringify(pages)).digest("hex") : undefined;
 
 const snapshots = await reviewedSnapshotPaths(dataDir);
 snapshots.sort();
@@ -53,12 +66,13 @@ const existingNumber = Number.isInteger(existing.number) ? existing.number : 0;
 const previousFingerprint = typeof existing.schedule_fingerprint === "string"
   ? existing.schedule_fingerprint
   : null;
-const number = previousFingerprint === null || previousFingerprint === scheduleFingerprint
+const number = previousFingerprint === null || (previousFingerprint === scheduleFingerprint && existing.agent_fingerprint === agentFingerprint)
   ? existingNumber
   : existingNumber + 1;
 
 const payload = {
   schedule_fingerprint: scheduleFingerprint,
+  agent_fingerprint: agentFingerprint,
   reviewed_count: snapshots.length,
   number,
   label: String(number).padStart(2, "0"),

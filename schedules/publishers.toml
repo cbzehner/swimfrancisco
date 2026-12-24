@@ -1,0 +1,140 @@
+# Who prints pool hours, and every page a careful swimmer would read. Written by hand.
+#
+# pages    must all be captured. A missing one puts the publisher's dates on CHECK.
+# follow   links on those pages to read as well, such as schedule PDFs. All of them
+#          must be captured too.
+# domains  where the checker may look for anything missing here.
+# ignore   pages a person has checked that say nothing about public swim times.
+# live     true once this publisher's pages come from the agents.
+
+[[publisher]]
+id = "rec-park"
+name = "San Francisco Recreation and Parks"
+domains = ["recpark.sf.gov", "sfrecpark.org"]  # moved to recpark.sf.gov in December 2026
+follow = '/DocumentCenter/View/\d+(?!.*deck-rules)'
+pages = [
+  "https://recpark.sf.gov/482/Swimming-Pools",
+  "https://recpark.sf.gov/facilities/facility/details/Balboa-Pool-212",
+  "https://recpark.sf.gov/facilities/facility/details/Coffman-Pool-213",
+  "https://recpark.sf.gov/facilities/facility/details/Garfield-Pool-214",
+  "https://recpark.sf.gov/facilities/facility/details/Hamilton-Pool-215",
+  "https://recpark.sf.gov/facilities/facility/details/Martin-Luther-King-Jr-Pool-216",
+  "https://recpark.sf.gov/facilities/facility/details/Mission-Community-Pool-217",
+  "https://recpark.sf.gov/facilities/facility/details/North-Beach-Pool-218",
+  "https://recpark.sf.gov/Facilities/Facility/Details/Rossi-Pool-219",
+  "https://recpark.sf.gov/facilities/facility/details/Sava-Pool-220",
+]
+pools = [
+  { id = "balboa-pool", name = "Balboa Pool" },
+  { id = "coffman-pool", name = "Coffman Pool" },
+  { id = "garfield-pool", name = "Garfield Pool" },
+  { id = "hamilton-pool", name = "Hamilton Pool" },
+  { id = "martin-luther-king-jr-pool", name = "Martin Luther King Jr. Pool" },
+  { id = "mission-community-pool", name = "Mission Community Pool" },
+  { id = "north-beach-pool", name = "North Beach Pool" },
+  { id = "rossi-pool", name = "Rossi Pool" },
+  { id = "sava-pool", name = "Sava Pool" },
+]
+
+[[publisher]]
+id = "ymca"
+name = "YMCA of Greater San Francisco"
+domains = ["ymcasf.org"]
+pages = [
+  "https://www.ymcasf.org/location/presidio-community-ymca/letterman-pool-gym/",
+  "https://www.ymcasf.org/location/presidio-community-ymca/",
+  "https://www.ymcasf.org/location/stonestown-family-ymca/",
+  "https://www.ymcasf.org/location/embarcadero-ymca/",
+  "https://www.ymcasf.org/location/chinatown-ymca/",
+]
+pools = [
+  { id = "presidio-ymca-letterman", name = "Presidio YMCA, Letterman Pool" },
+  { id = "stonestown-ymca", name = "Stonestown Family YMCA" },
+  { id = "embarcadero-ymca", name = "Embarcadero YMCA" },
+  { id = "chinatown-ymca", name = "Chinatown YMCA" },
+]
+
+[[publisher]]
+id = "jccsf"
+name = "Jewish Community Center of San Francisco"
+domains = ["jccsf.org"]
+pages = ["https://www.jccsf.org/fitness/aquatics/", "https://www.jccsf.org/hours/"]
+pools = [{ id = "jccsf", name = "JCCSF" }]
+
+[[publisher]]
+id = "ucsf"
+name = "UCSF Fitness and Recreation"
+domains = ["ucsf.edu"]
+pages = [
+  "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/millberry-fitness-center-ucsf-parnassus",
+  "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/bakar-fitness-center-ucsf-mission-bay",
+  "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule",
+]
+pools = [
+  { id = "ucsf-millberry", name = "Millberry Fitness Center (Parnassus)" },
+  { id = "ucsf-bakar", name = "Bakar Fitness Center (Mission Bay)" },
+]
+
+[[publisher]]
+id = "sfsu"
+name = "San Francisco State University Campus Recreation"
+domains = ["sfsu.edu"]
+pages = ["https://www.sfsu.edu/departments/campus-recreation/facilities"]
+pools = [{ id = "sfsu-mashouf", name = "Mashouf Wellness Center, Natatorium" }]
+
+[[publisher]]
+id = "usf-koret"
+name = "University of San Francisco, Koret Center"
+domains = ["usfca.edu"]
+pages = ["https://www.usfca.edu/koret/facilities/indoor-swimming"]
+pools = [{ id = "koret-center", name = "Koret Center" }]
+
+[[publisher]]
+id = "pomeroy"
+name = "Pomeroy Recreation and Rehabilitation Center"
+domains = ["prrcsf.org"]
+pages = ["https://www.prrcsf.org/pool", "https://www.prrcsf.org/therapeutic-swim"]
+pools = [{ id = "pomeroy-pool", name = "Pomeroy pool, therapeutic swim" }]
+
+[[publisher]]
+id = "bay-club"
+name = "Bay Club"
+domains = ["bayclubs.com"]
+pages = ["https://www.bayclubs.com/clubs/thegateway"]
+pools = [{ id = "bay-club-gateway", name = "The Gateway" }]
+
+[[publisher]]
+id = "fitness-sf"
+name = "Fitness SF"
+domains = ["fitnesssf.com"]
+pages = ["https://fitnesssf.com/location/fillmore", "https://fitnesssf.com/gym-and-facilities-updates"]
+ignore = ["https://portal.fitnesssf.com/our-classes"]
+pools = [{ id = "fitness-sf-fillmore", name = "Fitness SF Fillmore" }]
+
+[[publisher]]
+id = "city-sports"
+name = "City Sports Club"
+domains = ["citysportsfitness.com"]
+pages = ["https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914"]
+pools = [{ id = "city-sports-20th-ave", name = "City Sports, 20th Avenue" }]
+
+[[publisher]]
+id = "equinox"
+name = "Equinox"
+domains = ["equinox.com"]
+pages = ["https://www.equinox.com/clubs/northern-california/sportsclubsanfrancisco"]
+pools = [{ id = "equinox-sports-club-sf", name = "Equinox Sports Club San Francisco" }]
+
+[[publisher]]
+id = "24-hour-fitness"
+name = "24 Hour Fitness"
+domains = ["24hourfitness.com"]
+pages = [
+  "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport",
+  "https://www.24hourfitness.com/gyms/san-francisco-ca/ocean-sport",
+  "https://www.24hourfitness.com/locations/holiday-hours",
+]
+pools = [
+  { id = "24-hour-fitness-potrero", name = "Potrero Sport" },
+  { id = "24-hour-fitness-ocean", name = "Ocean Sport" },
+]

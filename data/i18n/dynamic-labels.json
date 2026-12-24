@@ -299,6 +299,12 @@
         "sources": [
           "Scheduled closure"
         ]
+      },
+      "access_change": {
+        "translation_key": "upcoming_access_changes",
+        "sources": [
+          "Access hours change"
+        ]
       }
     },
     "by_source": {
@@ -553,6 +559,10 @@
       "Scheduled closure": {
         "code": "other",
         "translation_key": "status_closed_window"
+      },
+      "Access hours change": {
+        "code": "access_change",
+        "translation_key": "upcoming_access_changes"
       }
     }
   },
