@@ -24,7 +24,7 @@ BROWSER_SOURCES = {
     "stonestown-ymca": ("ymca_location_html", "https://www.ymcasf.org/location/stonestown-family-ymca/"),
     "embarcadero-ymca": ("ymca_location_html", "https://www.ymcasf.org/location/embarcadero-ymca/"),
     "chinatown-ymca": ("ymca_location_html", "https://www.ymcasf.org/location/chinatown-ymca/"),
-    "sfsu-mashouf": ("sfsu_aquatics_html", "https://campusrec.sfsu.edu/Aquatics"),
+    "sfsu-mashouf": ("sfsu_aquatics_html", "https://www.sfsu.edu/departments/campus-recreation/facilities"),
 }
 UCSF_SOURCES = {
     "ucsf-bakar": ("ucsf_bakar_html", "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/2026-fitness-and-recreation-holiday-schedule"),

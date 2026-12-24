@@ -358,7 +358,6 @@ pool = "lap"
 excluded_dates = [ "2026-12-20" ]
 
 [[extra.schedules]]
-closures = []
 effective_start = "2026-12-23"
 schedule_basis = "swim_schedule"
 effective_end = "2027-01-05"
@@ -526,6 +525,54 @@ start = "18:00"
 end = "18:45"
 pool = "lap"
 excluded_dates = []
+
+[[extra.schedules.closures]]
+start = "2026-12-24"
+end = "2026-12-24"
+reason = "Holiday hours"
+start_time = "18:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday hours"
+start_time = "15:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday hours"
+start_time = "18:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "15:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
 
 [[extra.pricing]]
 label = "Fitness Center member"

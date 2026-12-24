@@ -1596,9 +1596,10 @@ def test_pair_publish_is_atomic_and_requires_current_discovery(tmp_path, north_b
     entry, components, paths, bundle, candidate = _frozen_pool_bundle(tmp_path, north_beach_pair)
     content = tmp_path / "content"
     content.mkdir()
-    original = Path("content/spots/north-beach-pool.md").read_bytes()
-    md = content / (entry.slug + ".md")
-    md.write_bytes(original)
+    # This test publishes fall. A later winter schedule on disk would
+    # correctly reject the older candidate before reaching the rollback.
+    md = _seed_content(content, entry.slug)
+    original = md.read_bytes()
     monkeypatch.setattr(discover, "pacific_today", lambda: date(2026, 9, 6))
     documents = [discover.classify_pdf(discover.DocumentLink(29953 + index, part["artifact"]["source_pdf_url"], "Fall"), pool_slug=entry.slug, pdf_bytes=part["document"], filename=None) for index, part in enumerate(components)]
     decision = discover._decision_to_json(discover.choose_roll(entry, documents))

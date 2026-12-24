@@ -9,7 +9,7 @@ from .artifacts import find_review_dir_for_sha, skip_if_fresh
 from .discover import DiscoverDecision, _decision_to_json, collapse_grid_candidates
 from .paths import DATA_DIR, CONTENT_SPOTS_DIR
 from .merge import read_schedule_snapshot
-from .pipeline import already_displayed
+from .pipeline import already_displayed, displayed_pair, seasonal_pause
 from .registry import load_registry
 from .providers.openai_provider import API_MODEL, extraction_configuration
 from .schema import EXTRACTION_SCHEMA
@@ -35,6 +35,11 @@ def changed_sources(decisions: list[DiscoverDecision], prompt: str, *, data_root
             reasons.add(decision.reason)
         documents = (*decision.candidates, *decision.extra_candidates)
         serialized = _decision_to_json(decision)
+        if seasonal_pause(serialized, CONTENT_SPOTS_DIR, today or pacific_today()):
+            continue
+        entry = entries.get(decision.slug)
+        if entry and displayed_pair(entry, serialized, data_root, CONTENT_SPOTS_DIR, today or pacific_today()):
+            continue
         expired = verified_expired_grid_ids(decision.slug, serialized, today or pacific_today(), data_root=data_root)
         selected_grids = {item["view_id"] for item in collapse_grid_candidates(
             serialized["candidates"] + serialized["extra_candidates"])}
@@ -60,7 +65,6 @@ def changed_sources(decisions: list[DiscoverDecision], prompt: str, *, data_root
                 provider="openai", model=API_MODEL, prompt=prompt,
                 schema=EXTRACTION_SCHEMA, configuration=configuration, root=data_root,
             ):
-                entry = entries.get(decision.slug)
                 spot = CONTENT_SPOTS_DIR / f"{decision.slug}.md"
                 if (entry and not entry.pool_sources and entry.source_kind == "sfrecpark_pdf"
                         and entry.source_status == "published" and document.kind == "session_grid"

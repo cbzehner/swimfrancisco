@@ -142,7 +142,9 @@ def pager_job_payload(tmp_dir: Path) -> dict:
     publish_path = tmp_dir / "publish-pending.json"
     flagged_computed = decisions_path.is_file()
     decisions = DecisionSet.load(decisions_path)
-    blocking = [item for item in decisions if item.get("blocking")]
+    from .pipeline import seasonal_pause
+    blocking = [item for item in decisions if item.get("blocking")
+                and not seasonal_pause(item, CONTENT_SPOTS_DIR, pacific_today())]
     refused: list[dict] = []
     published: list[str] = []
     if publish_path.is_file():
@@ -569,9 +571,14 @@ def publish_pending_all(
     try:
         extraction = json.loads(extraction_report.read_text())
         ready_bundles = extraction.get("pool_bundles", {})
+        # A no-op only suppresses an incomplete-extraction warning. It never
+        # enters ready_bundles, which authorizes candidate processing below.
+        unchanged_pairs = {row["slug"] for row in extraction.get("results", [])
+                           if row.get("status") == "unchanged" and row.get("provider") == "projected-pair"}
         ready_openai = extraction.get("ready_openai", [])
     except (OSError, ValueError, AttributeError):
         ready_bundles = {}
+        unchanged_pairs = set()
         ready_openai = []
     failed_refreshes = set()
     for candidate in candidates:
@@ -584,7 +591,7 @@ def publish_pending_all(
     for slug in sorted(failed_refreshes):
         refused.append({"slug": slug, "code": "current_extraction_incomplete", "message": "A reviewed PDF refresh requires successful current extraction"})
     for entry in entries.values():
-        if entry.pool_sources and entry.source_status == "published" and entry.slug not in ready_bundles:
+        if entry.pool_sources and entry.source_status == "published" and entry.slug not in ready_bundles and entry.slug not in unchanged_pairs:
             refused.append({"slug": entry.slug, "code": "paired_extraction_incomplete", "message": "Both components must pass in this extraction sitting"})
 
     for candidate in candidates:

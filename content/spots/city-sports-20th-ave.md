@@ -19,256 +19,6 @@ access_summary = "City Sports Club on 20th Ave lists a lap pool, Pool & Spa amen
 [[extra.schedules]]
 sessions = []
 closures = []
-effective_start = "2026-12-02"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-03"
-last_verified_at = "2026-12-02"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-04"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-04"
-last_verified_at = "2026-12-04"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-05"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-05"
-last_verified_at = "2026-12-05"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-06"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-06"
-last_verified_at = "2026-12-06"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-07"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-08"
-last_verified_at = "2026-12-07"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "23:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:00"
-end = "22:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "08:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-12-09"
 schedule_basis = "facility_hours"
 effective_end = "2026-12-22"
@@ -315,6 +65,85 @@ day = "sunday"
 start = "08:00"
 end = "20:00"
 label = "Club hours"
+
+[[extra.schedules]]
+sessions = []
+effective_start = "2026-12-23"
+schedule_basis = "facility_hours"
+effective_end = "2027-01-05"
+last_verified_at = "2026-12-23"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:00"
+end = "23:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:00"
+end = "23:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:00"
+end = "23:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:00"
+end = "22:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-24"
+start = "08:00"
+end = "12:00"
+label = "Club hours"
+reason = "Christmas Eve"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-31"
+start = "08:00"
+end = "17:00"
+label = "Club hours"
+reason = "New Years Eve"
+reason_code = "holiday_hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2027-01-01"
+start = "08:00"
+end = "17:00"
+label = "Club hours"
+reason = "New Years Day"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Christmas"
+reason_code = "holiday_closure"
 +++
 
 City Sports 20th Ave is a Stonestown-area membership gym with a lap pool.

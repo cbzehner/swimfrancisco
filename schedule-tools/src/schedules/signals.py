@@ -58,7 +58,7 @@ class PdfSource:
 
 def north_beach_pool_identity(text: str) -> str | None:
     title = text.split("TUESDAY", 1)[0]
-    identities = re.findall(r"NORTH\s+BEACH\s+POOL\s*\((COOL|WARM)\)\s+(?:FALL|WINTER|SPRING|SUMMER|INTERIM)\s+20\d{2}\s+SCHEDULE", title, re.IGNORECASE)
+    identities = re.findall(r"NORTH\s+BEACH\s+POOL\s*\((COOL|WARM)\)\s+(?:FALL|WINTER(?:\s+HOLIDAY)?|SPRING|SUMMER|INTERIM)\s+20\d{2}\s+SCHEDULE", title, re.IGNORECASE)
     return identities[0].lower() if len(identities) == 1 else None
 
 

@@ -77,6 +77,12 @@
   },
   "closure_reason": {
     "by_code": {
+      "seasonal_closure": {
+        "translation_key": "reason_seasonal_closure",
+        "sources": [
+          "Seasonal closure"
+        ]
+      },
       "memorial_day": {
         "translation_key": "reason_memorial_day",
         "sources": [
@@ -296,6 +302,10 @@
       }
     },
     "by_source": {
+      "Seasonal closure": {
+        "code": "seasonal_closure",
+        "translation_key": "reason_seasonal_closure"
+      },
       "Memorial Day": {
         "code": "memorial_day",
         "translation_key": "reason_memorial_day"

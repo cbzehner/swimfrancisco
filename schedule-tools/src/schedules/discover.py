@@ -241,15 +241,23 @@ def choose_roll(
         )
 
     if entry.slug == "north-beach-pool" and table_splits:
-        pair = sorted(table_splits, key=lambda item: item.pool_identity or "")
-        valid = (len(pair) == 2 and {item.pool_identity for item in pair} == {"cool", "warm"}
-                 and len({item.link.view_id for item in pair}) == 2
-                 and all(item.grid_confirmed and item.window_source == "page-1" for item in pair)
-                 and pair[0].window_start is not None and pair[0].window_end is not None
-                 and (pair[0].window_start, pair[0].window_end) == (pair[1].window_start, pair[1].window_end)
-                 and pair[0].window_end >= pacific_today()
-                 and not table_grids and not table_notices)
-        if valid:
+        # A facility can keep the complete fall pair beside its winter pair.
+        # Never discard an unmatched, ambiguous or undated component.
+        pairs = {}
+        today = pacific_today()
+        for item in table_splits:
+            pairs.setdefault((item.window_start, item.window_end), []).append(item)
+        valid = (
+            not table_grids and not table_notices
+            and len({item.link.view_id for item in table_splits}) == len(table_splits)
+            and all(item.grid_confirmed and item.window_source == "page-1" for item in table_splits)
+            and all(start and end and start <= end and len(group) == 2
+                    and {item.pool_identity for item in group} == {"cool", "warm"}
+                    for (start, end), group in pairs.items())
+        )
+        current = [pair for (_, end), pair in pairs.items() if end and end >= today]
+        if valid and len(current) == 1:
+            candidates = tuple(item for item in candidates if item not in table_splits or item in current[0])
             return decide("adopt", "north_beach_pair", kind="split_part", blocking=False)
         return decide("flag", "incomplete_or_conflicting_pair", kind="split_part", blocking=True)
 

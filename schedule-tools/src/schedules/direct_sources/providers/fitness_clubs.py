@@ -160,7 +160,7 @@ def _extract_bayclub_gateway(html: str, *, observed_on: date | None = None) -> d
     text = _html_text(html)
     for identity in ('Bay Club Gateway', '370 Drumm Street', 'two heated pools'):
         _require_text(text, identity)
-    if len(re.findall(r'<h1\b[^>]*>The Gateway</h1>', html, re.I)) != 1:
+    if len(re.findall(r'<h1\b[^>]*>(?:The )?Gateway</h1>', html, re.I)) != 1:
         raise DirectSourceError('Missing or duplicate Gateway club identity')
     blocks = list(re.finditer(r'<div\b[^>]*class="(?:club_hours_info|club_hero_hours) w-richtext"[^>]*>(.*?)</div>', html, re.I | re.S))
     notices = list(re.finditer(r'<div\b[^>]*class="text16regular-main orange[^"]*"[^>]*>(.*?)</div>', html, re.I | re.S))
@@ -182,15 +182,20 @@ def _extract_bayclub_gateway(html: str, *, observed_on: date | None = None) -> d
     access = weeks[0]
     if any(_club_identity(week) != _club_identity(access) for week in weeks[1:]):
         raise DirectSourceError('Gateway repeated weekly hours disagree')
-    exceptions = []
-    notice = notices[0].group(1)
-    if notice.strip():
-        match = re.fullmatch(r"([A-Za-z '’]+) \((Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([A-Z][a-z]{2}) (\d{1,2})\): (.+)", _html_text(notice))
+    exceptions, closures = [], []
+    notice = notices[0].group(1).strip()
+    if re.fullmatch(r'(?:<p>.*?</p>\s*)+', notice, re.S):
+        rows = re.findall(r'<p>(.*?)</p>', notice, re.S)
+    else:
+        rows = [notice] if notice else []
+    seen = set()
+    for row in rows:
+        match = re.fullmatch(r"([A-Za-z '’]+) \((Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([A-Z][a-z]{2}) (\d{1,2})\): (.+)", _html_text(row))
         if not match or re.search(r'<(?!/?(?:p|strong|br)\b)[^>]+>', notice, re.I):
             _club_hold('Unsupported Gateway holiday notice', _html_text(notice) or 'Club-notice media')
         reason, weekday, month, day, hours = match.groups()
         reason = reason.replace('’', "'")
-        if reason not in {'Thanksgiving Day', 'Christmas Day', "New Year's Day"}:
+        if reason not in {'Thanksgiving Day', 'Christmas Day', 'Christmas Eve', "New Year's Day", "New Year's Eve"}:
             _club_hold('Unsupported Gateway holiday reason', _html_text(notice))
         try:
             month_number = datetime.strptime(month, '%b').month
@@ -200,10 +205,7 @@ def _extract_bayclub_gateway(html: str, *, observed_on: date | None = None) -> d
             raise DirectSourceError('Invalid Gateway holiday date') from error
         if holiday.strftime('%a') != weekday:
             raise DirectSourceError('Gateway holiday weekday conflicts with date')
-        start, end = _club_range(hours)
-        exception = _club_access_exception(holiday, start, end, reason, access, observed_on)
-        if exception:
-            exceptions.append(exception)
+        _add_club_holiday(holiday, reason, hours, access, observed_on, seen, exceptions, closures)
     summaries = list(re.finditer(r'<p\b[^>]*data-club-today=""[^>]*>(.*?)</p>', html, re.I | re.S))
     if len(summaries) > 1:
         raise DirectSourceError('Duplicate Gateway daily summary')
@@ -216,7 +218,7 @@ def _extract_bayclub_gateway(html: str, *, observed_on: date | None = None) -> d
             if not derived:
                 raise
             _club_hold('Unsupported Gateway derived daily summary', printed_text)
-        if not derived and printed != _club_hours_on(access, observed_on, exceptions):
+        if not derived and printed != _club_hours_on(access, observed_on, exceptions, closures):
             _club_hold('Gateway daily summary disagrees with weekly or holiday hours', printed_text)
     remainder = html
     for match in sorted([*blocks, notices[0], *summaries], key=lambda match: match.start(), reverse=True):
@@ -229,7 +231,21 @@ def _extract_bayclub_gateway(html: str, *, observed_on: date | None = None) -> d
     for kind in ('classes', 'events'):
         remainder = re.sub(r'<div id="' + kind + r'-template"[^>]*>.*?<a href="#" class="button clubs_' + kind + r' w-button">Learn More</a></div>', '', remainder, flags=re.S)
     _check_remaining_club_notices(remainder)
-    return _payload('facility_hours', [], access_hours=access, access_exceptions=exceptions)
+    return _payload('facility_hours', [], access_hours=access, access_exceptions=exceptions, closures=closures)
+
+
+def _add_club_holiday(day, reason, hours, week, observed, seen, exceptions, closures):
+    if day in seen:
+        raise DirectSourceError('Duplicate holiday hours')
+    seen.add(day)
+    if hours.lower() == 'closed':
+        if observed <= day < observed + timedelta(days=14):
+            closures.append({'start': day.isoformat(), 'end': day.isoformat(),
+                             'reason': reason, 'reason_code': 'holiday_closure'})
+        return
+    exception = _club_access_exception(day, *_club_range(hours), reason, week, observed)
+    if exception:
+        exceptions.append(exception)
 
 
 def _club_access_exception(holiday: date, start: str, end: str, reason: str,
@@ -357,7 +373,8 @@ def _city_class_replacements(calendar: str) -> str:
         remaining = remaining.replace(cell, cell.replace(notices[0].group(0), ''), 1)
     return remaining
 
-def _extract_city_sports(html: str) -> dict:
+def _extract_city_sports(html: str, *, observed_on: date | None = None) -> dict:
+    observed_on = observed_on or pacific_today()
     if len(html.encode('utf-8')) > 4 * 1024 * 1024:
         raise DirectSourceError('Club source exceeds four MiB')
     text = _html_text(html)
@@ -376,6 +393,24 @@ def _extract_city_sports(html: str) -> dict:
     if not calendar:
         raise DirectSourceError('Missing City Sports class schedule context')
     calendar_text = _city_class_replacements(calendar.group(1))
+    holidays = re.search(r'<div id="clubHolidayHoursBlock"[^>]*>(.*?)(?=<div class="club-info-actions">)', html, re.S)
+    exceptions, closures, seen = [], [], set()
+    if holidays:
+        parts = _html_text(holidays[1]).split('Special Club Hours - ')
+        if parts[0] or len(parts) == 1:
+            raise DirectSourceError('Unrecognized City Sports holiday block')
+        for part in parts[1:]:
+            match = re.fullmatch(r"([A-Za-z '’]+) Date (\d{2}/\d{2}/\d{4}) Club Hours (.+)", part.strip())
+            if not match:
+                raise DirectSourceError('Incomplete City Sports holiday hours')
+            reason, printed, hours = match.groups()
+            day = datetime.strptime(printed, '%m/%d/%Y').date()
+            _add_club_holiday(day, reason, hours, first, observed_on, seen, exceptions, closures)
+    holiday_classes = set()
+    if holidays and legend:
+        reasons = _html_text(legend[1])
+        if re.fullmatch(r"Cancellation Reason\(s\):(?: [1-9] (?:Holiday|Christmas(?: Eve)?|New Year['’]s (?:Day|Eve)))+", reasons):
+            holiday_classes = set(re.findall(r" ([1-9]) ", reasons))
     cancelled = []
     for cell in re.findall(r'<td\b[^>]*>(.*?)</td>', calendar_text, re.I | re.S):
         if not re.search(r'cancelled|canceled|maintenance|closure|closed', _html_text(cell), re.I):
@@ -384,7 +419,12 @@ def _extract_city_sports(html: str) -> dict:
             raise DirectSourceError('City Sports cancellation is not bound to a named class')
         if re.search(r'\b(?:pool|aqua|aquatic|swim|facility|club)\b', _html_text(cell), re.I):
             _club_hold('City Sports aquatic or facility cancellation requires review', _html_text(cell))
-        if not re.search(r'Cancelled\s*<br\s*/?>\s*\d{1,2}/\d{1,2} only<sup>1</sup>', cell):
+        if holiday_classes:
+            cancellation = re.search(r'Cancelled\s*<br\s*/?>\s*(\d{1,2})/(\d{1,2}) only<sup>([1-9])</sup>', cell)
+            if (not cancellation or cancellation[3] not in holiday_classes
+                    or (int(cancellation[1]), int(cancellation[2])) not in {(day.month, day.day) for day in seen}):
+                raise DirectSourceError('Unsupported City Sports holiday class cancellation')
+        elif not re.search(r'Cancelled\s*<br\s*/?>\s*\d{1,2}/\d{1,2} only<sup>1</sup>', cell):
             raise DirectSourceError('Unsupported City Sports class cancellation scope')
         cancelled.append(cell)
     remaining_calendar = calendar_text
@@ -392,7 +432,7 @@ def _extract_city_sports(html: str) -> dict:
         remaining_calendar = remaining_calendar.replace(cell, '')
     if re.search(r'closed|closure|maintenance|cancelled|canceled|unavailable|special hours', _html_text(remaining_calendar), re.I):
         _club_hold('Unaccounted notice in City Sports class schedule', _html_text(remaining_calendar))
-    if cancelled and (not legend or _html_text(legend.group(1)) not in {
+    if cancelled and not holiday_classes and (not legend or _html_text(legend.group(1)) not in {
         'Cancellation Reason(s): 1 Maintenance', 'Cancellation Reason(s): 1 -',
     }):
         raise DirectSourceError('City Sports class cancellation has an unknown legend')
@@ -402,6 +442,8 @@ def _extract_city_sports(html: str) -> dict:
     if kids and _html_text(kids.group(0)) != 'Kids Klub Hours: ( Holiday hours may vary.) Monday - Sunday Closed':
         raise DirectSourceError('Unsupported City Sports Kids Klub notice')
     spans = [primary.span(), repeated.span(), calendar.span()]
+    if holidays:
+        spans.append(holidays.span())
     if legend:
         spans.append(legend.span())
     if kids:
@@ -411,7 +453,7 @@ def _extract_city_sports(html: str) -> dict:
         remainder = remainder[:start] + remainder[end:]
     remainder = remainder.replace('Some facilities and amenities may be temporarily closed or subject to occupancy limits or other restrictions.', '')
     _check_remaining_club_notices(remainder)
-    return _payload('facility_hours', [], access_hours=first)
+    return _payload('facility_hours', [], access_hours=first, access_exceptions=exceptions, closures=closures)
 
 
 def _club_hold(issue: str, text: str) -> None:

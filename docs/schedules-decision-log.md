@@ -1470,3 +1470,24 @@ The conflicting fall grids 30037 and 30374 remain in the archive only.
   Embarcadero publishes pool access hours. Its December 28–January 3 pool
   closure overrides both New Year's holiday access windows. None of these
   access windows establish a swim session or change membership eligibility.
+
+## December 23, 2026
+
+- North Beach publishes separate [cool](https://sfrecpark.org/DocumentCenter/View/30661)
+  and [warm](https://sfrecpark.org/DocumentCenter/View/30662) winter grids.
+  Ignore an expired pair only when the new pair has matching printed dates.
+  Reuse the reviewed schedule only while both sources and the projection agree.
+- [Mission](https://sfrecpark.org/facilities/facility/details/Mission-Community-Pool-217)
+  reports a seasonal closure until mid-May. Record closure through April 30
+  and wait for a dated grid. Koret anticipates January but gives no date.
+  Record closure through December 31. Neither boundary establishes reopening.
+- [Mashouf](https://www.sfsu.edu/departments/campus-recreation/facilities)
+  closes through January 3. Use the Natatorium hours for pool access.
+  Gateway and City Sports publish holiday exceptions alongside regular hours.
+- Apply reviewed facility limits from `schedule-tools/src/schedules/limits.toml`
+  each time we project hours. [JCCSF](https://www.jccsf.org/hours/) and
+  [Letterman](https://www.ymcasf.org/location/presidio-community-ymca/) can
+  shorten available hours. The [24 Hour Fitness calendar](https://www.24hourfitness.com/locations/holiday-hours)
+  allows local exceptions. Show CHECK at Ocean and Potrero on affected dates
+  until each club confirms its hours. Coverage warnings remain visible in
+  the workflow summary and the tracking issue.

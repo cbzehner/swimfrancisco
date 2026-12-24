@@ -1,0 +1,119 @@
+{
+  "slug": "city-sports-20th-ave",
+  "reviewed_at": "2026-12-23",
+  "pdf_sha256": "825c406515b20651c18d4ec6dfba3f0abfd02a4d3fb866c658d1073e8d053458",
+  "source_pdf_url": "https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914",
+  "payload": {
+    "schedule_basis": "facility_hours",
+    "sessions": [],
+    "access_hours": [
+      {
+        "day": "monday",
+        "start": "05:00",
+        "end": "23:00",
+        "label": "Club hours",
+        "evidence": "Mon - Thu: 5:00am - 11:00pm"
+      },
+      {
+        "day": "tuesday",
+        "start": "05:00",
+        "end": "23:00",
+        "label": "Club hours",
+        "evidence": "Mon - Thu: 5:00am - 11:00pm"
+      },
+      {
+        "day": "wednesday",
+        "start": "05:00",
+        "end": "23:00",
+        "label": "Club hours",
+        "evidence": "Mon - Thu: 5:00am - 11:00pm"
+      },
+      {
+        "day": "thursday",
+        "start": "05:00",
+        "end": "23:00",
+        "label": "Club hours",
+        "evidence": "Mon - Thu: 5:00am - 11:00pm"
+      },
+      {
+        "day": "friday",
+        "start": "05:00",
+        "end": "22:00",
+        "label": "Club hours",
+        "evidence": "Fri: 5:00am - 10:00pm"
+      },
+      {
+        "day": "saturday",
+        "start": "08:00",
+        "end": "20:00",
+        "label": "Club hours",
+        "evidence": "Sat - Sun: 8:00am - 8:00pm"
+      },
+      {
+        "day": "sunday",
+        "start": "08:00",
+        "end": "20:00",
+        "label": "Club hours",
+        "evidence": "Sat - Sun: 8:00am - 8:00pm"
+      }
+    ],
+    "access_exceptions": [
+      {
+        "date": "2026-12-24",
+        "start": "08:00",
+        "end": "12:00",
+        "label": "Club hours",
+        "reason": "Christmas Eve",
+        "reason_code": "holiday_hours",
+        "evidence": "2026-12-24: 08:00\u201312:00; Christmas Eve"
+      },
+      {
+        "date": "2026-12-31",
+        "start": "08:00",
+        "end": "17:00",
+        "label": "Club hours",
+        "reason": "New Years Eve",
+        "reason_code": "holiday_hours",
+        "evidence": "2026-12-31: 08:00\u201317:00; New Years Eve"
+      },
+      {
+        "date": "2027-01-01",
+        "start": "08:00",
+        "end": "17:00",
+        "label": "Club hours",
+        "reason": "New Years Day",
+        "reason_code": "holiday_hours",
+        "evidence": "2027-01-01: 08:00\u201317:00; New Years Day"
+      }
+    ],
+    "closures": [
+      {
+        "start": "2026-12-25",
+        "end": "2026-12-25",
+        "reason": "Christmas",
+        "reason_code": "holiday_closure"
+      }
+    ],
+    "effective_start": "2026-12-23",
+    "effective_end": "2027-01-05"
+  },
+  "direct_source": {
+    "url": "https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914",
+    "requested_url": "https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914",
+    "sha256": "825c406515b20651c18d4ec6dfba3f0abfd02a4d3fb866c658d1073e8d053458",
+    "observed_on": "2026-12-23",
+    "freshness_days": 14,
+    "configuration": {
+      "source_identity": "original_bytes",
+      "freshness_days": 14,
+      "python": "3.13.12",
+      "libraries": {
+        "httpx": "0.28.1",
+        "openpyxl": "3.1.5"
+      },
+      "schema_sha256": "577ab4e6c0c30ee9ecdfe87c79e40eafd1ee81c3efe727d84fbc0019149a9877",
+      "parser_sha256": "37ded8fbb31a121b98d657b71ac647b29d723c519bd8f681d826ac0a60cbd48d"
+    }
+  },
+  "attested_by": "agent-reference"
+}

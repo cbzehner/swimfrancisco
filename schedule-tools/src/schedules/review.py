@@ -124,10 +124,15 @@ def _provider_json_paths(review_dir: Path) -> list[Path]:
     )
 
 
-def _new_browser_observation(slug: str, reviewed: dict, artifact: dict) -> bool:
-    """Queue a later observation of the same page. Publication still verifies the live receipt."""
-    if (reviewed.get("attested_by") != "agent-reference" or reviewed.get("slug") != slug
-            or artifact.get("model") != "browser-html"):
+def _new_direct_observation(slug: str, reviewed: dict, artifact: dict) -> bool:
+    """Queue a later observation of the same page. Publication still verifies the current run."""
+    from .registry import BROWSER_SOURCES, HTTP_ACCESS_SOURCES
+
+    if reviewed.get("attested_by") != "agent-reference" or reviewed.get("slug") != slug:
+        return False
+    browser = artifact.get("model") == "browser-html"
+    if not browser and (slug not in HTTP_ACCESS_SOURCES
+                        or HTTP_ACCESS_SOURCES[slug][1] != reviewed.get("source_pdf_url")):
         return False
     previous = reviewed.get("direct_source")
     current = artifact["details"]["direct_source"]
@@ -136,7 +141,11 @@ def _new_browser_observation(slug: str, reviewed: dict, artifact: dict) -> bool:
             if (source["sha256"] != reviewed["pdf_sha256"] or source["sha256"] != artifact["pdf_sha256"]
                     or source["requested_url"] != reviewed["source_pdf_url"]
                     or source["requested_url"] != artifact["source_pdf_url"]
-                    or source["configuration"]["capture"]["method"] != "cloudflare_browser"):
+                    or (browser and source is current and source["configuration"]["capture"]["method"] != "cloudflare_browser")):
+                return False
+        if browser and previous["configuration"].get("capture", {}).get("method") != "cloudflare_browser":
+            if (slug not in BROWSER_SOURCES or BROWSER_SOURCES[slug][1] != previous["requested_url"]
+                    or previous["configuration"].get("method") != "reviewed-public-html"):
                 return False
         return _date.fromisoformat(previous["observed_on"]) < _date.fromisoformat(current["observed_on"])
     except (KeyError, TypeError, ValueError):
@@ -184,7 +193,7 @@ def find_review_candidates(
                 if not isinstance(reviewed, dict):
                     continue
                 if artifact.get("provider") == "direct" and artifact.get("details", {}).get("direct_source") and (
-                    reviewed.get("attested_by") == "ci" or _new_browser_observation(slug, reviewed, artifact)
+                    reviewed.get("attested_by") == "ci" or _new_direct_observation(slug, reviewed, artifact)
                 ):
                     if reviewed.get("direct_source") == artifact["details"]["direct_source"] and reviewed.get("payload") == artifact.get("payload"):
                         continue

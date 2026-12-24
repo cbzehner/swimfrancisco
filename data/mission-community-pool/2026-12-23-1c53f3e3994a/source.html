@@ -1,0 +1,2978 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+	<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Google Tag Manager for GA4 -->
+				<script>(function(w,d,s,l,i){w.GAMeasurementID='G-N7NC9SMJ85';w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','cpDataLayerGA4','GTM-K73C5PS');</script>
+				<!-- End Google Tag Manager for GA4 -->
+				<script type='text/javascript'>
+					var enableTelemetry = 'false'
+					var aiConfig = {
+					instrumentationKey: '1cde048e-3185-4906-aa46-c92a7312b60f'						
+					}
+					var appInsights = window.appInsights || function (a) { function b(a) { c[a] = function () { var b = arguments; c.queue.push(function () { c[a].apply(c, b) }) } } var c = { config: a }, d = document, e = window; setTimeout(function () { var b = d.createElement('script'); b.src = a.url || 'https://js.monitor.azure.com/scripts/a/ai.0.js', d.getElementsByTagName('script')[0].parentNode.appendChild(b) }); try { c.cookie = d.cookie } catch (a) { } c.queue = []; for (var f = ['Event', 'Exception', 'Metric', 'PageView', 'Trace', 'Dependency']; f.length;)b('track' + f.pop()); if (b('setAuthenticatedUserContext'), b('clearAuthenticatedUserContext'), b('startTrackEvent'), b('stopTrackEvent'), b('startTrackPage'), b('stopTrackPage'), b('flush'), !a.disableExceptionTracking) { f = 'onerror', b('_' + f); var g = e[f]; e[f] = function (a, b, d, e, h) { var i = g && g(a, b, d, e, h); return !0 !== i && c['_' + f](a, b, d, e, h), i } } return c }(aiConfig);
+					window.appInsights = appInsights, appInsights.queue && 0 === appInsights.queue.length;
+					// Add telemetry initializer
+					appInsights.queue.push(function() {
+						appInsights.context.addTelemetryInitializer(function(envelope) {
+							var telemetryItem = envelope.data.baseData;
+							// To check the telemetry item’s type:
+							if (!false)
+							{
+								//If the telemetry is not enabled, we still want to capture Google map custom event, so only allow that
+								if (envelope.name.indexOf('.Event') == -1)
+									return false;
+							}
+						});
+					});						
+					appInsights.trackPageView();
+				</script>
+	<script>
+		function populateAntiForgery(token) {
+			var input = document.createElement("input");
+			input.name = "__RequestVerificationToken";
+			input.type = "hidden";
+			input.value = token;
+			var absPat = /^https?:\/\/|^\/\//i;
+			var forms = document.getElementsByTagName("form");
+			for (var i = 0; i < forms.length; i++) {
+				if (forms[i].method == "post" &&
+					!forms[i].querySelector('[name="__RequestVerificationToken"]') &&
+					!absPat.test(forms[i].getAttribute("action"))) {
+					forms[i].appendChild(input.cloneNode());
+				}
+			}
+		}
+
+		function getAntiForgeryToken(callback, error) {
+			var xhr = new XMLHttpRequest();
+			xhr.open("GET", "/antiforgery");
+			xhr.addEventListener("load", function() {
+				try {
+					if (this.status !== 200) {
+						throw Error("Invalid status. Could not retrieve antiforgery token.");
+					}
+					var obj = JSON.parse(this.responseText);
+					callback(obj.token);
+				} catch (e) {
+					typeof error === "function" && error(e);
+				}
+			});
+			xhr.send();
+		}
+
+		getAntiForgeryToken(function(token) {
+			if (document.readyState === "complete"
+				|| document.readyState === "loaded" 
+				|| document.readyState === "interactive") {
+				populateAntiForgery(token);
+				return;
+			}
+			document.addEventListener("DOMContentLoaded", function() {
+				populateAntiForgery(token);
+			}, false);
+		}, console.error);
+	</script>
+			
+
+	<style>.userToolbarPending #divToolbars > .cpToolbar.user { visibility: hidden; }</style>
+	<script type="text/javascript">
+		window.departmentHeader = {};
+		window.pageSectionTracker = {};
+		// The page is the same for everyone, so Live Edit is decided here from the visitor's cookies (as FrontEnd.js does);
+		// FrontEnd.js loadLiveEditTools adds the editing tools, and Live Edit pages stay non-responsive.
+		window.hasLoginCookie = /(^|;\s*)isLoggedIn=/.test(document.cookie);
+		window.isLiveEditPage = true && window.hasLoginCookie && /(^|;\s*)enableLiveEdit=true(;|$)/.test(document.cookie);
+		// Signed-in visitors get their own toolbar from Toolbar.js; hide the signed-out one until it arrives.
+		if (window.hasLoginCookie) {
+			document.documentElement.className += ' userToolbarPending';
+		}
+		window.isResponsiveEnabled = true && !window.isLiveEditPage;
+		var viewportMeta = window.isLiveEditPage && document.querySelector('meta[name="viewport"]');
+		if (viewportMeta) {
+			viewportMeta.parentNode.removeChild(viewportMeta);
+		}
+		window.isRemoveSetHeights= false;
+		if (window.isRemoveSetHeights) {
+			document.documentElement.className += ' removeSetHeights';
+		}
+		window.mainMenuMediaQuery = 'screen and (max-width: 40em)';
+		window.fixedResponsiveMenu = false;
+		window.fullWidthResponsiveMenu = false;
+		window.responsiveMenuHeight = '';
+		window.responsiveMenuFontSize = '';
+		window.isContentAdvisor = false;
+		(function () {
+			// Runs before SharedHeader.js loads, so setSiteCookie is not available yet.
+			var setCookie = function (name, value) {
+				document.cookie = name + "=" + value + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+			};
+			window.setSizeCookie = function () {
+				setCookie("viewportWidth", window.innerWidth);
+				setCookie("viewportHeight", window.innerHeight);
+				if (screen && screen.width && screen.height) {
+					setCookie("screenWidth", screen.width);
+					setCookie("screenHeight", screen.height);
+				}
+				setCookie("responsiveGhost", 1);
+			};
+
+			setSizeCookie();
+		}());
+	</script>
+	<script async src="https://docaccess.com/docbox.js"></script>
+	
+	
+	
+	<meta name="theme-color" content="#4f6835">
+	<link rel="icon" href="/images/favicon.ico" type="image/x-icon" />
+	<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon" />
+	<title>Parks and Facilities • Mission Pool • San Francisco Recreati</title>
+
+	<script src="/Assets/Scripts/jQuery/jquery-3.7.1.min.js"></script>
+	<script src="/Assets/Scripts/jQuery/jquery-migrate-3.6.0.min.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		// Widgets' Live Edit markup runs ready handlers that need the editing scripts, which FrontEnd.js loadLiveEditTools adds later.
+		if (window.isLiveEditPage) {
+			jQuery.holdReady(true);
+		}
+	</script>
+	
+
+	<!--[if IE 6]><script language="JavaScript" type="text/javascript"> var isie6 = true; </script><![endif]-->
+	<!--[if IE 7]><script language="JavaScript" type="text/javascript"> var isie7 = true; </script><![endif]-->
+	<!--[if IE 8]><script language="JavaScript" type="text/javascript"> var isie8 = true; </script><![endif]-->
+	<!--[if IE 9]><script language="JavaScript" type="text/javascript"> var isie8 = true; </script><![endif]-->
+	<script type="text/javascript"><!--
+	var intCountryCode = 840;
+	var order = '';
+//--></script>
+	
+	<link href="/-2140275272.css" rel="stylesheet" type="text/css" />	<link href="/1935776198.css" rel="stylesheet" type="text/css" />
+
+	
+	<link rel="stylesheet" type="text/css" href="/Assets/Styles/Print.css" media="print">
+	<script type="text/javascript">
+		window.Pages = window.Pages || {};
+		// FrontEnd RWD initialization
+		window.Pages.rwdReady = $.Deferred();
+		window.Pages.toolBarDeferred = $.Deferred();
+		window.Pages.rwdSetupComplete = $.Deferred();
+		window.Pages.megaMenuLoaded = $.Deferred();
+		window.Pages.angularToolbarComplete = $.Deferred();
+		window.Pages.frontEndToolbarComplete = $.Deferred();
+		window.Pages.userToolbarLoaded = $.Deferred();
+		// Resolved once FrontEnd.js loadLiveEditTools has added the Live Edit scripts; Live Edit code that may run earlier waits on it.
+		window.Pages.liveEditToolsLoaded = $.Deferred();
+	</script>
+	<!--CPHeadContent-->
+	<script src="/739942322.js" type="text/javascript"></script>
+	
+	
+	
+	
+	<link rel="stylesheet" type="text/css" href="/Areas/Facilities/Assets/Styles/HomeSiteCustom.css" />
+	<!--[if lte IE 8]><link rel="stylesheet" type="text/css" href="/App_Themes/ie8.css"><![endif]-->
+	<!--[if lte IE 7]><link rel="stylesheet" type="text/css" href="/App_Themes/ie7.css"><![endif]-->
+	<!--[if lte IE 6]><link rel="stylesheet" type="text/css" href="/App_Themes/ie6.css"><![endif]-->
+
+
+	
+    <meta name="description" content="Information about Mission Pool" />
+
+
+		<!--The viewport meta tag is used to improve the presentation and behavior of the samples 
+		on iOS devices-->
+	<meta name="viewport" content="initial-scale=1, maximum-scale=1,user-scalable=no"/>
+	<link href="https://js.arcgis.com/3.39/dijit/themes/tundra/tundra.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" href="https://js.arcgis.com/3.39/esri/css/esri.css" />
+	<script src="https://js.arcgis.com/3.39/" type="text/javascript"></script>
+	<script src="/Assets/Scripts/MapResult/MapResultEsri.js" type="text/javascript"></script>
+
+    
+        <meta property="og:image" content="https://recpark.sf.gov/Documents\13\126\132/Mission%20Pool%20111.png" />
+        <meta name="twitter:image" content="https://recpark.sf.gov/Documents\13\126\132/Mission%20Pool%20111.png" />
+    <meta property="og:title" content="Mission Pool" />
+    <meta name="twitter:title" content="Mission Pool" />
+    <meta property="og:url" content="https://recpark.sf.gov/facilities/facility/details/Mission-Pool-217" />
+    <meta name="twitter:url" content="https://recpark.sf.gov/facilities/facility/details/Mission-Pool-217" />
+    <meta property="og:site_name" content="San Francisco Recreation and Parks, CA" />
+    <meta name="twitter:site" content="San Francisco Recreation and Parks, CA" />
+    <meta property="og:description" content="Mission Pool" />
+    <meta name="twitter:description" content="Mission Pool" />
+<meta name="twitter:card" content="summary" />
+		
+
+	<meta name="Description" content="View information about facilities in the community." />
+
+
+	
+
+
+
+	<!--[if lte IE 8]><link rel="stylesheet" type="text/css" href="/App_Themes/ie8.css"><![endif]-->
+	<!--[if lte IE 7]><link rel="stylesheet" type="text/css" href="/App_Themes/ie7.css"><![endif]-->
+	<!--[if lte IE 6]><link rel="stylesheet" type="text/css" href="/App_Themes/ie6.css"><![endif]-->
+	<!--[if lt IE 9]><script type="text/javascript" src="/Scripts/html5.js"></script><![endif]-->
+
+	<script type="text/javascript">
+		setEditorVariables(840);
+		function getPrintPreviewType() { return 0; } function printPreview() {pPreview(getPrintPreviewType()); }
+	</script>
+	<script src="/Assets/Scripts/AlpineJS/3.14.1/alpine.min.js" type="text/javascript" defer="defer"></script>
+</head>
+<body class="wide " >
+
+	<script>jQuery(document).click(function (event) {
+	var target = jQuery(event.target);
+	if (target.attr('src') && target.parents('.image').length && target.parents('.widget').length) {
+		var text = target.attr('title');
+		
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Image',
+				eventAction: 'Image - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.is('button') || target.hasClass('button') || target.parents().hasClass('button')) {
+		var text = "";
+		if (target.parents('.button')[0]) {
+			text = target.parents('.button').first().text();
+		} else if (target.text().length) {
+			text = target.text();
+		} else if (target.attr('title').length) {
+			text = target.attr('title');
+		}
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Button',
+				eventAction: 'Button - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetCustomHtml').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Custom Html',
+				eventAction: 'Custom Html Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.editor').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Editor',
+				eventAction: 'Editor Link Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.GraphicLinks').length) {
+		var text = "";
+		var targetGraphicLink = target;
+		if (target.hasClass('widgetGraphicLinksLink')) {
+			targetGraphicLink = jQuery(target.children()[0]);
+		}
+		if (targetGraphicLink.hasClass('text')) {
+			text = targetGraphicLink.text();
+		} else if (targetGraphicLink.attr('src').length) {
+			if (targetGraphicLink.attr('alt').length) {
+				text = targetGraphicLink.attr('alt');
+			} else {
+				text = targetGraphicLink.attr('src');
+			}
+		} else {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Graphic Links',
+				eventAction: 'Graphic Link - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.InfoAdvanced').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Info Advanced',
+				eventAction: 'Info Advanced Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.list').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'List',
+				eventAction: 'List Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.megaMenuItem').length || target.parents('.topMenuItem').length) {
+		var megaMenuText = jQuery('.topMenuItem.mouseover').find('span').text();
+		var breadCrumbs = [];
+		jQuery('.breadCrumbs > li').each(function () {
+			 breadCrumbs.push(this.textContent);
+		});
+		var pageTitle = breadCrumbs.join('>');
+		var subTitleText = target.parents('.megaMenuItem').children('.widgetTitle').children().text();
+		var text = "";
+		if (pageTitle) {
+			text += pageTitle + " | ";
+		} else {
+			text += document.title + ' - ';
+		}
+		if (target.text() == "" && megaMenuText == "") {
+			text += "N/A";
+		} else if (target.text().length && megaMenuText.length) {
+			if (megaMenuText == target.text()) {
+				text += megaMenuText;
+			} else {
+				text += megaMenuText + " - " + subTitleText + " - " + target.text();
+			}
+		} else if (target.text() == "") {
+			text += megaMenuText;
+		} else {
+			text += target.text();
+		}
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Mega Menu',
+				eventAction: 'Mega Menu : ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetNewsFlash').length && target.parents('.widgetItem').length) {
+		var text = jQuery(target.parents('.widgetItem')[0]).find('.widgetTitle').children().text();
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'News Flash',
+				eventAction: 'News Flash - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.hasClass('widgetQuickLinksLink') || target.find('.widgetQuickLinksLink').length) {
+		var text = target.text();
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Quick Links',
+				eventAction: 'Quick Links - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.attr('src') && target.parents('.cpSlideshow').length) {
+		var text = target.attr('title');
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Slideshow',
+				eventAction: 'Slideshow - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetText').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Text',
+				eventAction: 'Text Link Clicked',
+				eventLabel: window.location.href
+			});
+	}
+});</script>
+	<div id="popoverModal" class="cp-PopOver cp-PopOver--modal cp-AdminWrap" style="position: fixed; display: none;">
+	<div class="cp-PopOver-header">
+		<h3 class="cp-PopOver-title"></h3>
+		<button class="cp-Btn cp-PopOver-close" onclick="closePopOverModal(event)">
+			<svg class="cp-Icon--close" alt="close" title="close">
+				<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#iconClose"></use>
+			</svg>
+		</button>
+	</div>
+	<div id="cpPopOverBody" class="cp-PopOver-body">
+		<form id="cpPopOverForm" name="cpPopOverForm" novalidate></form>
+	</div>
+	<div id="cpPopOverFooter" class="cp-PopOver-footer">
+		<div class="cp-BtnGroup" id="actionButtons">
+			<!-- Action buttons will be dynamically added here -->
+		</div>
+	</div>
+</div>
+	<div id="fb-root"></div>
+<div id=skipToContentLinks>
+<a href="#contentarea" target="_self" class="skipToContentLink">Skip to Main Content</a>
+</div>
+	
+		<input type="hidden" id="GoogleMapsKey" value="AIzaSyDWUuE-ifkbhxblF920N8MjpBdTg1Wt784" />
+
+
+
+	<input type="hidden" id="cpcDomain" value="https://cp-civicplusuniversity2.civicplus.com">
+	<input type="hidden" id="hdnStructureID" value="9" />
+	<input type="hidden" id="hdnContentCollectionID" value="fadc3108-8e03-41e7-8db0-68eb2492ec48" />
+	<input type="hidden" id="hdnWorkingCopyID" value="00000000-0000-0000-0000-000000000000" />
+	<input type="hidden" id="hdnThemeID" value="32" />
+	<input type="hidden" id="pageIsFrontEnd" value="true" />
+	<input type="hidden" id="pageModuleID" value="79" />
+	<input type="hidden" id="pagePageID" />
+
+		<input type="hidden" id="hdnModuleID" value="79" />
+	<div id="stickyPlaceholder"></div>
+	<div id="outer-wrap" class="outer-wrap">
+		<div id="inner-wrap" class="inner-wrap">
+				<div id="divToolbars" class="cpToolbars newCP mui-fixed" style="">
+					
+
+
+
+				</div>
+			<div id="bodyWrapper">
+				<div id="mainNavHolderMobile" class="mainNavHolderMobile"></div>
+				
+<div data-cpRole="structuralContainer" id="structuralContainer1a">
+<header data-cpRole="structuralContainer" id="headerContainerTS" class="fixedTopTS">
+<div class="siteWrap"><div data-cpRole="banner" id="banner2" class="logo empty">
+
+
+
+
+				<a id="banner2-89" style="			display: block; text-align: center;
+" class="bannerObject" href="/" target="_self"><img alt="Click to home" class="bannerObject" height="92" src="/ImageRepository/Document?documentID=817" width="171" /></a>
+</div><aside data-cpRole="contentContainer" id="contentContainer1" class="searchCWK">	<div id="cc9ce83d79-1be4-44e1-9c81-b38daf996de1" data-containerid="9ce83d79-1be4-44e1-9c81-b38daf996de1" class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-contentcontainerbreakpoint="27">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col8 first" style="" data-widgetcontainerid="1e1ed66d-9477-4fad-b47a-f8ffde30a9ef">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col8 first last id02675356-70ac-4211-a918-0377d329c59b" style="" data-widgetcontainerid="02675356-70ac-4211-a918-0377d329c59b">	
+<div data-widget-id="ab8a2c39-9e3f-4bc9-8fe6-d2f1356a71ab" data-widget-controller-path="/GraphicLinks/Widget">
+
+
+
+
+<div id="graphicLinkWidgetab8a2c39-9e3f-4bc9-8fe6-d2f1356a71ab" class="widget widgetGraphicLinks skin70 widgetOptionSet43 wide" data-elementqueryclasses='{"wide-narrow":"min-width:1em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' data-modulewidgettype="graphicLinks">
+	<div class="widgetHeader">
+		<div class="">
+				</div>
+	</div>
+	<div class="widgetBody cpGrid cpGrid4 ">
+		<nav class="widgetGraphicLinksNav">
+				<div class="row   wide">
+					<!--
+--><div class="col col1 first "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="https://www.facebook.com/sfrecpark/" target="_blank">
+
+<img src="/ImageRepository/Document?documentID=1078" 
+     class="graphicButtonLink" alt="Facebook (opens in new window)" 
+     onmouseover="this.src='/ImageRepository/Document?documentID=1106'" 
+	onmouseout="this.src='/ImageRepository/Document?documentID=1078'"
+     onfocus="this.src='/ImageRepository/Document?documentID=1106'" 
+	onblur="this.src='/ImageRepository/Document?documentID=1078'"> 
+</a></li><!--
+--></ul></div><!----><div class="col col1  "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="https://twitter.com/RecParkSF/" target="_blank">
+
+<img src="/ImageRepository/Document?documentID=1082" 
+     class="graphicButtonLink" alt="Twitter (opens in new window)" 
+     onmouseover="this.src='/ImageRepository/Document?documentID=1108'" 
+	onmouseout="this.src='/ImageRepository/Document?documentID=1082'"
+     onfocus="this.src='/ImageRepository/Document?documentID=1108'" 
+	onblur="this.src='/ImageRepository/Document?documentID=1082'"> 
+</a></li><!--
+--></ul></div><!----><div class="col col1  "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="https://www.youtube.com/user/sfRecPark" target="_blank">
+
+<img src="/ImageRepository/Document?documentID=1084" 
+     class="graphicButtonLink" alt="YouTube (opens in new window)" 
+     onmouseover="this.src='/ImageRepository/Document?documentID=1109'" 
+	onmouseout="this.src='/ImageRepository/Document?documentID=1084'"
+     onfocus="this.src='/ImageRepository/Document?documentID=1109'" 
+	onblur="this.src='/ImageRepository/Document?documentID=1084'"> 
+</a></li><!--
+--></ul></div><!----><div class="col col1  last"><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="https://www.instagram.com/sfrecpark/" target="_blank">
+
+<img src="/ImageRepository/Document?documentID=1080" 
+     class="graphicButtonLink" alt="Instagram (opens in new window)" 
+     onmouseover="this.src='/ImageRepository/Document?documentID=1107'" 
+	onmouseout="this.src='/ImageRepository/Document?documentID=1080'"
+     onfocus="this.src='/ImageRepository/Document?documentID=1107'" 
+	onblur="this.src='/ImageRepository/Document?documentID=1080'"> 
+</a></li><!--
+--></ul></div><!--				-->
+				</div>
+			</nav>
+		</div>
+	<div class="widgetFooter">
+			</div>
+</div>
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col16 last" style="" data-widgetcontainerid="37c753a6-515c-4d81-b105-b1bacf41909b">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col16 first last id2dce9afd-10b7-4936-9e27-e43d251693e2" style="" data-widgetcontainerid="2dce9afd-10b7-4936-9e27-e43d251693e2">	
+<div data-widget-id="fd13f9a3-6529-4320-abb7-eee64af945e2" data-widget-controller-path="/Layout/WidgetSearch">
+	
+	<script defer type="text/javascript" src="/Common/Controls/jquery-ui-1.14.2/jquery-ui.min.js"></script>
+	<script defer src="/Areas/Layout/Assets/Scripts/Search.js" type="text/javascript"></script>
+	<script defer type="text/javascript">
+
+		$(document).ready(function () {
+			try {
+				// Minimum characters required before performing a search/autocomplete
+				var minPrefixLength = 3;
+				var autoCompleteDebounceDelay = 500;
+				var searchFieldSelector = "#searchField" + 'fd13f9a3-6529-4320-abb7-eee64af945e2';
+				var checkboxSelector = "#ysnSearchOnlyDept" + 'fd13f9a3-6529-4320-abb7-eee64af945e2';
+				var buttonSelector = ".widgetSearchButton" + 'fd13f9a3-6529-4320-abb7-eee64af945e2';
+				var autoCompleteCache = {};
+				var autoCompleteCacheKeys = [];
+				var autoCompleteCacheLimit = 25;
+				var currentAutoCompleteRequest = null;
+				var currentAutoCompleteRequestKey = null;
+				var autoCompleteDebounceTimer = null;
+				var autoCompleteDebounceKey = null;
+				var pendingAutoCompleteResponses = [];
+
+				function normalizeAutoCompleteTerm(term) {
+					return $.trim((term || "") + "").replace(/\s+/g, " ");
+				}
+
+				function shouldSearch(term) {
+					return normalizeAutoCompleteTerm(term).length >= minPrefixLength;
+				}
+
+				function getAutoCompleteUrl() {
+					return '/Search/AutoComplete' + ($(checkboxSelector).is(':checked') || false? '?departmentId=0' : '');
+				}
+
+				function getAutoCompleteCacheKey(requestUrl, term) {
+					return requestUrl + "|" + term.toLowerCase();
+				}
+
+				function cacheAutoCompleteResult(cacheKey, data) {
+					if (!Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
+						autoCompleteCacheKeys.push(cacheKey);
+						if (autoCompleteCacheKeys.length > autoCompleteCacheLimit) {
+							delete autoCompleteCache[autoCompleteCacheKeys.shift()];
+						}
+					}
+					autoCompleteCache[cacheKey] = data;
+				}
+
+				function respondToPendingAutoComplete(data) {
+					var responses = pendingAutoCompleteResponses;
+					pendingAutoCompleteResponses = [];
+					for (var i = 0; i < responses.length; i++) {
+						responses[i](data);
+					}
+				}
+
+				function cancelPendingAutoComplete() {
+					clearTimeout(autoCompleteDebounceTimer);
+					autoCompleteDebounceKey = null;
+					if (currentAutoCompleteRequest != null) {
+						currentAutoCompleteRequest.abort();
+						currentAutoCompleteRequest = null;
+					}
+					currentAutoCompleteRequestKey = null;
+					respondToPendingAutoComplete([]);
+				}
+
+				function createWidgetAutoCompleteSource(options) {
+					return function (request, response) {
+						var term = normalizeAutoCompleteTerm(request.term);
+						if (!options.shouldSearch(term)) {
+							response([]);
+							return;
+						}
+
+						var requestUrl = options.url();
+						var cacheKey = getAutoCompleteCacheKey(requestUrl, term);
+						if (Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
+							response(autoCompleteCache[cacheKey]);
+							if (options.success) {
+								options.success(autoCompleteCache[cacheKey]);
+							}
+							return;
+						}
+
+						if (currentAutoCompleteRequestKey === cacheKey || autoCompleteDebounceKey === cacheKey) {
+							pendingAutoCompleteResponses.push(response);
+							return;
+						}
+
+						cancelPendingAutoComplete();
+						autoCompleteDebounceKey = cacheKey;
+						pendingAutoCompleteResponses.push(response);
+						autoCompleteDebounceTimer = setTimeout(function () {
+							autoCompleteDebounceKey = null;
+							currentAutoCompleteRequestKey = cacheKey;
+							currentAutoCompleteRequest = $.ajax({
+								url: requestUrl,
+								dataType: "json",
+								timeout: options.timeout,
+								data: {
+									term: term,
+								},
+								success: function (data) {
+									if (currentAutoCompleteRequestKey === cacheKey) {
+										cacheAutoCompleteResult(cacheKey, data);
+										respondToPendingAutoComplete(data);
+										if (options.success) {
+											options.success(data);
+										}
+									}
+								},
+								error: function (xmlhttprequest, textstatus, message) {
+									if (textstatus === "abort") {
+										return;
+									}
+
+									if (options.error) {
+										options.error(xmlhttprequest, textstatus, message);
+									}
+
+									respondToPendingAutoComplete([]);
+								},
+								complete: function (xmlhttprequest) {
+									if (currentAutoCompleteRequest === xmlhttprequest) {
+										currentAutoCompleteRequest = null;
+										currentAutoCompleteRequestKey = null;
+									}
+								}
+							});
+						}, options.delay);
+					};
+				}
+
+				// click handler for search buttons
+				$(buttonSelector).click(function (e) {
+					e.preventDefault();
+					var $btn = $(this);
+					var $field = $btn.siblings(".widgetSearchBox");
+					var term = $field.val() + "";
+					if (!shouldSearch(term)) {
+						// do nothing until user types enough characters
+						$field.focus();
+						return;
+					}
+
+					if ($(checkboxSelector).is(':checked') || false)
+					{
+						doWidgetSearch($.trim(term), Number(0));
+					}
+					else {
+						doWidgetSearch($.trim(term), 0);
+					}
+				});
+
+				// enter key handler for the search field
+				$(searchFieldSelector).keypress(function (e) {
+					var code = e.which || e.keyCode;
+					if (code === 13) {
+						e.preventDefault();
+						var $this = $(this);
+						var term = $this.val() + "";
+						if (!shouldSearch(term)) {
+							// do nothing until user types enough characters
+							$this.focus();
+							return false;
+						}
+
+						if ($(checkboxSelector).is(':checked') || false) {
+							doWidgetSearch($.trim(term), Number(0));
+						} else {
+							doWidgetSearch($.trim(term), 0);
+						}
+						return false;
+					}
+					return true;
+				});
+
+				// autocomplete: set minLength and guard source
+				if (true) {
+					var $searchField = $(searchFieldSelector).autocomplete({
+						minLength: minPrefixLength,
+						source: createWidgetAutoCompleteSource({
+							delay: autoCompleteDebounceDelay,
+							timeout: 10000,
+							shouldSearch: shouldSearch,
+							url: getAutoCompleteUrl,
+							success: function () {
+								$('.autoCompleteError').remove();
+							},
+							error: function (xmlhttprequest, textstatus, message) {
+								if (textstatus === "timeout") {
+									if ($(searchFieldSelector).siblings('.autoCompleteError').length == 0)
+										$('<span class="autoCompleteError"><p class="alert error">Search autocomplete is currently not responding. Please try again later.</p></span>').insertAfter($(searchFieldSelector));
+								}
+							}
+						}),
+						html: true,
+						delay: 0,
+						select: function (event, ui) {
+							$(this).val(ui.item.value);
+							$(this).next().click();
+						}
+					});
+
+					$searchField.data("ui-autocomplete")._renderItem = function (ul, item) {
+						return $("<li class=\"itemList\"></li>")
+							.data("ui-autocomplete-item", item)
+							.append("<a>" + item.label + "</a>")
+							.appendTo(ul);
+					};
+				}
+
+				// keep searchBtnApplyQuery consistent with prefix rule
+				window.searchBtnApplyQuery = function() {
+					var $field = $(searchFieldSelector);
+					var term = $field.val() + "";
+					if (shouldSearch(term)) {
+						// update href for the icon/button (if present)
+						var btn = document.getElementById("btnSearchIcon");
+						if (btn) btn.href = "/Search?searchPhrase=" + encodeURIComponent($.trim(term));
+					} else {
+						var btn = document.getElementById("btnSearchIcon");
+						if (btn) btn.href = "#";
+					}
+				};
+			}
+			catch(e) {} //we're going to eat this error. Autocomplete won't work but we dont wan't to break anything else on the page.
+		});
+	</script>
+
+	<section id="widgetPreviewSearch" class="widget widgetSearch skin43 widgetOptionSet33" style="display: block;" aria-label="Search">
+				<!-- For the button right and inside -->
+		<div class="widgetBody buttonRightInside">
+			<input class="widgetSearchBox widgetSearchBoxfd13f9a3-6529-4320-abb7-eee64af945e2" cp5ph="true" id="searchFieldfd13f9a3-6529-4320-abb7-eee64af945e2" name="searchField" onchange="searchBtnApplyQuery();" placeholder="Search Our Site..." type="text" value="" />
+						<a href="/Search/Results" id="btnSearchIcon" class="widgetSearchButton widgetSearchButtonfd13f9a3-6529-4320-abb7-eee64af945e2" role="button"><img alt="Search" class="imageHover" data-hover="/ImageRepository/Document?documentID=838" data-image="/ImageRepository/Document?documentID=838" src="/ImageRepository/Document?documentID=838" /></a>
+
+			<label class="searchLabel" aria-hidden="true" for="searchFieldfd13f9a3-6529-4320-abb7-eee64af945e2">Search</label>
+		</div>
+
+	</section>
+
+
+<style scoped>
+	  
+		.widgetSearch ::-webkit-input-placeholder {
+		color: #ffffff;
+	  }
+		.widgetSearch :-moz-placeholder { /* Firefox 18- */
+	   color: #ffffff;
+	}
+		.widgetSearch ::-moz-placeholder {  /* Firefox 19+ */
+	   color: #ffffff;
+	}
+	.widgetSearch :-ms-input-placeholder {
+	   color: #ffffff;
+	}
+	
+
+	.widgetSearch .widgetBody .widgetSearchBoxfd13f9a3-6529-4320-abb7-eee64af945e2
+	{
+		color: #ffffff;
+		border-radius: 29px;background-color: rgba(0, 0, 0, .28);border:none;Height:58px;padding-left:2.5em; font-size:.8em;
+	}
+	.widgetSearch .widgetBody .widgetSearchButtonfd13f9a3-6529-4320-abb7-eee64af945e2
+	{
+		margin:16px 16px 0 0;
+	}
+	.widgetSearch .widgetSearch-onlyDeptfd13f9a3-6529-4320-abb7-eee64af945e2
+	{
+		display: inline-block;
+		color: #333;
+		
+		
+		 padding-top: 10px;
+	}
+	#ysnSearchOnlyDeptfd13f9a3-6529-4320-abb7-eee64af945e2
+	{
+		position: relative;
+		top: .125em;
+	}
+
+</style>
+
+<link rel="stylesheet" href="/Common/Controls/jquery-ui-1.14.2/jquery-ui.min.css">
+<link rel="stylesheet" href="/Common/Controls/jquery-ui-1.14.2/jquery-ui.theme.min.css">
+
+
+
+<script type="text/javascript">
+	//Updates search icons href to have the correct queryString
+	function searchBtnApplyQuery() {
+		document.getElementById("btnSearchIcon").href = "/Search?searchPhrase=" + document.getElementById("searchFieldfd13f9a3-6529-4320-abb7-eee64af945e2").value;
+	}
+</script>
+
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</aside><nav data-cpRole="nav" id="mainNav" class="siteNav mainNav" role="navigation">
+<ol id="mainNavMenu" data-parent="1" class="rootNavMenu" role="menu"><!--
+--><li id="MainItem384" class="topMenuItem hasChildren" role="none" data-pageid="384" data-displaymegamenu="True"><!--
+			--><!--
+			--> <a role = "menuitem"  aria-haspopup=true aria-expanded='false' aria-controls="mainNavMegaMenu384" id = "mainNavEXPLOREOURPARKS" class="navMainItem mainNavItem mainNavItem1 " href="/384/EXPLORE-OUR-PARKS" target = "_self" >   EXPLORE OUR PARKS  </a>			<!--
+			--><!--
+			--></li><!----><li id="MainItem386" class="topMenuItem hasChildren" role="none" data-pageid="386" data-displaymegamenu="True"><!--
+			--><!--
+			--> <a role = "menuitem"  aria-haspopup=true aria-expanded='false' aria-controls="mainNavMegaMenu386" id = "mainNavFINDAPROGRAM" class="navMainItem mainNavItem mainNavItem2 " href="/386/FIND-A-PROGRAM" target = "_self" >   FIND A PROGRAM  </a>			<!--
+			--><!--
+			--></li><!----><li id="MainItem387" class="topMenuItem hasChildren" role="none" data-pageid="387" data-displaymegamenu="True"><!--
+			--><!--
+			--> <a role = "menuitem"  aria-haspopup=true aria-expanded='false' aria-controls="mainNavMegaMenu387" id = "mainNavPERMITSRESERVATIONS" class="navMainItem mainNavItem mainNavItem3 " href="/387/PERMITS-RESERVATIONS" target = "_self" >   PERMITS &amp; RESERVATIONS  </a>			<!--
+			--><!--
+			--></li><!----><li id="MainItem388" class="topMenuItem hasChildren" role="none" data-pageid="388" data-displaymegamenu="True"><!--
+			--><!--
+			--> <a role = "menuitem"  aria-haspopup=true aria-expanded='false' aria-controls="mainNavMegaMenu388" id = "mainNavABOUTUS" class="navMainItem mainNavItem mainNavItem4 " href="/388/ABOUT-US" target = "_self" >   ABOUT US  </a>			<!--
+			--><!--
+			--></li><!---->
+</ol>
+
+
+	<script type="text/javascript">
+		(function () {
+			function setupMenu() {
+				const menuID = 'mainNavMenu';
+				const menuType = MAIN_MENU;
+
+				//setup menu manager properties for main menu
+				if (!menuManager.mobileMainNav && true)
+					menuManager.adjustMainItemsWidth('#' + menuID);
+				menuManager.isMainMenuEditable = false;
+				menuManager.mainMenuMaxSubMenuLevels = 4;
+				menuManager.setMOMMode(2, menuType);
+
+				//Init main menu
+				const setupDraggable = menuManager.isMainMenuEditable;
+				const urlToGetHiddenMenus = '/Pages/MenuMain/HiddenMainSubMenus?pageID=1&moduleID=79&themeID=32&menuContainerID=mainNav';
+
+				menuManager.setupMenu(menuID, 'mainNav', menuType, setupDraggable, urlToGetHiddenMenus);
+				menuManager.mainMenuInit = true;
+				menuManager.mainMenuTextResizer = true;
+				if (0.99 > 0)
+					menuManager.mainMenuTextResizerRatio = 0.99;
+				if (window.isResponsiveEnabled)
+					menuManager.mainMenuReady.resolve();
+
+			}
+
+			if (document.readyState === "complete"
+				|| document.readyState === "loaded"
+				|| document.readyState === "interactive") {
+				setupMenu();
+				return;
+			}
+
+			document.addEventListener("DOMContentLoaded", setupMenu);
+		})();
+	</script>
+
+
+<aside data-cpRole="megaMenu" id="megaMenu" class="megaMenu" style="display: none;"><input type="hidden" id="megaMenuPopupDirection" value="0"><input type="hidden" id="megaMenuWidthReference" value="0"><aside role="menu" data-cpRole="contentContainer" id="mainNavMegaMenu384" aria-label="Content mainNavMegaMenu384" class="contentTop mainNavMegaMenu megaMenuContainer pageID_384 hidden" data-orientation="horizontal">	<div id="cc8cee731c-fd3c-4898-942e-55d39bbba0ae" data-containerid="8cee731c-fd3c-4898-942e-55d39bbba0ae" class="pageContent cpGrid cpGrid24 showInMobile">
+				                
+
+
+
+	</div>
+</aside><aside role="menu" data-cpRole="contentContainer" id="mainNavMegaMenu386" aria-label="Content mainNavMegaMenu386" class="contentTop mainNavMegaMenu megaMenuContainer pageID_386 hidden" data-orientation="horizontal">	<div id="cc5064aae5-fd9a-4cd6-ab96-693d24a47bea" data-containerid="5064aae5-fd9a-4cd6-ab96-693d24a47bea" class="pageContent cpGrid cpGrid24 showInMobile">
+				                
+
+
+
+	</div>
+</aside><aside role="menu" data-cpRole="contentContainer" id="mainNavMegaMenu387" aria-label="Content mainNavMegaMenu387" class="contentTop mainNavMegaMenu megaMenuContainer pageID_387 hidden" data-orientation="horizontal">	<div id="ccc58fce4d-e839-47dc-8888-700d86881ca7" data-containerid="c58fce4d-e839-47dc-8888-700d86881ca7" class="pageContent cpGrid cpGrid24 showInMobile">
+				                
+
+
+
+	</div>
+</aside><aside role="menu" data-cpRole="contentContainer" id="mainNavMegaMenu388" aria-label="Content mainNavMegaMenu388" class="contentTop mainNavMegaMenu megaMenuContainer pageID_388 hidden" data-orientation="horizontal">	<div id="cc3a4e9921-f16c-4655-86c8-e6fa1dff4482" data-containerid="3a4e9921-f16c-4655-86c8-e6fa1dff4482" class="pageContent cpGrid cpGrid24 showInMobile">
+				                
+
+
+
+	</div>
+</aside></aside></nav></div>
+</header><!-- Banner --><div data-cpRole="structuralContainer" id="bannerContainerTS">
+<div data-cpRole="banner" id="banner1"><div data-cpRole="structuralContainer" id="bannerSizingTS">
+<div class="siteWrap"><div data-cpRole="structuralContainer" id="bannerContentTS">
+<div data-cpRole="contentContainer" id="bannerContentContainerTS">	<div id="cc54c46c14-3d67-4cad-9099-2b1a539d7ad9" data-containerid="54c46c14-3d67-4cad-9099-2b1a539d7ad9" class="pageContent cpGrid cpGrid24 showInMobile">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col24 first last" style="" data-widgetcontainerid="b2f8da81-30cb-41ef-9785-91cc4c603488">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col24 first last id10eb7a27-84ec-4185-82f9-8ec393fa9a70" style="" data-widgetcontainerid="10eb7a27-84ec-4185-82f9-8ec393fa9a70">	
+<div class="widget editor pageStyles narrow" id="divEditor0a4e5dc7-3b20-4b95-863a-02c8bc387498" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}'>
+	
+<script type="text/javascript">
+	$(document).ready(function (e) {		
+	    renderSlideshowIfApplicable($('#divEditor' + '0a4e5dc7-3b20-4b95-863a-02c8bc387498'));
+	});
+</script>
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</div>
+</div></div>
+</div>
+
+
+
+
+		<div id="bannerImagesJSON90" class="hidden"></div>
+		<div id="bannerSlideshowControls_banner1" class="bannerSlideshowControlsNew none " style="display:none">
+			<a id="arrowPrev_banner1" tabindex="0" class="arrowNew prev" aria-label="Banner Arrow Previous"><svg style=" " class=""><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#iconSlideshowArrowLeft"></use></svg></a>
+			<a id="arrowNext_banner1" tabindex="0" class="arrowNew next" aria-label="Banner Arrow Next"><svg style=" " class=""><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#iconSlideshowArrowRight"></use></svg></a>
+		</div>
+			<script type="text/javascript">
+				$(window).on("load", function () {
+					$.when(window.Pages.rwdSetupComplete)
+						.done(function () {
+							renderExternalBannerSlideshow('banner1',
+								{"BannerOptionID":90,"ThemeID":32,"SlotName":"banner1","Name":"Default","IsDefault":true,"BannerMode":2,"SlideShowSlideTiming":"5","SlideshowTransition":0,"SlideShowTransitionTiming":"1","ImageScale":false,"ImageAlignment":2,"ImageScroll":true,"MuteSound":true,"VideoType":0,"Status":40,"SlideshowControlsPosition":0,"SlideshowControlsAlignment":0,"SlideshowBannerControlsColorScheme":0,"DisplayVideoPauseButton":false,"VideoPauseButtonAlignment":1,"VideoPauseButtonControlsAlignment":0,"VideoPauseButtonStyle":"#FFFFFF","VideoPauseButtonBackgroundStyle":"#000000","VideoPauseButtonAlignmentClass":"alignRight viewport","DisplaySlideshowPauseButton":true,"SlideshowControlsColor":"#FFFFFF","SlideshowControlsBackgroundColor":"#000000","SlideshowPauseButtonClass":"isHidden","BannerImages":[{"BannerImageID":139,"BannerOptionID":90,"FileName":"/ImageRepository/Document?documentID=1122","Height":500,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":2,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":""}],"BannerVideos":[],"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/"},
+								'/App_Themes/Simple - 2019/Images/',
+								'Rotating');
+						});
+				});
+			</script>
+
+</div>
+</div><div data-cpRole="structuralContainer" id="structuralContainer5">
+<div class="siteWrapThree"><div data-cpRole="structuralContainer" id="structuralContainer6" class="mainWrap" role="main">
+<div data-cpRole="structuralContainer" id="structuralContainer7" class="outerContentWrap">
+<div data-cpRole="structuralContainer" id="structuralContainer8" class="contentWrap">
+<div data-cpRole="breadCrumbs" class="breadCrumbContainer" id="breadCrumbs">		<ol class="semanticList breadCrumbs">
+			<li><a href class="breadCrumb" aria-current="page">Parks and Facilities</a></li>
+		</ol>
+
+	   
+    
+</div><div data-cpRole="mainContentContainer" id="moduleContent">
+	<div id="contentarea"></div>
+    
+<div id="FacilitiesContent" class="newCP moduleContentNew minWidth515px minWidth583px minWidth850px  ">
+
+	
+	
+<div class="sidebar">
+	<div class="section map">
+		<div class="directions">
+
+	<div class="mapInner" style="">
+		
+
+	<div id="map_canvas" style="width: 218px; height: 218px" class="esriInDaHizzouse"></div>
+
+<input type="hidden" value="39.5" id="hdn_LatitudeForMap" />
+<input type="hidden" value="-98.35" id="hdn_LongitudeForMap" />
+<input type="hidden" value="12" id="hdn_ZoomForMap" />
+<input type="hidden" value="14" id="hdn_DefaultZoomForMap" />
+<input type="hidden" value="San Francisco,CA 94612 " id="hdn_AddressForGeocoding" />
+<input type="hidden" value="[{&quot;ID&quot;:&quot;217&quot;,&quot;Name&quot;:&quot;Mission Pool&quot;,&quot;Latitude&quot;:&quot;37.7599604974945&quot;,&quot;Longitude&quot;:&quot;-122.422797951375&quot;,&quot;Accuracy&quot;:&quot;100&quot;}]" id="hdn_MapSearchResults" />
+<input type="hidden" value="False" id="hdn_ShowControls" />
+<input type="hidden" value="False" id="hdn_ShowInfoWindows" />
+<input type="hidden" value="False" id="hdn_DraggableMarkers" />
+<input type="hidden" value="217" id="hdn_ShowID" />
+<input type="hidden" value="/Areas/Facilities/Assets/Images/FacilityMarker.png" id="hdn_MarkerImageUrl" />
+<input type="hidden" value="/Areas/Facilities/Assets/Images/FacilityMarkerShadow.png" id="hdn_MarkerImageShadowUrl" />
+<input type="hidden" value="/Facilities/Facility/GetInfoWindowEsri" id="hdn_InfoWindowUrl" />
+<input type="hidden" value="False" id="hdn_IsMobile" />
+<input type="hidden" value="/Facilities/Facility/GetClusteredInfoWindowEsri" id="hdn_ClusteredInfoWindowUrl" />
+<input type="hidden" value="/Areas/Facilities/Assets/Images/FacilityMarkerMultiple.png" id="hdn_ClusteredMarkerImageUrl" />
+<input type="hidden" value="Cannot determine your current location." id="hdn_CannotDetermineLocationError" />
+
+	<script language="javascript" type="text/javascript">
+		$(document).ready(function () {
+			var mode = 'DynamicButLazyLoaded';
+			var lazyLoadedMode = 'DynamicButLazyLoaded';
+			var useEsriMaps = true;
+			var forceDisplayMap = false;
+			if (mode !== lazyLoadedMode || forceDisplayMap || useEsriMaps) {
+				MapResult.initialize();
+			}
+		});
+	</script>
+
+	</div>
+	
+
+<div class="facilitiesMegaMenuContainer">
+
+			<a class="button getDirections" href="#" id="getDirectionsButton"><span id="spanGetDirections"> Get Directions </span></a>
+
+</div>
+	<div id="mapPopout" class="miniPopout mapPopout" style="display: none;" name="mapPopout">
+		<div class="miniPopoutTop">
+			<div class="miniPopoutBtm">
+				<ol>
+							<li><a name="directionLink" target="_blank" class="linkGoogle" href="http://maps.google.com?daddr=101+Linda+Street%2c+San+Francisco%2c+CA++++++++%2c+94110">Google</a></li>
+											<li><a name="directionLink" target="_blank" class="linkGoogle" href="http://bing.com/maps/default.aspx?rtp=~adr.101+Linda+Street%2c+San+Francisco%2c+CA++++++++%2c+94110">Bing</a></li>
+				</ol>
+			</div>
+		</div>
+	</div>
+
+</div>
+<script src=/Areas/Facilities/Assets/Scripts/FacilityDetails/FacilityDetailsSidebarMap.js type="text/javascript"></script>
+<script language="javascript" type="text/javascript">
+	$(document).ready(function () {
+		if (typeof FacilityDetailsSidebarMapJS === 'undefined') {
+			FacilityDetailsSidebarMapJS = new FacilityDetailsSidebarMap();
+			FacilityDetailsSidebarMapJS.initialize();
+		}
+	});
+</script>
+	</div>
+	
+	<div class="section address">
+		<h4>Mission Pool</h4>
+<p class="adr">
+<span class="street-address">101 Linda Street</span> <br />        <span class="locality">San Francisco, CA        </span>    <span class="postal-code">94110</span></p>
+
+    <h4>Contact</h4>
+        <a class="email" href="mailto:&#097;&#110;&#100;&#114;&#101;&#115;&#046;&#099;&#114;&#117;&#122;&#064;&#115;&#102;&#103;&#111;&#118;&#046;&#111;&#114;&#103;">Andres Cruz</a>
+        <br />
+
+	</div>
+
+	
+</div>
+
+
+
+	<div class="contentMain selfClear">
+		<div class="header maxWidth370px">
+	<div class="text">
+  			<h1>Parks and Facilities</h1>
+Note on Privacy: To help you get directions, this page will prompt your browser to ask for your location. Your location data is not stored by us. Sharing is completely optional, and the site will function normally if you choose to block this request. We are exploring ways to update this feature, so it is only requested when you click the "Get Directions" button.	</div>
+    <div class="buttonHolder" id="featuresOverviewButtonDiv">
+        <a href="/Facilities/FeatureOverview" class="button" id="featuresOverviewButton">
+            <span>Feature Overview</span>
+        </a>
+    </div>
+</div>
+
+
+		
+	<input id="FacilityID" name="FacilityID" type="hidden" value="217" />
+	<input id="hdnForceAllDay" name="hdnForceAllDay" type="hidden" value="False" />
+	
+		<a href=/Facilities?clear=True class="return">View all facilities</a>
+			
+	<div class="details ">
+		<h2>Mission Pool</h2>
+
+		<link href="/Assets/Styles/Slideshow.css" rel="stylesheet" type="text/css" />	   
+<div class="media js">
+	
+
+	<input type="hidden" class="hdnSlideshowUniqueID" value="719" />
+	<div id="divSlideshow719" class="cpSlideshow widgetBody cpSlideshowJS719  narrow">
+		<link href="/Assets/Styles/PausePlay/PausePlay.css" rel="stylesheet" />
+<script src="/-823076099.js" type="text/javascript"></script>
+	<div class="cpWindow cpWindowJS719 ">
+			<ol class="semanticList cpSlider fade cpSliderJS719">
+						<li class="hidden" id="719_8625" data-index="0" aria-hidden="true">
+
+
+								<img src="/ImageRepository/Document?documentID=6651" class="" alt="Colorful Mission Pool building exterior" title="Colorful Mission Pool building exterior" data-delayed-image="" style="height: 1px" />
+
+													</li>
+						<li class="hidden" id="719_8626" data-index="1" aria-hidden="true">
+
+
+								<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-delay-load="/ImageRepository/Document?documentID=6652" class="" alt="Kids in the pool with pool noodles 1" title="Kids in the pool with pool noodles 1" data-delayed-image="" style="height: 1px" />
+
+													</li>
+						<li class="hidden" id="719_8627" data-index="2" aria-hidden="true">
+
+
+								<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-delay-load="/ImageRepository/Document?documentID=6653" class="" alt="Kids in the pool with pool noodles 2" title="Kids in the pool with pool noodles 2" data-delayed-image="" style="height: 1px" />
+
+													</li>
+						<li class="hidden" id="719_8628" data-index="3" aria-hidden="true">
+
+
+								<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-delay-load="/ImageRepository/Document?documentID=6654" class="" alt="Kids in the pool with pool noodles 3" title="Kids in the pool with pool noodles 3" data-delayed-image="" style="height: 1px" />
+
+													</li>
+						<li class="hidden" id="719_8629" data-index="4" aria-hidden="true">
+
+
+								<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-delay-load="/ImageRepository/Document?documentID=6655" class="" alt="Mission Pool complex" title="Mission Pool complex" data-delayed-image="" style="height: 1px" />
+
+													</li>
+			</ol>
+							<div class="contentSlideshowControls">
+						<button class="arrowNew next nextJS719  " aria-label="Next Slide" style="" onclick="return false;">
+							<svg style="color:#fff; background:#000;" class="arrowNextPrevBackground arrowNextPrevBackgroundColor">
+								<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#iconSlideshowArrowRight"></use>
+							</svg>
+						</button>
+						<button class="arrowNew prev prevJS719  " aria-label="Previous Slide" style="" onclick="return false;">
+							<svg style="color:#fff; background:#000;" class="arrowNextPrevBackground arrowNextPrevBackgroundColor">
+								<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#iconSlideshowArrowLeft"></use>
+							</svg>
+						</button>
+					</div>
+
+
+	</div>
+		<ol class="semanticList pager dots">
+
+					<li class="active" id="dot719_8625">
+						<a href="#targetImage" aria-label="Mapping dot for slide number 1" role="button" onclick=" return false; " class="dotJS719" data-targetImageli="719_8625" data-dotNumber="1">
+							1
+							<span class="visuallyhidden">Colorful Mission Pool building exterior</span>
+						</a>
+
+					</li>
+					<li class="" id="dot719_8626">
+						<a href="#targetImage" aria-label="Mapping dot for slide number 2" role="button" onclick=" return false; " class="dotJS719" data-targetImageli="719_8626" data-dotNumber="2">
+							2
+							<span class="visuallyhidden">Kids in the pool with pool noodles 1</span>
+						</a>
+
+					</li>
+					<li class="" id="dot719_8627">
+						<a href="#targetImage" aria-label="Mapping dot for slide number 3" role="button" onclick=" return false; " class="dotJS719" data-targetImageli="719_8627" data-dotNumber="3">
+							3
+							<span class="visuallyhidden">Kids in the pool with pool noodles 2</span>
+						</a>
+
+					</li>
+					<li class="" id="dot719_8628">
+						<a href="#targetImage" aria-label="Mapping dot for slide number 4" role="button" onclick=" return false; " class="dotJS719" data-targetImageli="719_8628" data-dotNumber="4">
+							4
+							<span class="visuallyhidden">Kids in the pool with pool noodles 3</span>
+						</a>
+
+					</li>
+					<li class="" id="dot719_8629">
+						<a href="#targetImage" aria-label="Mapping dot for slide number 5" role="button" onclick=" return false; " class="dotJS719" data-targetImageli="719_8629" data-dotNumber="5">
+							5
+							<span class="visuallyhidden">Mission Pool complex</span>
+						</a>
+
+					</li>
+		</ol>
+		<div aria-live="polite" aria-atomic="true" class="liveRegionJS719 visuallyhidden"></div>
+	<script type="text/javascript">
+		// <!--
+		var $1 = typeof $ == 'undefined' ? window.parent.$ : $;
+		$1(document).ready(function () {
+			new Slideshow().generate('719','1','5',false,false,0);
+			$('#ssPlay-btn-719').addClass('isHidden');
+		});
+		var $pages = typeof window.Pages == 'undefined' ? window.parent.Pages : window.Pages;
+		$1.when($pages.rwdReady).done(function () {
+			var divSlideshowID = 'divSlideshow719';
+			var mediaQuerySize = 0;
+			if (mediaQuerySize == 0)
+				mediaQuerySize = 25; //default for not widget slide show
+			var mediaElementQuery = '#' + divSlideshowID + ':media(this-min-width:' + mediaQuerySize + 'em)';
+			var $cpMedia = typeof window.cpMedia == 'undefined' ? window.parent.cpMedia : window.cpMedia;
+			var $divSlideShow = $('#' + divSlideshowID);
+			var $arrows = $divSlideShow.find('a.arrow');
+			var $arrowsNew = $divSlideShow.find('button.arrowNew');
+			var $divExternalSlideshow = $('.bannerSlideshowControlsNew').last();
+			var $overlays = $(document.getElementsByName('captionOverlay_719'));
+
+			if(window.isMobileBrowserIncludingTablets){
+				$overlays.each(function (overlay) {
+					$(overlay).removeClass('overlay')
+				});
+			}
+
+			$cpMedia.unregister(mediaElementQuery)
+				.register(mediaElementQuery,
+				{
+				deferSetup: false,
+				setup: function () {
+					cpMedia.diag('$(element).removeClass("wide"), mediaQuery: ' + mediaElementQuery);
+					$divSlideShow.removeClass('wide').addClass('narrow');
+						if ($divExternalSlideshow.length > 0) {
+							$divExternalSlideshow.hide();
+						}
+					if ($arrows.length > 0) {
+						$arrows.hide();
+						if (typeof ($$) !== 'undefined') {
+								$$('#' + divSlideshowID)
+									.on('swipeRight',
+										function (e, a) {
+								$arrows.filter('.prev').click();
+							});
+								$$('#' + divSlideshowID)
+									.on('swipeLeft',
+										function (e) {
+								$arrows.filter('.next').click();
+							});
+						}
+					}
+						if ($arrowsNew.length > 0) {
+
+							if (!(false && !window.isMobileBrowserIncludingTablets)) {
+							$arrowsNew.hide();
+							}
+							if (typeof ($$) !== 'undefined') {
+								$$('#' + divSlideshowID)
+									.on('swipeRight',
+										function (e, a) {
+											$arrowsNew.filter('.prev').click();
+										});
+								$$('#' + divSlideshowID)
+									.on('swipeLeft',
+										function (e) {
+											$arrowsNew.filter('.next').click();
+										});
+							}
+						}
+						if ($overlays.length > 0 && window.isMobileBrowserIncludingTablets) {
+							if (2 == 1) {
+								$overlays.hide();
+							} else if (2 == 2) {
+								$overlays.removeClass('overlay');
+							}
+						}
+				},
+				match: function () {
+					cpMedia.diag('$(element).addClass("wide"), mediaQuery: ' + mediaElementQuery);
+					$divSlideShow.addClass('wide').removeClass('narrow');
+					if ($divExternalSlideshow.length > 0 && !$divExternalSlideshow.hasClass('none')) {
+						$divExternalSlideshow.show();
+					}
+					if ($arrows.length > 0) {
+						$arrows.show();
+						if (typeof ($$) !== 'undefined') {
+							$$('#' + divSlideshowID).off('swipeRight');
+							$$('#' + divSlideshowID).off('swipeLeft');
+						}
+					}
+					if ($arrowsNew.length > 0) {
+						$arrowsNew.show();
+						if (typeof ($$) !== 'undefined') {
+							$$('#' + divSlideshowID).off('swipeRight');
+							$$('#' + divSlideshowID).off('swipeLeft');
+						}
+					}
+					if ($overlays.length > 0) {
+						if (2 == 1) {
+							$overlays.show();
+					} else if (2 == 2 && !window.isMobileBrowserIncludingTablets) {
+							$overlays.addClass('overlay');
+						}
+					}
+				},
+				unmatch: function () {
+					cpMedia.diag('$(element).removeClass("wide"), mediaQuery: ' + mediaElementQuery);
+					$divSlideShow.removeClass('wide').addClass('narrow');
+					if ($divExternalSlideshow.length > 0) {
+						$divExternalSlideshow.hide();
+					}
+					if ($arrows.length > 0) {
+						$arrows.hide();
+
+						if (typeof ($$) !== 'undefined') {
+							$$('#' + divSlideshowID).on('swipeRight', function (e) {
+								$arrows.filter('.prev').click();
+							});
+							$$('#' + divSlideshowID).on('swipeLeft', function (e) {
+								$arrows.filter('.next').click();
+							});
+						}
+					}
+					if ($arrowsNew.length > 0) {
+						if (typeof ($$) !== 'undefined') {
+							$$('#' + divSlideshowID).on('swipeRight', function (e) {
+								$arrowsNew.filter('.prev').click();
+							});
+							$$('#' + divSlideshowID).on('swipeLeft', function (e) {
+								$arrowsNew.filter('.next').click();
+							});
+						}
+					}
+					if ($overlays.length > 0 && window.isMobileBrowserIncludingTablets) {
+						if (2 == 1) {
+							$overlays.hide();
+						} else if (2 == 2) {
+							$overlays.removeClass('overlay');
+						}
+					}
+				}
+			});
+		});
+		// -->
+	</script>
+
+
+	</div>
+
+
+</div>
+		
+<div class="reserve">
+    <p class="share">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2frecpark.sf.gov%2ffacilities%2ffacility%2fdetails%2fMission-Pool-217&amp;t=Check out this great facility for San Francisco Recreation and Parks, CA" class="button" target="_blank">
+	<span><img src="/Assets/Images/IconShareFacebook.png" alt="Facebook" title="Share on Facebook"/></span>
+</a>
+<a href="https://twitter.com/share?url=https%3a%2f%2frecpark.sf.gov%2ffacilities%2ffacility%2fdetails%2fMission-Pool-217&amp;text=Check out this great facility for San Francisco Recreation and Parks, CA" class="button" target="_blank">
+	<span><img src="/Assets/Images/IconShareTwitter.png" alt="Twitter" title="Share on Twitter"/></span>
+</a>
+
+
+<a href="#" id="shareViaEmailButton" class="button" target="_blank"
+	data-email-subject ="Check out this great facility for San Francisco Recreation and Parks, CA"
+	data-share-url = "https://recpark.sf.gov/facilities/facility/details/Mission-Pool-217">
+	<span><img src="/Assets/Images/IconShareEmail.png" alt="Email" title="Share via Email"/></span>
+</a>
+
+	<script language="javascript" type="text/javascript" src="/Assets/Scripts/SocialShare.js"></script>
+	<script language="javascript" type="text/javascript">
+		$(document).ready(function () {
+			var socialShareJs = new SocialShare();
+			socialShareJs.setup('Check out this great facility for San Francisco Recreation and Parks, CA', 'https://recpark.sf.gov/facilities/facility/details/Mission-Pool-217');
+		});
+	</script>
+
+    </p>
+    <input id="hdn_IsReservable" name="hdn_IsReservable" type="hidden" value="False" />
+
+</div>
+
+	
+
+			<h4>Features</h4>
+
+<ol>
+		<li>
+			Locker Room 		</li>
+		<li>
+			Restrooms 		</li>
+		<li>
+			Swimming Pool 		</li>
+</ol>        
+
+<div class="editorContent fr-view">
+	<h1 class="headline"><div id="isPasted" style="margin: 0px; padding: 0px; user-select: text; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; color: rgb(0, 0, 0); font-family: Calibri, Calibri_MSFontService, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div><p><strong data-pasted="true"><span style="font-size: 24px;">Mission Pool </span></strong><span style="font-size: 24px;"><br></span></p><span data-teams="true" data-pasted="true"><span style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Web", sans-serif; font-size: 14px; white-space: pre-wrap;'><p>Dear Swimmers.</p><p>Mission Pool is closed for the season. We appreciate your use of the facility and your continuous support. We had a great season and hope you did too. The pool will reopen for 2027 season in mid-May.</p></span></span><img src="/ImageRepository/Document?documentId=20702" class="fr-fil fr-dib" alt="mission pool 2023"><br><strong style="font-style: inherit; color: rgb(79, 104, 53); font-family: Verdana; background-color: transparent; font-size: 12pt;"><span style="color: rgb(0, 0, 0);">About this Facility</span></strong></div></div></h1><h2 class="subhead1"><span style="font-family: Arial, Helvetica, sans-serif;"><span style="font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">The 4,565 square foot Mission Pool was constructed in 1916, and is located on 19th Street between Linda and Valencia Streets in the Mission District. It’s the only City-operated outdoor pool in San Francisco, offering a 90' x 40' pool for learn-to-swim, recreational and lap swim programs during the summer months and beyond.</span><span style="font-size: 14px;"><br style="font-size: 14.4px;"></span></span><span style="font-size: 14px; font-family: Arial, Helvetica, sans-serif;"><br></span><strong>Programs</strong><span style="font-size: 14px; font-family: Arial, Helvetica, sans-serif;"><br></span><span style="font-size: 17.28px; font-family: Verdana;"><span style="font-size: 14px; font-family: Arial, Helvetica, sans-serif;">This pool offers lap swim, senior swim, recreation swim, water aerobics classes, and lessons. </span></span></h2><h2 class="subhead1"><br></h2><h2 class="subhead1"><strong style="font-family: Verdana; font-size: 17.28px;">Related Links</strong><span style="font-size: 17.28px; font-family: Verdana;"><span style="font-size: 14px; font-family: Arial, Helvetica, sans-serif;"><br></span><span style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);"><a class="Hyperlink" href="https://apm.activecommunities.com/sfrecpark/Membership" style="color: rgb(0, 0, 0);" target="_self">Purchase Swim Tickets & Memberships</a><br></span><span style="font-size: 14px; font-family: Arial, Helvetica, sans-serif;"><br></span></span></h2><h2 class="subhead1"><strong>Report a Maintenance Issue</strong><span style="font-size: 14px;font-style: normal;font-weight: 400;text-indent: 0px;text-transform: none;background-color: rgb(255, 255, 255);margin: 0px;padding: 0px;line-height: 15px;font-family: WordVisiCarriageReturn_MSFontService, Arial, Arial_EmbeddedFont, Arial_MSFontService, sans-serif;color: rgb(79, 104, 53);"><br style="margin: 0px;padding: 0px;"></span><a href="https://www.sf.gov/departments--311-customer-service-center" target="_blank" rel="noreferrer noopener" style='background-color: rgb(255, 255, 255);color: inherit;text-decoration: none;font-style: normal;font-weight: 400;text-align: left;text-indent: 0px;text-transform: none;margin: 0px;padding: 0px;font-family: "Segoe UI", "Segoe UI Web", Arial, Verdana, sans-serif;font-size: 12px;'><span style="margin: 0px;padding: 0px;color: rgb(60, 65, 55);font-size: 14px;font-style: normal;text-decoration: underline;text-transform: none;line-height: 15px;font-family: Arial, Arial_EmbeddedFont, Arial_MSFontService, sans-serif;font-weight: normal;"><span style="margin: 0px;padding: 0px;">Report a maintenance or vandalism issue at this site</span></span></a><span style='font-style: normal;font-weight: 400;text-indent: 0px;text-transform: none;background-color: rgb(255, 255, 255);margin: 0px;padding: 0px;color: rgb(15, 71, 97);font-size: 21px;line-height: 23.4375px;font-family: "Aptos Display", "Aptos Display_EmbeddedFont", "Aptos Display_MSFontService", sans-serif;'> </span><span style="font-family: Arial, Helvetica, sans-serif;"><span style="font-size: 14px;"><br></span></span></h2><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><br></span></p><h2 class="subhead1" id="isPasted"><strong>Facility and Deck Rules</strong><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><br></span><span style="box-sizing: inherit; font-size: 14px; font-family: Arial, Helvetica, sans-serif;"><span style="box-sizing: content-box; border: 0px none currentcolor; font-style: inherit; font-variant-numeric: normal; font-variant-east-asian: normal; font-weight: inherit; margin: 0px; outline-style: none; outline-width: 0px; padding: 0px; vertical-align: baseline; color: rgb(89, 133, 39);"><strong style="box-sizing: content-box; font-weight: 700; border: 0px none currentcolor; font-family: inherit; font-size: 16px; font-style: inherit; margin: 0px; outline-style: none; outline-width: 0px; padding: 0px; vertical-align: baseline;"><a href="/DocumentCenter/View/19018/Facility--deck-rules-in-English" rel="noopener" target="_blank"><img src="/ImageRepository/Document?documentId=19007" class="fr-fil fr-dib" alt="Pool Rules English"></a></strong></span></span></h2><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><a href="/DocumentCenter/View/19019/Facility--deck-rules-in-Spanish" rel="noopener" target="_blank"><img src="/ImageRepository/Document?documentId=19005" class="fr-fil fr-dib" alt="Pool Rules Spanish final"></a></span></p><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;"><a href="/DocumentCenter/View/19020/Facility--deck-Rules-in-Chinese" rel="noopener" target="_blank"><img src="/ImageRepository/Document?documentId=19006" class="fr-fil fr-dib" alt="Pool Rules Final Chinese"></a></span></p><p><br></p>
+</div>
+	</div>
+
+
+	</div>
+
+
+	
+
+
+	<div class="footer selfClear">
+		
+		<a class="backtotop" href="#">▲ Back to top</a>
+	</div>
+</div>
+
+	
+
+	
+	<div class="newCP">
+	</div>
+</div>
+</div>
+</div>
+</div></div>
+</div><div data-cpRole="structuralContainer" id="structuralContainer14">
+<div class="siteWrapTwo"><aside data-cpRole="contentContainer" id="contentContainer10">	<div id="cc10f375a0-a840-4f55-a51e-61db55c20c48" data-containerid="10f375a0-a840-4f55-a51e-61db55c20c48" class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col24 first last" style="" data-widgetcontainerid="58e940c8-7d2e-4e6e-a6c8-32ef5074695e">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col24 first last id41a89e52-0efd-4220-9588-3a26aac6c88c" style="" data-widgetcontainerid="41a89e52-0efd-4220-9588-3a26aac6c88c">	
+<div data-widget-id="92c06d0f-5c2c-45f5-85ca-ec33e4346f3f" data-widget-controller-path="/GraphicLinks/Widget">
+
+
+
+
+<div id="graphicLinkWidget92c06d0f-5c2c-45f5-85ca-ec33e4346f3f" class="widget widgetGraphicLinks skin62 widgetOptionSet40 wide" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' data-modulewidgettype="graphicLinks">
+	<div class="widgetHeader">
+		<div class="">
+				</div>
+	</div>
+	<div class="widgetBody cpGrid cpGrid5 ">
+		<nav class="widgetGraphicLinksNav">
+				<div class="row   wide">
+					<!--
+--><div class="col col1 first "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks">
+
+<div>
+	<a href="/770/Golden-Gate-Park" target="_self" class="fancyButton fancyButton133 " >
+		<span>
+			<span><span class="text">DISCOVER <br>GOLDEN GATE PARK</span></span>
+		</span>
+	</a>
+</div>
+		<style scoped="scoped">.fancyButton133.fancyButton:link,.fancyButton133.fancyButton:visited, .fancyButton133div.fancyButton{
+	background-image: url('/ImageRepository/Document?documentID=16603');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+max-width:230px;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+float:none;
+margin: 0 auto;}
+.fancyButton133.fancyButton:hover,.fancyButton133.fancyButton:focus,.fancyButton133.fancyButton:active,.fancyButton133.fancyButton.hover{
+	background-image: url('/ImageRepository/Document?documentID=16593');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;}
+.fancyButton133.fancyButton:link > span,.fancyButton133.fancyButton:visited > span, .fancyButton133div.fancyButton > span{
+}
+.fancyButton133.fancyButton:hover > span,.fancyButton133.fancyButton:focus > span,.fancyButton133.fancyButton:active > span,.fancyButton133.fancyButton.hover > span{
+}
+.fancyButton133.fancyButton .text{
+	color: #000;
+	font-size: 0.8em;
+	font-family: "Arial";
+	text-align: center;
+	padding-top: 140px;
+	font-weight: 700;
+	text-decoration: none;
+	padding-top: 140px;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+.fancyButton133.fancyButton:hover .text,.fancyButton133.fancyButton:focus .text,.fancyButton133.fancyButton:active .text,.fancyButton133.fancyButton.hover .text{
+	color: #000;
+	font-size: .8em;
+	text-align: center;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+
+ </li><!--
+--></ul></div><!----><div class="col col1  "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks">
+
+<div>
+	<a href="https://www.sfrecpark.org/507/Field-Rain-Out-Info" target="_blank" class="fancyButton fancyButton134 "  aria-label="FIELD RAINOUT INFO Opens in new window">
+		<span>
+			<span><span class="text">FIELD RAINOUT<br>INFO</span></span>
+		</span>
+	</a>
+</div>
+		<style scoped="scoped">.fancyButton134.fancyButton:link,.fancyButton134.fancyButton:visited, .fancyButton134div.fancyButton{
+	background-image: url('/ImageRepository/Document?documentID=20070');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+max-width:230px;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+float:none;
+margin: 0 auto;}
+.fancyButton134.fancyButton:hover,.fancyButton134.fancyButton:focus,.fancyButton134.fancyButton:active,.fancyButton134.fancyButton.hover{
+	background-image: url('/ImageRepository/Document?documentID=20069');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;}
+.fancyButton134.fancyButton:link > span,.fancyButton134.fancyButton:visited > span, .fancyButton134div.fancyButton > span{
+}
+.fancyButton134.fancyButton:hover > span,.fancyButton134.fancyButton:focus > span,.fancyButton134.fancyButton:active > span,.fancyButton134.fancyButton.hover > span{
+}
+.fancyButton134.fancyButton .text{
+	color: #000;
+	font-size: .8em;
+	font-family: "Arial";
+	text-align: center;
+	padding-top: 140px;
+	font-weight: 700;
+	text-decoration: none;
+	padding-top: 140px;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+.fancyButton134.fancyButton:hover .text,.fancyButton134.fancyButton:focus .text,.fancyButton134.fancyButton:active .text,.fancyButton134.fancyButton.hover .text{
+	color: #000;
+	font-size: .8em;
+	text-align: center;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+
+ </li><!--
+--></ul></div><!----><div class="col col1  "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks">
+
+<div>
+	<a href="/1188/Tennis-Court-Reservations" target="_self" class="fancyButton fancyButton128 " >
+		<span>
+			<span><span class="text">TENNIS &amp; PICKLEBALL<br>RESERVATIONS</span></span>
+		</span>
+	</a>
+</div>
+		<style scoped="scoped">.fancyButton128.fancyButton:link,.fancyButton128.fancyButton:visited, .fancyButton128div.fancyButton{
+	background-image: url('/ImageRepository/Document?documentID=16606');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+max-width:230px;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+float:none;
+margin: 0 auto;}
+.fancyButton128.fancyButton:hover,.fancyButton128.fancyButton:focus,.fancyButton128.fancyButton:active,.fancyButton128.fancyButton.hover{
+	background-image: url('/ImageRepository/Document?documentID=16596');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;}
+.fancyButton128.fancyButton:link > span,.fancyButton128.fancyButton:visited > span, .fancyButton128div.fancyButton > span{
+}
+.fancyButton128.fancyButton:hover > span,.fancyButton128.fancyButton:focus > span,.fancyButton128.fancyButton:active > span,.fancyButton128.fancyButton.hover > span{
+}
+.fancyButton128.fancyButton .text{
+	color: #000;
+	font-size: .8em;
+	font-family: "Arial";
+	text-align: center;
+	padding-top: 140px;
+	font-weight: 700;
+	text-decoration: none;
+	padding-top: 140px;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+.fancyButton128.fancyButton:hover .text,.fancyButton128.fancyButton:focus .text,.fancyButton128.fancyButton:active .text,.fancyButton128.fancyButton.hover .text{
+	color: #000;
+	font-size: .8em;
+	text-align: center;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+
+ </li><!--
+--></ul></div><!----><div class="col col1  "><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks">
+
+<div>
+	<a href="/445/Golf-Courses" target="_self" class="fancyButton fancyButton135 " >
+		<span>
+			<span><span class="text">PLAY A ROUND<br>OF GOLF</span></span>
+		</span>
+	</a>
+</div>
+		<style scoped="scoped">.fancyButton135.fancyButton:link,.fancyButton135.fancyButton:visited, .fancyButton135div.fancyButton{
+	background-image: url('/ImageRepository/Document?documentID=16604');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+max-width:230px;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+float:none;
+margin: 0 auto;}
+.fancyButton135.fancyButton:hover,.fancyButton135.fancyButton:focus,.fancyButton135.fancyButton:active,.fancyButton135.fancyButton.hover{
+	background-image: url('/ImageRepository/Document?documentID=16594');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;}
+.fancyButton135.fancyButton:link > span,.fancyButton135.fancyButton:visited > span, .fancyButton135div.fancyButton > span{
+}
+.fancyButton135.fancyButton:hover > span,.fancyButton135.fancyButton:focus > span,.fancyButton135.fancyButton:active > span,.fancyButton135.fancyButton.hover > span{
+}
+.fancyButton135.fancyButton .text{
+	color: #000;
+	font-size: .8em;
+	font-family: "Montserrat";
+	text-align: center;
+	padding-top: 140px;
+	font-weight: 600;
+	text-decoration: none;
+	padding-top: 140px;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+.fancyButton135.fancyButton:hover .text,.fancyButton135.fancyButton:focus .text,.fancyButton135.fancyButton:active .text,.fancyButton135.fancyButton.hover .text{
+	color: #000;
+	font-size: .8em;
+	text-align: center;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+.fancyButton135.fancyButton .textStyle1{
+	color: #000000;
+	font-size: .8em;
+	font-family: Arial;
+	font-weight: 700;
+	text-decoration: none;
+
+}
+.fancyButton135.fancyButton:hover .textStyle1, .fancyButton135.fancyButton.hover .textStyle1{
+	color: #000000;
+	font-size: .8em;
+	text-decoration: none;
+
+}
+</style>
+
+ </li><!--
+--></ul></div><!----><div class="col col1  last"><ul class="semanticList"><!--
+	    --><li class="widgetItem GraphicLinks">
+
+<div>
+	<a href="/Facilities/Facility/PrepopulatedSearch?isReservableOnly=false&amp;categoryIDs=2" target="_blank" class="fancyButton fancyButton136 "  aria-label="FIND A PLAYGROUND Opens in new window">
+		<span>
+			<span><span class="text">FIND A<br>PLAYGROUND</span></span>
+		</span>
+	</a>
+</div>
+		<style scoped="scoped">.fancyButton136.fancyButton:link,.fancyButton136.fancyButton:visited, .fancyButton136div.fancyButton{
+	background-image: url('/ImageRepository/Document?documentID=16605');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+max-width:230px;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+float:none;
+margin: 0 auto;}
+.fancyButton136.fancyButton:hover,.fancyButton136.fancyButton:focus,.fancyButton136.fancyButton:active,.fancyButton136.fancyButton.hover{
+	background-image: url('/ImageRepository/Document?documentID=16595');
+	background-repeat: no-repeat;
+	background-position: center 1.5em ;
+opacity: 1;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;}
+.fancyButton136.fancyButton:link > span,.fancyButton136.fancyButton:visited > span, .fancyButton136div.fancyButton > span{
+}
+.fancyButton136.fancyButton:hover > span,.fancyButton136.fancyButton:focus > span,.fancyButton136.fancyButton:active > span,.fancyButton136.fancyButton.hover > span{
+}
+.fancyButton136.fancyButton .text{
+	color: #000;
+	font-size: .8em;
+	font-family: "Arial";
+	text-align: center;
+	padding-top: 140px;
+	font-weight: 700;
+	text-decoration: none;
+	padding-top: 140px;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+.fancyButton136.fancyButton:hover .text,.fancyButton136.fancyButton:focus .text,.fancyButton136.fancyButton:active .text,.fancyButton136.fancyButton.hover .text{
+	color: #000;
+	font-size: .8em;
+	text-align: center;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+
+ </li><!--
+--></ul></div><!--				-->
+				</div>
+			</nav>
+		</div>
+	<div class="widgetFooter">
+			</div>
+</div>
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</aside></div>
+</div><div data-cpRole="structuralContainer" id="structuralContainer11">
+<div class="siteWrapThree"><aside data-cpRole="contentContainer" id="contentContainer4">	<div id="ccec0604bd-8905-43fd-a96d-8ae372047c50" data-containerid="ec0604bd-8905-43fd-a96d-8ae372047c50" class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-contentcontainerbreakpoint="48">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col5 first" style="" data-widgetcontainerid="2db83f56-fba8-4468-882e-07718201c517">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col5 first last id599e4993-7602-4cc0-b508-8790cc8555dc" style="" data-widgetcontainerid="599e4993-7602-4cc0-b508-8790cc8555dc">	
+    <div data-widget-id="3480ada9-9f88-49c5-bdf7-0b3e6be6d385" data-widget-controller-path="/InfoAdvanced/Widget">
+
+
+
+
+
+	<section id="divInfoAdv3480ada9-9f88-49c5-bdf7-0b3e6be6d385" class="widget widgetInfoAdvanced skin63 widgetOptionSet5 wide" data-modulewidgettype="infoAdv" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' aria-labelledby="header3480ada9-9f88-49c5-bdf7-0b3e6be6d385">
+			<header class="widgetHeader" id="header3480ada9-9f88-49c5-bdf7-0b3e6be6d385">
+		<div class="">
+					<h3 >About Us</h3>
+								</div>
+	</header>
+	<div class="widgetBody  cpGrid cpGrid1 ">
+		<div class="row  wide">
+					<div class="col col1 first last">
+						<ol class="pageStyles semanticList">
+
+<li class="InfoAdvanced widgetItem fr-view">
+	<style>
+	.footer-about-clean {
+		font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #333; max-width: 800px;
+	}
+	
+	.footer-about-clean p {
+		margin-bottom: 1.5em;
+	}
+	/* Accessible Link Styling */
+	
+	.footer-about-clean a {
+		color: #2A525E !important;/* High-contrast blue */
+		text-decoration: underline !important; font-weight: bold;
+	}
+	/* The Shadow Ring for Keyboard Focus */
+	
+	.footer-about-clean a:focus {
+		box-shadow: 0 0 0 4px #e6c200, 0 0 0 8px rgba(255, 255, 255, 0.9) !important; outline: 4px solid transparent !important; display: inline-block;
+	}
+
+</style><div class="footer-about-clean"><p>The San Francisco Recreation and Park Department manages more than 230 parks, playgrounds, and open spaces, including Sharp Park in Pacifica and Camp Mather in the High Sierra. Our system features recreation centers, swimming pools, golf courses, and athletic fields, including iconic landmarks like Golden Gate Park and Coit Tower.</p><p>In 2017, San Francisco became the first city where every resident lives within a 10-minute walk of a park. <a href="/419/Who-We-Are">Learn more about our department history and mission.</a></p></div>
+</li>						</ol>
+					</div>
+		</div>
+	</div>
+	<div class="widgetFooter">
+
+	</div>
+
+	</section>
+
+
+
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdv3480ada9-9f88-49c5-bdf7-0b3e6be6d385 .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col2" style="" data-widgetcontainerid="de798c97-8d1d-4fbd-989d-e3e4295e9fc2">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col2 first last idebb850fb-0f0d-4dc9-97b1-046eaed882ed" style="" data-widgetcontainerid="ebb850fb-0f0d-4dc9-97b1-046eaed882ed">	
+
+<div class="widget widgetSpacer" id="2cf09029-d6cc-4ef1-bda8-9d9fe8205ffc"></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col5" style="" data-widgetcontainerid="c40e1b69-9f1c-4beb-8c95-b09fd71366f7">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col5 first last idadc076eb-4306-41dc-9175-edd37946ca05" style="" data-widgetcontainerid="adc076eb-4306-41dc-9175-edd37946ca05">	
+    <div data-widget-id="da5d95c9-b638-47b0-b7bd-f10627b5a639" data-widget-controller-path="/InfoAdvanced/Widget">
+
+
+
+
+
+	<section id="divInfoAdvda5d95c9-b638-47b0-b7bd-f10627b5a639" class="widget widgetInfoAdvanced skin63 widgetOptionSet5 wide" data-modulewidgettype="infoAdv" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' aria-labelledby="headerda5d95c9-b638-47b0-b7bd-f10627b5a639">
+			<header class="widgetHeader" id="headerda5d95c9-b638-47b0-b7bd-f10627b5a639">
+		<div class="">
+					<h3 >Contact Us</h3>
+								</div>
+	</header>
+	<div class="widgetBody  cpGrid cpGrid1 ">
+		<div class="row  wide">
+					<div class="col col1 first last">
+						<ol class="pageStyles semanticList">
+
+<li class="InfoAdvanced widgetItem fr-view">
+	<style>
+	/* 1. CONSISTENT TEXT STYLING */
+	
+	.footer-contact {
+		font-family: Arial, Helvetica, sans-serif; font-size: 14px;/* Accessible standard */
+		line-height: 1.6; color: #333; margin-top: 9px;
+	}
+	/* 2. CONTACT LINK STYLING (High Contrast Blue) */
+	
+	.footer-contact a {
+		color: #2A525E !important; text-decoration: underline !important; font-weight: bold;
+	}
+	/* 3. THE SHADOW RING (Keyboard Focus) */
+	
+	.footer-contact a:focus {
+		/* This "Shadow" ring pierces through most CMS theme locks */
+		box-shadow: 0 0 0 4px #e6c200, 0 0 0 8px rgba(255, 255, 255, 0.9) !important; outline: 4px solid transparent !important; background-color: rgba(230, 194, 0, 0.15) !important; border-radius: 2px !important; text-decoration: none !important; position: relative !important; z-index: 10000 !important; display: inline-block !important;
+	}
+	/* Formatting for the address and phone lines */
+	
+	.contact-line {
+		display: block; margin-bottom: 4px;
+	}
+	
+	.dept-name {
+		font-weight: bold; color: #3e5e1c;/* Brand Green */
+		font-size: 18px;
+	}
+
+</style><div class="footer-contact"><span class="contact-line dept-name" style="font-size: 14px; color: rgb(0, 0, 0);">San Francisco Recreation &amp; Parks</span> <span class="contact-line">McLaren Lodge&mdash;Golden Gate Park</span> <span class="contact-line">501 Stanyan Street</span> <span class="contact-line">San Francisco, CA 94117</span><p style="margin-top: 15px;"><span class="contact-line"><strong>Main Office:</strong> 415-831-2700</span> <span class="contact-line"><strong>Program Registration:</strong> 415-831-6800 (Translation Available)</span> <a href="mailto:rpdinfo@sfgov.org">Email Our Department</a></p></div>
+</li>						</ol>
+					</div>
+		</div>
+	</div>
+	<div class="widgetFooter">
+
+	</div>
+
+	</section>
+
+
+
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdvda5d95c9-b638-47b0-b7bd-f10627b5a639 .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col1" style="" data-widgetcontainerid="769e30e2-b4d8-4d94-833e-186be4f91ad6">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col1 first last id7c8279dd-247f-46ef-85a0-5c9db455f07d" style="" data-widgetcontainerid="7c8279dd-247f-46ef-85a0-5c9db455f07d">	
+
+<div class="widget widgetSpacer" id="9f94ab21-9ab5-4dbd-9eae-eef05bf4c629"></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col7" style="" data-widgetcontainerid="8473465c-9482-4504-b201-8e9585cf46ba">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col7 first last ida1b64aee-99db-4c09-9562-d5c5dd471ec3" style="" data-widgetcontainerid="a1b64aee-99db-4c09-9562-d5c5dd471ec3">	
+    <div data-widget-id="cc22cefb-859e-495b-ad25-67ab2c20513e" data-widget-controller-path="/InfoAdvanced/Widget">
+
+
+
+
+
+	<section id="divInfoAdvcc22cefb-859e-495b-ad25-67ab2c20513e" class="widget widgetInfoAdvanced skin63 widgetOptionSet5 wide" data-modulewidgettype="infoAdv" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' aria-labelledby="headercc22cefb-859e-495b-ad25-67ab2c20513e">
+			<header class="widgetHeader" id="headercc22cefb-859e-495b-ad25-67ab2c20513e">
+		<div class="">
+					<h3 >Website Accessibility</h3>
+								</div>
+	</header>
+	<div class="widgetBody  cpGrid cpGrid1 ">
+		<div class="row  wide">
+					<div class="col col1 first last">
+						<ol class="pageStyles semanticList">
+
+<li class="InfoAdvanced widgetItem fr-view">
+	<style>
+	.access-statement-clean {
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 16px;
+		line-height: 1.6;
+		color: #333;
+		max-width: 850px;
+	}
+
+	.access-statement-clean h2 {
+		font-size: 1.4em;
+		margin: 1.5em 0 0.5em;
+		color: #1f1f1f;
+	}
+
+	.access-statement-clean p {
+		margin: 0 0 1em;
+	}
+
+	.access-statement-clean a {
+		color: #2A525E !important;
+		text-decoration: underline !important;
+		font-weight: bold;
+	}
+
+	.access-statement-clean a:hover,
+	.access-statement-clean a:focus {
+		text-decoration-thickness: 3px;
+	}
+
+	.access-statement-clean a:focus {
+		box-shadow: 0 0 0 4px #e6c200, 0 0 0 8px rgba(255, 255, 255, 0.9) !important;
+		outline: 4px solid transparent !important;
+		background-color: rgba(230, 194, 0, 0.1) !important;
+		display: inline-block !important;
+		position: relative;
+		z-index: 10000;
+	}
+
+	.access-statement-clean ul {
+		margin: 0 0 1.25em;
+		padding-left: 1.5em;
+	}
+
+	.access-statement-clean li {
+		margin-bottom: 0.5em;
+	}
+</style><div class="access-statement-clean"><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">San Francisco Recreation and Parks is committed to ensuring that our digital services are accessible to all users, including people with disabilities.</span></p><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">We strive to meet or exceed the requirements of the <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer" style="font-size: 14px;">Web Content Accessibility Guidelines (WCAG) 2.1, Level AA</a> and the <a href="https://www.sf.gov/languageaccess" target="_blank" rel="noopener noreferrer" style="font-size: 14px;">San Francisco Language Access Ordinance</a>.</span></p><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">If you encounter an accessibility barrier while using this website, please contact our Communications team at <a href="mailto:rpdinfo@sfgov.org" style="font-size: 14px;">rpdinfo@sfgov.org</a>.</span></p><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">To help us respond as effectively as possible, please include:</span></p><ul><li style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">The web page address (URL) where you encountered the issue</li><li style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">A description of the problem</li><li style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">The assistive technology, browser, and device you were using, if applicable</li></ul><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">We will make every reasonable effort to address your concerns in a timely manner.</span></p><p><span style="font-family: Arial, Helvetica, sans-serif; font-size: 14px;">City employees and job applicants requiring accommodations should contact <a href="https://www.sf.gov/departments--human-resources" target="_blank" rel="noopener noreferrer" style="font-size: 14px;">Human Resources</a>.</span></p></div>
+</li>						</ol>
+					</div>
+		</div>
+	</div>
+	<div class="widgetFooter">
+
+	</div>
+
+	</section>
+
+
+
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdvcc22cefb-859e-495b-ad25-67ab2c20513e .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col1" style="" data-widgetcontainerid="fd1e37bc-1b3b-4318-a195-1d1ba0c9bb50">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col1 first last id1e272ac0-4481-46a9-9e57-4250aa1b270c" style="" data-widgetcontainerid="1e272ac0-4481-46a9-9e57-4250aa1b270c">	
+
+<div class="widget widgetSpacer" id="3306968d-b2c6-4e88-82d9-59b44a82cdbb"></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col3 last" style="" data-widgetcontainerid="af60eabc-c0b8-425c-b9e5-723a8afa40b4">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col3 first last idaee784d2-9f66-4f56-bcb5-2c296312028e" style="" data-widgetcontainerid="aee784d2-9f66-4f56-bcb5-2c296312028e">	
+    <div data-widget-id="19543ee8-03b4-4d70-9db1-7341d8a15dea" data-widget-controller-path="/InfoAdvanced/Widget">
+
+
+
+
+
+	<section id="divInfoAdv19543ee8-03b4-4d70-9db1-7341d8a15dea" class="widget widgetInfoAdvanced skin63 widgetOptionSet5 wide" data-modulewidgettype="infoAdv" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' aria-labelledby="header19543ee8-03b4-4d70-9db1-7341d8a15dea">
+			<header class="widgetHeader" id="header19543ee8-03b4-4d70-9db1-7341d8a15dea">
+		<div class="">
+					<h3 >Social Media</h3>
+								</div>
+	</header>
+	<div class="widgetBody  cpGrid cpGrid1 ">
+		<div class="row  wide">
+					<div class="col col1 first last">
+						<ol class="pageStyles semanticList">
+
+<li class="InfoAdvanced widgetItem fr-view">
+	<style>
+	/* 1. SOCIAL LIST STYLING */
+	
+	.footer-social {
+		font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 2.2;/* Generous spacing for easier "Tap Targets" */
+		color: #333; margin-top: 0px; padding: 0;
+	}
+	/* 2. UNIFORM ACCESSIBLE LINKS (#2A525E) */
+	/* This Dark Blue passes the 4.5:1 Contrast Ratio on white or light grey */
+	
+	.footer-social a {
+		color: #2A525E !important; text-decoration: underline !important; font-weight: bold; display: inline-block; padding: 2px 0;
+	}
+	/* 3. THE SHADOW RING (Keyboard Focus Visibility) */
+	
+	.footer-social a:focus {
+		box-shadow: 0 0 0 4px #e6c200, 0 0 0 8px rgba(255, 255, 255, 0.9) !important; outline: 4px solid transparent !important; background-color: rgba(230, 194, 0, 0.1) !important; border-radius: 4px !important; text-decoration: none !important; position: relative; z-index: 10000;
+	}
+	
+	.social-header {
+		font-weight: bold; color: #3e5e1c;/* Brand Green */
+		margin-bottom: 12px; display: block; font-size: 18px;
+	}
+
+</style><div class="footer-social"><nav aria-label="Social Media and News Links"><div><a href="https://x.com/sfrecpark" target="_blank" aria-label="Follow SF Rec and Park on X (formerly Twitter)">X (Twitter)</a></div><div><a href="https://www.facebook.com/sfrecpark" target="_blank" aria-label="Visit our Facebook page">Facebook</a></div><div><a href="https://www.instagram.com/sfrecpark" target="_blank" aria-label="Follow us on Instagram">Instagram</a></div><div><a href="https://www.youtube.com/sfrecpark" target="_blank" aria-label="Watch our videos on YouTube">YouTube</a></div><div><a href="/1412/Our-Podcast" aria-label="Listen to our Park Department Podcast" target="_blank" rel="noopener">Podcast</a></div><div><a href="https://app.e2ma.net/app2/audience/signup/1989673/1967018.626445226/" aria-label="Sign up for our email newsletter" target="_blank" rel="noopener">eNews Signup</a></div></nav></div>
+</li>						</ol>
+					</div>
+		</div>
+	</div>
+	<div class="widgetFooter">
+
+	</div>
+
+	</section>
+
+
+
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdv19543ee8-03b4-4d70-9db1-7341d8a15dea .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</aside><aside data-cpRole="contentContainer" id="contentContainer4b">	<div id="cc511abd84-f77e-4325-9a4d-35224f4bd434" data-containerid="511abd84-f77e-4325-9a4d-35224f4bd434" class="pageContent cpGrid cpGrid24 showInMobile">
+				                
+
+
+
+	</div>
+</aside></div>
+</div><div data-cpRole="structuralContainer" id="structuralContainer13" class="fixedBottom_ts">
+<div class="siteWrapThree"><footer data-cpRole="contentContainer" id="contentContainer7" class="siteFooter">	<div id="cc8daf53a7-0792-4e84-a3d3-bc51d7b170a7" data-containerid="8daf53a7-0792-4e84-a3d3-bc51d7b170a7" class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col24 first last" style="" data-widgetcontainerid="b9088805-b4e5-46f4-bc0c-5456bceb7c1f">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col24 first last id7256d9f2-b0f1-4868-b37d-2f6cf169614c" style="" data-widgetcontainerid="7256d9f2-b0f1-4868-b37d-2f6cf169614c">	
+    <div data-widget-id="7b45317b-a212-4ad6-a943-5fb8bf72b92d" data-widget-controller-path="/InfoAdvanced/Widget">
+
+
+
+
+
+	<section id="divInfoAdv7b45317b-a212-4ad6-a943-5fb8bf72b92d" class="widget widgetInfoAdvanced skin43 widgetOptionSet5 wide" data-modulewidgettype="infoAdv" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' aria-label="Info Advanced">
+			<header class="widgetHeader" id="header7b45317b-a212-4ad6-a943-5fb8bf72b92d">
+		<div class="">
+								</div>
+	</header>
+	<div class="widgetBody  cpGrid cpGrid1 ">
+		<div class="row  wide">
+					<div class="col col1 first last">
+						<ol class="pageStyles semanticList">
+
+<li class="InfoAdvanced widgetItem fr-view">
+	<p><a href="/" aria-label="San Francisco Recreation and Parks Home"><img src="/ImageRepository/Document?documentID=845" alt="San Francisco Recreation and Parks Department Logo" class="fr-fic fr-dii"></a></p>
+</li>						</ol>
+					</div>
+		</div>
+	</div>
+	<div class="widgetFooter">
+
+	</div>
+
+	</section>
+
+
+
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdv7b45317b-a212-4ad6-a943-5fb8bf72b92d .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</footer><footer data-cpRole="contentContainer" id="contentContainer8" class="siteFooter">	<div id="cc8f9a58ae-b495-4942-a9af-c099868d6408" data-containerid="8f9a58ae-b495-4942-a9af-c099868d6408" class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-contentcontainerbreakpoint="25">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col24 first last" style="" data-widgetcontainerid="41b23a36-e9fa-43e1-b5fe-b8f3b6f998cc">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col24 first last idd6032def-74b7-4782-b21a-c4614314a6d6" style="" data-widgetcontainerid="d6032def-74b7-4782-b21a-c4614314a6d6">	
+	<div data-widget-id="c34cd43f-55b1-45a1-9200-7b2b2ec540fa" data-widget-controller-path="/QuickLinks/Widget">
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</footer><footer data-cpRole="contentContainer" id="contentContainer9" class="siteFooter">	<div id="cc7c926244-7aa0-46a3-bd42-676a2711e6a4" data-containerid="7c926244-7aa0-46a3-bd42-676a2711e6a4" class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-contentcontainerbreakpoint="1">
+				                
+
+		<div class="row outer wide"><!--
+--><div class="outer col col5 first" style="" data-widgetcontainerid="fa81ee13-094c-498a-8189-95586a4273e8">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col5 first last idbf057e94-3066-411d-938a-f4f21f65ccb8" style="" data-widgetcontainerid="bf057e94-3066-411d-938a-f4f21f65ccb8">	
+<div data-widget-id="fe70559a-2baa-4f84-ba1f-2a6fc42e1132" data-widget-controller-path="/Layout/WidgetShare">
+
+		<script type="text/javascript">
+			$(document).ready(function () {
+				setWidgetServiceClicking($("#widgetShareHeaderfe70559a-2baa-4f84-ba1f-2a6fc42e1132"), true, function () {
+					var $widgetBody = $('#widgetShareBodyfe70559a-2baa-4f84-ba1f-2a6fc42e1132');
+
+					if ($widgetBody.is(':visible')) {
+						var menuItems = $('.widgetItem a', $widgetBody);
+
+						$(menuItems[0]).focus();
+
+						$('.widgetItem', $widgetBody).unbind("keydown").bind("keydown", function (e) {
+
+							if (e.which === 9) {
+								var index = menuItems.index(e.target);
+
+								if ((index === 0 && e.shiftKey) || (index === (menuItems.length - 1) && !e.shiftKey)) {
+									$("#widgetShareHeaderfe70559a-2baa-4f84-ba1f-2a6fc42e1132").trigger('click').focus();
+								}
+							}
+			});
+					} else {
+						$('.widgetItem', $widgetBody).unbind("keydown");
+					}
+				});
+			});
+		</script>
+<style type="text/css">.widgetOptionSet35.widget {
+padding-top:.35em;
+}</style>
+<section id="widgetSharefe70559a-2baa-4f84-ba1f-2a6fc42e1132" class="widget widgetShare skin43 widgetOptionSet35 flyOutParent wide"  aria-labelledby="widgetShareHeaderfe70559a-2baa-4f84-ba1f-2a6fc42e1132">
+		<header class="widgetHeader">
+				<h2 class="headerTitle"><button id="widgetShareHeaderfe70559a-2baa-4f84-ba1f-2a6fc42e1132" type="button" class="cp-Btn--nonStyled" aria-expanded="false" aria-controls="widgetShareBodyfe70559a-2baa-4f84-ba1f-2a6fc42e1132" aria-label="Share"><img alt="Share" class="imageHover" data-hover="/ImageRepository/Document?documentID=841" data-image="/ImageRepository/Document?documentID=842" src="/ImageRepository/Document?documentID=842" /></button></h2>
+	</header>
+    <div id="widgetShareBodyfe70559a-2baa-4f84-ba1f-2a6fc42e1132" class="widgetBody flyOut top rightEdge widget widgetShare skin43 cpGrid cpGrid2" style="display:none;">
+        <div class="row                   
+ wide">
+	<div class="col col1 first ">
+		<ol class="semanticList">
+                <li class="widgetItem" ><a tabindex="0" role="button" class="widgetShareFacebook shareService" onkeypress="if(event.which == 13) { this.onclick(); }" href="/Layout/WidgetShare/ShareLink/Facebook" target="_blank" aria-label="Share on Facebook opens in new window">Facebook</a></li>
+                <li class="widgetItem" ><a tabindex="0" role="button" class="widgetShareTwitter shareService" onkeypress="if(event.which == 13) { this.onclick(); }" href="/Layout/WidgetShare/ShareLink/Twitter" target="_blank" aria-label="Share on Twitter opens in new window">Twitter</a></li>
+                <li class="widgetItem" ><a tabindex="0" role="button" class="widgetSharePinterest shareService" onkeypress="if(event.which == 13) { this.onclick(); }" href="/Layout/WidgetShare/ShareLink/Pinterest" target="_blank" aria-label="Share on Pinterest opens in new window">Pinterest</a></li>
+                <li class="widgetItem" ><a tabindex="0" role="button" class="widgetShareDelicious shareService" onkeypress="if(event.which == 13) { this.onclick(); }" href="/Layout/WidgetShare/ShareLink/Delicious" target="_blank" aria-label="Share on Delicious opens in new window">Delicious</a></li>
+		</ol>
+	</div>
+	<div class="col col1  last">
+		<ol class="semanticList">
+                <li class="widgetItem" ><a tabindex="0" role="button" class="widgetShareBlogger shareService" onkeypress="if(event.which == 13) { this.onclick(); }" href="/Layout/WidgetShare/ShareLink/Blogger" target="_blank" aria-label="Share on Blogger opens in new window">Blogger</a></li>
+                <li class="widgetItem" ><a tabindex="0" role="button" class="widgetShareLinkedIn shareService" onkeypress="if(event.which == 13) { this.onclick(); }" href="/Layout/WidgetShare/ShareLink/LinkedIn" target="_blank" aria-label="Share on LinkedIn opens in new window">LinkedIn</a></li>
+		</ol>
+	</div>
+
+        </div>
+    </div>
+
+</section>
+
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col6" style="" data-widgetcontainerid="df5637b2-4435-4369-9fb7-0a162491cf97">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col6 first last ida0111a15-03b5-434f-a4c5-7fb488e578fd" style="" data-widgetcontainerid="a0111a15-03b5-434f-a4c5-7fb488e578fd">	
+<div data-widget-id="09dc218b-8356-4183-a609-0dd392089142" data-widget-controller-path="/Layout/WidgetSiteTools">
+
+		<script type="text/javascript">
+			$(document).ready(function () {
+				setWidgetServiceClicking($("#widgetSiteToolsHeader09dc218b-8356-4183-a609-0dd392089142"), true, function () {
+					var $widgetBody = $('#widgetSiteToolsBody09dc218b-8356-4183-a609-0dd392089142');
+
+					if ($widgetBody.is(':visible')) {
+						var menuItems = $('.widgetItem a', $widgetBody);
+
+						$(menuItems[0]).focus();
+
+						$('.widgetItem', $widgetBody).unbind("keydown").bind("keydown", function (e) {
+
+							if (e.which === 9) {
+								var index = menuItems.index(e.target);
+
+								if ((index === 0 && e.shiftKey) || (index === (menuItems.length - 1) && !e.shiftKey)) {
+									$("#widgetSiteToolsHeader09dc218b-8356-4183-a609-0dd392089142").trigger('click').focus();
+								}
+							}
+						});
+					} else {
+						$('.widgetItem', $widgetBody).unbind("keydown");
+					}
+				});
+			});
+		</script>
+	<style type="text/css">.widgetOptionSet36.widget {
+padding-top:.35em;
+}</style>
+
+<section id="widgetSiteTools09dc218b-8356-4183-a609-0dd392089142" class="widget widgetSiteTools skin71 widgetOptionSet36 flyOutParent wide"  aria-labelledby="widgetSiteToolsHeader09dc218b-8356-4183-a609-0dd392089142">
+		<header class="widgetHeader">
+				<h3><button id="widgetSiteToolsHeader09dc218b-8356-4183-a609-0dd392089142" type="button" class="cp-Btn--nonStyled" aria-expanded="false" aria-controls="widgetSiteToolsBody09dc218b-8356-4183-a609-0dd392089142" aria-label="Site Tools"><img alt="Site Tools" class="imageHover" data-hover="/ImageRepository/Document?documentID=843" data-image="/ImageRepository/Document?documentID=844" src="/ImageRepository/Document?documentID=844" /></button></h3>
+	</header>
+	<div id="widgetSiteToolsBody09dc218b-8356-4183-a609-0dd392089142" class="widgetBody whiteIcons flyOut top rightEdge widget widgetSiteTools skin71 cpGrid cpGrid1" style="display:none;">
+         <div class="row                   
+ wide">
+	<div class="col col1 first last">
+		<ol class="semanticList">
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools Home" class="widgetSiteToolsHome siteToolsService" href="/">Home</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools My Account" class="widgetSiteToolsMyAccount siteToolsService" href="/MyAccount">My Account</a></li>
+					<li id="PrinterFriendly09dc218b-8356-4183-a609-0dd392089142" class="widgetItem"><a tabindex="0" aria-label="Site Tools Printer Friendly opens in new window" role="button" class="widgetSiteToolsPrinterFriendly siteToolsService" onkeypress="if (event.which == 13) { this.onclick(); }" onclick="Core.Layout.dynamicJavascript('printPreview();'); return false;" href="#PrinterFriendly09dc218b-8356-4183-a609-0dd392089142">Printer Friendly</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools Email Page" class="widgetSiteToolsEmailPage siteToolsService" href="/EmailPage">Email Page</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools Contact Us" class="widgetSiteToolsContactUs siteToolsService" href="/directory.aspx">Contact Us</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools RSS" class="widgetSiteToolsRSS siteToolsService" href="/rss.aspx">RSS</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools Site Map" class="widgetSiteToolsSiteMap siteToolsService" href="/SiteMap">Site Map</a></li>
+					<li id="TranslatePage09dc218b-8356-4183-a609-0dd392089142" class="widgetItem"><a tabindex="0" aria-label="Site Tools Translate Page opens in new window" role="button" class="widgetSiteToolsTranslatePage siteToolsService" onkeypress="if (event.which == 13) { this.onclick(); }" onclick="Core.Layout.dynamicJavascript('window.open(\&#39;https://translate.google.com/translate?js=n&amp;sl=auto&amp;tl=es&amp;u=\&#39; + document.location.href, \&quot;TranslateWindow\&quot;);'); return false;" href="#TranslatePage09dc218b-8356-4183-a609-0dd392089142">Translate Page</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools Notifications" class="widgetSiteToolsNotifications siteToolsService" href="/list.aspx">Notifications</a></li>
+					<li class="widgetItem"><a tabindex="0" role="button" aria-label="Site Tools Documents" class="widgetSiteToolsDocuments siteToolsService" href="/DocumentCenter">Documents</a></li>
+		</ol>
+	</div>
+
+		 </div>
+	</div>
+
+</section>
+
+
+
+</div>
+
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!----><div class="outer col col13 last" style="" data-widgetcontainerid="a3a2d17f-4645-42a6-9870-00af7dee2dbb">				
+	<div class="row nest first last wide">
+	
+	<div class="inner col col13 first last id4fd5816c-a199-4d4e-84ef-f085d6615b9f" style="" data-widgetcontainerid="4fd5816c-a199-4d4e-84ef-f085d6615b9f">	
+    <div data-widget-id="bebe22cb-7e8d-4c49-b9c3-30acb77f671e" data-widget-controller-path="/InfoAdvanced/Widget">
+
+
+
+    <style type="text/css">.widgetOptionSet37.widget{
+padding-top:.25em;
+}</style>
+
+
+	<section id="divInfoAdvbebe22cb-7e8d-4c49-b9c3-30acb77f671e" class="widget widgetInfoAdvanced skin64 widgetOptionSet37 wide" data-modulewidgettype="infoAdv" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch='matchMultiColumn' data-elementqueryunmatch='unmatchMultiColumn' aria-label="Info Advanced">
+			<header class="widgetHeader" id="headerbebe22cb-7e8d-4c49-b9c3-30acb77f671e">
+		<div class="">
+								</div>
+	</header>
+	<div class="widgetBody  cpGrid cpGrid1 ">
+		<div class="row  wide">
+					<div class="col col1 first last">
+						<ol class="pageStyles semanticList">
+
+<li class="InfoAdvanced widgetItem fr-view">
+	<p style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px;"><img src="/ImageRepository/Document?documentID=819" alt="" style="width: 20px; height: auto;" class="fr-fil fr-dib"> <span>&nbsp;Government Websites by <a href="https://www.civicplus.com/" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline; font-weight: bold;" aria-label="CivicPlus (Opens in new window)">&nbsp;CivicPlus&reg;&nbsp;</a>&nbsp;</span></p>
+</li>						</ol>
+					</div>
+		</div>
+	</div>
+	<div class="widgetFooter">
+
+	</div>
+
+	</section>
+
+
+
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdvbebe22cb-7e8d-4c49-b9c3-30acb77f671e .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+	</div> <!-- inner column -->
+
+	</div> <!-- inner row -->
+
+			</div><!-- outer column --><!--		--></div> <!-- outer row -->
+
+
+	</div>
+</footer></div>
+</div>
+</div>
+
+			</div>
+		</div>
+	</div>
+	
+
+
+<link href="/745732998.css" rel="stylesheet" type="text/css" />
+
+<div id="SplashMessageWrapper" class="cp-Splash-wrapper">
+	<div role="dialog" aria-labelledby="cp-Splash-title" aria-describedby="editorContentDesc" aria-modal="true" tabindex="-1" id="SplashMessage" class="hidden cp-Splash cp-Splash--modal is-open">
+		<div class="cp-Splash-header">
+			<h2 class="cp-Splash-title" id="cp-Splash-title">Loading</h2>
+			<button class="cp-Splash-Btn cp-Splash-close" aria-label="Close this modal" title="Close this window">
+				<svg id="iconClose" viewBox="0 0 25 25">
+					<polygon style="fill:currentcolor"
+							 points="18.806,6.98 18.075,6.248 12.532,11.792 6.989,6.248 6.257,6.98 11.786,12.508 6.212,18.084 6.943,18.815 12.532,13.224 18.12,18.815 18.851,18.084 13.277,12.508"></polygon>
+				</svg>
+			</button>
+		</div>
+		<div class="cp-Splash-body">
+			<div class="cp-Splash-Prose editorContent fr-view" id="editorContentDesc">
+				<!-- Content from the Froala Editor will go here. -->
+				Loading
+			</div>
+		</div>
+		<div class="cp-Splash-footer">
+			<button class="cp-Splash-Btn cp-Splash-Btn--NoShow">Do Not Show Again</button>
+			<button class="cp-Splash-Btn cp-Splash-Btn--Close">Close</button>
+		</div>
+	</div>
+</div>
+
+<script src="/Assets/Scripts/APIClient.js"></script>
+<script src="/Assets/Mystique/Shared/Scripts/Moment/Moment.min.js"></script>
+<script src="/Assets/Scripts/SplashModal/SplashModalRender.js"></script>
+<script>
+
+		$(document).ready(function () {
+			// Not while editing; the page is the same for everyone, so _RootFrontEnd.cshtml decides Live Edit in the browser.
+			if (window.isLiveEditPage) {
+				return;
+			}
+
+			var filter = {
+				targetId: '',
+				targetType: 0
+			}
+
+			new SplashModalRender().triggerRender(filter);
+		});
+</script>
+
+	
+	
+	
+	
+
+	
+	<script src="/Areas/Facilities/Assets/Scripts/FacilitiesCommon.js" type="text/javascript"></script>	
+	<script src="/Areas/Facilities/Assets/Scripts/FacilityDetails/FacilityDetails.js" type="text/javascript"></script>	
+	<script src="/Areas/Facilities/Assets/Scripts/Shared/NewReservationModal.js" type="text/javascript"></script>
+        <script src="/Assets/Scripts/RWD/MediaFramework.js" type="text/javascript"></script>
+		<script src="/Areas/Facilities/Assets/Scripts/FacilityDetails/FacilitiesDetailRWD.js" type="text/javascript"></script>
+	
+	<script language="javascript" type="text/javascript">
+
+		$(document).ready(function () {
+		    FacilityDetails.addDetailsClassToFacilitiesContentDiv();
+
+		    document.onmousedown = function (event) {
+		        var target = window.event ? window.event.srcElement : event.target;
+		        var targetID = target.id;
+
+		        if (targetID != 'spanGetDirections' && target != $('#mapPopout') && !elemInsideOrEq($('#mapPopout'), target) && target.name != 'directionLink') {
+		            $('#mapPopout').hide();
+		        }
+		      };
+			  
+		});
+
+		var setupCalendarSelectable = function () {					
+			var selectEventHandler = function (start, end, allDay) {
+				var dateFormat = getDateFormat();
+				if (start != null && end != null) {
+					startDate = new Date(start);
+					endDate = new Date(end);
+					openReservationModal();
+					dateFormat = dateFormat.replace("mm", "MM");
+					setDateTimesInModal(startDate.format(dateFormat), startDate.format("h:mm tt"), endDate.format(dateFormat), endDate.format("h:mm tt"), allDay);
+				}
+			};
+			DefaultView.setSelectableFunction(selectEventHandler);
+			DefaultView.init();
+		};
+	</script>
+
+
+	<script src="/Scripts/json2.min.js" type="text/javascript"></script>
+
+
+
+
+	
+
+
+
+
+
+	
+	<script src="/-1442400649.js" type="text/javascript"></script>
+	
+	
+	
+	
+	<!----------Google Translate (Mobile Friendly)--------->
+
+
+
+<style>#google-translate-container {float: right;padding: 3px 5px 0px 0px;}.goog-te-combo,.goog-te-banner *,.goog-te-ftab *,.goog-te-menu *,.goog-te-menu2 *,.goog-te-balloon * {font-family: arial;font-size: 10pt;background-image: url("https://theme.zdassets.com/theme_assets/958586/bae8aa24db8d43595871692a9d259186f2db3fb4.png");background-position: 3px 4px;background-size: 22px;background-repeat: no-repeat;text-indent: 20px;background-color: #fff;color: #000 !important;}.goog-logo-link {display: none !important;}.goog-te-gadget {color: transparent !important;}.goog-te-gadget .goog-te-combo {margin: 2px 0 !important;border-radius: 15px !important;}.goog-te-combo{border: 1px solid !important;border-color: #bcc9d7 #96a3b1 #96a3b1 #bcc9d7 !important;border-radius: 0 !important;height:32px; !important;padding: 0 1px 0 .25rem !important;}
+
+#launcher-wrapper {bottom: 50px !important;}
+
+</style>
+
+<div id="google-translate-container">
+
+<div id="google_translate_element" style="position: fixed; top: 120px; right: 20px; z-index: 5;"></div>
+
+</div>
+
+<script>
+
+function googleTranslateElementInit() {
+var el = document.getElementById("google_translate_element");
+if (el && el.innerHTML.trim() !== "") {
+    return;
+}
+
+
+new google.translate.TranslateElement({ pageLanguage: "en" }, "google_translate_element");
+
+// begin accessibility compliance
+
+$('img.goog-te-gadget-icon').attr('alt','Google Translate');
+
+$('div#goog-gt-tt div.logo img').attr('alt','translate');
+
+$('div#goog-gt-tt .original-text').css('text-align','left');
+
+$('.goog-te-gadget-simple .goog-te-menu-value span').css('color','#000000');
+
+$('.goog-te-combo').attr('aria-label','google translate languages');
+
+$('svg.goog-te-spinner').attr('title','Google Translate Spinner');
+
+$('.goog-te-gadget-simple .goog-te-menu-value span').css('color','#000000');
+
+}
+
+$(function() {
+
+$.getScript("//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit");
+
+});
+
+</script>
+
+
+
+<!--------------End Google Translate----------------->
+	
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-20665788-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-20665788-2');
+</script>
+
+<!-- End Google Analytics -->
+
+
+<!-- Fixed Nav Adjustment -->
+<script>
+  function getValueTS(elem, attr) {
+    const val = elem.css(attr);
+    if (val === undefined) return undefined;
+    const num = parseInt(val, 10);
+    if (num === NaN) return undefined;
+    return num;
+  }
+
+  function clampTS(number, min, max) {
+    return Math.min(Math.max(number, min), max);
+  }
+
+  function isPageEditingTS() {
+    return (
+      $("#doneEditing").length > 0 || // In live edit
+      typeof DesignCenter !== "undefined" // In theme manager
+    );
+  }
+
+  const bgColorRegexTS = /rgba\((\d+), (\d+), (\d+), (\d*\.?\d*)\)/;
+  function isTransparentTS(elem) {
+    const bg = elem.css('background-color');
+    if (typeof bg !== "string" || !bg.startsWith('rgba(')) return false;
+    const matchState = bg.match(bgColorRegexTS);
+    if (!matchState || matchState.length !== 5) return false;
+    const alpha = parseFloat(matchState[4], 10);
+    if (!(alpha >= 0 && alpha < 1)) return false;
+    return true;
+  }
+
+  function iterateLeftpads(cb) {
+    const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
+    for (let i = 0; i < containersTS.length; i++) {
+      const containerTS = containersTS[i];
+      // Skip the body container and anything with data-skip-leftpad
+      if (
+        containerTS.id !== "bodyContainerTS" &&
+        containerTS.getAttribute('data-skip-leftpad') === null
+      ) {
+        cb(containerTS);
+      }
+    }
+  }
+
+  const anchor = $("#divToolbars");
+  const bodyContainerTS = $("#bodyContainerTS");
+
+  // Outer banner padding (push banner down)
+  const outerSizingTS = $("#bannerContainerTS");
+  // Inner banner padding (push banner content down) - Transparent header OR on attaching headers
+  const innerSizingTS = $("#bannerSizingTS");
+
+  const forceUnfixClassTS = "forceUnfixTS";
+
+  const fixedTopTS = $(".fixedTopTS");
+  const fixedBottomTS = $(".fixedBottomTS");
+  const fixedLeftTS = $(".fixedLeftTS");
+
+  var initialTopTS;
+  var topAttachTS;
+  if (fixedTopTS && fixedTopTS.length === 1) {
+    initialTopTS = getValueTS(fixedTopTS, 'top');
+    const attachment = fixedTopTS.attr('data-attach');
+    if (attachment) topAttachTS = $("#" + attachment);
+    if (!topAttachTS || topAttachTS.length !== 1) topAttachTS = undefined;
+  }
+
+  function resizeAdjustmentTS() {
+    const editing = isPageEditingTS();
+
+    // Fixed top script
+    (function () {
+      if (!fixedTopTS || fixedTopTS.length !== 1 || initialTopTS === undefined) return;
+
+      if (editing) {
+        fixedTopTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedTopTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      const topPosition = fixedTopTS.css('position');
+      if (topPosition === 'fixed') {
+        if (topAttachTS) {
+          scrollAdjustmentTS();
+        } else {
+          const anchorHeight = anchor.outerHeight() - 1;
+          fixedTopTS.css('top', anchorHeight + initialTopTS);
+        }
+      } else {
+        fixedTopTS.css('top', initialTopTS);
+      }
+
+      if (topPosition === 'fixed' || topPosition === 'absolute') {
+        // Bump the banner content down
+        if (isTransparentTS(fixedTopTS)) {
+          innerSizingTS.css('padding-top', initialTopTS + fixedTopTS.outerHeight());
+          outerSizingTS.css('padding-top', '');
+
+          try {
+            window.Pages.onResizeHandlersExecute();
+          } catch (e) { }
+        } else {
+          outerSizingTS.css('padding-top', fixedTopTS.outerHeight());
+          innerSizingTS.css('padding-top', '');
+        }
+      } else {
+        innerSizingTS.css('padding-top', '');
+        outerSizingTS.css('padding-top', '');
+      }
+    })();
+
+    // Fixed bottom script
+    (function () {
+      if (!fixedBottomTS || fixedBottomTS.length === 0) return;
+
+      // If the widget has gone narrow, force unfix
+      if (editing || fixedBottomTS.outerHeight() > 200) {
+        fixedBottomTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedBottomTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedBottomTS.css('position') === 'fixed') {
+        bodyContainerTS.css('padding-bottom', fixedBottomTS.outerHeight());
+      } else {
+        bodyContainerTS.css('padding-bottom', '');
+      }
+    })();
+
+    // Fixed left script
+    (function () {
+      if (!fixedLeftTS || fixedLeftTS.length === 0) return;
+
+      if (editing) {
+        fixedLeftTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedLeftTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedLeftTS.css('position') === 'fixed') {
+        const anchorHeight = anchor.outerHeight() - 1;
+        fixedLeftTS.css('top', anchorHeight);
+        const leftBoundingTS = fixedLeftTS[0].getBoundingClientRect();
+        iterateLeftpads(function (containerTS) {
+          const containerBoundingTS = containerTS.getBoundingClientRect();
+          if (containerBoundingTS.left <= leftBoundingTS.right) {
+            $(containerTS).css('padding-left', leftBoundingTS.width + 16);
+          }
+        });
+      } else {
+        fixedLeftTS.css('top', '');
+        iterateLeftpads(function (containerTS) {
+          $(containerTS).css('padding-left', '');
+        });
+      }
+    })();
+  }
+
+  function scrollAdjustmentTS() {
+    if (!fixedTopTS || fixedTopTS.length !== 1 || !topAttachTS || topAttachTS.length !== 1) return;
+    const topPosition = fixedTopTS.css('position');
+    if (topPosition === 'fixed' || topPosition === 'absolute') {
+      const anchorBounding = anchor[0].getBoundingClientRect();
+      const attachBounding = topAttachTS[0].getBoundingClientRect();
+      const scrollTop = $(window).scrollTop();
+
+      fixedTopTS.css('top', Math.max(anchorBounding.bottom - 1, attachBounding.bottom));
+    } else {
+      fixedTopTS.css('top', initialTopTS);
+    }
+  }
+
+  $(window).load(function () {
+    setTimeout(function () {
+      try {
+        resizeAdjustmentTS();
+      } catch (e) {
+        console.error(e);
+      }
+    }, 350);
+
+    $(window).scroll(function () {
+      try {
+        scrollAdjustmentTS();
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    var adjustTimeoutTS;
+    $(window).resize(function () {
+      clearTimeout(adjustTimeoutTS);
+      adjustTimeoutTS = setTimeout(function () {
+        try {
+          resizeAdjustmentTS();
+        } catch (e) {
+          console.error(e);
+        }
+      }, 350);
+    });
+
+    $.when(window.Pages.angularToolbarComplete).done(function () {
+      try {
+        resizeAdjustmentTS();
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  });
+</script>
+<!-- End Fixed Nav Adjustment -->
+
+<!-- Google tag (gtag.js) 515457--> 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SRSZTGZ82T"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-SRSZTGZ82T'); </script>
+<!--End Google tag (gtag.js) -->
+
+<script type="text/javascript">
+    window._monsido = window._monsido || {
+        token: "MrZQdwIzMAaEi7Qfb02k5Q",
+        statistics: {
+            enabled: true,
+            cookieLessTracking: true,
+            documentTracking: {
+                enabled: true,
+                documentCls: "monsido_download",
+                documentIgnoreCls: "monsido_ignore_download",
+                documentExt: [".pdf"],
+            },
+        },
+        heatmap: {
+            enabled: true,
+        },
+        pageCorrect: {
+            enabled: true,
+        },
+        pageAssistV2: {
+            enabled: true,
+            theme: "light",
+            mainColor: "#783CE2",
+            textColor: "#ffffff",
+            linkColor: "#783CE2",
+            buttonHoverColor: "#783CE2",
+            mainDarkColor: "#052942",
+            textDarkColor: "#ffffff",
+            linkColorDark: "#FFCF4B",
+            buttonHoverDarkColor: "#FFCF4B",
+            greeting: "Discover your personalization options",
+            direction: "leftbottom",
+            coordinates: "undefined undefined undefined undefined",
+            iconShape: "circle",
+            title: "Personalization Options",
+            titleText: "Welcome to PageAssist&#8482; toolbar! Adjust the options below to cater the website to your accessibility needs.",
+            iconPictureUrl: "logo",
+            logoPictureUrl: "",
+            logoPictureBase64: "",
+            languages: [""],
+            defaultLanguage: "",
+            skipTo: false,
+            alwaysOnTop: false,
+        },
+    };
+</script>
+<script type="text/javascript" async src="https://app-script.monsido.com/v2/monsido-script.js"></script>
+
+
+	<script type="text/javascript">
+		if (window.isLiveEditPage) {
+			loadLiveEditTools();
+		}
+	</script>
+		<input type="hidden" id="hdnLiveEditTabsModuleID" value="79" />
+
+	<script type="text/javascript">
+		$(function () {
+			setSiteCookie("responsiveGhost", 0);
+		});
+		$(window).on("load", function () {
+			$('body').addClass('doneLoading').removeClass('hideContent');
+
+			if ($('#404Content').length > 0)
+				$('div#bodyWrapper').css('padding', '0px');
+		});
+	</script>
+
+	<noscript>
+		<style>
+			body.hideContent {
+				opacity: 1 !important;
+			}
+		</style>
+	</noscript>
+
+	
+<div style="display: none;">
+	<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+
+		<symbol id="iconArrow--left" viewbox="0 0 25 25">
+			<title>Arrow Left</title>
+			<polygon style="fill:currentcolor" points="18.044,25 19.498,23.545 8.409,12.454 19.408,1.455 17.954,0 5.502,12.452"></polygon>
+		</symbol>
+
+		<symbol id="iconArrow--right" viewbox="0 0 25 25">
+			<title>Arrow Right</title>
+			<polygon style="fill:currentcolor" points="6.957,0 5.502,1.455 16.591,12.546 5.592,23.545 7.047,25 19.498,12.548"></polygon>
+		</symbol>
+
+	</svg>
+</div>
+	<script type="text/javascript">loadCSS('//fonts.googleapis.com/css?family=Montserrat:500,600,700,800,regular|Quicksand:300,500,700,regular|');</script>
+	
+
+	<div class="hidden activeWidgetSkinComponentsOnPageJson">[]</div>
+	<div style="display: none;">
+		<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+			<symbol id="iconSlideshowArrowLeft" viewBox="0 0 22.68 40">
+				<title>Slideshow Left Arrow</title>
+				<g>
+					<path style="fill:currentcolor;" d="M20,40a2.67,2.67,0,0,1-1.9-.79L.79,21.9a2.68,2.68,0,0,1,0-3.79L18.1.79a2.68,2.68,0,1,1,3.79,3.79L6.47,20,21.89,35.42A2.68,2.68,0,0,1,20,40Z"></path>
+				</g>
+			</symbol>
+			<symbol id="iconSlideshowArrowRight" viewBox="0 0 22.68 40">
+				<title>Slideshow Right Arrow</title>
+				<g>
+					<path style="fill:currentcolor;" d="M2.68,0a2.67,2.67,0,0,1,1.9.79L21.89,18.1a2.68,2.68,0,0,1,0,3.79L4.58,39.21A2.68,2.68,0,0,1,.79,35.42L16.21,20,.79,4.58A2.68,2.68,0,0,1,2.68,0Z"></path>
+				</g>
+			</symbol>
+		</svg>
+	</div>
+	<!-- CivicPlus Agent -->
+<script>
+	window.CPResidentAgentLoad = function () {
+		// Not while editing; front-end pages are the same for everyone, so _RootFrontEnd.cshtml decides Live Edit in the browser.
+		if (window.isLiveEditPage) {
+			return;
+		}
+		try {
+			if (window.ResidentAgentWidget && typeof window.ResidentAgentWidget.load === "function") {
+				window.ResidentAgentWidget.load({
+					agentId: "6215C788-1B1F-4260-9859-4BEA24E05FE8",
+					apiUrl: "https://residentagent-api-production.azurewebsites.net"
+				});
+			}
+		} catch (e) {
+			if (window.console && window.console.warn) {
+				window.console.warn("CivicPlus Agent failed to initialize.", e);
+			}
+		}
+	};
+</script>
+<script async src="https://residentagent-widget-ep-prod-aqcyetf3bqcjghdn.a01.azurefd.net/loader.js" onload="window.CPResidentAgentLoad && window.CPResidentAgentLoad();" onerror="window.console && window.console.warn && window.console.warn('CivicPlus Agent loader failed to load.');"></script>
+	<div id="root-picker-outlet"></div>
+</body>
+</html>

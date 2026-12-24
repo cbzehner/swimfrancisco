@@ -32,12 +32,11 @@ official_page_url = "https://sfrecpark.org/facilities/facility/details/Mission-C
 discovery = { action = "flag", reason = "no_session_grid", documents = [{ id = 30697, kind = "other", origin = "band" }] }
 [[pool]]
 slug = "north-beach-pool"
-pool_sources = [{ pool = "cool", url = "https://sfrecpark.org/DocumentCenter/View/29953" }, { pool = "warm", url = "https://sfrecpark.org/DocumentCenter/View/29954" }]
+pool_sources = [{ pool = "cool", url = "https://sfrecpark.org/DocumentCenter/View/30661" }, { pool = "warm", url = "https://sfrecpark.org/DocumentCenter/View/30662" }]
 
 official_page_url = "https://sfrecpark.org/facilities/facility/details/North-Beach-Pool-218"
-source_status = "missing_current_schedule"
+source_status = "published"
 notes = "Cool and Warm originals form one schedule; validate and publish both atomically."
-discovery = { action = "flag", reason = "incomplete_or_conflicting_pair", documents = [{ id = 29953, kind = "split_part", origin = "table" }, { id = 29954, kind = "split_part", origin = "table" }, { id = 30661, kind = "split_part", origin = "table" }, { id = 30662, kind = "split_part", origin = "table" }] }
 [[pool]]
 slug = "rossi-pool"
 pdf_url = "https://sfrecpark.org/DocumentCenter/View/30663"
@@ -168,13 +167,13 @@ notes = "Official page confirms an indoor pool and publishes club hours, but not
 
 [[pool]]
 slug = "sfsu-mashouf"
-pdf_url = "https://campusrec.sfsu.edu/Aquatics"
-official_page_url = "https://campusrec.sfsu.edu/Aquatics"
+pdf_url = "https://www.sfsu.edu/departments/campus-recreation/facilities"
+official_page_url = "https://www.sfsu.edu/departments/campus-recreation/facilities"
 source_status = "access_hours_only"
 source_kind = "sfsu_aquatics_html"
 capture_method = "cloudflare_browser"
 auto_publish = true
-notes = "Official aquatics page publishes natatorium hours and describes a lap pool, but not lane-level public availability."
+notes = "Use the Natatorium calendar within facility hours. These hours do not establish lane availability."
 
 [[pool]]
 slug = "ucsf-millberry"

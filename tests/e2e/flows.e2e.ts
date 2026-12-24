@@ -3,15 +3,19 @@ import { parse } from "smol-toml";
 import { test, beforeEach } from "@e2e-dev/web";
 import { expect } from "e2e";
 
+import { scheduledDay } from "../fixtures/scheduled-day.mjs";
+
+const thursday = scheduledDay(4);
+
 beforeEach(async ({ browser }) => {
   await browser.addInitScript(() => { const native = window.matchMedia.bind(window); window.matchMedia = (query) => { const result = native(query); if (query === "(prefers-reduced-motion: reduce)") Object.defineProperty(result, "matches", { value: true }); return result; }; });
-  await browser.addInitScript("const NativeDate = Date; const clockOffset = NativeDate.parse('2026-09-24T18:59:00Z') - NativeDate.now(); window.Date = class extends NativeDate { constructor(...args) { if (args.length) super(...args); else super(NativeDate.now() + clockOffset); } static now() { return NativeDate.now() + clockOffset; } };");
+  await browser.addInitScript(`const NativeDate = Date; const clockOffset = NativeDate.parse('${thursday.iso}T09:00:00Z') - NativeDate.now(); window.Date = class extends NativeDate { constructor(...args) { if (args.length) super(...args); else super(NativeDate.now() + clockOffset); } static now() { return NativeDate.now() + clockOffset; } };`);
   // Analytics and basemap providers are outside the local app contract.
   await browser.route("**/ingest/**", (route) => route.fulfill({ status: 204, body: "" }));
   await browser.route("https://*.basemaps.cartocdn.com/**", (route) => route.abort());
 });
 
-const conditionsFixture = { "aquatic-park": { water_temp_f: 61.2, updated_at: "2026-09-24T18:00:00Z" } };
+const conditionsFixture = { "aquatic-park": { water_temp_f: 61.2, updated_at: `${thursday.iso}T08:00:00Z` } };
 
 const visibleRows = "table.board tbody tr:not([hidden])";
 
@@ -67,27 +71,27 @@ test("horizon, program and access survive board/map navigation and reset", async
 
 test("board to pool detail, directions, other lap pools and back", async ({ app, browser, screen }) => {
   await app.open("/");
-  await browser.locator("tr[data-slug='mission-community-pool'] [data-cell='spot'] a").tap();
-  await expect(browser).toHaveURL(/\/spots\/mission-community-pool\/$/);
-  await expect(browser.locator("h1")).toContainText("MISSION");
-  // The reviewed September 24 training closure cancels the 11:15 lap session.
+  await browser.locator("tr[data-slug='balboa-pool'] [data-cell='spot'] a").tap();
+  await expect(browser).toHaveURL(/\/spots\/balboa-pool\/$/);
+  await expect(browser.locator("h1")).toContainText("BALBOA");
+  // Before the first Pacific swim, show the next opening and the whole day.
   await expect(browser.locator("[data-field='status']")).toHaveText("CLOSED");
-  await expect(browser.locator("[data-field='next']")).toHaveText("LAP · THU 14:00");
-  await expect(browser.locator(".today-block .time")).toHaveText(["07:30–09:00", "09:15–11:00", "14:00–15:30", "15:45–17:15", "17:45–19:00"]);
+  await expect(browser.locator("[data-field='next']")).toHaveText(`LAP · THU ${thursday.firstLap}`);
+  await expect(browser.locator(".today-block .time")).toHaveText(thursday.times);
   await expect(browser.locator(".weekly-grid").first()).toBeVisible();
   for (const provider of ["APPLE", "GOOGLE"]) {
     const link = screen.getByRole("link", provider);
     const destination = new URL((await link.getAttribute("href"))!);
     await expect(destination.origin).toBe(provider === "APPLE" ? "https://maps.apple.com" : "https://www.google.com");
     await expect(destination.pathname).toBe(provider === "APPLE" ? "/" : "/maps/dir/");
-    await expect(destination.searchParams.get(provider === "APPLE" ? "daddr" : "destination")).toBe("101 Linda St, San Francisco, CA 94110");
+    await expect(destination.searchParams.get(provider === "APPLE" ? "daddr" : "destination")).toBe("51 Havelock St, San Francisco, CA 94112");
     await expect(link).toHaveAttribute("target", "_blank");
   }
   await browser.locator(".weekly-grid-crossnav[href$='#lap']:visible").first().tap();
   await expect(browser).toHaveURL(/\/#lap$/);
   await expect(screen.getByRole("button", "LAP")).toHaveAttribute("aria-pressed", "true");
   await browser.back();
-  await expect(browser).toHaveURL(/\/spots\/mission-community-pool\/$/);
+  await expect(browser).toHaveURL(/\/spots\/balboa-pool\/$/);
   await browser.locator(".back a").tap();
   await expect(browser).toHaveURL(/\/$/);
 });
@@ -102,7 +106,7 @@ test("every supported language has board, map and translated spot navigation", a
     await expect(browser.locator("html")).toHaveAttribute("lang", locale.lang!);
     await expect(browser.locator(".language-switcher [aria-current='page']")).toHaveAttribute("lang", locale.lang!);
     await expect(browser.locator("[data-type='family_swim']")).toHaveText(labels.family);
-    await browser.locator("tr[data-slug='mission-community-pool'] [data-cell='spot'] a").tap();
+    await browser.locator("tr[data-slug='balboa-pool'] [data-cell='spot'] a").tap();
     await expect(browser.locator("html")).toHaveAttribute("lang", locale.lang!);
     await expect(browser.locator("[data-field='status']")).toHaveText(labels.status_closed);
     await expect(browser.locator(".today-block-heading")).toHaveText(`${labels.today_caps} · ${labels.day_thursday}`);

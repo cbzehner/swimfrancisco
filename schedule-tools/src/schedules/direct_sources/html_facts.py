@@ -62,6 +62,22 @@ def inspect_html_source(slug: str, html: str) -> dict:
                             add(section, 'swim_school', text)
                             break
                         add(section, scopes[section], clean)
+    elif slug == 'sfsu-mashouf' and '-natatorium-hours-of-operation--content' in html:
+        for name, scope in [('mashouf-wellness-center', 'facility'), ('natatorium', 'pool')]:
+            matches = re.findall(rf'<div\b[^>]*id="-{name}-hours-of-operation--content"[^>]*>\s*'
+                                 r'<div class="wysiwyg">(.*?)</div>\s*</div>', html, re.S)
+            if len(matches) != 1:
+                raise DirectSourceError('Missing or duplicate Mashouf calendar')
+            add('Mashouf calendar', scope, _html_text(matches[0]))
+        # Other accordions describe distinct amenities. Do not ignore a new
+        # campus-wide or pool-specific closure banner outside the calendars.
+        for _, raw, _, _ in blocks:
+            text = _html_text(raw)
+            if (re.search(r'pool|natatorium|facility|wellness center|mashouf|campus', text, re.I)
+                    and re.search(r'closed|closure|maintenance|reopen', text, re.I)
+                    and not any(text in row['text'] for row in rows)):
+                raise DirectSourceError('Unaccounted Mashouf closure')
+        return {'slug': slug, 'lines': rows}
     elif slug == 'sfsu-mashouf':
         section = ''
         for tag, raw, start, end in blocks:
@@ -278,7 +294,56 @@ def html_source_payload(inventory: dict, observed_on: date) -> dict:
         raise
 
 
+def _mashouf_winter(inventory: dict, observed: date) -> dict:
+    """Require both calendars to close together and the pool to fit inside the facility."""
+    dates = []
+    calendars = {}
+    for line in inventory['lines']:
+        before, sep, winter = line['text'].partition('Winter Break ')
+        before = re.sub(rf'{_DAY}(?: – {_DAY})?: Closed(?= {_DAY}| Fall | $)', '', before)
+        if not sep or re.search(r'clos|maintenance|reopen|unavailable', before, re.I):
+            raise DirectSourceError('Unrecognized Mashouf calendar')
+        prefix = 'Facility ' if line['scope'] == 'facility' else ''
+        match = re.fullmatch(prefix + rf'Closure \(({_DATE}) - ({_DATE})\) Winter Break Hours '
+                             rf'\(effective ({_DATE})\) (.+)', winter)
+        if not match:
+            raise DirectSourceError('Unsupported winter closure or schedule')
+        dates.append(tuple(_resolve_date(day, observed) for day in match.groups()[:3]))
+        # Each range contains two weekdays, so split at the start of the next row only.
+        rows = re.split(rf'(?<=\.) (?={_DAY})|(?<=Closed) (?={_DAY})', match[4])
+        week = {}
+        for row in rows:
+            label, _, value = row.partition(':')
+            windows = [] if value.strip() == 'Closed' else _ranges(value)
+            for day in _days(label):
+                if day in week:
+                    raise DirectSourceError('Duplicate Mashouf weekday')
+                week[day] = windows
+        if set(week) != set(DAY_ORDER):
+            raise DirectSourceError('Incomplete Mashouf winter hours')
+        calendars[line['scope']] = week
+    first, last, opening = dates[0]
+    if (dates[0] != dates[1] or last < first or opening != last + timedelta(days=1)
+            or not first <= observed < opening + timedelta(days=30)):
+        raise DirectSourceError('Conflicting or stale Mashouf winter dates')
+    hours = []
+    for day, windows in calendars['pool'].items():
+        for window in windows:
+            if not any(w['start'] <= window['start'] < window['end'] <= w['end'] for w in calendars['facility'][day]):
+                raise DirectSourceError('Pool hours extend beyond facility hours')
+            hours.append(window | {'day': day, 'label': 'Pool hours'})
+    if not hours:
+        raise DirectSourceError('Missing Mashouf pool hours')
+    end = min(observed + timedelta(days=13), opening + timedelta(days=29))
+    closures = [] if observed > last else [{'start': observed.isoformat(), 'end': min(last, end).isoformat(),
+                                            'reason': 'Winter break', 'reason_code': 'holiday_closure'}]
+    return _payload('pool_hours', [], access_hours=hours, closures=closures) | {
+        'effective_start': observed.isoformat(), 'effective_end': end.isoformat()}
+
+
 def _derive_payload(inventory: dict, observed: date) -> dict:
+    if inventory['slug'] == 'sfsu-mashouf' and inventory['lines'][0]['section'] == 'Mashouf calendar':
+        return _mashouf_winter(inventory, observed)
     if inventory['slug'] == 'chinatown-ymca':
         return _chinatown_payload(inventory, observed)
     slug = inventory['slug']

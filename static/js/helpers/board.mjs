@@ -942,7 +942,7 @@ export function computeDetailStatus(schedule, now) {
     return {
       ...EMPTY_DETAIL,
       kind: "OPEN",
-      activePrograms: activeDropIn.map((s) => s.type),
+      activePrograms: [...new Set(activeDropIn.map((s) => s.type))],
       activeUntil: Math.min(...activeDropIn.map((s) => s.end)),
       is_drop_in: true,
       nextDropIn: findNextDropIn(schedule, now),

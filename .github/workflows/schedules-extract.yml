@@ -285,6 +285,12 @@ jobs:
             const fs = require('node:fs');
             const report = JSON.parse(fs.readFileSync('tmp/schedule-coverage.json', 'utf8'));
             const { owner, repo } = context.repo;
+            const count = report.alerts.length;
+            const title = count + ' of ' + report.checked_pools + ' pools have missing schedule dates';
+            await core.summary.addHeading('Schedule coverage').addRaw(title, true)
+              .addList(report.alerts.map(item => item.slug + ' from ' + item.gap_start +
+                (item.next_start ? ' until ' + item.next_start : ' with no verified successor'))).write();
+            if (count) core.warning(title + '. See the schedule coverage issue.');
             const marker = '<!-- schedule-coverage-status -->';
             const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 100 });
             const issue = issues.find(item => !item.pull_request && item.body?.includes(marker));

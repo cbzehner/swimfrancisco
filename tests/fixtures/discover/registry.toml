@@ -147,11 +147,11 @@ notes = "Official page confirms an indoor pool and publishes club hours, but not
 
 [[pool]]
 slug = "sfsu-mashouf"
-pdf_url = "https://campusrec.sfsu.edu/Aquatics"
-official_page_url = "https://campusrec.sfsu.edu/Aquatics"
+pdf_url = "https://www.sfsu.edu/departments/campus-recreation/facilities"
+official_page_url = "https://www.sfsu.edu/departments/campus-recreation/facilities"
 source_status = "access_hours_only"
 source_kind = "sfsu_aquatics_html"
-notes = "Official aquatics page publishes natatorium hours and describes a lap pool, but not lane-level public availability."
+notes = "Use the Natatorium calendar within facility hours. These hours do not establish lane availability."
 
 [[pool]]
 slug = "ucsf-millberry"

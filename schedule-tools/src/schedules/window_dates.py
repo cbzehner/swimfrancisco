@@ -62,8 +62,8 @@ _TRAILING_YEAR_RANGE_RE = re.compile(
 # Winter titles print the start year, a season pair, or both endpoint years.
 _WINTER_TITLE = re.compile(
     rf"(?i)\bwinter\s+holiday\s+(?:schedule\s+)?(20\d{{2}})(?:\s*[-–—]\s*(20\d{{2}}))?"
-    rf"(?:\s+schedule)?\s*\(december\s+(\d{{1,2}}){_ORDINAL}(?:,\s*(20\d{{2}}))?"
-    rf"\s*[-–—]\s*january\s+(\d{{1,2}}){_ORDINAL}(?:,\s*(20\d{{2}}))?\)"
+    rf"(?:\s+schedule)?\s*\(dec(?:ember)?\s+(\d{{1,2}}){_ORDINAL}(?:,\s*(20\d{{2}}))?"
+    rf"\s*[-–—]\s*jan(?:uary)?\s+(\d{{1,2}}){_ORDINAL}(?:,\s*(20\d{{2}}))?\)"
 )
 _PAGE1_LINE_LIMIT = 40
 

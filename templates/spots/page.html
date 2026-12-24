@@ -363,7 +363,7 @@
                       {% else %}
                         {% for s in cell %}
                           <span class="weekly-grid-session">
-                            {{ s.start }}–{{ s.end }}{% if s.physical_pool %} <span class="zone">{{ s.physical_pool | capitalize }}</span>{% endif %}{% if s.pool %} <span class="zone">({{ s.pool }})</span>{% endif %}{% if s.excluded_dates %} <small>{{ s.excluded_dates | join(sep=", ") }}: {{ trans(key="status_closed", lang=lang) }}</small>{% endif %}
+                            {{ s.start }}–{{ s.end }}{% if s.physical_pool %} <span class="zone">{{ s.physical_pool | capitalize }}</span>{% endif %}{% if s.pool %} <span class="zone">({{ s.pool }})</span>{% endif %}{% if s.excluded_dates %} <small>{{ trans(key="session_except", lang=lang) }} {{ s.excluded_dates | join(sep=", ") }}</small>{% endif %}
                           </span>
                         {% endfor %}
                       {% endif %}

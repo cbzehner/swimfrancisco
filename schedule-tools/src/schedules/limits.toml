@@ -1,0 +1,20 @@
+# Reviewed December 23, 2026. Dates and clocks are Pacific. A range limits
+# existing swim or access hours. It never supplies hours by itself.
+[jccsf]
+source = "https://www.jccsf.org/hours/"
+windows = { 2026-12-24 = "05:30-18:00", 2026-12-25 = "07:00-15:00", 2026-12-31 = "05:30-18:00", 2027-01-01 = "07:00-15:00" }
+
+[presidio-ymca-letterman]
+source = "https://www.ymcasf.org/location/presidio-community-ymca/"
+windows = { 2026-12-24 = "07:00-13:30", 2026-12-25 = "closed", 2026-12-31 = "07:00-13:30", 2027-01-01 = "10:00-15:30" }
+
+# The chain gives default holiday hours but allows branch exceptions.
+# Leave gaps until local evidence confirms these dates, including reopening.
+# Clear the list to [] when confirmed. Keep the key so refreshes replace split windows.
+[24-hour-fitness-ocean]
+source = "https://www.24hourfitness.com/locations/holiday-hours"
+withhold = [2026-12-24, 2026-12-25, 2026-12-26, 2026-12-31, 2027-01-01]
+
+[24-hour-fitness-potrero]
+source = "https://www.24hourfitness.com/locations/holiday-hours"
+withhold = [2026-12-24, 2026-12-25, 2026-12-26, 2026-12-31, 2027-01-01]

@@ -14,7 +14,7 @@ export const CAPTURE_SOURCES = Object.freeze({
   'stonestown-ymca': 'https://www.ymcasf.org/location/stonestown-family-ymca/',
   'embarcadero-ymca': 'https://www.ymcasf.org/location/embarcadero-ymca/',
   'chinatown-ymca': 'https://www.ymcasf.org/location/chinatown-ymca/',
-  'sfsu-mashouf': 'https://campusrec.sfsu.edu/Aquatics',
+  'sfsu-mashouf': 'https://www.sfsu.edu/departments/campus-recreation/facilities',
 });
 const DEADLINE = 80_000;
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');

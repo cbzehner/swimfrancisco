@@ -49,3 +49,19 @@ reason = "Direct-source and publication regression fixture"
 [[pins]]
 path = "data/sfsu-mashouf/2026-05-17-26d5584d5adb"
 reason = "Archived sequential-window evidence"
+
+[[pins]]
+path = "data/bay-club-gateway/2026-12-23-ff7adf76bbc1"
+reason = "Gateway multi-holiday hours and later observation regression"
+
+[[pins]]
+path = "data/city-sports-20th-ave/2026-12-23-825c406515b2"
+reason = "City Sports holiday class cancellations and facility hours regression"
+
+[[pins]]
+path = "data/north-beach-pool/2026-12-23-b0affaf8cb2d"
+reason = "Winter pair projection and discovery regression"
+
+[[pins]]
+path = "data/north-beach-pool/2026-09-06-e494dea3b5f8"
+reason = "Verified fall pair before winter rollover"

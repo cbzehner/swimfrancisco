@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
 import { join, extname, resolve } from "node:path";
 
 import { webkit, chromium, devices } from "playwright-core";
+import { scheduledDay } from "../fixtures/scheduled-day.mjs";
 import { programSpots } from "../fixtures/board-spots.mjs";
 import { verifyPoolPage } from "../../scripts/smoke-production.mjs";
 import { buildSpotRecord } from "../../scripts/generate-agent-data.mjs";
@@ -766,24 +767,26 @@ for (const engine of ["webkit", "chromium"]) {
     assert.deepEqual(errors, []);
   });
 
-  test(`[${engine}] Mission detail shows Saturday in Pacific time even when the visitor is on Sunday`, async (t) => {
+  test(`[${engine}] Pool detail shows Saturday in Pacific time even when the visitor is on Sunday`, async (t) => {
     const context = await browsers[engine].newContext({ timezoneId: "Asia/Tokyo" });
     t.after(() => context.close());
     const page = await context.newPage();
-    await page.clock.setFixedTime(new Date("2026-09-06T03:54:00Z"));
-    await page.goto(`${baseURL}/spots/mission-community-pool/`);
+    const saturday = scheduledDay(6);
+    await page.clock.setFixedTime(new Date(saturday.iso + "T23:00:00Z"));
+    await page.goto(`${baseURL}/spots/balboa-pool/`);
     assert.equal(await page.locator(".today-block-heading").textContent(), "TODAY · SATURDAY");
-    assert.deepEqual(await page.locator(".today-block .time").allTextContents(), ["11:30–12:45", "14:00–15:30", "16:00–17:30"]);
+    assert.deepEqual(await page.locator(".today-block .time").allTextContents(), saturday.times);
     assert.equal(await page.locator('.weekly-grid-dayhead[data-today="true"]').getAttribute("data-day"), "saturday");
     assert.equal(await page.locator('[data-day="friday"][data-today="true"]').count(), 0);
-    await page.goto(`${baseURL}/es/spots/mission-community-pool/`);
+    const spanish = JSON.parse(readFileSync(join(ROOT, "data/i18n/es.json"), "utf8"));
+    await page.goto(`${baseURL}/es/spots/balboa-pool/`);
     assert.equal(await page.locator(".today-block-heading").textContent(), "HOY · SÁBADO");
-    assert.deepEqual(await page.locator(".today-block .program").allTextContents(), ["CARRIL", "FAMILIA", "CARRIL"]);
+    assert.deepEqual(await page.locator(".today-block .program").allTextContents(), saturday.programs.map(key => spanish[key]));
 
     const withoutScripts = await browsers[engine].newContext({ javaScriptEnabled: false });
     t.after(() => withoutScripts.close());
     const staticPage = await withoutScripts.newPage();
-    await staticPage.goto(`${baseURL}/spots/mission-community-pool/`);
+    await staticPage.goto(`${baseURL}/spots/balboa-pool/`);
     assert.equal(await staticPage.locator(".today-block").isHidden(), true, "static HTML must not claim the build weekday is today");
     assert.equal(await staticPage.locator('[data-field="status"]').textContent(), "—", "static HTML must not flash an OPEN claim");
     assert.equal(await staticPage.locator('[data-today="true"]').count(), 0);

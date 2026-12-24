@@ -21,7 +21,158 @@ sessions = []
 closures = []
 effective_start = "2026-07-06"
 schedule_basis = "facility_hours"
+effective_end = "2026-12-22"
 last_verified_at = "2026-07-10"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "00:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "05:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "05:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-23"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-23"
+last_verified_at = "2026-12-23"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "00:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "05:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "05:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2026-12-27"
+schedule_basis = "facility_hours"
+effective_end = "2026-12-30"
+last_verified_at = "2026-12-23"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "00:00"
+end = "23:59"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "00:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "05:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "05:00"
+end = "21:00"
+label = "Gym hours"
+
+[[extra.schedules]]
+sessions = []
+closures = []
+effective_start = "2027-01-02"
+schedule_basis = "facility_hours"
+effective_end = "2027-01-05"
+last_verified_at = "2026-12-23"
 
 [[extra.schedules.access_hours]]
 day = "monday"

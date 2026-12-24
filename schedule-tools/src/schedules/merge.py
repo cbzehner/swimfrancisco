@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from pathlib import Path
+import tomllib
 from typing import Any, NamedTuple
 
 import tomlkit
@@ -43,6 +44,9 @@ def merge(
     extra = document.setdefault("extra", tomlkit.table())
 
     after = _normalized_schedule_payload(extracted)
+    limits = _LIMITS.get(pool_md_path.stem, {})
+    if limits:
+        after = _limit_hours(after, limits)
 
     existing_aot = extra.get("schedules")
     stored = _index_schedules(existing_aot)
@@ -65,6 +69,12 @@ def merge(
         stored = _close_overlapping(stored, target_start)
         stored[target_start] = _StoredSchedule(after, last_verified_at)
 
+    # A rolling access observation supersedes earlier split fragments in its range.
+    if "withhold" in limits and after["effective_end"]:
+        stored = {start: item for start, item in stored.items()
+                  if not target_start < start <= after["effective_end"]}
+    for day in limits.get("withhold", []):
+        stored = _withhold_date(stored, day)
     stored = _without_expired_windows(stored, today or pacific_today())
 
     new_aot = tomlkit.aot()
@@ -185,6 +195,51 @@ def _index_schedules(existing_aot: Any) -> dict[str, _StoredSchedule]:
             verified if isinstance(verified, str) else None,
         )
     return indexed
+
+
+_LIMITS = tomllib.loads(Path(__file__).with_name("limits.toml").read_text())
+
+
+def _limit_hours(payload: dict, limits: dict) -> dict:
+    """A facility notice can only remove minutes from a verified schedule."""
+    closures = list(payload["closures"])
+    for day, hours in limits.get("windows", {}).items():
+        if not (payload.get("effective_start") or "9999-12-31") <= day <= (payload.get("effective_end") or "9999-12-31"):
+            continue
+        closed = {"start": day, "end": day, "reason": "Holiday hours", "reason_code": "holiday_hours"}
+        if hours == "closed":
+            closures.append(closed | {"reason": "Holiday closure", "reason_code": "holiday_closure"})
+            continue
+        opening, closing = hours.split("-")
+        weekday = date.fromisoformat(day).strftime("%A").lower()
+        rows = [row for row in payload["sessions"] + payload["access_hours"] if row["day"] == weekday]
+        rows.extend(row for row in payload["access_exceptions"] if row["date"] == day)
+        if any(row["start"] < opening for row in rows):
+            closures.append(closed | {"start_time": "00:00", "end_time": opening})
+        if any(row["end"] > closing for row in rows):
+            closures.append(closed | {"start_time": closing, "end_time": "23:59"})
+    unique = []
+    for closure in closures:
+        if closure not in unique:
+            unique.append(closure)
+    return payload | {"closures": _normalize_closures(unique)}
+
+
+def _withhold_date(stored: dict[str, _StoredSchedule], day: date) -> dict[str, _StoredSchedule]:
+    """Split the verified access window so the ordinary out-of-window UI shows CHECK."""
+    result = {}
+    key = day.isoformat()
+    for start, item in stored.items():
+        end = item.payload.get("effective_end") or "9999-12-31"
+        if not start <= key <= end:
+            result[start] = item
+            continue
+        if start < key:
+            result[start] = _StoredSchedule(item.payload | {"effective_end": _day_before(key)}, item.last_verified_at)
+        if key < end:
+            after = (day + timedelta(days=1)).isoformat()
+            result[after] = _StoredSchedule(item.payload | {"effective_start": after}, item.last_verified_at)
+    return result
 
 
 def _close_overlapping(

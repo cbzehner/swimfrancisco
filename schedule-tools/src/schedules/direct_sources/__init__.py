@@ -150,7 +150,7 @@ def extract_direct(entry: PoolEntry, *, cache_root: Path | None = None) -> Direc
     from .html_facts import HtmlClosureReviewRequired
     from .errors import CapturedClosureReviewRequired
     try:
-        payload = extractor(text, observed_on=observed_on) if entry.source_kind in {"pomeroy_html", "ucsf_fitness_html", "ucsf_bakar_html", "equinox_html", "bayclub_html"} else extractor(text)
+        payload = extractor(text, observed_on=observed_on) if entry.source_kind in {"pomeroy_html", "ucsf_fitness_html", "ucsf_bakar_html", "equinox_html", "bayclub_html", "city_sports_html"} else extractor(text)
     except HtmlClosureReviewRequired as error:
         raise CapturedClosureReviewRequired(slug=entry.slug, source_path=relative_to_repo(path),
             source_sha256=sha256, issues=error.issues, notices=error.notices) from error
@@ -313,7 +313,7 @@ def _verify_access_artifact(artifact: dict, source_path: Path, *, today: date) -
     if not observed <= today <= observed + timedelta(days=13):
         raise DirectSourceError("HTTP access observation is expired or future-dated")
     payload = (extractor(decode_source(content), observed_on=observed)
-               if kind in {"ucsf_fitness_html", "ucsf_bakar_html", "equinox_html", "bayclub_html"} else extractor(decode_source(content)))
+               if kind in {"ucsf_fitness_html", "ucsf_bakar_html", "equinox_html", "bayclub_html", "city_sports_html"} else extractor(decode_source(content)))
     payload = observation_window(payload, observed.isoformat())
     if payload != artifact.get("payload"):
         raise DirectSourceError("HTTP access payload differs from the complete official source")

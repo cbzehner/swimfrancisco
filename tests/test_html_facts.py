@@ -483,3 +483,33 @@ def test_pool_shutdown_requires_matching_banner(banner):
 
     with pytest.raises(HtmlClosureReviewRequired, match="pool closure banner"):
         payload('embarcadero-ymca', date(2026, 12, 22), change)
+
+
+def test_mashouf_facilities_page_uses_winter_pool_schedule_only():
+    html = """Mashouf Wellness Center Hours of Operation
+    <div id="-mashouf-wellness-center-hours-of-operation--content"><div class="wysiwyg">
+      <p>Winter Break Facility Closure (12/19/2026 - 1/3/2027)</p>
+      <p>Winter Break Hours (effective 1/4/2027)</p>
+      <ul><li>Monday – Thursday: 8 a.m. – 7 p.m.</li><li>Friday – Sunday: 9 a.m. – 5 p.m.</li></ul>
+    </div></div>
+    Natatorium Hours of Operation
+    <div id="-natatorium-hours-of-operation--content"><div class="wysiwyg">
+      <p>Fall 2026 Regular Hours</p><ul><li>Monday – Thursday: 10 a.m. – 8 p.m.</li></ul>
+      <p>Winter Break Closure (12/19/2026 - 1/3/2027)</p>
+      <p>Winter Break Hours (effective 1/4/2027)</p>
+      <ul><li>Monday – Friday: Noon – 4 p.m.</li><li>Saturday – Sunday: Closed</li></ul>
+    </div></div>"""
+
+    def extract(text):
+        return html_source_payload(inspect_html_source("sfsu-mashouf", text), date(2026, 12, 23))
+
+    schedule = extract(html)
+    assert schedule["schedule_basis"] == "pool_hours" and not schedule["sessions"]
+    assert [(c["start"], c["end"]) for c in schedule["closures"]] == [("2026-12-23", "2027-01-03")]
+    assert [(h["day"], h["start"], h["end"]) for h in schedule["access_hours"]] == [
+        (day, "12:00", "16:00") for day in ("monday", "tuesday", "wednesday", "thursday", "friday")]
+    for conflict in [html.replace("1/3/2027", "1/2/2027", 1), html.replace("Noon", "7 a.m."),
+                     html.replace("Fall 2026", "Natatorium closed January 4. Fall 2026"),
+                     html + "<p>Natatorium closed for repairs</p>", html.replace("1/4/2027", "1/6/2027")]:
+        with pytest.raises(DirectSourceError):
+            extract(conflict)

@@ -489,7 +489,7 @@ def test_cli_reports_malformed_artifact_as_nonzero(monkeypatch, tmp_path):
     assert "evidence must be a string" in result.output
 
 
-def test_real_tracked_corpus_includes_north_beach_bundle_without_writing():
+def test_real_tracked_corpus_includes_north_beach_bundle_without_writing(tmp_path):
     repo_root = Path(__file__).resolve().parents[1]
     before = {
         path: path.read_bytes()
@@ -499,7 +499,20 @@ def test_real_tracked_corpus_includes_north_beach_bundle_without_writing():
     evals = collect_pool_evals(data_root=repo_root / "data")
     all_evals = collect_pool_evals(data_root=repo_root / "data", all_dirs=True)
 
-    assert any(item.pool == "north-beach-pool" for item in evals)
+    # The winter pair has no provider prediction. Check the previous provider
+    # bundle explicitly, without treating a manual reference as model output.
+    slug = "north-beach-pool"
+    fall = "2026-09-06-e494dea3b5f8"
+    winter = "2026-12-23-b0affaf8cb2d"
+    for directory in sorted((repo_root / "data" / slug).iterdir()):
+        if directory.name <= fall and (directory / "reviewed.json").exists():
+            dest = tmp_path / slug / directory.name
+            dest.mkdir(parents=True)
+            for artifact in directory.glob("*.json"):
+                (dest / artifact.name).write_bytes(artifact.read_bytes())
+    historical = collect_pool_evals(data_root=tmp_path)
+    assert any(item.provider_artifact == "openai-pool-bundle.json" for item in historical)
+    assert not any(item.review_dir.name == winter for item in [*evals, *all_evals])
     assert any(item.pool == "north-beach-pool" for item in all_evals)
     assert not any(item.provider_artifact == "source-bundle.json" for item in [*evals, *all_evals])
     assert all(path.read_bytes() == contents for path, contents in before.items())

@@ -1,0 +1,20 @@
+[
+  {
+    "pool": "cool",
+    "sha256": "84812786cbd62c6e1e90db4e825d191e2bf22d2e7e25715fc51d4dcb028f0f11",
+    "capture": "2026-12-23-84812786cbd6",
+    "url": "https://sfrecpark.org/DocumentCenter/View/30661",
+    "configuration": {
+      "method": "agent-reference"
+    }
+  },
+  {
+    "pool": "warm",
+    "sha256": "385c66e0819fed31353f43001896588f7d5442ad94ed51fc4b575c4db7e7c25e",
+    "capture": "2026-12-23-385c66e0819f",
+    "url": "https://sfrecpark.org/DocumentCenter/View/30662",
+    "configuration": {
+      "method": "agent-reference"
+    }
+  }
+]

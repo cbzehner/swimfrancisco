@@ -23,7 +23,7 @@ from .fetch import fetch_pdf
 from .grounding import source_publication_coverage, source_window
 from .merge import _normalized_schedule_payload, read_schedule_snapshot
 from .models import Aborted, Extracted, PoolEntry, PoolResult, ReviewNote, Skipped, Unchanged, Violation
-from .paths import CONTENT_SPOTS_DIR, PROMPT_PATH, REPORT_PATHS, TMP_DIR, artifact_path, reviewed_path, relative_to_repo
+from .paths import CONTENT_SPOTS_DIR, DATA_DIR, PROMPT_PATH, REPORT_PATHS, TMP_DIR, artifact_path, reviewed_path, relative_to_repo
 from .providers import extract as extract_with_provider
 from .providers.openai_provider import API_MODEL, ClosureReviewRequired, extraction_configuration, verify_artifact
 from .registry import load_registry
@@ -148,6 +148,65 @@ def _build_unchanged(entry: PoolEntry, *, pdf_sha256: str, page_count: int, revi
         review_notes=review_notes,
         artifact_paths={"reviewed-snapshot": str(reviewed_file)},
     )
+
+
+def seasonal_pause(decision: dict, spots: Path, today) -> bool:
+    """While Mission is closed, ignore only missing grids and unrelated nearby records."""
+    if (decision.get("slug") != "mission-community-pool" or not decision.get("blocking")
+            or decision.get("reason") not in {"empty_table", "no_session_grid"}
+            or decision.get("unfetched_persisted")):
+        return False
+    for item in decision.get("candidates", []) + decision.get("extra_candidates", []):
+        if item.get("source") != "band" or item.get("kind") != "other" or not item.get("pdf_sha256"):
+            return False
+    path = spots / "mission-community-pool.md"
+    active = read_schedule_snapshot(path) if path.is_file() else {}
+    return (active.get("schedule_basis") == "temporarily_closed"
+            and active["effective_start"] <= today.isoformat() <= active["effective_end"])
+
+
+def displayed_pair(entry: PoolEntry, decision: dict, data_root: Path, spots: Path, today) -> tuple[Path, str] | None:
+    """Recognize a live, already projected manual pair. Never authorize publication."""
+    from .artifacts import pool_bundle_identity
+
+    if (entry.slug != "north-beach-pool" or entry.source_status != "published"
+            or decision.get("reason") != "north_beach_pair" or decision.get("blocking") is not False
+            or decision.get("action") != "adopt" or decision.get("extra_candidates")):
+        return None
+    documents = decision.get("candidates") or []
+    if len(documents) != 2 or len(entry.pool_sources) != 2:
+        return None
+    try:
+        active = read_schedule_snapshot(spots / f"{entry.slug}.md")
+        window = (active["effective_start"], active["effective_end"])
+        if not window[0] <= today.isoformat() <= window[1]:
+            return None
+        root = data_root / entry.slug
+        sources = []
+        for pin in entry.pool_sources:
+            matching = [item for item in documents if item["pool_identity"] == pin.pool and item["href"] == pin.url]
+            if len(matching) != 1:
+                return None
+            doc = matching[0]
+            if (doc["kind"] != "split_part" or doc["source"] != "table" or not doc["grid_confirmed"]
+                    or doc["window_source"] != "page-1" or (doc["window_start"], doc["window_end"]) != window):
+                return None
+            sources.append({"pool": pin.pool, "url": pin.url, "sha256": doc["pdf_sha256"],
+                            "configuration": {"method": "agent-reference"}})
+        identity = pool_bundle_identity(sources)
+        [path] = root.glob(f"*-{identity[:12]}/reviewed.json")
+        envelope = load_reviewed_snapshot_from_path(path, expected_slug=entry.slug, expected_sha=identity)
+        if (envelope.get("attested_by") != "agent-reference" or "carried_from" in envelope
+                or pool_bundle_identity(envelope["source_bundle"]) != identity
+                or not validate(envelope["payload"]).ok or _normalized_schedule_payload(envelope["payload"]) != active):
+            return None
+        for source in envelope["source_bundle"]:
+            original = root / source["capture"] / "source.pdf"
+            if hashlib.sha256(original.read_bytes()).hexdigest() != source["sha256"]:
+                return None
+        return path, identity
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
 
 
 def already_displayed(entry: PoolEntry, digest: str, reviewed: Path, active: dict, raw: bytes | None = None) -> bool:
@@ -575,6 +634,17 @@ def run_pipeline(command: RunCommand) -> tuple[int, Path, list[PoolResult]]:
         ):
             hrefs = _session_grid_hrefs(entry, decisions)
         decision = decisions.get(entry.slug)
+        if expand_hrefs and decision and not command.force:
+            from ._time import pacific_today
+            pair = displayed_pair(entry, decision, DATA_DIR, CONTENT_SPOTS_DIR, pacific_today())
+            if pair:
+                path, identity = pair
+                unchanged = _build_unchanged(entry, pdf_sha256=identity, page_count=2, reviewed_file=path)
+                results.append(replace(unchanged, model="agent-reference", provider="projected-pair"))
+                continue
+            if seasonal_pause(decision, CONTENT_SPOTS_DIR, pacific_today()):
+                results.append(Skipped(**_identity_kwargs(entry), reason="Seasonal closure. No new swim grid."))
+                continue
         single_grid = (expand_hrefs and not entry.pool_sources and hrefs == [entry.pdf_url]
                        and entry.source_kind == "sfrecpark_pdf" and entry.source_status == "published"
                        and decision is not None and decision.get("blocking") is False

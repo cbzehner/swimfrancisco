@@ -34,6 +34,11 @@ translation_key = "access_label_holiday_pool_hours"
 sources = ["Holiday pool hours"]
 
 [[closure_reason]]
+code = "seasonal_closure"
+translation_key = "reason_seasonal_closure"
+sources = ["Seasonal closure"]
+
+[[closure_reason]]
 code = "memorial_day"
 translation_key = "reason_memorial_day"
 sources = ["Memorial Day"]

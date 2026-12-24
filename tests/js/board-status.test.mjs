@@ -1090,3 +1090,12 @@ test("Rossi's training exception shortens only December 13 lap swim", () => {
     assert.equal(computeDetailStatus(schedule, morning).activeUntil, end);
   }
 });
+
+test("simultaneous lap swim in two pools lists the program once and keeps both rows", () => {
+  const schedule = { sessions: ["cool", "warm"].map(physical_pool => ({
+    day: "thursday", type: "lap_swim", start: "11:15", end: "14:00", physical_pool,
+  })) };
+  const now = new Date(2026, 11, 31, 13);
+  assert.deepEqual(computeDetailStatus(schedule, now).activePrograms, ["lap_swim"]);
+  assert.deepEqual(sessionsForDate(schedule, now).map(row => row.physical_pool), ["cool", "warm"]);
+});

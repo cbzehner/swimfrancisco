@@ -1,0 +1,21 @@
+{
+  "slug": "koret-center",
+  "reviewed_at": "2026-12-23",
+  "pdf_sha256": "327c0c08957347be187f6012954437a84502aa6739290dbc807df8906c81aa13",
+  "source_pdf_url": "https://docs.google.com/spreadsheets/d/1PcFSl3ndScM2-SZnubwDvBlbhpmbFsVjEPK-yGilZU0/edit?gid=1958899859&pli=1",
+  "payload": {
+    "effective_start": "2026-12-23",
+    "effective_end": "2026-12-31",
+    "schedule_basis": "temporarily_closed",
+    "sessions": [],
+    "closures": [
+      {
+        "start": "2026-12-23",
+        "end": "2026-12-31",
+        "reason": "Repairs and maintenance",
+        "reason_code": "maintenance"
+      }
+    ]
+  },
+  "attested_by": "agent-reference"
+}
