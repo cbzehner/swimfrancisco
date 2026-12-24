@@ -153,17 +153,6 @@
     },
     {
      "start_date": "2027-01-18",
-     "end_date": "2027-01-22",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-01-18",
      "end_date": "2027-01-18",
      "effect": "closed",
      "program": null,
@@ -171,6 +160,17 @@
      "to": null,
      "pool": null,
      "quote": "Martin Luther King Jr. Day Monday, 1/18 CLOSED",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-19",
+     "end_date": "2027-01-22",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
      "source": "hours"
     },
     {
@@ -343,17 +343,27 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "No date or period is printed with it. The dated closures are recorded separately."
+     "reason": "No dates or explanation; the dated closures are recorded."
     },
     {
-     "quote": "Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities.",
+     "quote": "General Facility Hours and Holiday Information All facilities are subject to availability. Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities.",
      "source": "facilities",
-     "reason": "General policy with no dates."
+     "reason": "General notice with no dates."
+    },
+    {
+     "quote": "Lap lanes will be open during all pool hours, although the number of lanes available will vary depending on other programs in progress, (i.e., during all swim lesson programs the shallow lanes will be closed to anyone other than those enrolled in the lessons). The pool will have limited lanes from 4-6 p.m., Monday-Friday due to swim team practices and other activities.",
+     "source": "indoor-swimming",
+     "reason": "Reduces lanes only; the pool stays open."
+    },
+    {
+     "quote": "There is only ONE shallow lane at the Koret Center pool. This lane is often blocked for swim lessons, trainings, or programs.",
+     "source": "indoor-swimming",
+     "reason": "Single-lane restriction with no dates."
     },
     {
      "quote": "Racquetball Court Closed Indefinitely",
      "source": "building-updates",
-     "reason": "Does not affect the pool."
+     "reason": "Not the pool."
     },
     {
      "quote": "Labor Day Monday, 9/7 7:00 a.m. - 7:00 p.m. pool closes at 7:00 p.m.",
@@ -403,16 +413,6 @@
     {
      "quote": "Summer Semester Building Hours (5/24/26 - 8/23/26) Weekdays (7am-7pm, pool closes @ 7pm) Saturdays (8am-5pm, pool closes @ 4pm) Sundays (CLOSED)",
      "source": "hours",
-     "reason": "Past period."
-    },
-    {
-     "quote": "5/24 - 8/23 Weekdays, Monday - Friday 7:00 a.m. - 7:00 p.m. pool closes at 7:00 p.m.",
-     "source": "hours",
-     "reason": "Past summer schedule."
-    },
-    {
-     "quote": "5/24 - 8/23 Weekends, Saturday 8:00 a.m. - 5:00 p.m. pool closes at 4:00 p.m.",
-     "source": "hours",
      "reason": "Past summer schedule."
     },
     {
@@ -447,38 +447,24 @@
     }
    ],
    "uncertain": [
-    "Closure end date conflicts: building-updates says the pool closure is 10/2/26 - 12/31/26, while the koret and hours pages close the center through 1/3/27. Both are recorded, so the pool is treated as closed through 1/3/27.",
-    "The pool closure from 10/2/26 conflicts with the hours page, which lists fall-semester hours and pool closing times after that date. It is unclear when the pool actually closed, or whether it reopens on 1/4/27.",
-    "The Pool Lane Schedule, which the site tells swimmers to check, could not be opened (WebFetch permission denied). Lane closures or a later reopening date there are not reflected.",
-    "The hours page could not be re-fetched live (permission denied). Its facts come from the saved copy, which says it was updated on 8/24/2026.",
-    "January Intersession 1/4-1/24 and the other 2027 special hours are building hours with no separate pool closing time. They are applied to the pool, but it may close earlier than the building.",
-    "1/18/27: the Intersession weekday hours and the Martin Luther King Jr. Day closure differ. Both are recorded, and the closure should win.",
-    "3/13/27 is listed as 'Friday, 3/13' from 6 a.m. to 8 p.m., but it is a Saturday and is also listed as a Spring Break weekend day from 10 a.m. to 5 p.m. Both are recorded. Friday 3/12 may have been meant.",
-    "The hours page's summer heading says '2026 2025' and its dates are past. No summer 2027 schedule is printed.",
-    "UNFAMILIAR PUBLIC SWIM building-updates: 'Aqua Fit Shallow End Reserved on M/W/F @ 10-11am for Senior Hour (No Instructor)'. It is unclear whether this is a drop-in senior swim or still runs."
+    "Building Updates says 'Pool Closure 10/2/26 - 12/31/26', while the hours page (updated 8/24/2026) prints fall hours inside that period and the Koret page dates the winter closure 12/21/26 - 1/3/27. All notices give closed for 12/24-12/31. It is unclear whether the pool will actually reopen on 1/4; confirm with Koret before going.",
+    "January Intersession and later special hours are listed as building hours, with no separate pool closing time. They are applied to the pool.",
+    "3/13/2027: the hours page says 'Friday, 3/13', but 3/13/2027 is a Saturday. It also lists weekend hours of 10:00-17:00 for that date against 06:00-20:00. Both are recorded; the first may have meant Friday 3/12.",
+    "Weekly lap swim: the indoor pool page says lap lanes are open during all pool hours, with limited lanes 4-6 p.m. Monday-Friday. No separate lap sessions are printed, so only pool hours are recorded.",
+    "UNFAMILIAR PUBLIC SWIM building-updates: 'Shallow End Reserved on M/W/F @ 10-11am for Senior Hour (No Instructor)', listed under Aqua Fit. It may be self-guided exercise rather than senior swim.",
+    "The Pool Lane Schedule spreadsheet was not read (fetch denied), so lane closures or schedule notices there are not reflected.",
+    "The live hours page at myusf.usfca.edu could not be re-checked (fetch denied). Its facts come from the saved copy."
    ]
   }
  ],
  "other_pages": [
   {
-   "url": "https://www.usfca.edu/koret",
-   "why": "Has the notice \"Koret CLOSED for Winter Holiday 12/21/26 - 1/3/27\", an undated \"*Pool CLOSED\", and regular building and pool hours."
+   "url": "https://docs.google.com/spreadsheets/d/1PcFSl3ndScM2-SZnubwDvBlbhpmbFsVjEPK-yGilZU0/edit?pli=1&gid=1958899859",
+   "why": "Pool Lane Schedule linked from the Koret, swimming, aquatics and building updates pages. Koret says to check it before visiting. Not read because the fetch was denied."
   },
   {
-   "url": "https://www.usfca.edu/koret/building-updates",
-   "why": "Has the dated \"Pool Closure 10/2/26 - 12/31/26\" and mentions a Monday, Wednesday and Friday Senior Hour in the shallow end."
-  },
-  {
-   "url": "https://www.usfca.edu/koret/facilities",
-   "why": "Repeats the regular hours and says the center closes on University holidays and for maintenance, without giving dates."
-  },
-  {
-   "url": "https://docs.google.com/spreadsheets/d/1PcFSl3ndScM2-SZnubwDvBlbhpmbFsVjEPK-yGilZU0/edit?pli=1&gid=1958899859#gid=1958899859",
-   "why": "Pool Lane Schedule linked from the Koret pages. It may show lane availability, the pool closure and a reopening date. I could not read it because WebFetch permission was denied, so its contents are unverified."
-  },
-  {
-   "url": "https://myusf.usfca.edu/koret/hours",
-   "why": "Linked as \"Koret upcoming closures and Annual Special Hours\". NOT READ (fetch permission denied), so a person should check it."
+   "url": "https://docs.google.com/spreadsheets/d/1VBKi1B9Fndo6WAB8Eg1b4jxHi-AASjwxElkt7QfEepk/edit?usp=sharing",
+   "why": "A second Pool Lane Schedule link, shown on Building Updates under Lap Swim Reservations. It differs from the main one and may be old. Not opened."
   }
  ]
 }

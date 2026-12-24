@@ -110,25 +110,29 @@
    ],
    "not_applied": [
     {
-     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m. Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "Thursday, November 26 - Closes at 2 p.m.",
      "source": "holiday-hours",
-     "reason": "Both dates are before today."
+     "reason": "Date is before today."
+    },
+    {
+     "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Date is before today."
     },
     {
      "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Saturday time. No change from the usual week."
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Saturday time. No change."
     },
     {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time (5am). No change from the usual week."
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time. No change."
     }
    ],
    "uncertain": [
-    "No pool hours or swim sessions are printed. The rows are gym hours, so the indoor lap pool may not be open for all of that time.",
-    "The holiday page says \"Hours subject to change\" and that some gyms will have alternate hours, so confirm the Dec 24, 25 and 31 hours with the club at (415) 437-4188.",
-    "Amenity access, including the pool, depends on membership type."
+    "No pool or swim hours are printed. The rows are gym hours, and the page only lists an 'Indoor Lap Pool' as an amenity, so pool availability within these hours is not confirmed.",
+    "The holiday page says 'some gyms will have alternate hours' and 'Hours subject to change. Check your gym to confirm.' The Potrero page prints '*Holiday Hours' but no club-specific times, so the December 24, 25 and 31 hours are the company-wide ones."
    ]
   },
   {
@@ -252,9 +256,14 @@
    ],
    "not_applied": [
     {
-     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m. Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "Thursday, November 26 - Closes at 2 p.m.",
      "source": "holiday-hours",
-     "reason": "Both dates are before today."
+     "reason": "Date is before today."
+    },
+    {
+     "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Date is before today."
     },
     {
      "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
@@ -263,10 +272,9 @@
     }
    ],
    "uncertain": [
-    "No pool hours or swim sessions are printed. The rows are gym hours, so the indoor lap pool may not be open for all of that time, including overnight.",
-    "January 1: Ocean's usual Friday opening is 12:00 AM, but it is not open 24 hours every day, so the page does not make clear whether it counts as a \"24/7 club\". It is recorded as opening at 05:00, the cautious reading. The 21:00 close is the usual Friday close.",
-    "The holiday page says \"Hours subject to change\" and that some gyms will have alternate hours, so confirm the Dec 24, 25, 31 and Jan 1 hours with the club at (415) 334-1400.",
-    "Amenity access, including the pool, depends on membership type."
+    "No pool or swim hours are printed. The rows are gym hours, and the page only lists an 'Indoor Lap Pool' as an amenity, so pool availability within these hours, including overnight, is not confirmed.",
+    "January 1, 2027: the source does not say whether Ocean counts as a '24/7 club'. Its usual Friday opening is midnight, so it was treated as one and reopens at 5am. Confirm with the club.",
+    "The holiday page says 'some gyms will have alternate hours' and 'Hours subject to change. Check your gym to confirm.' The Ocean page prints '*Holiday Hours' but no club-specific times, so the holiday hours are the company-wide ones."
    ]
   }
  ],

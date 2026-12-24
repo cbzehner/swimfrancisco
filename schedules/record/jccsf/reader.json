@@ -10,73 +10,10 @@
    "weekly": [
     {
      "day": "monday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "tuesday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "wednesday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "thursday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "friday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "saturday",
-     "program": "lap",
-     "from": "07:00",
-     "to": "18:45",
-     "pool": "lap",
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "sunday",
-     "program": "lap",
-     "from": "07:00",
-     "to": "18:45",
-     "pool": "lap",
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* … The Lap Pool is available for lap swimming during Aquatics Center hours.",
-     "source": "aquatics"
-    },
-    {
-     "day": "monday",
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
      "source": "aquatics"
     },
@@ -85,7 +22,7 @@
      "program": "family",
      "from": "13:30",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
      "source": "aquatics"
     },
@@ -94,7 +31,7 @@
      "program": "family",
      "from": "05:30",
      "to": "11:30",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Tuesday: 5:30 – 11:30 am, 2:00 – 9:45 pm",
      "source": "aquatics"
     },
@@ -103,7 +40,7 @@
      "program": "family",
      "from": "14:00",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Tuesday: 5:30 – 11:30 am, 2:00 – 9:45 pm",
      "source": "aquatics"
     },
@@ -112,7 +49,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
      "source": "aquatics"
     },
@@ -121,7 +58,7 @@
      "program": "family",
      "from": "13:30",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
      "source": "aquatics"
     },
@@ -130,7 +67,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Thursday: 5:30 am – Noon, 2:00 – 9:45 pm",
      "source": "aquatics"
     },
@@ -139,7 +76,7 @@
      "program": "family",
      "from": "14:00",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Thursday: 5:30 am – Noon, 2:00 – 9:45 pm",
      "source": "aquatics"
     },
@@ -148,7 +85,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Friday: 5:30 – Noon, 1:30 – 9:45 pm",
      "source": "aquatics"
     },
@@ -157,7 +94,7 @@
      "program": "family",
      "from": "13:30",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Friday: 5:30 – Noon, 1:30 – 9:45 pm",
      "source": "aquatics"
     },
@@ -166,7 +103,7 @@
      "program": "family",
      "from": "07:00",
      "to": "08:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
      "source": "aquatics"
     },
@@ -175,7 +112,7 @@
      "program": "family",
      "from": "14:00",
      "to": "18:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
      "source": "aquatics"
     },
@@ -184,7 +121,7 @@
      "program": "family",
      "from": "07:00",
      "to": "08:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
      "source": "aquatics"
     },
@@ -193,8 +130,71 @@
      "program": "family",
      "from": "14:00",
      "to": "18:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "monday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "Lap Pool",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
+     "source": "aquatics"
+    },
+    {
+     "day": "tuesday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "Lap Pool",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
+     "source": "aquatics"
+    },
+    {
+     "day": "wednesday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "Lap Pool",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
+     "source": "aquatics"
+    },
+    {
+     "day": "thursday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "Lap Pool",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
+     "source": "aquatics"
+    },
+    {
+     "day": "friday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "Lap Pool",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours.",
+     "source": "aquatics"
+    },
+    {
+     "day": "saturday",
+     "program": "lap",
+     "from": "07:00",
+     "to": "18:45",
+     "pool": "Lap Pool",
+     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* … The Lap Pool is available for lap swimming during Aquatics Center hours.",
+     "source": "aquatics"
+    },
+    {
+     "day": "sunday",
+     "program": "lap",
+     "from": "07:00",
+     "to": "18:45",
+     "pool": "Lap Pool",
+     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* … The Lap Pool is available for lap swimming during Aquatics Center hours.",
      "source": "aquatics"
     }
    ],
@@ -304,87 +304,88 @@
     {
      "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
      "source": "aquatics",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
      "source": "aquatics",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
      "source": "aquatics",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
      "source": "aquatics",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
      "source": "aquatics",
-     "reason": "Swim School closure; the separate building closure is recorded."
+     "reason": "Swim School closure."
     },
     {
      "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
      "source": "aquatics",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
      "source": "aquatics",
-     "reason": "Swim School closure; the separate building closure is recorded."
+     "reason": "Swim School closure."
     },
     {
      "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
      "source": "aquatics",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
      "source": "hours",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
      "source": "hours",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
      "source": "hours",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
      "source": "hours",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
      "source": "hours",
-     "reason": "Swim School closure; the separate building closure is recorded."
+     "reason": "Swim School closure."
     },
     {
      "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
      "source": "hours",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     },
     {
      "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
      "source": "hours",
-     "reason": "Swim School closure; the separate building closure is recorded."
+     "reason": "Swim School closure."
     },
     {
      "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
      "source": "hours",
-     "reason": "Swim School closure, not a public swim cancellation."
+     "reason": "Swim School closure."
     }
    ],
    "uncertain": [
-    "UNFAMILIAR PUBLIC SWIM aquatics: Adult Swim in the rec pool is listed Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm; its type is not specified.",
-    "The Aquatics Center closes at 6:00 pm on the third Sunday of each month, while the Rec Pool family swim is listed until 6:45 pm. No schedule end date is printed for expanding this recurring exception."
+    "UNFAMILIAR PUBLIC SWIM aquatics: Adult Swim is listed Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm; it cannot be classified into the specified programs.",
+    "The Aquatics Center closes at 6:00 pm on the third Sunday of each month; no schedule end date is printed to bound expansion of this recurring change.",
+    "The supplied images cover Monday through Thursday only; the Friday through Sunday timetable cell boundaries are not visible."
    ]
   }
  ],

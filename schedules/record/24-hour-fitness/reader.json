@@ -77,12 +77,12 @@
     {
      "start_date": "2026-12-24",
      "end_date": "2026-12-24",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "05:00",
-     "to": "14:00",
+     "from": "14:00",
+     "to": null,
      "pool": null,
-     "quote": "Monday - Thursday 05:00 AM - 10:00 PM … Christmas Thursday, December 24 - Closes at 2 p.m.",
+     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m.",
      "source": "holiday-hours"
     },
     {
@@ -99,12 +99,12 @@
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "05:00",
-     "to": "18:00",
+     "from": "18:00",
+     "to": null,
      "pool": null,
-     "quote": "Monday - Thursday 05:00 AM - 10:00 PM … New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
+     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours"
     }
    ],
@@ -112,7 +112,7 @@
     {
      "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m. Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "The dates are before today."
+     "reason": "The dates have passed."
     },
     {
      "quote": "Christmas Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
@@ -126,8 +126,8 @@
     }
    ],
    "uncertain": [
-    "The page prints gym hours, not separate pool hours.",
-    "Holiday hours may vary by gym; the publisher says to check the gym to confirm."
+    "The page prints gym hours but no pool-specific hours or swim sessions.",
+    "holiday-hours says some gyms may have alternate holiday hours; the Potrero page does not specify them."
    ]
   },
   {
@@ -207,12 +207,12 @@
     {
      "start_date": "2026-12-24",
      "end_date": "2026-12-24",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "00:00",
-     "to": "14:00",
+     "from": "14:00",
+     "to": null,
      "pool": null,
-     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM … Christmas Thursday, December 24 - Closes at 2 p.m.",
+     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m.",
      "source": "holiday-hours"
     },
     {
@@ -229,12 +229,12 @@
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "00:00",
-     "to": "18:00",
+     "from": "18:00",
+     "to": null,
      "pool": null,
-     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM … New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
+     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours"
     }
    ],
@@ -242,7 +242,7 @@
     {
      "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m. Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "The dates are before today."
+     "reason": "The dates have passed."
     },
     {
      "quote": "Christmas Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
@@ -252,13 +252,13 @@
     {
      "quote": "New Year’s Eve Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "It is unclear whether the 5am reopening for a 24/7 club applies to Ocean."
+     "reason": "The notice does not establish whether the 24/7-club reopening time applies to Ocean."
     }
    ],
    "uncertain": [
-    "The page prints gym hours, not separate pool hours.",
-    "Holiday hours may vary by gym; the publisher says to check the gym to confirm.",
-    "On January 1, it is unclear whether Ocean reopens at its usual Friday time of 00:00 or at 05:00 under the 24/7 club rule."
+    "The page prints gym hours but no pool-specific hours or swim sessions.",
+    "holiday-hours says some gyms may have alternate holiday hours; the Ocean page does not specify them.",
+    "The January 1 reopening time is unclear: Ocean normally opens at 00:00 on Fridays, but the notice gives 05:00 for a 24/7 club without identifying whether Ocean qualifies."
    ]
   }
  ],

@@ -36,15 +36,6 @@
      "source": "sportsclubsanfrancisco"
     },
     {
-     "day": "thursday",
-     "program": "access",
-     "from": "05:00",
-     "to": "22:00",
-     "pool": null,
-     "quote": "Today 5:00am – 10:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
      "day": "friday",
      "program": "access",
      "from": "05:00",
@@ -76,7 +67,7 @@
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "Thursday is labeled Today; the source does not establish whether those hours recur every Thursday. Pool-specific hours are not printed."
+    "Thursday's usual facility hours are not labeled; the page lists only 'Today 5:00am – 10:00pm' for December 24, 2026. Pool-specific hours are not printed."
    ]
   }
  ],
