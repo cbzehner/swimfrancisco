@@ -189,3 +189,12 @@ test('CDP screenshot deadline rejects and detaches a stalled capture', async t =
   await rejection;
   assert.equal(detached, true);
 });
+
+test('the legacy browser skips live publishers', async t => {
+  const f = await fixture(t);
+  await mkdir(path.join(f.root, 'schedules'));
+  await writeFile(path.join(f.root, 'schedules/publishers.toml'), '[[publisher]]\nlive=true\npools=[{id="sfsu-mashouf"}]\n');
+  const { results } = await runCapture(f.args);
+  assert.equal(f.pages(), 5);
+  assert.ok(results.every(item => item.slug !== 'sfsu-mashouf'));
+});

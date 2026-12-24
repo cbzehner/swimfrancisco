@@ -27,7 +27,7 @@ from .paths import (
     parse_review_dir_name,
 )
 from .providers.openai_provider import source_fact_payload, verify_artifact
-from .registry import APPROVED_DIRECT_SOURCES, allows_access_transition, load_registry
+from .registry import APPROVED_DIRECT_SOURCES, agent_owned_pools, allows_access_transition, load_registry
 from .review import (
     DecisionSet,
     FinalizeError,
@@ -562,7 +562,11 @@ def publish_pending_all(
     blocking_slugs = decisions.blocking_slugs
     quarantined_shas = load_quarantine()
     entries = {entry.slug: entry for entry in load_registry()}
-    candidates = find_review_candidates(data_root=data_root)
+    # Pages the agents own are archived here: never project, refuse, or close them.
+    owned = agent_owned_pools(data_root.parent)
+    entries = {slug: entry for slug, entry in entries.items() if slug not in owned}
+    sequential_slugs = [slug for slug in sequential_slugs if slug not in owned]
+    candidates = [item for item in find_review_candidates(data_root=data_root) if item.slug not in owned]
     try:
         ready_direct = json.loads((tmp_dir / "extraction-report-direct.json").read_text()).get("ready_direct", {})
     except (OSError, ValueError, AttributeError):
@@ -663,7 +667,7 @@ def publish_pending_all(
 
     for decision in decisions:
         slug = decision.get("slug")
-        if not isinstance(slug, str):
+        if not isinstance(slug, str) or slug in owned:
             continue
         try:
             written = _publish_closure_for_decision(

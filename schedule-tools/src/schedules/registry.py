@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import tomllib
+from pathlib import Path
 from typing import get_args
 
 from .models import (
@@ -45,6 +46,13 @@ APPROVED_DIRECT_SOURCES = {
 _ACCESS_SOURCES = {slug: BROWSER_SOURCES[slug] for slug in (
     "presidio-ymca-letterman", "stonestown-ymca", "embarcadero-ymca", "chinatown-ymca", "sfsu-mashouf",
 )} | HTTP_ACCESS_SOURCES
+
+
+def agent_owned_pools(root: Path) -> frozenset[str]:
+    """Pools whose pages now come from schedules/run.mjs. This pipeline must not touch them."""
+    path = root / "schedules/publishers.toml"
+    publishers = tomllib.loads(path.read_text())["publisher"] if path.is_file() else []
+    return frozenset(pool["id"] for publisher in publishers if publisher.get("live") for pool in publisher["pools"])
 
 
 def allows_access_transition(slug: str, source_kind: str, source_url: str,

@@ -278,3 +278,13 @@ def test_the_committed_capture_tree_needs_every_dir_it_holds():
     """Retention is a rule the repository already satisfies, not a pending sweep."""
     root = Path(__file__).parents[1]
     assert plan_prune(root / "data", root) == []
+
+
+def test_retention_leaves_agent_owned_history_alone(repo):
+    retention_fixture(repo)
+    (repo / "schedules").mkdir()
+    (repo / "schedules/publishers.toml").write_text('[[publisher]]\nlive=true\npools=[{id="live-pool"}]\n')
+    for slug in ("live-pool", "old-pool"):
+        snapshot(repo / "data", slug, "2026-08-19-aaaaaaaaaaaa", **{"reviewed.json": {}})
+        snapshot(repo / "data", slug, "2026-08-20-bbbbbbbbbbbb", **{"reviewed.json": {}})
+    assert [item.parent.name for item in plan_prune(repo / "data", repo)] == ["old-pool"]

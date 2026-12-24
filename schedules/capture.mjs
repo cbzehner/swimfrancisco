@@ -73,18 +73,36 @@ async function guard(context, publisher) {
   });
 }
 
+/** Fulfills only the main navigation, at its final URL so relative links resolve; aborts everything else. */
+async function serveStatic(context, url, html) {
+  const target = new URL(url);
+  target.hash = "";
+  await context.route("**/*", async (route) => {
+    const request = route.request();
+    if (request.isNavigationRequest() && !request.frame().parentFrame() && request.url() === target.href) {
+      return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", headers: { "content-security-policy": "script-src 'none'; connect-src 'none'" }, body: html }).catch(() => {});
+    }
+    return route.abort("blockedbyclient").catch(() => {});
+  });
+}
+
 async function readPage(browser, start, publisher, fetchDocument) {
   // Settle where the page lives first. A site that refuses this may still answer a browser.
   const { url, response: plain } = await follow(start, publisher, fetchDocument).catch((error) => {
     if (/redirect/.test(error.message)) throw error;
     return { url: start, response: null };
   });
+  // A document index is static: serve the HTML already fetched, with page scripts blocked by CSP (so our own evaluate still runs) and no other requests.
+  const html = publisher.follow && plain?.status === 200 ? await plain.text() : null;
   const context = await (await browser.get()).newContext({ viewport: { width: 1280, height: 960 }, timezoneId: "America/Los_Angeles", locale: "en-US", serviceWorkers: "block" });
   try {
-    await guard(context, publisher);
+    if (html !== null) await serveStatic(context, url, html);
+    else await guard(context, publisher);
     const page = await context.newPage();
     const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: PAGE_TIMEOUT });
-    if (response?.status() === 200) {
+    if (html !== null) {
+      if (response?.status() !== 200) throw new Error(`HTTP ${response?.status() ?? "no response"}`);
+    } else if (response?.status() === 200) {
       await page.waitForLoadState("networkidle", { timeout: 6_000 }).catch(() => {});
       // A script may have navigated while the network settled.
       if (!allowed(page.url(), publisher)) throw new Error("redirected to another site");
@@ -148,6 +166,11 @@ export async function capture({ publisher, directory, browser, fetchDocument = f
     return id;
   };
   for (const url of publisher.pages) {
+    // A direct PDF takes the normal document path, query string kept.
+    if (allowed(url, publisher) && new URL(url).pathname.toLowerCase().endsWith(".pdf")) {
+      documents.set(url.replace(/#.*$/, ""), { label: "", page: undefined });
+      continue;
+    }
     try {
       const { text, closed, flow, links } = await twice(() => readPage(browser, url, publisher, fetchDocument));
       if (text.length < 200) throw new Error("page has almost no text");
@@ -161,6 +184,8 @@ export async function capture({ publisher, directory, browser, fetchDocument = f
       missing.push({ url, error: error.message.split("\n")[0] });
     }
   }
+  // An index that links no PDF anywhere is incomplete evidence, not an empty publisher.
+  if (publisher.follow && !missing.length && documents.size === 0) missing.push({ url: publisher.pages[0], changed: true, error: "document index links no PDFs" });
   for (const [url, { label, page }] of documents) {
     let hash;
     try {

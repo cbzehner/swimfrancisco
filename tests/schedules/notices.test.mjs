@@ -192,3 +192,18 @@ test("lists and ranges follow the year the publisher prints", () => {
   assert.deepEqual(closed("Closed 11/25 - 11/27/2027"), ["2027-11-25", "2027-11-26", "2027-11-27"]);
   assert.deepEqual(closed("Closed December 31 to January 2, 2028"), ["2027-12-31", "2028-01-01", "2028-01-02"]);
 });
+
+test("closures longer than a season still cover interior dates", () => {
+  assert.ok(closed("Closed January 1 through June 1, 2027").includes("2027-01-12"));
+});
+
+test("a heading can explain its notice even when the heading is unique", () => {
+  const quote = "Swim Lessons\nCancelled January 12";
+  const entries = reading({ explained: [quote] });
+  assert.equal(missed([entries, entries], [quote]).size, 0);
+});
+
+test("different headings over identical date lines are separate notices", () => {
+  const entries = reading({ explained: ["January 12, 2027 Closed"] });
+  assert.ok(missed([entries, entries], ["Swim Lessons\nJanuary 12, 2027\nClosed\nMain Pool\nJanuary 12, 2027\nClosed"]).has("2027-01-12"));
+});

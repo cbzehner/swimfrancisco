@@ -108,12 +108,13 @@ export async function readPublisher({ publisher, browser, today, root = ROOT, ag
     // evidence, and it replaces this file along with the rest.
     let held = previous?.checker ?? stored;
     const remember = async (answer, current) => {
-      if (answer.status !== "fulfilled") return;
+      // One checker group may fail after another found a page.
+      const checker = answer.status === "fulfilled" ? answer.value : { other_pages: answer.reason?.other_pages ?? [] };
       const known = new Set(pending.map(({ url }) => bare(url)));
-      const added = unresolved(answer.value, previous ? previous.bundle.sources : current).filter(({ url }) => !known.has(bare(url)));
+      const added = unresolved(checker, previous ? previous.bundle.sources : current).filter(({ url }) => !known.has(bare(url)));
       if (!added.length) return;
       pending.push(...added);
-      held ??= { ...answer.value, other_pages: [] };
+      held ??= { pools: [], other_pages: [] };
       held.other_pages.push(...added);
       await mkdir(directory, { recursive: true });
       const file = join(directory, "checker.json");
@@ -142,14 +143,32 @@ export async function readPublisher({ publisher, browser, today, root = ROOT, ag
       const replaced = previous?.bundle.sources.some(({ kind, url }) => kind === "pdf" && !seen.has(url))
         && !previous.bundle.sources.some(({ kind, url }) => kind !== "pdf" && missing.some((item) => item.url === url));
       // A page that was never in the old record is new evidence, even if the old document is still linked.
-      const fresh = missing.some(({ url, sha256 }) => !before.has(url) || (sha256 && before.get(url) !== sha256));
+      const fresh = missing.some(({ url, sha256, changed }) => changed || !before.has(url) || (sha256 && before.get(url) !== sha256));
       // With no record, nothing was ever verified, so any gap in the evidence is unread.
       const changed = !previous || sources.some(({ url, sha256 }) => before.get(url) !== sha256) || replaced || fresh;
       return changed ? { status: "unread", missing, errors: [`a page changed while others could not be captured: ${missing.map(({ url }) => url).join(", ")}`] }
         : { status: "unreachable", missing };
     }
     const instructed = await asked();
-    if (previous?.fingerprint === fingerprint(sources) && previous.instructions === instructed && addDays(previous.read_on, REREAD_DAYS) > today && !pending.length) return { status: "unchanged" };
+    const doubleCheck = async (record) => {
+      if (!veto) return {};
+      try {
+        const suspected = await veto({ publisher, bundle: record.bundle, today, readings: [byPool(record.reader), byPool(record.checker)] });
+        return { suspected, notes: [] };
+      } catch (error) {
+        return { notes: [`The closure double-check did not run: ${error.message}`] };
+      }
+    };
+    if (previous?.fingerprint === fingerprint(sources) && previous.instructions === instructed && addDays(previous.read_on, REREAD_DAYS) > today && !pending.length) {
+      if (veto && !previous.suspected) {
+        // A retry never extends the reading or requires the two readers again.
+        const { reader, checker, ...metadata } = previous;
+        const file = join(directory, "record.json");
+        await save(`${file}.next`, { ...metadata, ...await doubleCheck(previous) });
+        await rename(`${file}.next`, file);
+      }
+      return { status: "unchanged", checkDisabled: !veto };
+    }
     let answers = await ask(sources);
     // The source changed and nobody has read it, so old hours may now be wrong.
     // An unchanged source with a failed reread keeps its hours. A changed one has none to keep.
@@ -175,14 +194,8 @@ export async function readPublisher({ publisher, browser, today, root = ROOT, ag
     // Images are only for reading. The record keeps the text and the original PDFs.
     const bundle = { sources: sources.map(({ images, ...source }) => source) };
     const record = { publisher: publisher.id, fingerprint: current, instructions: instructed, read_on: today, extra_pages: extra, models: { reader: READER.model, checker: CHECKER.model }, bundle, reader: answers[0].value, checker: answers[1].value };
-    // An extra check, so its outage is reported and does not stop the publisher.
-    if (veto) try {
-      record.suspected = await veto({ publisher, bundle, today, readings: [byPool(record.reader), byPool(record.checker)] });
-    } catch (error) {
-      record.notes = [`The closure double-check did not run: ${error.message}`];
-    }
-    await saveRecord(directory, work, record);
-    return { status: "read" };
+    await saveRecord(directory, work, { ...record, ...await doubleCheck(record) });
+    return { status: "read", checkDisabled: !veto };
   } catch (error) {
     return { status: "failed", errors: [error.message.split("\n")[0]] };
   } finally {
@@ -206,7 +219,7 @@ export async function publishPublisher({ publisher, state, today, root = ROOT, p
       return result;
     }
     result.unread = unreadPages(record.checker, record.bundle.sources, publisher.ignore);
-    result.notes = record.notes ?? [];
+    result.notes = state.checkDisabled ? ["Optional closure check disabled. No Jev key configured."] : record.notes ?? [];
     result.programs = unfamiliar({ sources: record.bundle.sources, readings: [record.reader, record.checker] });
     const decided = decidePublisher({
       publisher, readings: [byPool(record.reader), byPool(record.checker)], bundle: record.bundle, today,

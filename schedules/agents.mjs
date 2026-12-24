@@ -119,9 +119,13 @@ async function inGroups(ask, { publisher, ...rest }) {
   const groups = publisher.pools.length > GROUP + 1
     ? Array.from({ length: Math.ceil(publisher.pools.length / GROUP) }, (_, index) => publisher.pools.slice(index * GROUP, (index + 1) * GROUP))
     : [publisher.pools];
-  const answers = await Promise.all(groups.map(async (pools) => {
+  // Pages any attempt found, kept even when its group fails, so a later run does not forget them.
+  // An answer that repeats a credential is refused before anything is taken from it.
+  const found = groups.map(() => []);
+  const settled = await Promise.allSettled(groups.map(async (pools, group) => {
     const attempt = async () => {
       const answer = refuseSecrets(await ask({ publisher: { ...publisher, pools }, ...rest }));
+      if (Array.isArray(answer.other_pages)) found[group].push(...answer.other_pages);
       const given = new Set(answer.pools.map(({ pool }) => pool));
       const skipped = pools.filter(({ id }) => !given.has(id)).map(({ id }) => id);
       if (skipped.length) throw new Error(`the answer skips ${skipped.join(", ")}`);
@@ -130,10 +134,10 @@ async function inGroups(ask, { publisher, ...rest }) {
     };
     return attempt().catch(attempt); // Once more, for a dropped connection or a skipped pool.
   }));
-  return {
-    pools: answers.flatMap(({ pools }) => pools),
-    other_pages: answers.flatMap(({ other_pages: pages }) => pages).filter((page, index, all) => index === all.findIndex(({ url }) => url === page.url)),
-  };
+  const other_pages = found.flat().filter((page, index, all) => index === all.findIndex(({ url }) => url === page.url));
+  const failed = settled.find(({ status }) => status === "rejected");
+  if (failed) throw Object.assign(failed.reason instanceof Error ? failed.reason : new Error(String(failed.reason)), { other_pages });
+  return { pools: settled.flatMap(({ value }) => value.pools), other_pages };
 }
 
 /** Changes when the agents would be asked something different. */

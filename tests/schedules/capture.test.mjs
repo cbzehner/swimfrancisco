@@ -75,6 +75,7 @@ async function fixture(t) {
     const html = (text) => { response.setHeader("content-type", "text/html"); response.end(text); };
     const to = (location) => { response.writeHead(302, { location }); response.end(); };
     const path = request.url;
+    if (path === "/index") return asBrowser ? html(PAGE) : html(`<p>${BODY}</p><a href="${DOCUMENTS[0]}">Holiday sheet</a>`);
     if (path === "/hours") return html(PAGE);
     if (path === "/gone") { response.writeHead(404); return response.end("gone"); }
     // Refuses browsers and answers plain requests, as two real sites do.
@@ -86,7 +87,7 @@ async function fixture(t) {
     // A page script that navigates away while the network settles.
     if (path === "/scripted") return html(`${PAGE}<script>setTimeout(() => { location.href = "${away}/js"; }, 100);</script>`);
     if (path === "/documents") return html(`<p>${BODY}</p>${DOCUMENTS.map((link) => `<a href="${link}">Schedule</a>`).join("")}`);
-    if (DOCUMENTS.includes(path)) { response.setHeader("content-type", "application/pdf"); return response.end("%PDF-1.4\nnot really a pdf"); }
+    if (DOCUMENTS.includes(path) || path === "/hours.pdf?version=2") { response.setHeader("content-type", "application/pdf"); return response.end("%PDF-1.4\nnot really a pdf"); }
     response.writeHead(404); return response.end();
   });
   const origin = `https://localhost:${site.address().port}`;
@@ -152,4 +153,30 @@ test("the fingerprint follows content, not order", () => {
   assert.equal(fingerprint([a, b]), fingerprint([b, a]));
   assert.notEqual(fingerprint([a, b]), fingerprint([a, { ...b, sha256: "3" }]));
   assert.notEqual(fingerprint([a, b]), fingerprint([a]));
+});
+
+test("document indexes reuse the original HTML and resolve relative links", async (t) => {
+  const {read, origin} = await fixture(t);
+  const {missing} = await read(["/index"], {follow: "DocumentCenter"});
+  assert.deepEqual(missing.map(({url}) => url), [origin + DOCUMENTS[0]]);
+  assert.equal(missing[0].sha256.length, 64);
+});
+
+test("a missing document list is incomplete evidence", async (t) => {
+  const {read} = await fixture(t);
+  const {missing} = await read(["/hours"], {follow: "DocumentCenter"});
+  assert.ok(missing.length > 0);
+});
+
+test("a checker-found PDF goes to the PDF reader with its query intact", async (t) => {
+  const {read, origin} = await fixture(t);
+  const {missing} = await read(["/hours.pdf?version=2"]);
+  assert.equal(missing[0].url, origin + "/hours.pdf?version=2");
+  assert.equal(missing[0].sha256?.length, 64);
+});
+
+test("a fragment on a document index still resolves its PDFs", async (t) => {
+  const { read, origin } = await fixture(t);
+  const { missing } = await read(["/index#schedule"], {follow: "DocumentCenter"});
+  assert.deepEqual(missing.map(({url}) => url), [origin + DOCUMENTS[0]]);
 });

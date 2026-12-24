@@ -52,3 +52,7 @@ test("the end of a clock includes its am or pm marker", () => {
   assert.equal(quoted("Lap Swim 7:00-9:00am", "Lap Swim 7:00-9:00"), false);
   assert.equal(quoted("Lap Swim Lessons 7am-9am", "Lap Swim 7am-9am"), false);
 });
+
+test("dotted clock minutes cannot be left out", () => {
+  assert.equal(quoted("Lap Swim 8-9.30am", "Lap Swim 8-9"), false);
+});

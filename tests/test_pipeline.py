@@ -184,7 +184,11 @@ def test_source_mode_rejects_slug_from_other_partition() -> None:
 
 
 def test_each_source_mode_processes_its_partition_exactly_once(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr("schedules.pipeline.DATA_DIR", tmp_path / "data")
+    (tmp_path / "schedules").mkdir()
+    (tmp_path / "schedules/publishers.toml").write_text('[[publisher]]\nlive=true\npools=[{id="agent-owned"}]\n')
     registry = [
+        _entry("agent-owned", "jccsf_html"),
         _entry("direct-one", "jccsf_html"),
         _entry("pdf-one", "sfrecpark_pdf"),
         _entry("direct-two", "koret_google_sheet"),

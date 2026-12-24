@@ -430,3 +430,47 @@ test("the first capture remembers a discovery even without an earlier record", a
   await run();
   assert.deepEqual(await shown("2027-01-12"), OPEN);
 });
+
+test("a failed checker group still reports new pages and withdraws old hours", async (t) => {
+  const { run, state, shown } = await setup(t);
+  await run();
+  state.checker = Object.assign(new Error("another group failed"), { other_pages: [{ url: HOLIDAY.url, why: "closure" }] });
+  const result = await run(TODAY, { asked: async () => "new" });
+  assert.deepEqual(result.unread, [HOLIDAY.url]);
+  assert.equal(await shown("2027-01-12"), null);
+});
+
+test("the optional closure check retries without rereading unchanged sources", async (t) => {
+  const { root, state } = await setup(t);
+  const publisher = { id: "test", pages: [], domains: ["example.org"], pools: [{ id: "test-pool", name: "Test" }] };
+  let tries = 0;
+  const agent = async () => { tries++; return facts(); };
+  const check = (veto) => readPublisher({ publisher, today: TODAY, root, veto, agents: { read: agent, check: agent }, captureWith: async () => state });
+  await check(async () => { throw new Error("offline"); });
+  const retry = await check(async () => ({ "test-pool": { "2027-01-12": "Possible closure" } }));
+  const result = await publishPublisher({ publisher, today: TODAY, root, state: retry });
+  assert.equal(tries, 2);
+  assert.deepEqual(result.notes, []);
+  assert.ok(result.pools["test-pool"].held.some(({date}) => date === "2027-01-12"));
+});
+
+test("an unchanged record still reports a disabled closure check", async (t) => {
+  const { root, state } = await setup(t);
+  const publisher = { id: "test", pages: [], domains: ["example.org"], pools: [{ id: "test-pool", name: "Test" }] };
+  const options = { publisher, today: TODAY, root, agents: {read: async () => facts(), check: async () => facts()}, captureWith: async () => state };
+  await readPublisher({ ...options, veto: async () => ({}) });
+  const cached = await readPublisher(options);
+  const result = await publishPublisher({ publisher, today: TODAY, root, state: cached });
+  assert.equal(result.status, "unchanged");
+  assert.match(result.notes.join(), /disabled/);
+});
+
+test("an unchanged index that loses every PDF withdraws stale hours", async (t) => {
+  const { run, state, shown } = await setup(t);
+  state.sources.push(DOC("Hours"));
+  await run();
+  state.sources = [page()];
+  state.missing = [{ url: page().url, error: "document index links no PDFs", changed: true }];
+  assert.equal((await run()).status, "unread");
+  assert.equal(await shown("2027-01-12"), null);
+});

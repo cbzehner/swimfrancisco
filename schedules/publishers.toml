@@ -63,6 +63,7 @@ pools = [{ id = "jccsf", name = "JCCSF" }]
 
 [[publisher]]
 id = "ucsf"
+live = true
 name = "UCSF Fitness and Recreation"
 domains = ["ucsf.edu"]
 pages = [
@@ -77,6 +78,7 @@ pools = [
 
 [[publisher]]
 id = "sfsu"
+live = true
 name = "San Francisco State University Campus Recreation"
 domains = ["sfsu.edu"]
 pages = ["https://www.sfsu.edu/departments/campus-recreation/facilities"]
@@ -98,6 +100,7 @@ pools = [{ id = "pomeroy-pool", name = "Pomeroy pool, therapeutic swim" }]
 
 [[publisher]]
 id = "bay-club"
+live = true
 name = "Bay Club"
 domains = ["bayclubs.com"]
 pages = ["https://www.bayclubs.com/clubs/thegateway"]

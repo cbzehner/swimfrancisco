@@ -26,7 +26,7 @@ from .models import Aborted, Extracted, PoolEntry, PoolResult, ReviewNote, Skipp
 from .paths import CONTENT_SPOTS_DIR, DATA_DIR, PROMPT_PATH, REPORT_PATHS, TMP_DIR, artifact_path, reviewed_path, relative_to_repo
 from .providers import extract as extract_with_provider
 from .providers.openai_provider import API_MODEL, ClosureReviewRequired, extraction_configuration, verify_artifact
-from .registry import load_registry
+from .registry import agent_owned_pools, load_registry
 from .review import DecisionSet, carry_forward_review, parse_view_id
 from .reviewed_snapshots import load_reviewed_snapshot_from_path
 from .report import discovery_notes_from_decisions, write_report
@@ -611,6 +611,10 @@ def run_pipeline(command: RunCommand) -> tuple[int, Path, list[PoolResult]]:
             decisions = DecisionSet.load(TMP_DIR / "discovery-decisions.json")
         registry = load_registry()
         selected = select_registry_entries(registry, source_mode=source_mode, slugs=slugs)
+    if slugs is None:
+        # Explicit --only runs remain available for manual checks.
+        owned = agent_owned_pools(DATA_DIR.parent)
+        selected = [entry for entry in selected if entry.slug not in owned]
 
     if isinstance(command, PdfRun) and isinstance(command.urls, PinOverride):
         target = slugs[0]

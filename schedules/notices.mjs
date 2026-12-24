@@ -63,11 +63,19 @@ export function datesIn(text, today) {
     if (one && !other.year && one.year && joined(one, other)) other.year = one.year + (order(other) < order(one) ? 1 : 0);
   });
   const dates = new Set();
+  // The dates that can be decided: a little before today, and as far ahead as decide.mjs trusts a date (MAX_DAYS).
+  const [low, high] = [addDays(today, -60), addDays(today, 370)];
   const known = found.map((item) => ({ ...item, date: resolve(today, item.month, item.day, item.year) })).filter(({ date }) => date);
   known.forEach((item, index) => {
     dates.add(item.date);
     const next = known[index + 1];
-    if (next && SPAN.test(gap(item, next)) && next.date > item.date && next.date < addDays(item.date, 130)) for (const day of datesBetween(item.date, next.date)) dates.add(day);
+    if (next && SPAN.test(gap(item, next)) && next.date > item.date) {
+      // A short range is every day of it. A long one is only the part that can matter, so it can
+      // neither drop its interior dates nor expand without bound.
+      const long = next.date >= addDays(item.date, 130);
+      const [from, to] = long ? [item.date > low ? item.date : low, next.date < high ? next.date : high] : [item.date, next.date];
+      if (from <= to) for (const day of datesBetween(from, to)) dates.add(day);
+    }
   });
   return dates;
 }
@@ -97,7 +105,8 @@ export function notices(text, today) {
     let rest = after.slice(0, end).split(SENTENCE)[0];
     // A date alone on the line above belongs to a notice that names none.
     const above = text.slice(0, start).split("\n").at(-2) ?? "";
-    if (!datesIn(`${head}${rest}`, today).size && dateOnly(above, today)) head = `${above} ${head}`;
+    let borrowed = false;
+    if (!datesIn(`${head}${rest}`, today).size && dateOnly(above, today)) { head = `${above} ${head}`; borrowed = true; }
     // Cut at the next closing word, what is left over is that notice's subject. The
     // notice keeps its own closing words, which may be several, and any number after them.
     if (!complete && next >= 0 && end === next) {
@@ -115,7 +124,10 @@ export function notices(text, today) {
     let passage = `${head}${rest}`;
     passage = passage.replace(/\s+/g, " ").trim();
     // A short line above that is not itself a notice names what the notice below it is about.
-    const heading = text.slice(0, start).split("\n").slice(0, -1).findLast((row) => row.trim())?.trim() ?? "";
+    // The date line above, when it became part of the notice, is not its heading: the line above that is.
+    const rows = text.slice(0, start).split("\n").slice(0, -1);
+    if (borrowed) rows.pop();
+    const heading = rows.findLast((row) => row.trim())?.trim() ?? "";
     const titled = heading.length <= 60 && !CLOSE.test(heading) && !datesIn(heading, today).size ? heading : "";
     return [{ text: passage, dates: datesIn(passage, today), everywhere: EVERYWHERE.test(passage), heading: titled, at: match.index, to: match.index + match[0].length }];
   });
@@ -199,9 +211,11 @@ export function unexplained({ readings, sources, today, only, names = [], others
   // notice that shares a date, is exactly that notice). Each notice needs its own, from every reader.
   // The same words under different headings are different notices, and a quote without the heading
   // cannot say which one it is. Such a notice is explained only by a quote that carries its own heading.
-  const matches = (notice, ambiguous, quote, page) => (ambiguous
-    ? Boolean(notice.heading) && same({ ...notice, text: `${notice.heading} ${notice.text}` }, quote, page)
-    : same(notice, quote, page));
+  // A quote that carries a notice's own heading is the whole notice, even when the heading is unique.
+  const matches = (notice, ambiguous, quote, page) => {
+    const headed = Boolean(notice.heading) && same({ ...notice, text: `${notice.heading} ${notice.text}` }, quote, page);
+    return ambiguous ? headed : headed || same(notice, quote, page);
+  };
   const explained = (entries, source, notice, date, page, ambiguous) => (entryFor ? [entryFor(entries, date)].filter(Boolean) : entries).some((entry) => entry.changes
     .some((change) => change.source === source.id && change.start_date <= date && date <= change.end_date && matches(notice, ambiguous, change.quote, page)))
     || entries.some((entry) => (entry.not_applied ?? []).some(({ quote, source: from }) => from === source.id

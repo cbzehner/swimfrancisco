@@ -21,12 +21,20 @@ const lastMonday = (year, month) => {
 export function holidayOn(date) {
   const year = Number(date.slice(0, 4));
   const thanksgiving = nth(year, 11, 4, 4);
+  // Weekend holidays can also affect the nearest weekday. December 31
+  // already needs an explicit statement, even when New Year's Day is Saturday.
+  const fixed = {
+    [`${year}-01-01`]: "New Year's Day", [`${year}-06-19`]: "Juneteenth", [`${year}-07-04`]: "Independence Day",
+    [`${year}-11-11`]: "Veterans Day", [`${year}-12-25`]: "Christmas Day",
+  };
+  const adjacent = weekday(date) === "friday" ? addDays(date, 1) : weekday(date) === "monday" ? addDays(date, -1) : null;
   return {
-    [`${year}-01-01`]: "New Year's Day", [nth(year, 1, 1, 3)]: "Martin Luther King Jr. Day", [nth(year, 2, 1, 3)]: "Presidents' Day",
-    [lastMonday(year, 5)]: "Memorial Day", [`${year}-06-19`]: "Juneteenth", [`${year}-07-04`]: "Independence Day", [nth(year, 9, 1, 1)]: "Labor Day",
-    [nth(year, 10, 1, 2)]: "Indigenous Peoples' Day", [`${year}-11-11`]: "Veterans Day", [thanksgiving]: "Thanksgiving",
-    [addDays(thanksgiving, 1)]: "the day after Thanksgiving", [`${year}-12-24`]: "Christmas Eve", [`${year}-12-25`]: "Christmas Day", [`${year}-12-31`]: "New Year's Eve",
-  }[date] ?? null;
+    ...fixed,
+    [nth(year, 1, 1, 3)]: "Martin Luther King Jr. Day", [nth(year, 2, 1, 3)]: "Presidents' Day",
+    [lastMonday(year, 5)]: "Memorial Day", [nth(year, 9, 1, 1)]: "Labor Day",
+    [nth(year, 10, 1, 2)]: "Indigenous Peoples' Day", [thanksgiving]: "Thanksgiving",
+    [addDays(thanksgiving, 1)]: "the day after Thanksgiving", [`${year}-12-24`]: "Christmas Eve", [`${year}-12-31`]: "New Year's Eve",
+  }[date] ?? (fixed[adjacent] ? `${fixed[adjacent]} (observed)` : null);
 }
 
 /** No printed date is trusted further out than this, and none is expanded past it. */
@@ -134,8 +142,10 @@ export function factIssues(entry, bundle) {
     const [, earlier] = /(\d+)\s*min\w*\s*before/i.exec(fact.quote) ?? [];
     const [startShift, endShift] = [-Number(later ?? 0), Number(earlier ?? 0)];
     const has = (set, time, shift) => set.has(minutes(time)) || (entry.basis === "pool_hours" && shift && set.has(minutes(time) + shift));
-    // A cancelled session may end where the session that replaces it begins.
-    const bridged = (time) => fact.effect === "closed" && entry.changes.some((change) => change.effect === "added" && change.from === time && change.start_date === fact.start_date);
+    // A cancelled session may end where the session that replaces it begins, or begin where it ends.
+    const bridged = (time) => fact.effect === "closed" && entry.changes.some((change) => change.effect === "added" && (change.from === time || change.to === time)
+      && change.program === fact.program && label(change.pool) === label(fact.pool)
+      && change.start_date <= fact.start_date && fact.end_date <= change.end_date);
     let missing = false;
     for (const [time, shift] of [[fact.from, startShift], [fact.to, endShift]]) {
       if (time && !has(times, time, shift) && !bridged(time)) { missing = true; issues.push({ fact, issue: `${name} uses ${time}, which its quote does not print` }); }
@@ -211,7 +221,8 @@ export function decidePool({ readings: answersGiven, bundle, today, suspected = 
           && !(minutes(cut.from ?? "00:00") < minutes(extra.to) && minutes(extra.from) < (cut.to ? minutes(cut.to) : 24 * 60)));
         let left = [[minutes(session.from), Math.min(minutes(session.to), minutes(extra.from))], [Math.max(minutes(session.from), minutes(extra.to)), minutes(session.to)]].filter(([a, b]) => a < b);
         for (const cut of supports) left = left.flatMap(([a, b]) => [[a, Math.min(b, cut.from ? minutes(cut.from) : 0)], [Math.max(a, cut.to ? minutes(cut.to) : 24 * 60), b]].filter(([x, y]) => x < y));
-        return supports.length > 0 && left.length === 0;
+        // An added session that holds all of the weekly one extends it: nothing is left to close.
+        return left.length === 0;
       };
       const groups = Object.values(Object.groupBy(sessions.filter(({ from, to }) => from && to), ({ program, pool }) => `${program}|${label(pool) ?? ""}`));
       const clash = (one, other) => minutes(one.from) < minutes(other.to) && minutes(other.from) < minutes(one.to)

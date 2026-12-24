@@ -84,3 +84,12 @@ test("many pools are read in small groups, and a skipped pool is a failure", asy
   await assert.rejects(read(job(5)), /skips pool-/);
   assert.ok((await calls()).length >= 2);
 });
+
+test("a successful group's discoveries survive another group failing", async (t) => {
+  const other_pages = [{ url: "https://example.org/holiday", why: "holiday hours" }];
+  await programs(t, { pools: [0, 1, 2].map((id) => ({pool: "pool-" + id})), other_pages });
+  await assert.rejects(check(job(5)), (error) => {
+    assert.deepEqual(error.other_pages, other_pages);
+    return true;
+  });
+});

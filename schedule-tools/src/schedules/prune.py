@@ -24,6 +24,7 @@ from collections.abc import Collection
 from pathlib import Path
 
 from .paths import all_review_dirs, parse_review_dir_name
+from .registry import agent_owned_pools
 
 # The gemini- and anthropic- prefixes are retired for new extractions and
 # kept here because committed PDF capture dirs still hold those artifacts.
@@ -38,6 +39,8 @@ def plan_prune(data_root: Path, repo_root: Path) -> list[Path]:
     pinned = _explicit_pins(repo_root, data_root)
     if not data_root.is_dir():
         return []
+    # Archived snapshots of agent-owned pools are history, not pending work.
+    owned = agent_owned_pools(repo_root)
     obsolete: set[Path] = set()
     while True:
         # A deleted review carries nothing forward, so dropping one can leave
@@ -46,7 +49,7 @@ def plan_prune(data_root: Path, repo_root: Path) -> list[Path]:
         carried = _carried_from_dirs(data_root, deleted=obsolete)
         found: set[Path] = set()
         for slug_dir in sorted(data_root.iterdir()):
-            if not slug_dir.is_dir():
+            if not slug_dir.is_dir() or slug_dir.name in owned:
                 continue
             # A symlink is not a capture this tool put there: it is neither
             # removed nor allowed to stand in for the slug's newest review.

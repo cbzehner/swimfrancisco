@@ -8,12 +8,11 @@ import shutil
 import subprocess
 import tempfile
 import time
-import tomllib
 from pathlib import Path
 
 from .publish import pager_job_payload
 from .metrics import write_run_metrics
-from .registry import BROWSER_SOURCES, HTTP_ACCESS_SOURCES
+from .registry import BROWSER_SOURCES, HTTP_ACCESS_SOURCES, agent_owned_pools
 
 
 def run_command(arguments: list[str], root: Path, *, timeout: int = 900) -> subprocess.CompletedProcess:
@@ -159,13 +158,6 @@ def hold_failing_pools(worktree: Path, command=run_command) -> list[str]:
             restore(slug)
             held.append(slug)
     return held
-
-
-def agent_owned_pools(root: Path) -> frozenset[str]:
-    """Pools whose pages now come from schedules/run.mjs. This pipeline must not touch them."""
-    path = root / "schedules/publishers.toml"
-    publishers = tomllib.loads(path.read_text())["publisher"] if path.is_file() else []
-    return frozenset(pool["id"] for publisher in publishers if publisher.get("live") for pool in publisher["pools"])
 
 
 def leave_agent_pools(worktree: Path, build: dict, command=run_command) -> None:

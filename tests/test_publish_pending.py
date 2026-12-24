@@ -114,6 +114,12 @@ def test_pomeroy_failed_current_extraction_cannot_publish_prior_candidate(tmp_pa
     assert publish_pending_all(data_root=tmp_path / "data", content_spots_dir=content, today=date(2026, 9, 7))[0] == 0
     assert not (candidate.review_dir / "reviewed.json").exists()
     (reports / "extraction-report-direct.json").write_text(json.dumps({"ready_direct": {"pomeroy-pool": f"data/pomeroy-pool/{candidate.review_dir.name}/{path.name}"}}))
+    (tmp_path / "schedules").mkdir()
+    settings = tmp_path / "schedules/publishers.toml"
+    settings.write_text('[[publisher]]\nlive=true\npools=[{id="pomeroy-pool"}]\n')
+    assert publish_pending_all(data_root=tmp_path / "data", content_spots_dir=content, today=date(2026, 9, 7))[0] == 0
+    assert not (candidate.review_dir / "reviewed.json").exists()
+    settings.write_text('[[publisher]]\nlive=false\npools=[{id="pomeroy-pool"}]\n')
     assert publish_pending_all(data_root=tmp_path / "data", content_spots_dir=content, today=date(2026, 9, 7))[0] == 1
     reviewed = json.loads((candidate.review_dir / "reviewed.json").read_text())
     assert reviewed["direct_source"] == artifact["details"]["direct_source"]

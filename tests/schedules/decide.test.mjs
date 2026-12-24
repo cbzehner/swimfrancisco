@@ -385,3 +385,47 @@ test("one printed range can serve concurrent public programs", () => {
     assert.equal(on("2027-01-12", [facts(rows)], quote).publish, true, quote);
   }
 });
+
+test("observed holidays require explicit hours too", () => {
+  for (const date of ["2027-07-05", "2027-06-18"]) assert.ok(holidayOn(date), date);
+});
+
+test("an unfamiliar swim in another range cannot borrow lap swim's label", () => {
+  const quote = "Lap Swim 8am-9am Open Swim 10am-11am";
+  assert.equal(on("2027-01-12", [facts([swim("10:00", "11:00", quote)])], quote).publish, false);
+});
+
+test("compact program labels retain their audience", () => {
+  for (const [label, program] of [["FamilySwim", "family"], ["RecSwim", "family"], ["SeniorSwim", "senior"], ["TherapySwim", "senior"], ["ParentandTotSwim", "parent_tot"]]) {
+    const quote = label + " 8am-9am";
+    assert.equal(on("2027-01-12", [facts([swim("08:00", "09:00", quote, {program})])], quote).publish, true, label);
+  }
+});
+
+test("a printed extension or earlier replacement need not invent a time range", () => {
+  const date = "2027-01-12";
+  const usual = "Lap Swim 2pm-4pm";
+  const session = swim("14:00", "16:00", usual);
+  for (const to of ["16:00", "14:30"]) {
+    const quote = "January 12 Lap Swim 12pm-" + (to === "16:00" ? "4pm" : "2:30pm");
+    const changes = [notice("added", date, quote, {program: "lap", from: "12:00", to})];
+    if (to !== "16:00") changes.push(notice("closed", date, usual, {program: "lap", from: to, to: "16:00"}));
+    assert.deepEqual(on(date, [facts([session], changes)], usual + "\n" + quote).reasons, []);
+  }
+});
+
+test("a compact unknown label cannot borrow an adjacent lap range", () => {
+  const quote = "LapSwim 8am-9am OpenSwim 10am-11am";
+  assert.equal(on("2027-01-12", [facts([swim("10:00", "11:00", quote)])], quote).publish, false);
+});
+
+test("a replacement boundary requires the same pool, program and dates", () => {
+  const date = "2027-01-12";
+  const quote = "Lap Swim 2pm-4pm";
+  const moved = notice("added", date, "Lap Swim 12pm-2:30pm", {program: "lap", from: "12:00", to: "14:30"});
+  for (const change of [{pool:"small"}, {program:"family"}, {end_date:"2027-01-15"}]) {
+    const closed = notice("closed", date, quote, { program:"lap", from:"14:30", to:"16:00", ...change });
+    const issues = factIssues(facts([], [closed, moved]), {sources:[{id:"s", text:quote + "\n" + moved.quote}]});
+    assert.ok(issues.some(({fact}) => fact === closed));
+  }
+});

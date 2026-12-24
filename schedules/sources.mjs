@@ -21,7 +21,8 @@ export async function pdfSource({ id, url, bytes, directory }) {
   return { id, url, kind: "pdf", sha256: sha256(bytes), text: layout.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim(), flow, images: images.map((name) => join(directory, name)) };
 }
 
-const spoken = (text) => text.normalize("NFKC").toLowerCase().replace(/\b([ap])\.\s?m\b\.?/g, "$1m").replace(/(\d)\s*([ap])\.\s?m\b\.?/g, "$1$2m");
+// "9.30am" is the clock reading 9:30, the same as "9:30am", never a 9 and a 30.
+const spoken = (text) => text.normalize("NFKC").toLowerCase().replace(/(?<![\d.])(\d{1,2})\.([0-5]\d)(?!\d|\.\d)/g, "$1:$2").replace(/\b([ap])\.\s?m\b\.?/g, "$1m").replace(/(\d)\s*([ap])\.\s?m\b\.?/g, "$1$2m");
 const solid = (text) => spoken(text).replace(/[^\p{L}\p{N}:/&]/gu, "");
 // A clock reading is one word, so "9" cannot match the front of "9:30" nor "30" its end.
 const words = (text) => spoken(text).replace(/(\d)(?:st|nd|rd|th)\b/g, "$1").match(/\d+(?::\d+)*|\p{L}+/gu) ?? [];

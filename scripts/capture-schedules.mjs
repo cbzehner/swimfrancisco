@@ -70,6 +70,9 @@ export async function runCapture({ root = path.resolve(path.dirname(scriptPath),
     if (CAPTURE_SOURCES[entry.slug] !== entry.pdf_url) fail('invalid_capture_registry');
     sourceUrl(entry.pdf_url);
   }
+  const settings = await readFile(path.join(root, 'schedules/publishers.toml'), 'utf8')
+    .catch(error => { if (error.code === 'ENOENT') return ''; throw error; });
+  const owned = new Set((parse(settings).publisher ?? []).filter(item => item.live).flatMap(item => item.pools.map(pool => pool.id)));
   const output = path.join(root, 'tmp/browser-capture');
   await mkdir(path.dirname(output), { recursive: true });
   await mkdir(output);
@@ -107,6 +110,7 @@ export async function runCapture({ root = path.resolve(path.dirname(scriptPath),
     const address = connectionUrl(created.webSocketDebuggerUrl, account, session);
     browser = await connect(address, { headers, timeout: 10000 });
     for (const entry of entries) {
+      if (owned.has(entry.slug)) continue;
       let context;
       let stage = 'context';
       let responseEvidence = {};
@@ -168,6 +172,6 @@ export async function runCapture({ root = path.resolve(path.dirname(scriptPath),
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
-  runCapture().then(result => { process.exitCode = result.closed && result.results.length === 6 && result.results.every(item => item.status === 'captured') ? 0 : 1; })
+  runCapture().then(result => { process.exitCode = result.closed && !result.error && result.results.every(item => item.status === 'captured') ? 0 : 1; })
     .catch(() => { console.error('Browser capture failed before completion.'); process.exitCode = 1; });
 }

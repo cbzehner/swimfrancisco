@@ -15,7 +15,7 @@ page. Only publishers marked `live = true` change swimmers’ pages.
    page will show exactly that, and pushes the change.
 
 The agents read untrusted pages, so their job cannot push. The job that can push takes
-only `schedules/record/` from them.
+the evidence in `schedules/record/` and the per-publisher capture status in `state.json`.
 
 ## Files
 
@@ -37,6 +37,9 @@ only `schedules/record/` from them.
 - A page is missing, or the checker found one that nobody could read.
 - Jev sees a possible closure that neither agent reported.
 - The source changed and could not be read. Its old hours come down.
+
+Jev is optional. The report says when its key is absent. If Jev fails, the
+next run retries it without asking both readers to start over.
 
 An unreachable site is different. Verified dates stay until they run out.
 
@@ -70,10 +73,13 @@ An issue assigned to you means one of these:
   The alert alone leaves verified hours in place. An unfamiliar program never creates
   a swim session automatically.
 
-For a new name for an existing program, update the playbook and the PDF check.
+For a new name for an existing program, update the playbook, the printed label check and the PDF check.
 For a new audience or activity, review the schema, calendar, page mapping, filters
 and translations together. Add a test that follows the new session to the displayed
 schedule. Keep simultaneous sessions distinct, as with lap swim and Parent and Tot.
+
+The older workflow skips live pools during browser capture, bulk extraction,
+publication and pruning. It keeps their previous snapshots for rollback.
 
 To take a publisher off the agents, remove `live = true`. Its pages then stay as they
 are, and the older pipeline may update them again.
