@@ -1,0 +1,132 @@
+{
+ "pools": [
+  {
+   "pool": "bay-club-gateway",
+   "basis": "facility_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Sun: 7:00 am - 8:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Mon: 6:00 am - 9:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Tue: 6:00 am - 9:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Wed: 6:00 am - 9:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Thu: 6:00 am - 9:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Fri: 6:00 am - 9:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Sat: 7:00 am - 8:00 pm",
+     "source": "thegateway"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "06:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Christmas Day (Fri, Dec 25): CLOSED",
+     "source": "thegateway"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "06:00",
+     "to": "17:00",
+     "pool": null,
+     "quote": "New Year's Eve (Thu, Dec 31): 6:00 am - 5:00 pm",
+     "source": "thegateway"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "New Year's Day (Fri, Jan 1): 7:00 am - 8:00 pm",
+     "source": "thegateway"
+    }
+   ],
+   "not_applied": [],
+   "uncertain": [
+    "No pool hours or drop-in swim schedule is printed for The Gateway. All weekly rows and holiday hours are the building's hours, so pool or lap swim availability within them is not confirmed.",
+    "The page mentions two heated pools but gives no separate times for either.",
+    "2026-12-24: the saved page's 'OPEN TODAY 6:00 am – 9:00 pm' banner conflicts with the Christmas Eve hours of 6:00 am - 2:00 pm. The dated holiday line was used.",
+    "A live fetch of the club page reported an 'Open today' banner of 5:00 am - 9:00 pm, which does not match the printed weekly hours (6:00 am weekday opening). The weekly list was used."
+   ]
+  }
+ ],
+ "other_pages": []
+}

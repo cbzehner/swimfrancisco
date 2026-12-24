@@ -1,0 +1,49 @@
+{
+ "pools": [
+  {
+   "pool": "pomeroy-pool",
+   "basis": "swim_schedule",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-21",
+     "end_date": "2027-01-04",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "The pool is closed this year from December 21, 2026, to January 4, 2027.",
+     "source": "pool"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26 - 11.28 - Thanksgiving",
+     "source": "pool",
+     "reason": "The listed dates have passed; no year is printed."
+    },
+    {
+     "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
+     "source": "therapeutic-swim",
+     "reason": "The listed dates have passed; no year is printed."
+    },
+    {
+     "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
+     "source": "swim-lessons",
+     "reason": "The listed dates have passed; no year is printed."
+    }
+   ],
+   "uncertain": [
+    "The supplied text flattens the timetable columns, so the weekdays for the printed Lap Swim and Rec Swim sessions cannot be determined reliably. The referenced page images were not available to inspect.",
+    "The therapeutic schedule does not print an effective date range."
+   ]
+  }
+ ],
+ "other_pages": []
+}

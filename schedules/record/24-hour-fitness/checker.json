@@ -1,0 +1,274 @@
+{
+ "pools": [
+  {
+   "pool": "24-hour-fitness-potrero",
+   "basis": "facility_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
+     "source": "potrero-sport"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
+     "source": "potrero-sport"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
+     "source": "potrero-sport"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
+     "source": "potrero-sport"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "05:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Friday 05:00 AM - 09:00 PM",
+     "source": "potrero-sport"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "06:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Saturday - Sunday 06:00 AM - 08:00 PM",
+     "source": "potrero-sport"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "06:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Saturday - Sunday 06:00 AM - 08:00 PM",
+     "source": "potrero-sport"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "05:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Thursday, December 24 - Closes at 2 p.m.",
+     "source": "holiday-hours"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 - CLOSED",
+     "source": "holiday-hours"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "05:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "Thursday, December 31 - Closes at 6 p.m.",
+     "source": "holiday-hours"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m. Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Both dates are before today."
+    },
+    {
+     "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Saturday time. No change from the usual week."
+    },
+    {
+     "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time (5am). No change from the usual week."
+    }
+   ],
+   "uncertain": [
+    "No pool hours or swim sessions are printed. The rows are gym hours, so the indoor lap pool may not be open for all of that time.",
+    "The holiday page says \"Hours subject to change\" and that some gyms will have alternate hours, so confirm the Dec 24, 25 and 31 hours with the club at (415) 437-4188.",
+    "Amenity access, including the pool, depends on membership type."
+   ]
+  },
+  {
+   "pool": "24-hour-fitness-ocean",
+   "basis": "facility_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:00",
+     "to": "23:59",
+     "pool": null,
+     "quote": "Monday 05:00 AM - 11:59 PM",
+     "source": "ocean-sport"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "00:00",
+     "to": "23:59",
+     "pool": null,
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "source": "ocean-sport"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "00:00",
+     "to": "23:59",
+     "pool": null,
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "source": "ocean-sport"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "00:00",
+     "to": "23:59",
+     "pool": null,
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "source": "ocean-sport"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "00:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Friday 12:00 AM - 09:00 PM",
+     "source": "ocean-sport"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "05:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Saturday - Sunday 05:00 AM - 09:00 PM",
+     "source": "ocean-sport"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "05:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Saturday - Sunday 05:00 AM - 09:00 PM",
+     "source": "ocean-sport"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "00:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Thursday, December 24 - Closes at 2 p.m.",
+     "source": "holiday-hours"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 - CLOSED",
+     "source": "holiday-hours"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "00:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "Thursday, December 31 - Closes at 6 p.m.",
+     "source": "holiday-hours"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "05:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m. Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Both dates are before today."
+    },
+    {
+     "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Ocean's usual Saturday opening is already 5am, so there is no change."
+    }
+   ],
+   "uncertain": [
+    "No pool hours or swim sessions are printed. The rows are gym hours, so the indoor lap pool may not be open for all of that time, including overnight.",
+    "January 1: Ocean's usual Friday opening is 12:00 AM, but it is not open 24 hours every day, so the page does not make clear whether it counts as a \"24/7 club\". It is recorded as opening at 05:00, the cautious reading. The 21:00 close is the usual Friday close.",
+    "The holiday page says \"Hours subject to change\" and that some gyms will have alternate hours, so confirm the Dec 24, 25, 31 and Jan 1 hours with the club at (415) 334-1400.",
+    "Amenity access, including the pool, depends on membership type."
+   ]
+  }
+ ],
+ "other_pages": []
+}

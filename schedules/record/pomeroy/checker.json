@@ -1,0 +1,186 @@
+{
+ "pools": [
+  {
+   "pool": "pomeroy-pool",
+   "basis": "swim_schedule",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "tuesday",
+     "program": "lap",
+     "from": "08:00",
+     "to": "08:55",
+     "pool": null,
+     "quote": "8am - 8:55am Lap Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "wednesday",
+     "program": "lap",
+     "from": "08:00",
+     "to": "08:55",
+     "pool": null,
+     "quote": "8am - 8:55am Lap Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "thursday",
+     "program": "lap",
+     "from": "08:00",
+     "to": "08:55",
+     "pool": null,
+     "quote": "8am - 8:55am Lap Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "friday",
+     "program": "lap",
+     "from": "08:00",
+     "to": "08:55",
+     "pool": null,
+     "quote": "8am - 8:55am Lap Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "saturday",
+     "program": "lap",
+     "from": "08:00",
+     "to": "08:55",
+     "pool": null,
+     "quote": "8am - 8:55am Lap Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "tuesday",
+     "program": "senior",
+     "from": "09:00",
+     "to": "09:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "wednesday",
+     "program": "senior",
+     "from": "09:00",
+     "to": "09:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "thursday",
+     "program": "senior",
+     "from": "09:00",
+     "to": "09:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "friday",
+     "program": "senior",
+     "from": "09:00",
+     "to": "09:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "saturday",
+     "program": "senior",
+     "from": "09:00",
+     "to": "09:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "monday",
+     "program": "senior",
+     "from": "13:00",
+     "to": "14:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 1pm - 2:55pm Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "tuesday",
+     "program": "senior",
+     "from": "13:00",
+     "to": "14:55",
+     "pool": null,
+     "quote": "Therapeutic Swimming … 1pm - 2:55pm Open Swim",
+     "source": "therapeutic-swim"
+    },
+    {
+     "day": "thursday",
+     "program": "lap",
+     "from": "18:00",
+     "to": "18:55",
+     "pool": null,
+     "quote": "6pm - 6:55pm Lap Swim",
+     "source": "therapeutic-swim"
+    }
+   ],
+   "closed_days": [
+    {
+     "day": "sunday",
+     "quote": "Sunday Closed",
+     "source": "pool"
+    }
+   ],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2027-01-04",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "The pool is closed this year from December 21, 2026, to January 4, 2027.",
+     "source": "pool"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26 - 11.28 - Thanksgiving",
+     "source": "pool",
+     "reason": "The dates are before today (2026-12-24)."
+    },
+    {
+     "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
+     "source": "therapeutic-swim",
+     "reason": "The dates are before today (2026-12-24)."
+    },
+    {
+     "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
+     "source": "swim-lessons",
+     "reason": "The dates are before today (2026-12-24)."
+    }
+   ],
+   "uncertain": [
+    "The pool is closed today. The notice runs December 21, 2026 to January 4, 2027, and is read as including January 4. The swim lessons page says Session 1, 2027 starts January 4, so the reopening date should be confirmed.",
+    "The schedule text has lost its table columns and prints no effective dates. Confirm the day assignments on the live page or with aquatics@prrcsf.org or 415.665.4241.",
+    "Lap Swim 8am and Open Swim 9am each appear five times. They are assigned Tuesday to Saturday because Pool Hours show Monday opening at 10AM and Sunday closed.",
+    "Open Swim 1pm - 2:55pm is assigned to Monday and Tuesday by inference. The 1pm row has six entries for six days, and the two Open Swim entries are printed first.",
+    "Lap Swim 6pm - 6:55pm is assigned to Thursday because it is the only day with Pool Hours running to 7PM.",
+    "Lap Swim 11am - 11:55am appears once, and its weekday cannot be determined. No row was added.",
+    "Open Swim 2pm - 2:55pm appears once, and its weekday cannot be determined. No row was added.",
+    "Lap Swim 5pm - 5:55pm appears once, and its weekday cannot be determined. No row was added.",
+    "Open Swim is classed as senior (therapy swim) because it is on the Therapeutic Swim page and described as 'Your own therapy'. The page does not limit it to seniors. It also links an application for the program, so it may not be open to walk-ins.",
+    "Rec Swim on the swim lessons page was left out. It is offered by registration and enrollment, not as a drop-in swim."
+   ]
+  }
+ ],
+ "other_pages": [
+  {
+   "url": "https://www.prrcsf.org/swim-lessons",
+   "why": "Lists lesson Session 1, 2027 as January 4 - February 20th, which bears on whether the pool closure still includes January 4."
+  }
+ ]
+}

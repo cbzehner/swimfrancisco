@@ -1,0 +1,468 @@
+{
+ "pools": [
+  {
+   "pool": "jccsf",
+   "basis": "swim_schedule",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Monday – Friday: 5:30 am – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "tuesday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Monday – Friday: 5:30 am – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "wednesday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Monday – Friday: 5:30 am – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "thursday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Monday – Friday: 5:30 am – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "friday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Monday – Friday: 5:30 am – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "saturday",
+     "program": "lap",
+     "from": "07:00",
+     "to": "18:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Saturday & Sunday: 7:00 am – 6:45 pm*",
+     "source": "aquatics"
+    },
+    {
+     "day": "sunday",
+     "program": "lap",
+     "from": "07:00",
+     "to": "18:45",
+     "pool": "lap",
+     "quote": "The Lap Pool is available for lap swimming during Aquatics Center hours. … Saturday & Sunday: 7:00 am – 6:45 pm*",
+     "source": "aquatics"
+    },
+    {
+     "day": "monday",
+     "program": "family",
+     "from": "05:30",
+     "to": "12:00",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "monday",
+     "program": "family",
+     "from": "13:30",
+     "to": "21:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "wednesday",
+     "program": "family",
+     "from": "05:30",
+     "to": "12:00",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "wednesday",
+     "program": "family",
+     "from": "13:30",
+     "to": "21:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "tuesday",
+     "program": "family",
+     "from": "05:30",
+     "to": "11:30",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Tuesday: 5:30 – 11:30 am, 2:00 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "tuesday",
+     "program": "family",
+     "from": "14:00",
+     "to": "21:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Tuesday: 5:30 – 11:30 am, 2:00 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "thursday",
+     "program": "family",
+     "from": "05:30",
+     "to": "12:00",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Thursday: 5:30 am – Noon, 2:00 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "thursday",
+     "program": "family",
+     "from": "14:00",
+     "to": "21:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Thursday: 5:30 am – Noon, 2:00 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "friday",
+     "program": "family",
+     "from": "05:30",
+     "to": "12:00",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Friday: 5:30 – Noon, 1:30 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "friday",
+     "program": "family",
+     "from": "13:30",
+     "to": "21:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Friday: 5:30 – Noon, 1:30 – 9:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "saturday",
+     "program": "family",
+     "from": "07:00",
+     "to": "08:00",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "saturday",
+     "program": "family",
+     "from": "14:00",
+     "to": "18:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "sunday",
+     "program": "family",
+     "from": "07:00",
+     "to": "08:00",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
+     "source": "aquatics"
+    },
+    {
+     "day": "sunday",
+     "program": "family",
+     "from": "14:00",
+     "to": "18:45",
+     "pool": "rec",
+     "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm",
+     "source": "aquatics"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "05:30",
+     "to": "18:00",
+     "pool": null,
+     "quote": "Thu, 12/24/26 The Fitness Center is open 5:30 am – 6:00 pm for Christmas Eve.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "15:00",
+     "pool": null,
+     "quote": "Fri, 12/25/26 The Fitness Center is open 7:00 am – 3:00 pm for Christmas Day.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "05:30",
+     "to": "18:00",
+     "pool": null,
+     "quote": "Thu, 12/31/26 The Fitness Center is open 5:30 am – 6:00 pm for New Year's Eve.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "15:00",
+     "pool": null,
+     "quote": "Fri, 1/1/27 The Fitness Center is open 7:00 am – 3:00 pm for New Year's Day.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-17",
+     "end_date": "2027-01-17",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "source": "aquatics"
+    },
+    {
+     "start_date": "2027-02-21",
+     "end_date": "2027-02-21",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "source": "aquatics"
+    },
+    {
+     "start_date": "2027-03-21",
+     "end_date": "2027-03-21",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "source": "aquatics"
+    },
+    {
+     "start_date": "2027-04-18",
+     "end_date": "2027-04-18",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "source": "aquatics"
+    },
+    {
+     "start_date": "2027-04-21",
+     "end_date": "2027-04-21",
+     "effect": "hours",
+     "program": null,
+     "from": "05:30",
+     "to": "18:00",
+     "pool": null,
+     "quote": "Wed, 4/21/27 The Fitness Center is open 5:30 am – 6:00 pm for Passover Eve.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-04-22",
+     "end_date": "2027-04-22",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Thu, 4/22/27 The JCCSF is closed all day for Passover.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-05-16",
+     "end_date": "2027-05-16",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "source": "aquatics"
+    },
+    {
+     "start_date": "2027-05-31",
+     "end_date": "2027-05-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "15:00",
+     "pool": null,
+     "quote": "Mon, 5/31/27 The Fitness Center is open 7:00 am – 3:00 pm for Memorial Day.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-06-10",
+     "end_date": "2027-06-10",
+     "effect": "hours",
+     "program": null,
+     "from": "05:30",
+     "to": "18:00",
+     "pool": null,
+     "quote": "Thu, 6/10/27 The Fitness Center is open 5:30 am – 6:00 pm for Shavuot Eve.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-06-11",
+     "end_date": "2027-06-11",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Fri, 6/11/27 The JCCSF is closed all day for Shavuot.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-06-20",
+     "end_date": "2027-06-20",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "18:00",
+     "pool": null,
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "source": "aquatics"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only; public swim is not affected."
+    },
+    {
+     "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only; the building's Passover hours are recorded from the hours page."
+    },
+    {
+     "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only; the Memorial Day hours are recorded from the hours page."
+    },
+    {
+     "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only; the building's Shavuot hours are recorded from the hours page."
+    },
+    {
+     "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
+     "source": "aquatics",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
+     "source": "hours",
+     "reason": "Swim School lessons only; public swim is not affected."
+    },
+    {
+     "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
+     "source": "hours",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
+     "source": "hours",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
+     "source": "hours",
+     "reason": "Swim School lessons only."
+    },
+    {
+     "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
+     "source": "hours",
+     "reason": "Swim School lessons only; the building's Passover hours are recorded separately."
+    },
+    {
+     "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
+     "source": "hours",
+     "reason": "Swim School lessons only; the Memorial Day hours are recorded separately."
+    },
+    {
+     "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
+     "source": "hours",
+     "reason": "Swim School lessons only; the building's Shavuot hours are recorded separately."
+    },
+    {
+     "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
+     "source": "hours",
+     "reason": "Swim School lessons only."
+    }
+   ],
+   "uncertain": [
+    "UNFAMILIAR PUBLIC SWIM aquatics: \"Adult Swim\" in the rec pool section, Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm. No row added.",
+    "UNFAMILIAR PUBLIC SWIM hours: the same \"Adult Swim\" times are printed on the hours page. No row added.",
+    "No start or end date is printed on the saved pages for the weekly schedule.",
+    "3rd Sunday early closing (6:00 pm) has no printed end date; it is expanded from January through June 2027.",
+    "Holiday hours on 12/24, 12/25, 12/31, 1/1, 4/21, 5/31 and 6/10 are given for the Fitness Center, not the pool itself. The pool may close earlier than the building; on normal days it closes 15 minutes before the building.",
+    "Holidays with Swim School closures but no Fitness Center notice (e.g. 1/18/27, 2/15/27, 6/18/27) are assumed to have normal public swim; the pages do not say.",
+    "Lap lanes and rec pool space are shared with lessons and classes at times, so availability may be limited. The linked timetable PDF shows lane-by-lane detail."
+   ]
+  }
+ ],
+ "other_pages": [
+  {
+   "url": "https://www.jccsf.org/wp-content/uploads/2026/11/261013_AQU_PoolSchedules-Oct26-Jan27_UPDT_v2dm.pdf",
+   "why": "Current day-by-day Rec Pool and Lap Pool timetable (updated 11/18/26; the file name indicates Oct 2026 to Jan 2027), missing from the saved pages. It shows lane availability around lessons and aqua classes, and Adult Swim on Monday, Tuesday, Wednesday and Friday. It also says the pools are unavailable outside Recreation & Family Swim and Lap Swim."
+  }
+ ]
+}

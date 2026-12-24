@@ -1,0 +1,87 @@
+{
+ "pools": [
+  {
+   "pool": "equinox-sports-club-sf",
+   "basis": "facility_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Today 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "05:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Friday 5:00am – 9:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Saturday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Sunday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Monday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Tuesday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Wednesday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    }
+   ],
+   "closed_days": [],
+   "changes": [],
+   "not_applied": [],
+   "uncertain": [
+    "No pool hours or swim sessions are printed. The rows are the club's building hours, and no rule says when the indoor pool opens or closes relative to them.",
+    "Thursday is printed as 'Today', not by name. It is read as Thursday (2026-12-24) because the list continues Friday through Wednesday and today is a Thursday.",
+    "No holiday hours are printed. It is unclear whether 5:00am – 10:00pm on Thursday 2026-12-24 (Christmas Eve) and 5:00am – 9:00pm on Friday 2026-12-25 (Christmas Day) reflect holiday changes or just the usual week. The same applies to New Year's Eve (2026-12-31) and New Year's Day (2027-01-01). Call (415) 633-3900 to confirm.",
+    "The page's collapsed section lists 9:00am – 8:00pm weekdays and 9:00am – 5:00pm weekends without a clear label. These appear to be the spa hours and were not used."
+   ]
+  }
+ ],
+ "other_pages": []
+}

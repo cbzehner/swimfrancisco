@@ -1,0 +1,849 @@
+{
+ "pools": [
+  {
+   "pool": "presidio-ymca-letterman",
+   "basis": "pool_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Monday 5:30 am – 9:00 pm Letterman Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Tuesday 5:30 am – 9:00 pm Letterman Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Wednesday 5:30 am – 9:00 pm Letterman Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Thursday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Friday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "16:30",
+     "pool": null,
+     "quote": "Saturday 7:00 am – 5:00 pm Letterman Pool 7:00 am – 4:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "16:30",
+     "pool": null,
+     "quote": "Sunday 7:00 am – 5:00 pm Letterman Pool 7:00 am – 4:30 pm",
+     "source": "hours"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "10:00",
+     "to": "15:30",
+     "pool": null,
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Closes at 3:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2027-01-18",
+     "end_date": "2027-01-18",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2027-02-06",
+     "end_date": "2027-02-06",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2027-03-28",
+     "end_date": "2027-03-28",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2027-05-31",
+     "end_date": "2027-05-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    },
+    {
+     "start_date": "2027-06-19",
+     "end_date": "2027-06-19",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Letterman Aquatics Center Closure Notice: The Letterman Aquatics Center will be closed for annual facility maintenance from Saturday, 08/22/2026, through Sunday, 09/13/2026.",
+     "source": "hours",
+     "reason": "Past closure."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. … Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. … Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. … Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m. … Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m. … Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. … Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m. … Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "The pool-specific holiday closing times on the Presidio page apply."
+    }
+   ],
+   "uncertain": [
+    "The hours page lists Thursday and Friday Letterman Pool hours as 07:00–13:30, while the Letterman and Presidio pages list 05:30–20:30. The shorter hours coincide with the December 24–25 holiday period but are printed as weekly hours.",
+    "The holiday notices give the building opening time and the pool closing time, but do not explicitly state whether the pool opens with the building."
+   ]
+  },
+  {
+   "pool": "stonestown-ymca",
+   "basis": "facility_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:30",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Monday 5:30 am – 9:00 pm",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:30",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Tuesday 5:30 am – 9:00 pm",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:30",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Wednesday 5:30 am – 9:00 pm",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:30",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Thursday 5:30 am – 9:00 pm",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "05:30",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Friday 5:30 am – 9:00 pm",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "17:00",
+     "pool": null,
+     "quote": "Saturday 7:00 am – 5:00 pm",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "17:00",
+     "pool": null,
+     "quote": "Sunday 7:00 am – 5:00 pm",
+     "source": "stonestown-family-ymca"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "10:00",
+     "to": "16:00",
+     "pool": null,
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2027-01-18",
+     "end_date": "2027-01-18",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2027-02-06",
+     "end_date": "2027-02-06",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2027-03-28",
+     "end_date": "2027-03-28",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2027-05-31",
+     "end_date": "2027-05-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    },
+    {
+     "start_date": "2027-06-19",
+     "end_date": "2027-06-19",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "14:00",
+     "pool": null,
+     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) CLOSED … Friday, December 25 (Christmas Day) CLOSED … Thursday, December 31 (New Year’s Eve) CLOSED … Friday, January 1 (New Year’s Day) CLOSED … Monday, January 18 (Martin Luther King Jr. Day) CLOSED … Saturday, February 6 (Lunar New Year) CLOSED … Sunday, March 28 (Easter Sunday) CLOSED … Monday, May 31 (Memorial Day) CLOSED … Saturday, June 19 (Juneteenth) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "These notices are for the separate Stonestown annex."
+    }
+   ],
+   "uncertain": [
+    "No pool-specific weekly hours or timed swim sessions are printed in the supplied text; building hours do not guarantee pool access."
+   ]
+  },
+  {
+   "pool": "embarcadero-ymca",
+   "basis": "pool_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Monday - Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Tuesday - Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Wednesday - Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Thursday - Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "05:30",
+     "to": "20:30",
+     "pool": null,
+     "quote": "Friday - Pool 5:30 am – 8:30 pm",
+     "source": "hours"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "16:30",
+     "pool": null,
+     "quote": "Saturday - Pool 7:00 am – 4:30 pm",
+     "source": "hours"
+    }
+   ],
+   "closed_days": [
+    {
+     "day": "sunday",
+     "quote": "Sunday Closed",
+     "source": "embarcadero-ymca"
+    }
+   ],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours"
+    },
+    {
+     "start_date": "2026-12-28",
+     "end_date": "2027-01-03",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Pool Closure Monday, December 28 – Sunday, January 3 Annual maintenance. The pool reopens Monday, January 4.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2026-12-28",
+     "end_date": "2027-01-03",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Pool Closed December 28 – January 3",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "10:30",
+     "to": "15:30",
+     "pool": null,
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Closes at 3:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2027-01-18",
+     "end_date": "2027-01-18",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2027-02-06",
+     "end_date": "2027-02-06",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2027-03-28",
+     "end_date": "2027-03-28",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2027-05-31",
+     "end_date": "2027-05-31",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    },
+    {
+     "start_date": "2027-06-19",
+     "end_date": "2027-06-19",
+     "effect": "hours",
+     "program": null,
+     "from": "07:30",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "source": "embarcadero-ymca"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. … Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. … Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. … Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m. … Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m. … Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. … Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m. … Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "The Embarcadero page supplies pool-specific holiday closing times."
+    }
+   ],
+   "uncertain": [
+    "The hours page prints pool opening at 05:30 weekdays and 07:00 Saturday. The Embarcadero page instead says the pool opens 30 minutes after the facility, implying 06:00 and 07:30 respectively.",
+    "The December 28–January 3 pool closure overrides the December 31 and January 1 special hours."
+   ]
+  },
+  {
+   "pool": "chinatown-ymca",
+   "basis": "pool_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "08:00",
+     "to": "13:00",
+     "pool": null,
+     "quote": "Monday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "14:30",
+     "to": "19:30",
+     "pool": null,
+     "quote": "Monday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "08:00",
+     "to": "13:00",
+     "pool": null,
+     "quote": "Tuesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "14:30",
+     "to": "19:30",
+     "pool": null,
+     "quote": "Tuesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "08:00",
+     "to": "13:00",
+     "pool": null,
+     "quote": "Wednesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "14:30",
+     "to": "19:30",
+     "pool": null,
+     "quote": "Wednesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "08:00",
+     "to": "13:00",
+     "pool": null,
+     "quote": "Thursday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "14:30",
+     "to": "19:30",
+     "pool": null,
+     "quote": "Thursday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "08:00",
+     "to": "13:00",
+     "pool": null,
+     "quote": "Friday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "14:30",
+     "to": "19:30",
+     "pool": null,
+     "quote": "Friday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "08:00",
+     "to": "15:30",
+     "pool": null,
+     "quote": "Saturday 8:00 am – 3:30 pm",
+     "source": "chinatown-ymca"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "08:00",
+     "to": "15:30",
+     "pool": null,
+     "quote": "Sunday 8:00 am – 3:30 pm",
+     "source": "chinatown-ymca"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Thursday, December 24 (Christmas Eve) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Thursday, December 31 (New Year’s Eve) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "10:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2027-01-18",
+     "end_date": "2027-01-18",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2027-02-06",
+     "end_date": "2027-02-06",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Saturday, February 6 (Lunar New Year) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2027-03-28",
+     "end_date": "2027-03-28",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2027-05-31",
+     "end_date": "2027-05-31",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Monday, May 31 (Memorial Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    },
+    {
+     "start_date": "2027-06-19",
+     "end_date": "2027-06-19",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "13:30",
+     "pool": null,
+     "quote": "Saturday, June 19 (Juneteenth) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. … Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. … Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. … Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m. … Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m. … Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. … Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m. … Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "The Chinatown page supplies pool-specific holiday hours."
+    }
+   ],
+   "uncertain": [
+    "On January 1, 2027, the printed pool hours start at 08:00 but the facility opens at 10:00; the reported interval is limited to when both are open."
+   ]
+  }
+ ],
+ "other_pages": []
+}

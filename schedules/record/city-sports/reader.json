@@ -1,0 +1,175 @@
+{
+ "pools": [
+  {
+   "pool": "city-sports-20th-ave",
+   "basis": "facility_hours",
+   "window": {
+    "start": null,
+    "end": null
+   },
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:00",
+     "to": "23:00",
+     "pool": null,
+     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "source": "clubhome-aspx"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "23:00",
+     "pool": null,
+     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "source": "clubhome-aspx"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "23:00",
+     "pool": null,
+     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "source": "clubhome-aspx"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:00",
+     "to": "23:00",
+     "pool": null,
+     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "source": "clubhome-aspx"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Fri 5:00am - 10:00pm",
+     "source": "clubhome-aspx"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "08:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Sat - Sun 8:00am - 8:00pm",
+     "source": "clubhome-aspx"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "08:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Sat - Sun 8:00am - 8:00pm",
+     "source": "clubhome-aspx"
+    }
+   ],
+   "closed_days": [],
+   "changes": [
+    {
+     "start_date": "2026-12-24",
+     "end_date": "2026-12-24",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "12:00",
+     "pool": null,
+     "quote": "Special Club Hours - Christmas Eve DATE 12/24/2026 CLUB HOURS 8:00 AM - 12:00 PM",
+     "source": "clubhome-aspx"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Special Club Hours - Christmas DATE 12/25/2026 CLUB HOURS Closed",
+     "source": "clubhome-aspx"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "17:00",
+     "pool": null,
+     "quote": "Special Club Hours - New Years Eve DATE 12/31/2026 CLUB HOURS 8:00 AM - 5:00 PM",
+     "source": "clubhome-aspx"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "hours",
+     "program": null,
+     "from": "08:00",
+     "to": "17:00",
+     "pool": null,
+     "quote": "Special Club Hours - New Years Day DATE 01/01/2027 CLUB HOURS 8:00 AM - 5:00 PM",
+     "source": "clubhome-aspx"
+    }
+   ],
+   "not_applied": [
+    {
+     "quote": "Zumba® Class (Cindy) Cancelled 12/24 only1 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Cycle (Gordon) Cancelled 12/24 only3 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Mat Pilates (Kai Tu) Cancelled 12/24 only3 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Zumba® Class (John) Cancelled 12/24 only3 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/24 only3 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Zumba® Class (Cindy) Cancelled 12/25 only2 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Cycle (Ardeshir) Cancelled 12/25 only2 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Total Body (Patsy) Cancelled 12/25 only2 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    },
+    {
+     "quote": "Yoga (Kai Tu) Cancelled 12/25 only2 … Cancellation Reason(s): 1Holiday 2Christmas 3Christmas Eve",
+     "source": "clubhome-aspx",
+     "reason": "Class cancellation."
+    }
+   ],
+   "uncertain": [
+    "The page does not give separate pool hours or a drop-in swim schedule."
+   ]
+  }
+ ],
+ "other_pages": []
+}
