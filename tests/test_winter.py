@@ -161,3 +161,20 @@ def test_city_sports_new_year_class_legend():
     source = source.replace("12/25 only", "1/1 only").replace("12/24 only", "12/31 only")
     source = source.replace("</span>Christmas", "</span>New Year's Day").replace("Day Eve", "Eve")
     assert _extract_city_sports(source, observed_on=TODAY)["access_exceptions"]
+
+
+def test_pomeroy_and_fillmore_follow_the_closures_their_parsers_do_not_read(tmp_path):
+    """Pomeroy's main page closes the pool through January 4. Fitness SF posts holiday hours on another page."""
+    weekdays = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
+    for slug, expected in {
+        "pomeroy-pool": {day: (None, None) for day in ("2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-31", "2027-01-04")},
+        "fitness-sf-fillmore": {"2026-12-24": ("17:00", "23:59"), "2026-12-25": ("14:00", "23:59")},
+    }.items():
+        spot = tmp_path / f"{slug}.md"
+        spot.write_text("+++\n[extra]\n+++\n")
+        merge(spot, {"effective_start": "2026-12-24", "effective_end": "2027-01-06", "sessions": [], "closures": [],
+                     "access_hours": [{"day": day, "start": "05:00", "end": "23:00", "label": "Access"} for day in weekdays]}, today=TODAY)
+        [window] = tomllib.loads(spot.read_text().split("+++")[1])["extra"]["schedules"]
+        closures = {(row["start"], row.get("start_time"), row.get("end_time")) for row in window["closures"]}
+        assert {(day, *times) for day, times in expected.items()} <= closures
+        assert not any(row["start"] == "2027-01-05" for row in window["closures"])
