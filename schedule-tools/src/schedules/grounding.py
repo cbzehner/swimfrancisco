@@ -8,7 +8,7 @@ from datetime import date, timedelta
 
 from ._time import printed_time_range
 from .schema import pool_label_payload
-from .signals import DAY_TOKEN_RE, PdfSource, SourceCell, SourceNotice, TIME_RANGE_RE, CLOSURE_TOKEN_RE, program_types, north_beach_pool_identity
+from .signals import DAY_TOKEN_RE, PdfSource, SourceCell, SourceNotice, TIME_RANGE_RE, CLOSURE_TOKEN_RE, parent_tot_cell, program_types, north_beach_pool_identity
 from .window_dates import parse_window_dates
 
 
@@ -28,7 +28,8 @@ class SourceSlot:
 def _cell_pool(cell: SourceCell, time_match, program_type: str) -> str | None:
     labels = [label.strip() for label in re.findall(r"\(([^()]*)\)", cell.text)]
     labels = [label for label in labels if not re.fullmatch(r"\d+\s*(?:lanes?(?:\s*;\s*may\s+vary)?)?", label, re.IGNORECASE)
-              and not re.search(r"\b(?:closed|until)\b|\d+/\d+", label, re.IGNORECASE)]
+              and not re.search(r"\b(?:closed|until)\b|\d+/\d+", label, re.IGNORECASE)
+              and not re.match(r"family\s+swim\s+for\s+kids\b", label, re.IGNORECASE)]
     tail = cell.text[time_match.end():].strip()
     if re.fullmatch(r"[A-Z](?:/[A-Z])*", tail):
         labels.append(tail)
@@ -61,6 +62,8 @@ def source_slots(source: PdfSource) -> tuple[SourceSlot, ...]:
     slots = []
     for cell in source.cells:
         types = program_types(re.sub(r"\([^()]*\)", "", cell.text) if north_beach_pool_identity(source.text) else cell.text)
+        if not types and parent_tot_cell(cell.text):
+            types = ("family_swim",)
         if not types:
             continue
         ranges = list(TIME_RANGE_RE.finditer(cell.text))

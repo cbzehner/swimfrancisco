@@ -53,9 +53,12 @@ def test_reserved_document_has_no_reference_answers(tmp_path):
 
 def test_coordinate_inventory_covers_preserved_reference_sessions(source_reference):
     source, reference = source_reference
-    coverage = source_coverage(source, reference["expected"], visual_pages=frozenset({1}))
+    # The references predate Parent and Tot, which now comes from the cells themselves.
+    from schedules.providers.openai_provider import with_parent_tot
+    sessions = with_parent_tot(reference["expected"]["sessions"], source)
+    coverage = source_coverage(source, reference["expected"] | {"sessions": sessions}, visual_pages=frozenset({1}))
     assert coverage["ok"], coverage
-    assert coverage["expected_count"] == len(reference["expected"]["sessions"])
+    assert coverage["expected_count"] == len(sessions)
     assert all(coverage["session_cells"])
     assert len({cell.id for cell in source.cells}) == len(source.cells)
     assert all(cell.bounds[0] < cell.bounds[2] and cell.bounds[1] < cell.bounds[3] for cell in source.cells)

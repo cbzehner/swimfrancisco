@@ -95,6 +95,19 @@ def program_types(text: str) -> tuple[str, ...]:
     return tuple(types)
 
 
+def parent_tot_cell(text: str) -> bool:
+    """A drop-in "Parent and Tot" cell: family swim for kids up to 6 with a parent.
+
+    Registered lessons are not drop-in. A cell shared with another program (Mission's
+    "Parent & Tot (1) / Senior Swim (3)") stays with the program the model reads there.
+    """
+    return bool(
+        re.match(r"\s*Parents?\s+(?:and|&)\s+Tots?\b", text, re.IGNORECASE)
+        and not re.search(r"\blessons?\b", text, re.IGNORECASE)
+        and program_types(text) in ((), ("family_swim",))
+    )
+
+
 def _weekday_header(page) -> list[dict]:
     words = [word for word in page.extract_words()
              if DAY_TOKEN_RE.fullmatch(word["text"])]
@@ -256,7 +269,7 @@ def inspect_pdf_source(pdf_bytes: bytes) -> PdfSource:
                     issues.append(f"{cell.id}:unbalanced_text")
                 if any(notice.facility and notice.bounds == cell.bounds for notice in notices):
                     continue
-                if not program_types(cell.text) and not _registered_program_cell(cell.text) and not re.search(
+                if not program_types(cell.text) and not parent_tot_cell(cell.text) and not _registered_program_cell(cell.text) and not re.search(
                     r"\b(?:lessons?|learn|exercise|aerobics|rentals?|masters?|team|sfusd|piranha|preschool|parent|synchro|hockey)\b",
                     cell.text, re.IGNORECASE,
                 ):

@@ -20,7 +20,7 @@ from ..grounding import source_excluded_dates, source_closure_inventory, source_
 from ..models import ProviderResult
 from ..paths import TMP_DIR
 from ..schema import SOURCE_FACTS_SCHEMA, pool_label_payload
-from ..signals import MAX_PAGE_POINTS, MAX_PDF_BYTES, MAX_PDF_PAGES, PdfSource, inspect_pdf_source
+from ..signals import MAX_PAGE_POINTS, MAX_PDF_BYTES, MAX_PDF_PAGES, PdfSource, inspect_pdf_source, parent_tot_cell
 
 
 API_MODEL = "gpt-5.5-2026-04-23"
@@ -234,6 +234,22 @@ def matched_source_closures(closure: dict, inventory: list[dict]) -> list[dict]:
     return matches
 
 
+def with_parent_tot(sessions: list[dict], source: PdfSource) -> list[dict]:
+    """Add the printed Parent and Tot swims, and mark any the model read as plain family swim."""
+    try:
+        slots = [slot for slot in source_slots(source) if parent_tot_cell(slot.cell.text)]
+    except ValueError:
+        return sessions  # source_coverage reports the same problem and holds the pool.
+    limited = {slot.key: slot for slot in slots}
+    key = lambda row: tuple(row.get(field) for field in ("day", "type", "start", "end", "pool"))
+    read = {key(row) for row in sessions}
+    return [row | {"audience": "parent_tot"} if key(row) in limited else row for row in sessions] + [
+        {"day": slot.cell.day, "type": slot.type, "start": slot.start, "end": slot.end,
+         **({"pool": slot.pool} if slot.pool else {}), "audience": "parent_tot", "evidence": slot.cell.text}
+        for slot in slots if slot.key not in read
+    ]
+
+
 def source_fact_payload(facts: dict, source: PdfSource) -> dict:
     payload = pool_label_payload(facts)
     remaining = list(source_closure_inventory(source))
@@ -252,7 +268,7 @@ def source_fact_payload(facts: dict, source: PdfSource) -> dict:
             })
     if remaining:
         raise ValueError("Extracted closures omit independently verified source notices")
-    return payload | {"closures": closures}
+    return payload | {"sessions": with_parent_tot(payload["sessions"], source), "closures": closures}
 
 
 def verify_artifact(artifact: dict, pdf_bytes: bytes, prompt: str) -> dict:
