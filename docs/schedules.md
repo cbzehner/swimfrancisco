@@ -203,6 +203,20 @@ schema; an edit to either re-triggers the model.
 that provider output does. Grounding and schema are filters, not proof a
 cell was read correctly.
 
+## What stops a publication
+
+Before committing, `schedules automate` runs the data checks on every changed pool.
+If they fail, it sets all pool changes aside and puts them back one at a time. A pool
+that breaks a check keeps its published version and is reported as
+`data_check_failed`. The others publish.
+
+CI runs `just check-data` when a push changes only files automation may publish.
+Any other change, and every pull request, runs the full `just check`.
+
+When publication fails, coverage drops, or a scheduled run goes missing, the workflow
+opens an issue assigned to the repository owner and comments when the problem changes.
+Editing an issue notifies nobody.
+
 ## Retention
 
 Per slug, keep a snapshot dir if ANY of: (a) it is the newest dir containing

@@ -30,6 +30,21 @@ jobs:
       TZ: America/Los_Angeles
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Choose checks
+        id: scope
+        # Schedule data that automation may publish skips the code tests, so one
+        # brittle test cannot hold back every pool. Pull requests always run all.
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="$BEFORE"
+          [ "$GITHUB_REF" = refs/heads/main ] || base="$(git merge-base origin/main HEAD)"
+          [ "$GITHUB_EVENT_NAME" = push ] || base=""
+          scope="$(node scripts/check-build-ci.mjs scope "$base" "$(git rev-parse HEAD)")"
+          echo "scope=$scope" | tee -a "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         with:
@@ -73,6 +88,7 @@ jobs:
         run: uv --project schedule-tools sync --locked
 
       - name: Resolve browser cache identity
+        if: steps.scope.outputs.scope != 'data'
         id: browsers
         run: |
           . /etc/os-release
@@ -85,6 +101,7 @@ jobs:
           NODE
 
       - name: Cache Playwright browsers
+        if: steps.scope.outputs.scope != 'data'
         id: playwright-cache
         uses: actions/cache@v4
         with:
@@ -95,20 +112,22 @@ jobs:
           restore-keys: browsers-v2-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-
 
       - name: Install browser OS dependencies
+        if: steps.scope.outputs.scope != 'data'
         # System packages are not cached. The locked Playwright versions use
         # the same Ubuntu 24.04 package list; invoke apt only once.
         # The preflight below launches both versions to detect dependency drift.
         run: node node_modules/playwright-core/cli.js install-deps webkit chromium
 
       - name: Install regression browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.scope.outputs.scope != 'data' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: node node_modules/playwright-core/cli.js install webkit chromium
 
       - name: Install e2e engine browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.scope.outputs.scope != 'data' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: ./node_modules/.bin/e2e-web install webkit chromium
 
       - name: Check browser launches
+        if: steps.scope.outputs.scope != 'data'
         timeout-minutes: 1
         # Fail before the long Python suite if a restored browser cannot run.
         run: |
@@ -127,7 +146,12 @@ jobs:
           NODE
 
       - name: Run full verification
+        if: steps.scope.outputs.scope != 'data'
         run: just check
+
+      - name: Check schedule data
+        if: steps.scope.outputs.scope == 'data'
+        run: just check-data
 
       - name: Upload e2e failure evidence
         if: failure()

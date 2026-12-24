@@ -36,10 +36,10 @@ def test_both_downloads_are_skipped_only_for_an_exact_cache_hit():
         ("Install e2e engine browsers", "./node_modules/.bin/e2e-web install webkit chromium"),
     ):
         download = step(name)
-        assert "if: steps.playwright-cache.outputs.cache-hit != 'true'" in download
+        assert "steps.playwright-cache.outputs.cache-hit != 'true'" in download
         assert command in download
     dependencies = step("Install browser OS dependencies")
-    assert "if:" not in dependencies  # Binaries are cached, system packages are not.
+    assert "cache-hit" not in dependencies  # Binaries are cached, system packages are not.
     assert "install-deps webkit chromium" in dependencies
     assert "--with-deps" not in CI  # Do not invoke apt again for each browser set.
     assert "uv --project schedule-tools sync --locked" in CI
@@ -56,3 +56,19 @@ def test_all_four_browsers_launch_before_the_expensive_suite():
     assert "timeout-minutes: 1" in preflight
     assert CI.index("name: Check browser launches") < CI.index("name: Run full verification")
     assert "run: just check" in step("Run full verification")
+
+
+def test_every_push_runs_exactly_one_kind_of_check():
+    """A data commit skips browsers and code tests; anything else runs them all."""
+    assert "fetch-depth: 0" in CI
+    assert "if: steps.scope.outputs.scope != 'data'" in step("Run full verification")
+    data = step("Check schedule data")
+    assert "if: steps.scope.outputs.scope == 'data'" in data
+    assert "run: just check-data" in data
+    for name in ("Install browser OS dependencies", "Install regression browsers", "Install e2e engine browsers", "Check browser launches"):
+        assert "steps.scope.outputs.scope != 'data'" in step(name)
+    justfile = (Path(__file__).parents[1] / "justfile").read_text()
+    recipe = justfile.split("\ncheck-data:", 1)[1].split("\n\n", 1)[0]
+    assert "load_registry()" in recipe  # Automation also publishes registry.toml.
+    choose = step("Choose checks")
+    assert '[ "$GITHUB_EVENT_NAME" = push ] || base=""' in choose  # Pull requests always run everything.

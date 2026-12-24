@@ -90,4 +90,4 @@ def test_coverage_job_remains_enabled_when_publication_is_disabled():
     assert "contents: read" in job
     assert "contents: write" not in job
     assert "schedules coverage" in job
-    assert "issue?.body?.includes(fingerprint)" in job
+    assert "reportOperatorIssue({ github, context, marker: '<!-- schedule-coverage-status -->'" in job

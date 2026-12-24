@@ -83,6 +83,13 @@ test: test-i18n test-python test-js typecheck-worker
 
 check: test test-browser test-e2e build
 
+# What a commit of published schedules must pass. CI runs this instead of
+# `check` when only generated schedule data changed.
+check-data: test-i18n
+    uv --project schedule-tools run python -c 'from schedules.registry import load_registry; load_registry()'
+    uv --project schedule-tools run pytest tests/test_reviewed_data.py
+    npm run build
+
 smoke-production *args:
     node scripts/smoke-production.mjs {{args}}
 

@@ -82,7 +82,8 @@ def test_split_permissions_with_closure_only_review_job():
     assert "issues: write" not in extract
     assert "issues: write" in report
     assert "contents: write" not in report
-    assert "actions/checkout" not in report
+    assert "persist-credentials: false" in report
+    assert "SCHEDULES_BOT_TOKEN" not in report
     assert "pull-requests:" not in extract
     assert "pull-requests:" not in report
     assert "pull-requests: write" in reviews
@@ -151,8 +152,12 @@ def test_downloaded_evidence_paths_start_at_the_stripped_artifact_root():
 
 
 def test_operator_issue_is_deduplicated_and_requires_live_confirmation():
-    assert "issues.listForRepo" in WORKFLOW
-    assert "issue?.body?.includes(statusMarker)" in WORKFLOW
+    # tests/js/operator-issue.test.mjs covers deduplication and notification.
+    watchdog = (Path(__file__).parents[1] / ".github/workflows/schedules-watchdog.yml").read_text()
+    for workflow, reports in ((WORKFLOW, 2), (watchdog, 1)):
+        assert workflow.count("await reportOperatorIssue({ github, context, marker:") == reports
+        assert "rest.issues" not in workflow
+    assert "flag.endsWith(':data_check_failed')" in WORKFLOW
     assert "result.status === 'published' ? result.published_slugs" in WORKFLOW
     assert "commandFailures" in WORKFLOW
     assert "needs.extract.result != 'skipped'" in WORKFLOW

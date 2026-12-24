@@ -92,6 +92,74 @@ def copy_extraction_cache(previous: Path, current: Path, previous_base: str, com
         shutil.copyfile(source, target)
 
 
+SCHEDULES = ["uv", "--project", "schedule-tools", "run", "--locked"]
+# Must pass before a commit. A failure belongs to a pool, so it holds that pool.
+DATA_CHECKS = (
+    ["node", "scripts/generate-i18n.mjs", "generate"],
+    ["node", "scripts/generate-agent-data.mjs"],
+    [*SCHEDULES, "pytest", "tests/test_reviewed_data.py", "-q"],
+)
+_POOL_PATH = re.compile(r"(?:data|content/spots)/([a-z0-9]+(?:-[a-z0-9]+)*)(?:/|\.md$)")
+
+
+def hold_failing_pools(worktree: Path, command=run_command) -> list[str]:
+    """Return changed pools to their committed state until the data checks pass.
+
+    Every pool's change is set aside, then put back one at a time. A pool that
+    breaks a check stays at the version already published. If the checks fail
+    with no pool changes at all, no pool is at fault and the failure stands.
+    """
+    def passes() -> bool:
+        return all(command(check, worktree, timeout=300).returncode == 0 for check in DATA_CHECKS)
+
+    if passes():
+        return []
+    scope = ["-z", "--", "data", "content/spots"]
+    tracked = checked(["git", "diff", "--name-only", "--no-renames", "HEAD", *scope], worktree, command)
+    untracked = checked(["git", "ls-files", "--others", "--exclude-standard", *scope], worktree, command)
+    changed: dict[str, list[str]] = {}
+    for relative in filter(None, f"{tracked}\0{untracked}".split("\0")):
+        match = _POOL_PATH.match(relative)
+        if match and match[1] != "i18n":
+            changed.setdefault(match[1], []).append(relative)
+
+    def remove(relative: str) -> None:
+        """Delete a file and the dirs it leaves empty: an empty capture dir is invalid."""
+        path = worktree / relative
+        path.unlink(missing_ok=True)
+        for parent in path.parents:
+            if parent == worktree or (parent.is_dir() and any(parent.iterdir())):
+                break
+            if parent.is_dir():
+                parent.rmdir()
+
+    def restore(slug: str) -> None:
+        for relative in changed[slug]:
+            remove(relative)
+        tracked = checked(["git", "ls-files", "-z", "--", *changed[slug]], worktree, command)
+        if tracked:
+            checked(["git", "checkout", "HEAD", "--", *filter(None, tracked.split("\0"))], worktree, command)
+
+    pending = {slug: {relative: path.read_bytes() if (path := worktree / relative).is_file() else None
+                      for relative in paths} for slug, paths in changed.items()}
+    for slug in changed:
+        restore(slug)
+    for check in DATA_CHECKS:
+        checked(check, worktree, command, timeout=300)
+    held = []
+    for slug, files in sorted(pending.items()):
+        for relative, content in files.items():
+            if content is None:
+                remove(relative)
+            else:
+                (worktree / relative).parent.mkdir(parents=True, exist_ok=True)
+                (worktree / relative).write_bytes(content)
+        if not passes():
+            restore(slug)
+            held.append(slug)
+    return held
+
+
 def save_evidence(root: Path, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     captures = root / "tmp/browser-capture"
@@ -352,7 +420,7 @@ def automate(root: Path, *, mode: str, run_id: str, command=run_command, verify=
                     copy_extraction_cache(previous, worktree, previous_base, command)
                 checked(["npm", "ci"], worktree, command)
                 checked(["uv", "--project", "schedule-tools", "sync", "--locked"], worktree, command)
-                schedules = ["uv", "--project", "schedule-tools", "run", "--locked", "schedules"]
+                schedules = [*SCHEDULES, "schedules"]
                 for name, arguments, required in (
                     ("discover", schedules + ["discover"], True),
                     ("browser", ["node", "scripts/capture-schedules.mjs"], False),
@@ -389,6 +457,10 @@ def automate(root: Path, *, mode: str, run_id: str, command=run_command, verify=
                 # those bytes back whatever retention decides about the dir.
                 save_evidence(worktree, evidence / f"build-{build_number}")
                 checked(schedules + ["prune"], worktree, command)
+                held = hold_failing_pools(worktree, command)
+                decisions = build["decisions"]
+                decisions["published_slugs"] = [slug for slug in decisions["published_slugs"] if slug not in held]
+                decisions["flagged_set"] = sorted({*decisions["flagged_set"], *(f"{slug}:data_check_failed" for slug in held)})
                 checked(["node", "scripts/generate-bulletin.mjs"], worktree, command)
                 checked(["node", "scripts/generate-i18n.mjs", "generate"], worktree, command)
                 build["stage"] = "stage"

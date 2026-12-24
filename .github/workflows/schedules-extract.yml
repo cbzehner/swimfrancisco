@@ -199,8 +199,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      contents: read
       issues: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -224,33 +229,31 @@ jobs:
             const commandFailures = Object.entries(last.commands || {}).filter(([, exit]) => exit !== 0).map(([name]) => name);
             const failed = process.env.EXTRACT_RESULT !== 'success' || process.env.CLOSURE_REVIEW_RESULT === 'failure' || result.status === 'failed' || !result.status;
             const needsAttention = failed || flags.length || commandFailures.length || recovery.length;
-            const marker = '<!-- schedule-automation-status -->';
-            const { owner, repo } = context.repo;
-            const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 100 });
-            const issue = issues.find(item => !item.pull_request && item.body?.includes(marker));
-            if (!needsAttention) {
-              if (issue) await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
-              return;
-            }
             const failureCode = result.failure_code || 'unknown';
             const failureStage = last.stage || 'setup';
             const mainState = last.promotion?.main_state || null;
-            const fingerprint = JSON.stringify({ failed, failureCode, failureStage, mainState, flags: [...flags].sort(), commandFailures: commandFailures.sort(), recovery });
-            const statusMarker = '<!-- state:' + Buffer.from(fingerprint).toString('base64') + ' -->';
-            if (issue?.body?.includes(statusMarker)) return;
-            const runUrl = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
-            const body = [marker, statusMarker, 'Schedule automation needs attention.',
-              '', 'Publication status: ' + (result.status || process.env.EXTRACT_RESULT),
-              'Failure stage/code: ' + (failed ? failureStage + ' / ' + failureCode : 'none'),
-              ...(mainState ? ['Main after unsuccessful promotion: ' + mainState] : []),
-              ...(last.promotion?.check_url ? ['[Candidate CI](' + last.promotion.check_url + ')'] : []),
-              'Held pools: ' + (flags.join(', ') || 'see run evidence'),
-              'Extraction commands with held or failed sources: ' + (commandFailures.join(', ') || 'none'),
-              'Confirmed live updates: ' + (result.status === 'published' ? result.published_slugs.join(', ') || 'none' : 'none'),
-              '', ...recovery.map(item => '- ' + item.slug + ': ' + item.action),
-              '', '[Run and retained evidence](' + runUrl + ')'].join('\n');
-            if (issue) await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
-            else await github.rest.issues.create({ owner, repo, title: 'Schedule automation needs attention', body });
+            const runUrl = context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
+            const broken = flags.filter(flag => flag.endsWith(':data_check_failed')).map(flag => flag.split(':')[0]).sort();
+            const { reportOperatorIssue } = await import(process.cwd() + '/scripts/lib/operator-issue.mjs');
+            await reportOperatorIssue({ github, context, marker: '<!-- schedule-automation-status -->',
+              title: 'Schedule automation needs attention',
+              problem: !needsAttention ? null : {
+                state: { failed, failureCode, failureStage, mainState, flags: [...flags].sort(), commandFailures: commandFailures.sort(), recovery },
+                alert: [
+                  failed ? 'Schedule publication failed at ' + failureStage + ' / ' + failureCode + '.' : '',
+                  broken.length ? 'New data failed its checks, so these pools keep their published hours: ' + broken.join(', ') + '.' : '',
+                ].filter(Boolean).join(' '),
+                lines: ['Schedule automation needs attention.',
+                  '', 'Publication status: ' + (result.status || process.env.EXTRACT_RESULT),
+                  'Failure stage/code: ' + (failed ? failureStage + ' / ' + failureCode : 'none'),
+                  ...(mainState ? ['Main after unsuccessful promotion: ' + mainState] : []),
+                  ...(last.promotion?.check_url ? ['[Candidate CI](' + last.promotion.check_url + ')'] : []),
+                  'Held pools: ' + (flags.join(', ') || 'see run evidence'),
+                  'Extraction commands with held or failed sources: ' + (commandFailures.join(', ') || 'none'),
+                  'Confirmed live updates: ' + (result.status === 'published' ? result.published_slugs.join(', ') || 'none' : 'none'),
+                  '', ...recovery.map(item => '- ' + item.slug + ': ' + item.action),
+                  '', '[Run and retained evidence](' + runUrl + ')'],
+              } });
 
   coverage:
     # Coverage remains observable when publication has deliberately been disabled.
@@ -291,18 +294,15 @@ jobs:
               .addList(report.alerts.map(item => item.slug + ' from ' + item.gap_start +
                 (item.next_start ? ' until ' + item.next_start : ' with no verified successor'))).write();
             if (count) core.warning(title + '. See the schedule coverage issue.');
-            const marker = '<!-- schedule-coverage-status -->';
-            const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 100 });
-            const issue = issues.find(item => !item.pull_request && item.body?.includes(marker));
-            if (!report.alerts.length) {
-              if (issue) await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
-              return;
-            }
-            const fingerprint = '<!-- state:' + Buffer.from(JSON.stringify(report.alerts)).toString('base64') + ' -->';
-            if (issue?.body?.includes(fingerprint)) return;
-            const body = [marker, fingerprint, 'Published schedule coverage is missing within the next seven days.', '',
-              ...report.alerts.map(item => '- ' + item.title + ': missing from ' + item.gap_start + (item.next_start ? '; next schedule starts ' + item.next_start : '; no successor published')),
-              '', 'Check official sources and resolve the held extraction or review. Never extend the old schedule without source evidence.',
-              '', '[Run and evidence](' + context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId + ')'].join('\n');
-            if (issue) await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
-            else await github.rest.issues.create({ owner, repo, title: 'Pool schedule coverage needs attention', body });
+            const runUrl = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
+            const { reportOperatorIssue } = await import(process.cwd() + '/scripts/lib/operator-issue.mjs');
+            await reportOperatorIssue({ github, context, marker: '<!-- schedule-coverage-status -->',
+              title: 'Pool schedule coverage needs attention',
+              problem: !count ? null : {
+                state: report.alerts,
+                alert: 'Schedules are missing or end within seven days: ' + report.alerts.map(item => item.title).sort().join(', ') + '.',
+                lines: ['Published schedule coverage is missing within the next seven days.', '',
+                  ...report.alerts.map(item => '- ' + item.title + ': missing from ' + item.gap_start + (item.next_start ? '; next schedule starts ' + item.next_start : '; no successor published')),
+                  '', 'Check official sources and resolve the held extraction or review. Never extend the old schedule without source evidence.',
+                  '', '[Run and evidence](' + runUrl + ')'],
+              } });

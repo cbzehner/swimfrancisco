@@ -31,6 +31,28 @@ export function prunedSnapshotDir(path) {
   return /^(data\/[^/]+\/\d{4}-\d{2}-\d{2}-[0-9a-f]{12})\//.exec(path)?.[1] ?? null;
 }
 
+// Which checks a commit needs. Data that automation may publish gets the data
+// check: the code tests cannot find a fault in it, and one brittle test would
+// hold back every pool. Anything else, or any doubt, gets the full suite.
+export function changeScope(base, head, git = (args) => execFileSync("git", args, { cwd: repoRoot, encoding: "utf8" })) {
+  if (![base, head].every((commit) => /^[a-f\d]{40}$/.test(commit || "") && !/^0+$/.test(commit))) return "code";
+  try {
+    git(["merge-base", "--is-ancestor", base, head]);
+    const entries = git(["diff", "--raw", "--no-renames", "--no-abbrev", "-z", base, head]).split("\0").filter(Boolean);
+    if (!entries.length || entries.length % 2) return "code";
+    for (let index = 0; index < entries.length; index += 2) {
+      const [mode, path] = [entries[index], entries[index + 1]];
+      if (!generatedSchedulePath(path)) return "code";
+      if (/^:(?:000000|100644) 100644 /.test(mode)) continue;
+      const directory = /^:100644 000000 /.test(mode) ? prunedSnapshotDir(path) : null;
+      if (!directory || git(["ls-tree", "-r", head, "--", `${directory}/`]).trim()) return "code";
+    }
+    return "data";
+  } catch {
+    return "code";
+  }
+}
+
 export function stageScheduleChanges({ git = (args) => execFileSync("git", args, { cwd: repoRoot, encoding: "utf8" }) } = {}) {
   const paths = [...new Set([
     ...git(["ls-files", "--modified", "--others", "--deleted", "--exclude-standard", "-z"]).split("\0"),
@@ -322,6 +344,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   };
   const action = process.argv[2] === "stage"
     ? Promise.resolve().then(() => console.log(JSON.stringify(stageScheduleChanges())))
+    : process.argv[2] === "scope"
+    ? Promise.resolve().then(() => console.log(changeScope(process.argv[3], process.argv[4])))
     : process.argv[2] === "promote"
     ? promoteScheduleCommit({ base: process.argv[3], branch: process.argv[4], report }).then((result) => {
       report({ ...result, failure_code: null });

@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, symlinkSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { checkBuildCI, generatedSchedulePath, promoteScheduleCommit, stageScheduleChanges, waitForCommitCI } from "../../scripts/check-build-ci.mjs";
+import { changeScope, checkBuildCI, generatedSchedulePath, promoteScheduleCommit, stageScheduleChanges, waitForCommitCI } from "../../scripts/check-build-ci.mjs";
 
 const commit = "a".repeat(40);
 const environment = { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main", WORKERS_CI_COMMIT_SHA: commit };
@@ -613,3 +613,44 @@ for (const options of [{ path: ".env" }, { symlink: true }]) {
     assert.equal(repository.remoteHead(), repository.base);
   });
 }
+
+test("only regular schedule data skips the code tests; any doubt runs them all", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "swim-scope-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const git = (args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root, encoding: "utf8" });
+  const commitFiles = (files, link) => {
+    for (const [path, text] of Object.entries(files)) {
+      mkdirSync(join(root, path, ".."), { recursive: true });
+      writeFileSync(join(root, path), text);
+    }
+    if (link) { mkdirSync(join(root, link, ".."), { recursive: true }); symlinkSync("/etc/passwd", join(root, link)); }
+    git(["add", "-A"]);
+    git(["commit", "-qm", "change"]);
+    return git(["rev-parse", "HEAD"]).trim();
+  };
+  git(["init", "-q"]);
+  const capture = "data/sava-pool/2026-12-22-39efe532dcd7";
+  const base = commitFiles({ "content/spots/sava-pool.md": "old", [`${capture}/reviewed.json`]: "old", "tests/a.py": "old" });
+  const data = commitFiles({ "content/spots/sava-pool.md": "new", "data/bulletin.json": "{}" });
+  assert.equal(changeScope(base, data, git), "data");
+  const code = commitFiles({ "content/spots/sava-pool.md": "newer", "tests/a.py": "new" });
+  assert.equal(changeScope(data, code, git), "code");
+  assert.equal(changeScope(base, code, git), "code");
+  // Automation deletes whole snapshot dirs and nothing else.
+  const deletion = (paths, from) => {
+    git(["checkout", "-q", "--detach", from]);
+    git(["rm", "-q", ...paths]);
+    git(["commit", "-qm", "delete"]);
+    return changeScope(from, git(["rev-parse", "HEAD"]).trim(), git);
+  };
+  const full = commitFiles({ [`${capture}/source.html`]: "page", "tests/a.py": "new" });
+  assert.equal(deletion([`${capture}/reviewed.json`, `${capture}/source.html`], full), "data");
+  assert.equal(deletion([`${capture}/reviewed.json`], full), "code");
+  assert.equal(deletion(["content/spots/sava-pool.md"], full), "code");
+  git(["checkout", "-q", "--detach", code]);
+  const linked = commitFiles({}, "content/spots/rossi-pool.md");
+  assert.equal(changeScope(code, linked, git), "code");
+  for (const [from, to] of [[base, base], [data, base], ["0".repeat(40), data], ["", data], [undefined, data], ["f".repeat(40), data]]) {
+    assert.equal(changeScope(from, to, git), "code");
+  }
+});
