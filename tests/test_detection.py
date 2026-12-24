@@ -4,6 +4,7 @@ import hashlib
 from schedules.artifacts import save_artifact_bundle
 from schedules.detection import changed_sources
 from schedules.discover import ClassifiedDocument, DiscoverDecision, DocumentLink
+from schedules.models import PoolEntry
 from schedules.providers.openai_provider import API_MODEL, extraction_configuration
 from schedules.schema import EXTRACTION_SCHEMA
 
@@ -102,6 +103,9 @@ def test_preflight_recognizes_projected_grid(tmp_path, monkeypatch):
     spot.write_text("+++\n[extra]\n+++\n")
     merge.merge(spot, review["payload"], today=today)
     url = review["source_pdf_url"]
+    # Automation rewrites the live registry, so pin the entry this capture used.
+    entry = PoolEntry(slug, url, "https://sfrecpark.org/")
+    monkeypatch.setattr(detection, "load_registry", lambda: [entry])
     item = decision(review["pdf_sha256"])
     doc = replace(item.candidates[0], link=DocumentLink(30649, url, "Schedule"))
     current = replace(item, slug=slug, candidates=(doc,))

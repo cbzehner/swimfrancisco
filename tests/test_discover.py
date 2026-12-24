@@ -577,7 +577,9 @@ def test_render_report_prints_page1_and_filename_when_they_disagree() -> None:
     assert "filename 2026-08-18..2026-12-26" in report
 
 
-def test_render_report_does_not_label_anchor_win_as_page1() -> None:
+def test_render_report_does_not_label_anchor_win_as_page1(monkeypatch) -> None:
+    # "Aug18toDec26.pdf" prints no year, so the report reads it in the current one.
+    monkeypatch.setattr("schedules.discover.pacific_today", lambda: date(2026, 8, 19))
     decision = DiscoverDecision(
         slug="garfield-pool",
         action="flag",
