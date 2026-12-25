@@ -301,5 +301,60 @@
     "page": "sava-pool-220"
    }
   ]
- }
+ },
+ "review": [
+  {
+   "pool": "balboa-pool",
+   "kind": "next",
+   "date": "2027-01-02",
+   "document": "30649"
+  },
+  {
+   "pool": "balboa-pool",
+   "kind": "access",
+   "date": "2027-01-02",
+   "document": "30649"
+  },
+  {
+   "pool": "coffman-pool",
+   "kind": "next",
+   "date": "2027-01-02",
+   "document": "30658"
+  },
+  {
+   "pool": "garfield-pool",
+   "kind": "next",
+   "date": "2026-12-31",
+   "document": "30659"
+  },
+  {
+   "pool": "hamilton-pool",
+   "kind": "next",
+   "date": "2027-01-02",
+   "document": "30660"
+  },
+  {
+   "pool": "martin-luther-king-jr-pool",
+   "kind": "next",
+   "date": "2027-01-02",
+   "document": "30670"
+  },
+  {
+   "pool": "north-beach-pool",
+   "kind": "next",
+   "date": "2027-01-02"
+  },
+  {
+   "pool": "rossi-pool",
+   "kind": "next",
+   "date": "2026-12-31",
+   "document": "30663"
+  },
+  {
+   "pool": "sava-pool",
+   "kind": "next",
+   "date": "2027-01-02",
+   "document": "30664"
+  }
+ ]
 }
