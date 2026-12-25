@@ -248,30 +248,8 @@
      "source": "document-30649"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "We will be closed on Dec. 25th and Jan. 1st.",
-     "source": "document-30649"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -292,30 +270,8 @@
      "source": "document-30659"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -336,30 +292,8 @@
      "source": "document-30661"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -378,6 +312,72 @@
      "pool": null,
      "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
      "source": "document-30664"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "We will be closed on Dec. 25th and Jan. 1st.",
+     "source": "document-30649"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
     },
     {
      "start_date": "2027-01-01",
@@ -398,7 +398,7 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Balboa pool will close at .5pm on Dec. 24th and Dec. 31st.",
+     "quote": "Balboa pool will close at 5pm on Dec. 24th and Dec. 31st.",
      "source": "document-30649"
     },
     {
@@ -411,6 +411,17 @@
      "pool": null,
      "quote": "All Pools will close at 5 PM on Thursday Dec 24 and 31.",
      "source": "swimming-pools"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -461,12 +472,12 @@
     {
      "quote": "Balboa Pool will be closed from 11:30am-2pm on Thursday, December 24th.",
      "source": "document-30649",
-     "reason": "Past date. The 5pm closure on Dec 24 in the same sheet is also past."
+     "reason": "Date is before today."
     },
     {
      "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
      "source": "document-30649",
-     "reason": "Recurring closure: the only 4th Thursday in this window is Dec 24, which is past."
+     "reason": "December's 4th Thursday (12/24) has passed and no other falls in the window from today."
     },
     {
      "quote": "Balboa pool will be closed on these Holidays: Sept. 7th, Oct. 12th, Nov. 11th, and Nov. 26th and 27th.",
@@ -486,177 +497,7 @@
     {
      "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
      "source": "document-29796",
-     "reason": "Fall window ended Dec 12."
-    },
-    {
-     "quote": "North Beach Pool will be CLOSED at 5:00pm on December 24 and December 31.",
-     "source": "document-30661",
-     "reason": "North Beach only. The citywide 5pm closure is recorded from other sources."
-    },
-    {
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663",
-     "reason": "Printed on Rossi's sheet without saying it covers all pools. Same dates are recorded from citywide notices."
-    },
-    {
-     "quote": "Holiday Closures December 25, 2026 January 1, 2027",
-     "source": "document-30670",
-     "reason": "MLK sheet, not stated as citywide. Same dates are recorded from citywide notices."
-    },
-    {
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659",
-     "reason": "Garfield sheet sentence that does not itself name all pools. The citywide 5pm closure is recorded from other sources."
-    },
-    {
-     "quote": "POOL CLOSED FRIDAYS 12/25/26 and 1/1/27",
-     "source": "document-30660",
-     "reason": "Hamilton only. Same dates are recorded from citywide notices."
-    },
-    {
-     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting.",
-     "source": "document-30659",
-     "reason": "Past date."
-    },
-    {
-     "quote": "All pools will be closed on 12/24/26 from 11 am – 2 pm",
-     "source": "document-30660",
-     "reason": "Past date."
-    },
-    {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
-     "source": "document-30661",
-     "reason": "Only 4th Thursday in the current window is Dec 24, which is past."
-    },
-    {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
-     "source": "document-30662",
-     "reason": "Only 4th Thursday in the current window is Dec 24, which is past."
-    },
-    {
-     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 12/24)",
-     "source": "document-30661",
-     "reason": "Past date, North Beach session."
-    },
-    {
-     "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 12/24)",
-     "source": "document-30662",
-     "reason": "Past date, North Beach session."
-    },
-    {
-     "quote": "Pool closed 4th Thursday of the month from 12pm-2pm for training, December 24.",
-     "source": "document-30663",
-     "reason": "Past date, Rossi."
-    },
-    {
-     "quote": "Closed December 24th, 12pm-2pm",
-     "source": "document-30663",
-     "reason": "Past date, Rossi."
-    },
-    {
-     "quote": "Lap swim will end at 9:00am Sunday December 13th for training.",
-     "source": "document-30663",
-     "reason": "Past date, Rossi."
-    },
-    {
-     "quote": "Lap Swim 12:30 p.m. -3:00 p.m. CLOSED12/24 FOR STAFF TRAINING",
-     "source": "document-30664",
-     "reason": "Past date, Sava."
-    },
-    {
-     "quote": "Lap Swim 3:30 p.m. - 5:30 p.m. Starts at 2:30 p.m. on the 4th Thursday of the month after staff training",
-     "source": "document-30664",
-     "reason": "Sava only; the only 4th Thursday in the window is past."
-    },
-    {
-     "quote": "Pool CLOSED every 4th Thursday for staff training 12:00 p.m. -2:00 p.m. (12/24)",
-     "source": "document-30664",
-     "reason": "Past date, Sava."
-    },
-    {
-     "quote": "Lap Swim (6) 11:00 am – 12:30 pm (CLOSED on 12/24/26)",
-     "source": "document-30660",
-     "reason": "Past date, Hamilton."
-    },
-    {
-     "quote": "Lap Swim (3) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
-     "source": "document-30660",
-     "reason": "Past date, Hamilton."
-    },
-    {
-     "quote": "Family Swim (3 lanes + Small Pool) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
-     "source": "document-30660",
-     "reason": "Past date, Hamilton."
-    },
-    {
-     "quote": "Training Closures December 24, 2026 12:00 PM – 2:30 PM",
-     "source": "document-30670",
-     "reason": "Past date, MLK."
-    },
-    {
-     "quote": "Rec/Family Swim (shallow) CLOSED (12/24) 12:30pm – 3:30pm",
-     "source": "document-30670",
-     "reason": "Past date, MLK."
-    },
-    {
-     "quote": "Lap Swim (8) CLOSED (12/24) 12:30pm – 3:30pm",
-     "source": "document-30670",
-     "reason": "Past date, MLK."
-    },
-    {
-     "quote": "Water Exercise (shallow) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
-     "source": "document-30670",
-     "reason": "MLK water exercise class, a skipped program."
-    },
-    {
-     "quote": "Lap Swim (8) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
-     "source": "document-30670",
-     "reason": "MLK session only."
-    },
-    {
-     "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
-     "source": "swimming-pools",
-     "reason": "Sava only, past."
-    },
-    {
-     "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
-     "source": "sava-pool-220",
-     "reason": "Sava only, past."
-    },
-    {
-     "quote": "Mission Pool is closed for the season. We appreciate your use of the facility and your continuous support. We had a great season and hope you did too. The pool will reopen for 2027 season in mid-May.",
-     "source": "mission-community-pool-217",
-     "reason": "Mission only."
-    },
-    {
-     "quote": "North Beach 10/13/2026 10/31/2026 Reopen Nov 2",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "North Beach, past."
-    },
-    {
-     "quote": "Rossi 11/2/2026 11/21/2026 Reopen Nov 22 Sunday- Thursday Pool Veterans Day",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Rossi, past."
-    },
-    {
-     "quote": "Sava 12/1/2026 12/19/2026 Reopen Dec 22",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Sava, past."
-    },
-    {
-     "quote": "Mission TBD TBD",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Mission only; no dates."
-    },
-    {
-     "quote": "8/22/2026, 12/12/2026 In Service Trainings",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Past dates."
-    },
-    {
-     "quote": "11/23/2026-11/29/2026 Hamilton Pool & Rec Center Wet Scrub",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Hamilton, past."
+     "reason": "Expired fall schedule."
     },
     {
      "quote": "All pools will be closed on 8/22/26 and 12/12/26 from 8:30 am – 12:30pm for Aq. In-Service Training",
@@ -666,7 +507,7 @@
     {
      "quote": "All pools will be closed every 4th Thursday of the month from 12 pm – 2pm for Aquatics Division Training.",
      "source": "document-29800",
-     "reason": "Expired fall schedule."
+     "reason": "Expired fall schedule; no 4th Thursday remains in the current window."
     },
     {
      "quote": "All Pools will be closed on 9/7/26 for Labor Day;10/12/26 for Indigenous People’s Day; 11/11/26 for Veteran’s Day",
@@ -676,114 +517,102 @@
     {
      "quote": "Hamilton Pool will be closed for maintenance from 11/23 to 11/29/26",
      "source": "document-29800",
-     "reason": "Past, Hamilton."
+     "reason": "Hamilton only; past."
     },
     {
      "quote": "Lap Swim (6) 11:00 am – 12:30 pm (CLOSED - 8/27, 9/24, 10/22)",
      "source": "document-29800",
-     "reason": "Past, Hamilton."
+     "reason": "Hamilton only; past."
     },
     {
      "quote": "Lap Swim (4) 1:00 pm – 3:00 pm (CLOSED - 8/27, 9/24, 10/22)",
      "source": "document-29800",
-     "reason": "Past, Hamilton."
+     "reason": "Hamilton only; past."
     },
     {
      "quote": "Family Swim (2 lanes + Small Pool) 1:00 pm – 3:00 pm (CLOSED - 8/27, 9/24, 10/22)",
      "source": "document-29800",
-     "reason": "Past, Hamilton."
+     "reason": "Hamilton only; past."
+    },
+    {
+     "quote": "All pools will be closed on 12/24/26 from 11 am – 2 pm",
+     "source": "document-30660",
+     "reason": "Date is before today."
+    },
+    {
+     "quote": "Lap Swim (6) 11:00 am – 12:30 pm (CLOSED on 12/24/26)",
+     "source": "document-30660",
+     "reason": "Hamilton only; past."
+    },
+    {
+     "quote": "Lap Swim (3) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
+     "source": "document-30660",
+     "reason": "Hamilton only; past."
+    },
+    {
+     "quote": "Family Swim (3 lanes + Small Pool) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
+     "source": "document-30660",
+     "reason": "Hamilton only; past."
+    },
+    {
+     "quote": "POOL CLOSED FRIDAYS 12/25/26 and 1/1/27",
+     "source": "document-30660",
+     "reason": "Hamilton's own cell; the citywide note on the same sheet is recorded."
     },
     {
      "quote": "Holiday Closures November 11, 2026 November 26, 2026 November 27, 2026",
      "source": "document-30210",
-     "reason": "Past dates."
+     "reason": "MLK only; past."
     },
     {
      "quote": "Training Closures December 12, 2026",
      "source": "document-30210",
-     "reason": "Past date."
+     "reason": "MLK only; past."
     },
     {
      "quote": "Rec/Family Swim (shallow) CLOSED (10/22) 12:30pm – 3:30pm",
      "source": "document-30210",
-     "reason": "Past, MLK."
+     "reason": "MLK only; past."
     },
     {
      "quote": "Lap Swim (8) CLOSED (10/22) 12:30pm – 3:30pm",
      "source": "document-30210",
-     "reason": "Past, MLK."
+     "reason": "MLK only; past."
     },
     {
-     "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
-     "source": "document-29953",
-     "reason": "Past date."
+     "quote": "Training Closures December 24, 2026 12:00 PM – 2:30 PM",
+     "source": "document-30670",
+     "reason": "MLK only; past."
     },
     {
-     "quote": "North Beach Pool will be CLOSED October 13- October 31 for ANUAL MAINTENANCE",
-     "source": "document-29953",
-     "reason": "Past, North Beach."
+     "quote": "Holiday Closures December 25, 2026 January 1, 2027",
+     "source": "document-30670",
+     "reason": "MLK sheet's own notice; it does not say it covers other pools."
     },
     {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
-     "source": "document-29953",
-     "reason": "Expired fall schedule."
+     "quote": "Rec/Family Swim (shallow) CLOSED (12/24) 12:30pm – 3:30pm",
+     "source": "document-30670",
+     "reason": "MLK only; past."
     },
     {
-     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
-     "source": "document-29953",
-     "reason": "Past dates."
+     "quote": "Lap Swim (8) CLOSED (12/24) 12:30pm – 3:30pm",
+     "source": "document-30670",
+     "reason": "MLK only; past."
     },
     {
-     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 9/24 & 10/22)",
-     "source": "document-29953",
-     "reason": "Past, North Beach."
+     "quote": "Water Exercise (shallow) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
+     "source": "document-30670",
+     "reason": "MLK only; water exercise is skipped."
     },
     {
-     "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
-     "source": "document-29954",
-     "reason": "Past date."
-    },
-    {
-     "quote": "North Beach Pool will be CLOSED October 13-October 31 for ANNUAL MAINTENCE.",
-     "source": "document-29954",
-     "reason": "Past, North Beach."
-    },
-    {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
-     "source": "document-29954",
-     "reason": "Expired fall schedule."
-    },
-    {
-     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
-     "source": "document-29954",
-     "reason": "Past dates."
-    },
-    {
-     "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 9/24 & 10/22)",
-     "source": "document-29954",
-     "reason": "Past, North Beach."
-    },
-    {
-     "quote": "All city pools will be closed for holidays 9/7, 10/12,11/11, 11/26 and 11/27.",
-     "source": "document-29804",
-     "reason": "Past dates."
-    },
-    {
-     "quote": "Pool closed 12pm-2pm 8/27, 9/24, 10/22 for training",
-     "source": "document-29804",
-     "reason": "Past, Rossi."
-    },
-    {
-     "quote": "Closed for annual maintenance 11/2-11/21 reopen 11/22",
-     "source": "document-29804",
-     "reason": "Past, Rossi."
+     "quote": "Lap Swim (8) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
+     "source": "document-30670",
+     "reason": "MLK only."
     }
    ],
    "uncertain": [
-    "Dec 24 and 31 notice on Balboa's sheet: the page text reads '.5pm' while the image reads '5pm'; 17:00 is used.",
-    "Friday 10:30am-Noon is printed as 'Senior/Therapy/Access Swim'; it is recorded as senior, and the sheet does not say what 'Access' means.",
-    "Family/Lap (Small/Main) cells are read as family in the small pool and lap in the main pool.",
-    "No schedule after January 2, 2027 is printed."
+    "UNFAMILIAR PUBLIC SWIM document-30649: Friday 10:30am-Noon is headed 'Senior/Therapy/Access Swim'. It is recorded as senior; who the 'Access' part admits is not explained.",
+    "No schedule is printed for dates after 2027-01-02."
    ]
   },
   {
@@ -1021,12 +850,23 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "quote": "Closed Friday December 25, 2026 & January 1, 2027",
      "source": "document-30658"
     },
     {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Closed Friday December 25, 2026 & January 1, 2027",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -1047,30 +887,8 @@
      "source": "document-30659"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -1091,30 +909,8 @@
      "source": "document-30661"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -1133,6 +929,61 @@
      "pool": null,
      "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
      "source": "document-30664"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
     },
     {
      "start_date": "2027-01-01",
@@ -1155,6 +1006,17 @@
      "pool": null,
      "quote": "All Pools will close at 5 PM on Thursday Dec 24 and 31.",
      "source": "swimming-pools"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -1203,14 +1065,9 @@
    ],
    "not_applied": [
     {
-     "quote": "Closed Friday December 25, 2026 & January 1, 2027",
+     "quote": "Closed every 4th Thursday of the Month for Training 12/24/26",
      "source": "document-30658",
-     "reason": "Duplicates the same sheet's citywide note, which is recorded for both dates."
-    },
-    {
-     "quote": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 12/24/26",
-     "source": "document-30658",
-     "reason": "The closure date, Dec 24, is past."
+     "reason": "12/24 is before today and no other 4th Thursday falls in the window from today."
     },
     {
      "quote": "Closed for In-Service August 22, 9am-1pm December 12, 9am- 2pm",
@@ -1223,40 +1080,94 @@
      "reason": "Past dates."
     },
     {
-     "quote": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
+     "quote": "Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
      "source": "document-29798",
      "reason": "Past dates."
     },
     {
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659",
-     "reason": "Garfield sheet sentence that does not itself name all pools; the citywide 5pm closure is recorded from other sources."
-    },
-    {
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663",
-     "reason": "Rossi sheet, not stated as citywide; dates are covered by citywide notices."
-    },
-    {
-     "quote": "We will be closed on Dec. 25th and Jan. 1st.",
-     "source": "document-30649",
-     "reason": "Balboa's own notice; dates are covered by citywide notices."
-    },
-    {
-     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting.",
-     "source": "document-30659",
+     "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
+     "source": "document-29953",
      "reason": "Past date."
     },
     {
-     "quote": "All pools will be closed on 12/24/26 from 11 am – 2 pm",
-     "source": "document-30660",
+     "quote": "North Beach Pool will be CLOSED October 13- October 31 for ANUAL MAINTENANCE",
+     "source": "document-29953",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
+     "source": "document-29953",
+     "reason": "Expired fall schedule; no 4th Thursday remains in the current window."
+    },
+    {
+     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
+     "source": "document-29953",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 9/24 & 10/22)",
+     "source": "document-29953",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
+     "source": "document-29954",
      "reason": "Past date."
+    },
+    {
+     "quote": "North Beach Pool will be CLOSED October 13-October 31 for ANNUAL MAINTENCE.",
+     "source": "document-29954",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
+     "source": "document-29954",
+     "reason": "Expired fall schedule; no 4th Thursday remains in the current window."
+    },
+    {
+     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
+     "source": "document-29954",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 9/24 & 10/22)",
+     "source": "document-29954",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "North Beach Pool will be CLOSED at 5:00pm on December 24 and December 31.",
+     "source": "document-30661",
+     "reason": "North Beach only; the citywide 5pm notices are recorded from other sources."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
+     "source": "document-30661",
+     "reason": "No 4th Thursday from today within the window (12/24 has passed)."
+    },
+    {
+     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 12/24)",
+     "source": "document-30661",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
+     "source": "document-30662",
+     "reason": "No 4th Thursday from today within the window (12/24 has passed)."
+    },
+    {
+     "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 12/24)",
+     "source": "document-30662",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "Mission Pool is closed for the season. We appreciate your use of the facility and your continuous support. We had a great season and hope you did too. The pool will reopen for 2027 season in mid-May.",
+     "source": "mission-community-pool-217",
+     "reason": "Mission Pool only."
     }
    ],
    "uncertain": [
-    "Coffman's own winter sheet does not print a 5pm closure on Dec 31; it comes from the citywide notices.",
-    "Tuesday Senior Swim (4 lanes; may vary) and Family Swim (2 lanes) share 2-4pm; lane allocation may vary.",
-    "No schedule after January 2, 2027 is printed."
+    "Thursdays: the 4th-Thursday training closure sits in the 11:30am-1:00pm lap cell and prints no hours on this sheet. The only listed date, 12/24, has passed.",
+    "No schedule is printed for dates after 2027-01-02."
    ]
   },
   {
@@ -1345,7 +1256,7 @@
      "from": "11:00",
      "to": "13:00",
      "pool": "main",
-     "quote": "Lap Swim (Main Pool) 11:00 am-1:00 pm Water Exercise-Instructor Led (Small Pool) 11:30 am-12:30 pm",
+     "quote": "Lap Swim (Main Pool) 11:00 am-1:00 pm",
      "source": "document-30659"
     },
     {
@@ -1372,7 +1283,7 @@
      "from": "15:45",
      "to": "17:00",
      "pool": "main",
-     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm",
+     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm … Youth Lap Swim: Dedicated lap swim time for youth to build fitness, practice skills, and swim independently in a safe lane-swim setting. All ages are welcome.",
      "source": "document-30659"
     },
     {
@@ -1444,7 +1355,7 @@
      "from": "11:00",
      "to": "13:00",
      "pool": "main",
-     "quote": "Lap Swim (Main Pool) 11:00 am-1:00 pm Water Exercise-Instructor Led (Small Pool) 11:15 am-12:15 pm",
+     "quote": "Lap Swim (Main Pool) 11:00 am-1:00 pm",
      "source": "document-30659"
     },
     {
@@ -1471,7 +1382,7 @@
      "from": "15:45",
      "to": "17:00",
      "pool": "main",
-     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm",
+     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm … Youth Lap Swim: Dedicated lap swim time for youth to build fitness, practice skills, and swim independently in a safe lane-swim setting. All ages are welcome.",
      "source": "document-30659"
     },
     {
@@ -1543,7 +1454,7 @@
      "from": "15:45",
      "to": "17:00",
      "pool": "main",
-     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm",
+     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm … Youth Lap Swim: Dedicated lap swim time for youth to build fitness, practice skills, and swim independently in a safe lane-swim setting. All ages are welcome.",
      "source": "document-30659"
     },
     {
@@ -1642,7 +1553,7 @@
      "from": "15:45",
      "to": "17:00",
      "pool": "main",
-     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm",
+     "quote": "Youth Lap Swim (Main Pool) Rec/Family Swim (Small Pool) 3:45 pm-5:00 pm … Youth Lap Swim: Dedicated lap swim time for youth to build fitness, practice skills, and swim independently in a safe lane-swim setting. All ages are welcome.",
      "source": "document-30659"
     },
     {
@@ -1669,30 +1580,8 @@
      "source": "document-30659"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -1713,17 +1602,6 @@
      "source": "document-30660"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
      "effect": "closed",
@@ -1735,30 +1613,8 @@
      "source": "document-30661"
     },
     {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
      "effect": "closed",
      "program": null,
      "from": null,
@@ -1777,6 +1633,61 @@
      "pool": null,
      "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
      "source": "document-30664"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
     },
     {
      "start_date": "2027-01-01",
@@ -1797,7 +1708,7 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
      "source": "document-30659"
     },
     {
@@ -1860,17 +1771,12 @@
     {
      "quote": "POOL CLOSED- 12/13 FROM 8:30 AM-11:00 AM FOR INSERVICE TRAINING",
      "source": "document-30659",
-     "reason": "Past date."
+     "reason": "Date is before today."
     },
     {
      "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting.",
      "source": "document-30659",
-     "reason": "Past date."
-    },
-    {
-     "quote": "All pools will be closed on 12/24/26 from 11 am – 2 pm",
-     "source": "document-30660",
-     "reason": "Past date."
+     "reason": "Date is before today."
     },
     {
      "quote": "All city pools will be closed on Oct. 12- Indigenous Peoples Day Nov. 11- Veterans Day Nov. 26 and 27- Thanksgiving",
@@ -1883,25 +1789,104 @@
      "reason": "Past dates."
     },
     {
-     "quote": "Garﬁeld 8/17/2026 9/4/2026 Reopen Sept 8 Sunday- Thursday Pool Labor Day",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Past maintenance closure."
+     "quote": "All city pools will be closed for holidays 9/7, 10/12,11/11, 11/26 and 11/27.",
+     "source": "document-29804",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Pool closed 12pm-2pm 8/27, 9/24, 10/22 for training",
+     "source": "document-29804",
+     "reason": "Rossi only; past."
+    },
+    {
+     "quote": "Closed for annual maintenance 11/2-11/21 reopen 11/22",
+     "source": "document-29804",
+     "reason": "Rossi only; past."
     },
     {
      "quote": "Holiday closures December 25 and January 1.",
      "source": "document-30663",
-     "reason": "Rossi sheet, not stated as citywide; dates are covered by citywide notices."
+     "reason": "Rossi sheet's own notice; it does not say it covers other pools."
     },
     {
-     "quote": "We will be closed on Dec. 25th and Jan. 1st.",
-     "source": "document-30649",
-     "reason": "Balboa's own notice; dates are covered by citywide notices."
+     "quote": "Closed December 24th, 12pm-2pm",
+     "source": "document-30663",
+     "reason": "Rossi only; past."
+    },
+    {
+     "quote": "Pool closed 4th Thursday of the month from 12pm-2pm for training, December 24.",
+     "source": "document-30663",
+     "reason": "Rossi only; past."
+    },
+    {
+     "quote": "Lap swim will end at 9:00am Sunday December 13th for training.",
+     "source": "document-30663",
+     "reason": "Rossi only; past."
+    },
+    {
+     "quote": "Lap Swim 12:30 p.m. -3:00 p.m. CLOSED12/24 FOR STAFF TRAINING",
+     "source": "document-30664",
+     "reason": "Sava only; past."
+    },
+    {
+     "quote": "Lap Swim 3:30 p.m. - 5:30 p.m. Starts at 2:30 p.m. on the 4th Thursday of the month after staff training",
+     "source": "document-30664",
+     "reason": "Sava only; no 4th Thursday remains."
+    },
+    {
+     "quote": "Pool CLOSED every 4th Thursday for staff training 12:00 p.m. -2:00 p.m. (12/24)",
+     "source": "document-30664",
+     "reason": "Sava only; past."
+    },
+    {
+     "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
+     "source": "swimming-pools",
+     "reason": "Sava only; past."
+    },
+    {
+     "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
+     "source": "sava-pool-220",
+     "reason": "Sava only; past."
+    },
+    {
+     "quote": "Garﬁeld 8/17/2026 9/4/2026 Reopen Sept 8",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Past maintenance."
+    },
+    {
+     "quote": "North Beach 10/13/2026 10/31/2026 Reopen Nov 2",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "North Beach only; past."
+    },
+    {
+     "quote": "Rossi 11/2/2026 11/21/2026 Reopen Nov 22",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Rossi only; past."
+    },
+    {
+     "quote": "Sava 12/1/2026 12/19/2026 Reopen Dec 22",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Sava only; past."
+    },
+    {
+     "quote": "Mission TBD TBD",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Mission only; no dates."
+    },
+    {
+     "quote": "8/22/2026, 12/12/2026 In Service Trainings",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "11/23/2026-11/29/2026 Hamilton Pool & Rec Center Wet Scrub",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Hamilton only; past."
     }
    ],
    "uncertain": [
-    "The winter schedule ends Dec 31, and nothing is printed for Jan 2, 2027 onward.",
-    "Wednesday 2:00-3:30pm prints only Rec/Family Swim with no pool and no lap swim, unlike other weekdays.",
-    "Thursday 9:00-10:45am Senior/Therapy Swim has no pool printed."
+    "The winter schedule ends 2026-12-31. No Garfield schedule is printed for dates after that.",
+    "Thursday senior swim (9:00-10:45) and Wednesday 2:00-3:30 Rec/Family Swim name no pool."
    ]
   },
   {
@@ -2166,7 +2151,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years … POOL CLOSED FRIDAYS 12/25/26 and 1/1/27",
      "source": "document-30660"
     },
     {
@@ -2177,7 +2162,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years … POOL CLOSED FRIDAYS 12/25/26 and 1/1/27",
      "source": "document-30660"
     },
     {
@@ -2364,19 +2349,24 @@
      "reason": "Date is before today."
     },
     {
-     "quote": "POOL CLOSED FRIDAYS 12/25/26 and 1/1/27",
+     "quote": "Lap Swim (6) 11:00 am – 12:30 pm (CLOSED on 12/24/26) … Lap Swim (3) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26) … Family Swim (3 lanes + Small Pool) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
      "source": "document-30660",
-     "reason": "Repeats the same sheet's Christmas and New Year note, which is recorded."
+     "reason": "Date is before today."
     },
     {
      "quote": "All pools will be closed on 8/22/26 and 12/12/26 from 8:30 am – 12:30pm for Aq. In-Service Training",
      "source": "document-29800",
-     "reason": "Past dates."
+     "reason": "Past dates; fall schedule."
     },
     {
      "quote": "All pools will be closed every 4th Thursday of the month from 12 pm – 2pm for Aquatics Division Training.",
      "source": "document-29800",
-     "reason": "Fall sheet; no 4th Thursday from today falls in the current winter window."
+     "reason": "Fall schedule has ended. The only 4th Thursday in the winter window, 12/24, is past."
+    },
+    {
+     "quote": "(CLOSED - 8/27, 9/24, 10/22)",
+     "source": "document-29800",
+     "reason": "Past dates."
     },
     {
      "quote": "All Pools will be closed on 9/7/26 for Labor Day;10/12/26 for Indigenous People’s Day; 11/11/26 for Veteran’s Day",
@@ -2399,139 +2389,44 @@
      "reason": "Past dates."
     },
     {
-     "quote": "Garfield 8/17/2026 9/4/2026 Reopen Sept 8",
+     "quote": "Garﬁeld 8/17/2026 9/4/2026 Reopen Sept 8",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Another pool; past."
+     "reason": "Garfield only; past."
     },
     {
      "quote": "North Beach 10/13/2026 10/31/2026 Reopen Nov 2",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Another pool; past."
+     "reason": "North Beach only; past."
     },
     {
      "quote": "Rossi 11/2/2026 11/21/2026 Reopen Nov 22",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Another pool; past."
+     "reason": "Rossi only; past."
     },
     {
      "quote": "Sava 12/1/2026 12/19/2026 Reopen Dec 22",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Another pool; past."
+     "reason": "Sava only; past."
     },
     {
      "quote": "-.Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
      "source": "swimming-pools",
-     "reason": "Another pool; past."
+     "reason": "Sava only; past."
     },
     {
      "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
      "source": "sava-pool-220",
-     "reason": "Another pool; past."
-    },
-    {
-     "quote": "Balboa pool will close at .5pm on Dec. 24th and Dec. 31st. We will be closed on Dec. 25th and Jan. 1st.",
-     "source": "document-30649",
-     "reason": "Balboa only; not worded as citywide."
-    },
-    {
-     "quote": "Balboa Pool will be closed from 11:30am-2pm on Thursday, December 24th.",
-     "source": "document-30649",
-     "reason": "Balboa only; past."
-    },
-    {
-     "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
-     "source": "document-30649",
-     "reason": "Balboa session; no applicable date from today."
-    },
-    {
-     "quote": "Closed Friday December 25, 2026 & January 1, 2027",
-     "source": "document-30658",
-     "reason": "Coffman cell; the sheet's citywide note is recorded."
-    },
-    {
-     "quote": "Closed every 4th Thursday of the Month for Training 12/24/26",
-     "source": "document-30658",
-     "reason": "Coffman only; past."
-    },
-    {
-     "quote": "POOL CLOSED- 12/13 FROM 8:30 AM-11:00 AM FOR INSERVICE TRAINING",
-     "source": "document-30659",
-     "reason": "Garfield only; past."
-    },
-    {
-     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting.",
-     "source": "document-30659",
-     "reason": "Date is before today."
-    },
-    {
-     "quote": "North Beach Pool will be CLOSED at 5:00pm on December 24 and December 31.",
-     "source": "document-30661",
-     "reason": "North Beach only."
-    },
-    {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
-     "source": "document-30661",
-     "reason": "The only 4th Thursday in the current window, 12/24, is past."
-    },
-    {
-     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 12/24)",
-     "source": "document-30661",
-     "reason": "North Beach session; past."
-    },
-    {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
-     "source": "document-30662",
-     "reason": "The only 4th Thursday in the current window, 12/24, is past."
-    },
-    {
-     "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 12/24)",
-     "source": "document-30662",
-     "reason": "North Beach session; past."
-    },
-    {
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663",
-     "reason": "Rossi sheet notice not worded as citywide."
-    },
-    {
-     "quote": "Pool closed 4th Thursday of the month from 12pm-2pm for training, December 24.",
-     "source": "document-30663",
-     "reason": "Rossi only; past."
-    },
-    {
-     "quote": "Closed December 24th, 12pm-2pm",
-     "source": "document-30663",
-     "reason": "Rossi only; past."
-    },
-    {
-     "quote": "Lap swim will end at 9:00am Sunday December 13th for training.",
-     "source": "document-30663",
-     "reason": "Rossi only; past."
-    },
-    {
-     "quote": "Lap Swim 12:30 p.m. -3:00 p.m. CLOSED12/24 FOR STAFF TRAINING",
-     "source": "document-30664",
-     "reason": "Sava session; past."
-    },
-    {
-     "quote": "Lap Swim 3:30 p.m. - 5:30 p.m. Starts at 2:30 p.m. on the 4th Thursday of the month after staff training",
-     "source": "document-30664",
-     "reason": "Sava only; no applicable date from today."
-    },
-    {
-     "quote": "Pool CLOSED every 4th Thursday for staff training 12:00 p.m. -2:00 p.m. (12/24)",
-     "source": "document-30664",
      "reason": "Sava only; past."
     },
     {
      "quote": "Balboa pool will be closed on these Holidays: Sept. 7th, Oct. 12th, Nov. 11th, and Nov. 26th and 27th.",
      "source": "document-29796",
-     "reason": "Past dates."
+     "reason": "Balboa only; past."
     },
     {
      "quote": "Balboa pool will be closed from 11:30am-2pm on Thursday 8/27, 9/24, and 10/22 for Aquatics division training.",
      "source": "document-29796",
-     "reason": "Past dates."
+     "reason": "Balboa only; past."
     },
     {
      "quote": "Inservice trainings: Saturdays- 8/22 and 12/12.",
@@ -2541,7 +2436,27 @@
     {
      "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
      "source": "document-29796",
-     "reason": "Superseded fall sheet."
+     "reason": "Balboa session in an ended fall schedule."
+    },
+    {
+     "quote": "Balboa pool will close at .5pm on Dec. 24th and Dec. 31st. We will be closed on Dec. 25th and Jan. 1st.",
+     "source": "document-30649",
+     "reason": "Worded for Balboa only. The same dates are covered by citywide notices."
+    },
+    {
+     "quote": "Balboa Pool will be closed from 11:30am-2pm on Thursday, December 24th.",
+     "source": "document-30649",
+     "reason": "Balboa only; past."
+    },
+    {
+     "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
+     "source": "document-30649",
+     "reason": "Balboa only; the only 4th Thursday in the window, 12/24, is past."
+    },
+    {
+     "quote": "Closed for In-Service August 22, 9am-1pm December 12, 9am- 2pm",
+     "source": "document-29798",
+     "reason": "Coffman sheet; past."
     },
     {
      "quote": "All city pools will be closed on 11/11/2026 in observance of Veterans Day and 11/26-27 for Thanksgiving",
@@ -2549,14 +2464,19 @@
      "reason": "Past dates."
     },
     {
-     "quote": "Closed for In-Service August 22, 9am-1pm December 12, 9am- 2pm",
+     "quote": "Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
      "source": "document-29798",
      "reason": "Past dates."
     },
     {
-     "quote": "Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
-     "source": "document-29798",
-     "reason": "Past dates."
+     "quote": "Closed Friday December 25, 2026 & January 1, 2027",
+     "source": "document-30658",
+     "reason": "Coffman timetable cell. The citywide note on the same sheet is applied."
+    },
+    {
+     "quote": "Closed every 4th Thursday of the Month for Training 12/24/26",
+     "source": "document-30658",
+     "reason": "Coffman; past."
     },
     {
      "quote": "All city pools will be closed on Oct. 12- Indigenous Peoples Day Nov. 11- Veterans Day Nov. 26 and 27- Thanksgiving",
@@ -2569,6 +2489,11 @@
      "reason": "Past dates."
     },
     {
+     "quote": "POOL CLOSED- 12/13 FROM 8:30 AM-11:00 AM FOR INSERVICE TRAINING",
+     "source": "document-30659",
+     "reason": "Garfield only; past."
+    },
+    {
      "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
      "source": "document-29953",
      "reason": "Past date."
@@ -2576,12 +2501,12 @@
     {
      "quote": "North Beach Pool will be CLOSED October 13- October 31 for ANUAL MAINTENANCE",
      "source": "document-29953",
-     "reason": "Past dates."
+     "reason": "North Beach only; past."
     },
     {
      "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
      "source": "document-29953",
-     "reason": "Superseded fall sheet; no applicable date."
+     "reason": "Ended fall schedule; no future date within it."
     },
     {
      "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
@@ -2589,7 +2514,7 @@
      "reason": "Past dates."
     },
     {
-     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 9/24 & 10/22)",
+     "quote": "(CLOSED 9/24 & 10/22)",
      "source": "document-29953",
      "reason": "Past dates."
     },
@@ -2601,12 +2526,12 @@
     {
      "quote": "North Beach Pool will be CLOSED October 13-October 31 for ANNUAL MAINTENCE.",
      "source": "document-29954",
-     "reason": "Past dates."
+     "reason": "North Beach only; past."
     },
     {
      "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
      "source": "document-29954",
-     "reason": "Superseded fall sheet; no applicable date."
+     "reason": "Ended fall schedule; no future date within it."
     },
     {
      "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
@@ -2614,9 +2539,34 @@
      "reason": "Past dates."
     },
     {
-     "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 9/24 & 10/22)",
+     "quote": "(CLOSED 9/24 & 10/22)",
      "source": "document-29954",
      "reason": "Past dates."
+    },
+    {
+     "quote": "North Beach Pool will be CLOSED at 5:00pm on December 24 and December 31.",
+     "source": "document-30661",
+     "reason": "Worded for North Beach only. The citywide 5pm notices are applied."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
+     "source": "document-30661",
+     "reason": "The only 4th Thursday in the window, 12/24, is past."
+    },
+    {
+     "quote": "(CLOSED 12/24)",
+     "source": "document-30661",
+     "reason": "Past date."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
+     "source": "document-30662",
+     "reason": "The only 4th Thursday in the window, 12/24, is past."
+    },
+    {
+     "quote": "(CLOSED 12/24)",
+     "source": "document-30662",
+     "reason": "Past date."
     },
     {
      "quote": "All city pools will be closed for holidays 9/7, 10/12,11/11, 11/26 and 11/27.",
@@ -2626,18 +2576,52 @@
     {
      "quote": "Pool closed 12pm-2pm 8/27, 9/24, 10/22 for training",
      "source": "document-29804",
-     "reason": "Past dates."
+     "reason": "Rossi; past."
     },
     {
      "quote": "Closed for annual maintenance 11/2-11/21 reopen 11/22",
      "source": "document-29804",
-     "reason": "Past dates."
+     "reason": "Rossi only; past."
+    },
+    {
+     "quote": "Holiday closures December 25 and January 1.",
+     "source": "document-30663",
+     "reason": "Rossi sheet note that does not say all pools. The same dates are covered by citywide notices."
+    },
+    {
+     "quote": "Closed December 24th, 12pm-2pm",
+     "source": "document-30663",
+     "reason": "Rossi; past."
+    },
+    {
+     "quote": "Pool closed 4th Thursday of the month from 12pm-2pm for training, December 24.",
+     "source": "document-30663",
+     "reason": "Rossi; past."
+    },
+    {
+     "quote": "Lap swim will end at 9:00am Sunday December 13th for training.",
+     "source": "document-30663",
+     "reason": "Rossi; past."
+    },
+    {
+     "quote": "CLOSED12/24 FOR STAFF TRAINING",
+     "source": "document-30664",
+     "reason": "Sava; past."
+    },
+    {
+     "quote": "Starts at 2:30 p.m. on the 4th Thursday of the month after staff training",
+     "source": "document-30664",
+     "reason": "Sava only; no future 4th Thursday in the window."
+    },
+    {
+     "quote": "Pool CLOSED every 4th Thursday for staff training 12:00 p.m. -2:00 p.m. (12/24)",
+     "source": "document-30664",
+     "reason": "Sava; past."
     }
    ],
    "uncertain": [
-    "The winter sheet ends 2027-01-02. No later schedule is printed.",
-    "Thursday and Friday family swim cells list lanes plus the Small Pool; they are recorded with pool 'small' although main-pool lanes are also included.",
-    "Thursday 2026-12-31: the 5pm closing cuts Parent and Tot (4:30 pm – 5:30 pm) short at 17:00."
+    "No Hamilton schedule is printed for dates after January 2, 2027.",
+    "December 31: the Thursday Parent and Tot session is printed 4:30 pm – 5:30 pm, but all pools close at 5pm, so it should end at 5pm."
    ]
   },
   {
@@ -3169,19 +3153,14 @@
      "reason": "Date is before today."
     },
     {
-     "quote": "Rec/Family Swim (shallow) CLOSED (12/24) 12:30pm – 3:30pm",
+     "quote": "Rec/Family Swim (shallow) CLOSED (12/24) 12:30pm – 3:30pm … Lap Swim (8) CLOSED (12/24) 12:30pm – 3:30pm",
      "source": "document-30670",
-     "reason": "Cancellation date is past."
-    },
-    {
-     "quote": "Lap Swim (8) CLOSED (12/24) 12:30pm – 3:30pm",
-     "source": "document-30670",
-     "reason": "Cancellation date is past."
+     "reason": "Date is before today."
     },
     {
      "quote": "Water Exercise (shallow) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
      "source": "document-30670",
-     "reason": "Water exercise is not a tracked program."
+     "reason": "Water exercise is not a tracked swim program."
     },
     {
      "quote": "Holiday Closures November 11, 2026 November 26, 2026 November 27, 2026",
@@ -3194,20 +3173,14 @@
      "reason": "Past date."
     },
     {
-     "quote": "Rec/Family Swim (shallow) CLOSED (10/22) 12:30pm – 3:30pm",
-     "source": "document-30210",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Lap Swim (8) CLOSED (10/22) 12:30pm – 3:30pm",
+     "quote": "Rec/Family Swim (shallow) CLOSED (10/22) 12:30pm – 3:30pm … Lap Swim (8) CLOSED (10/22) 12:30pm – 3:30pm",
      "source": "document-30210",
      "reason": "Past date."
     }
    ],
    "uncertain": [
-    "The winter sheet does not print the 5pm closing on 2026-12-31; it comes from citywide notices. The 3:30pm – 5:30pm lap and family sessions that day would end at 17:00.",
-    "The winter sheet ends 2027-01-02. No later schedule is printed.",
-    "Senior Lap Swim and family cells refer to a 'shallow' area, recorded as pool 'shallow'."
+    "December 31: MLK's own sheet marks only the 6:00pm – 7:00pm sessions closed and does not mention a 5pm closing. Citywide notices close all pools at 5pm, so the 3:30pm – 5:30pm lap and family swim should end at 5pm.",
+    "No MLK schedule is printed for dates after January 2, 2027."
    ]
   },
   {
@@ -3421,19 +3394,13 @@
    ],
    "not_applied": [
     {
-     "quote": "Mission Pool is closed for the season. We appreciate your use of the facility and your continuous support. We had a great season and hope you did too. The pool will reopen for 2027 season in mid-May.",
-     "source": "mission-community-pool-217",
-     "reason": "Used as the basis 'closed'. Not entered as a dated change because no exact reopening date is printed."
-    },
-    {
      "quote": "Mission TBD TBD",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Maintenance dates not set."
+     "reason": "Maintenance dates are not set."
     }
    ],
    "uncertain": [
-    "Reopening is only given as 'mid-May' 2027, with no exact date.",
-    "The annual maintenance draft lists Mission's maintenance dates as TBD."
+    "Mission Pool's page says: \"Mission Pool is closed for the season.\" and \"The pool will reopen for 2027 season in mid-May.\" No exact reopening date or 2027 schedule is printed."
    ]
   },
   {
@@ -3993,19 +3960,8 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "All city pools will close at 5pm on December 24 and 31.",
-     "source": "document-30663"
-    },
-    {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "closed",
-     "program": null,
-     "from": "17:00",
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
-     "source": "document-30664"
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -4026,80 +3982,91 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659"
+     "quote": "All city pools will close at 5pm on December 24 and 31.",
+     "source": "document-30663"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
+     "source": "document-30664"
     }
    ],
    "not_applied": [
     {
      "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
      "source": "document-30661",
-     "reason": "No 4th Thursday from today through the window end (Dec 24 has passed)."
+     "reason": "The only 4th Thursday in the window, 12/24, is past."
     },
     {
      "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
      "source": "document-30662",
-     "reason": "No 4th Thursday from today through the window end."
+     "reason": "The only 4th Thursday in the window, 12/24, is past."
     },
     {
      "quote": "Lap Swim 11:00am-2:00pm (CLOSED 12/24)",
      "source": "document-30661",
-     "reason": "Dec 24 is past."
+     "reason": "12/24 is past."
     },
     {
      "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 12/24)",
      "source": "document-30662",
-     "reason": "Dec 24 is past."
+     "reason": "12/24 is past."
     },
     {
      "quote": "North Beach Pool will be CLOSED October 13- October 31 for ANUAL MAINTENANCE",
      "source": "document-29953",
-     "reason": "Past."
-    },
-    {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
-     "source": "document-29953",
-     "reason": "Superseded fall sheet; no future date in its window."
-    },
-    {
-     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
-     "source": "document-29953",
-     "reason": "Past."
-    },
-    {
-     "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
-     "source": "document-29953",
-     "reason": "Past."
-    },
-    {
-     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 9/24 & 10/22)",
-     "source": "document-29953",
-     "reason": "Past."
+     "reason": "Past; fall schedule ended."
     },
     {
      "quote": "North Beach Pool will be CLOSED October 13-October 31 for ANNUAL MAINTENCE.",
      "source": "document-29954",
-     "reason": "Past."
+     "reason": "Past; fall schedule ended."
     },
     {
-     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
-     "source": "document-29954",
-     "reason": "Superseded fall sheet; no future date in its window."
-    },
-    {
-     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
-     "source": "document-29954",
-     "reason": "Past."
+     "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
+     "source": "document-29953",
+     "reason": "Past date."
     },
     {
      "quote": "All city pools will be CLOSED December 12 from 9am-12pm for Aquatics In-service Training",
      "source": "document-29954",
-     "reason": "Past."
+     "reason": "Past date."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12pm-2pm for Aquatics Division Training",
+     "source": "document-29953",
+     "reason": "Fall schedule ended."
+    },
+    {
+     "quote": "All city pools will be CLOSED every 4th Thursday of the month from 12p-2pm for Aquatics Division Training",
+     "source": "document-29954",
+     "reason": "Fall schedule ended."
+    },
+    {
+     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
+     "source": "document-29953",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "All city pools will be CLOSED on November 11 for Veteran's Day, November 26-27 for Thanksgiving",
+     "source": "document-29954",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Lap Swim 11:00am-2:00pm (CLOSED 9/24 & 10/22)",
+     "source": "document-29953",
+     "reason": "Past dates."
     },
     {
      "quote": "Lap Swim (Lap/Therapy) 11:15am-2:00pm (CLOSED 9/24 & 10/22)",
      "source": "document-29954",
-     "reason": "Past."
+     "reason": "Past dates."
     },
     {
      "quote": "North Beach 10/13/2026 10/31/2026 Reopen Nov 2",
@@ -4109,22 +4076,42 @@
     {
      "quote": "8/22/2026, 12/12/2026 In Service Trainings",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Past."
+     "reason": "Past dates."
     },
     {
      "quote": "11/23/2026-11/29/2026 Hamilton Pool & Rec Center Wet Scrub",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Past; Hamilton only."
+     "reason": "Past, and Hamilton only."
     },
     {
-     "quote": "Garﬁeld 8/17/2026 9/4/2026 Reopen Sept 8",
+     "quote": "Garfield 8/17/2026 9/4/2026 Reopen Sept 8",
      "source": "document-annual-maintenance-26-27",
-     "reason": "Past; Garfield only."
+     "reason": "Past, and Garfield only."
+    },
+    {
+     "quote": "Mission TBD TBD",
+     "source": "document-annual-maintenance-26-27",
+     "reason": "Mission only; no dates."
     },
     {
      "quote": "Mission Pool is closed for the season. We appreciate your use of the facility and your continuous support. We had a great season and hope you did too. The pool will reopen for 2027 season in mid-May.",
      "source": "mission-community-pool-217",
      "reason": "Mission Pool only."
+    },
+    {
+     "quote": "Balboa pool will close at .5pm on Dec. 24th and Dec. 31st. We will be closed on Dec. 25th and Jan. 1st.",
+     "source": "document-30649",
+     "reason": "Balboa only; not stated as citywide."
+    },
+    {
+     "quote": "Balboa Pool will be closed from 11:30am-2pm on Thursday, December 24th.",
+     "source": "document-30649",
+     "reason": "Balboa only; past."
+    },
+    {
+     "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
+     "source": "document-30649",
+     "reason": "Balboa only; no future 4th Thursday in its window."
     },
     {
      "quote": "Balboa pool will be closed on these Holidays: Sept. 7th, Oct. 12th, Nov. 11th, and Nov. 26th and 27th.",
@@ -4139,62 +4126,37 @@
     {
      "quote": "Inservice trainings: Saturdays- 8/22 and 12/12.",
      "source": "document-29796",
-     "reason": "Past."
+     "reason": "Past dates."
     },
     {
      "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
      "source": "document-29796",
-     "reason": "Balboa only; superseded sheet."
-    },
-    {
-     "quote": "Balboa pool will close at 5pm on Dec. 24th and Dec. 31st. We will be closed on Dec. 25th and Jan. 1st.",
-     "source": "document-30649",
-     "reason": "Balboa-specific notice."
-    },
-    {
-     "quote": "Balboa Pool will be closed from 11:30am-2pm on Thursday, December 24th.",
-     "source": "document-30649",
-     "reason": "Balboa only; past."
-    },
-    {
-     "quote": "Lap Swim Closed every 4th Thursday of the month 11:30am-2:00pm",
-     "source": "document-30649",
-     "reason": "Balboa only; no future date in window."
-    },
-    {
-     "quote": "Closed for In-Service August 22, 9am-1pm December 12, 9am- 2pm",
-     "source": "document-29798",
-     "reason": "Coffman only; past."
-    },
-    {
-     "quote": "All city pools will be closed on 11/11/2026 in observance of Veterans Day and 11/26-27 for Thanksgiving",
-     "source": "document-29798",
-     "reason": "Past."
-    },
-    {
-     "quote": "Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
-     "source": "document-29798",
-     "reason": "Past."
+     "reason": "Balboa fall schedule ended."
     },
     {
      "quote": "Closed Friday December 25, 2026 & January 1, 2027",
      "source": "document-30658",
-     "reason": "Coffman timetable cell; the citywide note on the same sheet is recorded instead."
+     "reason": "Coffman's own cell; its citywide note is recorded instead."
     },
     {
-     "quote": "Closed every 4th Thursday of the Month for Training 12/24/26",
+     "quote": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 12/24/26",
      "source": "document-30658",
      "reason": "Coffman only; past."
     },
     {
-     "quote": "All city pools will be closed on Oct. 12- Indigenous Peoples Day Nov. 11- Veterans Day Nov. 26 and 27- Thanksgiving",
-     "source": "document-29799",
-     "reason": "Past."
+     "quote": "Closed for In-Service August 22, 9am-1pm December 12, 9am- 2pm",
+     "source": "document-29798",
+     "reason": "Past dates."
     },
     {
-     "quote": "All city pools will be closed from 11 am -2 pm on Thursday 9/24 and 10/22 for staff training.",
-     "source": "document-29799",
-     "reason": "Past."
+     "quote": "All city pools will be closed on 11/11/2026 in observance of Veterans Day and 11/26-27 for Thanksgiving",
+     "source": "document-29798",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Lap Swim 11:30am-1:00pm Closed every 4th Thursday of the Month for Training 8/27, 9/24, 10/22",
+     "source": "document-29798",
+     "reason": "Coffman only; past."
     },
     {
      "quote": "POOL CLOSED- 12/13 FROM 8:30 AM-11:00 AM FOR INSERVICE TRAINING",
@@ -4202,94 +4164,129 @@
      "reason": "Garfield only; past."
     },
     {
-     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting.",
-     "source": "document-30659",
-     "reason": "Past."
+     "quote": "All city pools will be closed on Oct. 12- Indigenous Peoples Day Nov. 11- Veterans Day Nov. 26 and 27- Thanksgiving",
+     "source": "document-29799",
+     "reason": "Past dates."
     },
     {
-     "quote": "All pools will be closed on 8/22/26 and 12/12/26 from 8:30 am – 12:30pm for Aq. In-Service Training",
-     "source": "document-29800",
-     "reason": "Past."
-    },
-    {
-     "quote": "All pools will be closed every 4th Thursday of the month from 12 pm – 2pm for Aquatics Division Training.",
-     "source": "document-29800",
-     "reason": "Superseded fall sheet; no future date in its window."
-    },
-    {
-     "quote": "All Pools will be closed on 9/7/26 for Labor Day;10/12/26 for Indigenous People’s Day; 11/11/26 for Veteran’s Day",
-     "source": "document-29800",
-     "reason": "Past."
-    },
-    {
-     "quote": "Hamilton Pool will be closed for maintenance from 11/23 to 11/29/26",
-     "source": "document-29800",
-     "reason": "Hamilton only; past."
-    },
-    {
-     "quote": "(CLOSED - 8/27, 9/24, 10/22)",
-     "source": "document-29800",
-     "reason": "Hamilton Thursday cells; past."
+     "quote": "All city pools will be closed from 11 am -2 pm on Thursday 9/24 and 10/22 for staff training.",
+     "source": "document-29799",
+     "reason": "Past dates."
     },
     {
      "quote": "All pools will be closed on 12/24/26 from 11 am – 2 pm",
      "source": "document-30660",
-     "reason": "Past."
-    },
-    {
-     "quote": "(CLOSED on 12/24/26) … (CLOSED until 2pm on 12/24/26)",
-     "source": "document-30660",
-     "reason": "Hamilton Thursday cells; past."
+     "reason": "12/24 is past."
     },
     {
      "quote": "POOL CLOSED FRIDAYS 12/25/26 and 1/1/27",
      "source": "document-30660",
-     "reason": "Hamilton timetable cell; the all-pools note on the same sheet is recorded instead."
+     "reason": "Hamilton's own cell; its citywide note is recorded instead."
     },
     {
-     "quote": "Holiday Closures November 11, 2026 November 26, 2026 November 27, 2026",
-     "source": "document-30210",
-     "reason": "Past; MLK sheet."
+     "quote": "Lap Swim (6) 11:00 am – 12:30 pm (CLOSED on 12/24/26)",
+     "source": "document-30660",
+     "reason": "Hamilton only; past."
     },
     {
-     "quote": "Training Closures December 12, 2026",
-     "source": "document-30210",
-     "reason": "Past."
+     "quote": "Lap Swim (3) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
+     "source": "document-30660",
+     "reason": "Hamilton only; past."
     },
     {
-     "quote": "CLOSED (10/22)",
-     "source": "document-30210",
-     "reason": "MLK cells; past."
+     "quote": "Family Swim (3 lanes + Small Pool) 1:00 pm – 3:00 pm (CLOSED until 2pm on 12/24/26)",
+     "source": "document-30660",
+     "reason": "Hamilton only; past."
+    },
+    {
+     "quote": "All pools will be closed on 8/22/26 and 12/12/26 from 8:30 am – 12:30pm for Aq. In-Service Training",
+     "source": "document-29800",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "All pools will be closed every 4th Thursday of the month from 12 pm – 2pm for Aquatics Division Training.",
+     "source": "document-29800",
+     "reason": "Fall schedule ended."
+    },
+    {
+     "quote": "All Pools will be closed on 9/7/26 for Labor Day;10/12/26 for Indigenous People’s Day; 11/11/26 for Veteran’s Day",
+     "source": "document-29800",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Hamilton Pool will be closed for maintenance from 11/23 to 11/29/26",
+     "source": "document-29800",
+     "reason": "Past, and Hamilton only."
+    },
+    {
+     "quote": "Lap Swim (6) 11:00 am – 12:30 pm (CLOSED - 8/27, 9/24, 10/22)",
+     "source": "document-29800",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Lap Swim (4) 1:00 pm – 3:00 pm (CLOSED - 8/27, 9/24, 10/22)",
+     "source": "document-29800",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Family Swim (2 lanes + Small Pool) 1:00 pm – 3:00 pm (CLOSED - 8/27, 9/24, 10/22)",
+     "source": "document-29800",
+     "reason": "Past dates."
     },
     {
      "quote": "Training Closures December 24, 2026 12:00 PM – 2:30 PM",
      "source": "document-30670",
-     "reason": "Past."
+     "reason": "MLK only; past."
     },
     {
      "quote": "Holiday Closures December 25, 2026 January 1, 2027",
      "source": "document-30670",
-     "reason": "MLK-specific notice."
+     "reason": "MLK's own notice; not stated as citywide."
     },
     {
-     "quote": "CLOSED (12/24)",
+     "quote": "Rec/Family Swim (shallow) CLOSED (12/24) 12:30pm – 3:30pm",
      "source": "document-30670",
-     "reason": "MLK rec/family and lap cells; past."
+     "reason": "MLK only; past."
+    },
+    {
+     "quote": "Lap Swim (8) CLOSED (12/24) 12:30pm – 3:30pm",
+     "source": "document-30670",
+     "reason": "MLK only; past."
     },
     {
      "quote": "Water Exercise (shallow) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
      "source": "document-30670",
-     "reason": "MLK water exercise; skipped program."
+     "reason": "MLK only; water exercise."
     },
     {
      "quote": "Lap Swim (8) CLOSED (12/24, 12/31) 6:00pm – 7:00pm",
      "source": "document-30670",
      "reason": "MLK only."
+    },
+    {
+     "quote": "Holiday Closures November 11, 2026 November 26, 2026 November 27, 2026",
+     "source": "document-30210",
+     "reason": "Past dates."
+    },
+    {
+     "quote": "Training Closures December 12, 2026",
+     "source": "document-30210",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Rec/Family Swim (shallow) CLOSED (10/22) 12:30pm – 3:30pm",
+     "source": "document-30210",
+     "reason": "MLK only; past."
+    },
+    {
+     "quote": "Lap Swim (8) CLOSED (10/22) 12:30pm – 3:30pm",
+     "source": "document-30210",
+     "reason": "MLK only; past."
     }
    ],
    "uncertain": [
-    "Wednesday 10:30-11:30: lap (cool) and rec/family (warm) are printed only for 12/23 and 12/30, so only 12/30 is recorded, as an added session.",
-    "Warm pool sessions headed 'Lap Swim (Lap/Therapy)' are recorded as lap swim.",
+    "Wednesday 10:30-11:30: the slot is dated (SFUSD on 12/16; lap in the cool pool and Rec/Family in the warm pool on 12/23 and 12/30). Only 12/30 is recorded, as an added session, not as a weekly row.",
+    "Warm pool 'Lap Swim (Lap/Therapy)' sessions are recorded as lap only. The sheet does not say whether they are also therapy swim.",
     "No schedule is printed for dates after January 2, 2027."
    ]
   },
@@ -4550,50 +4547,6 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
      "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
      "source": "document-30658"
     },
@@ -4651,6 +4604,50 @@
      "pool": null,
      "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
      "source": "document-30660"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
     },
     {
      "start_date": "2026-12-25",
@@ -4704,19 +4701,8 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "All City Pools will be CLOSED at 5:00pm on December 24 and December 31.",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "closed",
-     "program": null,
-     "from": "17:00",
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
-     "source": "document-30664"
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -4737,40 +4723,51 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659"
+     "quote": "All City Pools will be CLOSED at 5:00pm on December 24 and December 31.",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
+     "source": "document-30664"
     }
    ],
    "not_applied": [
     {
      "quote": "Closed December 24th, 12pm-2pm",
      "source": "document-30663",
-     "reason": "Past."
+     "reason": "12/24 is past."
     },
     {
      "quote": "Pool closed 4th Thursday of the month from 12pm-2pm for training, December 24.",
      "source": "document-30663",
-     "reason": "Past; no other 4th Thursday in the window."
+     "reason": "12/24 is past."
     },
     {
      "quote": "Lap swim will end at 9:00am Sunday December 13th for training.",
      "source": "document-30663",
-     "reason": "Past."
+     "reason": "Past date."
     },
     {
      "quote": "All city pools will be closed for holidays 9/7, 10/12,11/11, 11/26 and 11/27.",
      "source": "document-29804",
-     "reason": "Past."
+     "reason": "Past dates."
     },
     {
      "quote": "Pool closed 12pm-2pm 8/27, 9/24, 10/22 for training",
      "source": "document-29804",
-     "reason": "Past."
+     "reason": "Past dates."
     },
     {
      "quote": "Closed for annual maintenance 11/2-11/21 reopen 11/22",
      "source": "document-29804",
-     "reason": "Past."
+     "reason": "Past maintenance."
     },
     {
      "quote": "Rossi 11/2/2026 11/21/2026 Reopen Nov 22",
@@ -4779,9 +4776,8 @@
     }
    ],
    "uncertain": [
-    "The winter schedule ends December 31, 2026; no Rossi schedule is printed for January 2027 (January 1 is a holiday closure).",
-    "Thursday December 31: the 6:15pm-7:30pm lap and rec/family sessions fall after the 5pm closure, so they will not run.",
-    "The Sunday lap swim prints 7:30am-9:30am in the winter sheet; the 9:00am early end applied only to December 13."
+    "The Rossi winter schedule ends December 31. No Rossi schedule is printed for January 2027; only the January 1 closure is known.",
+    "The winter sheet has no Friday or Saturday columns."
    ]
   },
   {
@@ -4906,7 +4902,7 @@
      "from": "12:30",
      "to": "15:00",
      "pool": null,
-     "quote": "Lap Swim 12:30 p.m. -3:00 p.m.",
+     "quote": "Lap Swim 12:30 p.m. -3:00 p.m. CLOSED12/24 FOR STAFF TRAINING",
      "source": "document-30664"
     },
     {
@@ -4915,7 +4911,7 @@
      "from": "15:30",
      "to": "17:30",
      "pool": null,
-     "quote": "Lap Swim 3:30 p.m. - 5:30 p.m.",
+     "quote": "Lap Swim 3:30 p.m. - 5:30 p.m. Starts at 2:30 p.m. on the 4th Thursday of the month after staff training",
      "source": "document-30664"
     },
     {
@@ -5041,50 +5037,6 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
      "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
      "source": "document-30658"
     },
@@ -5142,6 +5094,50 @@
      "pool": null,
      "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
      "source": "document-30660"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
     },
     {
      "start_date": "2026-12-31",
@@ -5173,19 +5169,8 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "All City Pools will be CLOSED at 5:00pm on December 24 and December 31.",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "closed",
-     "program": null,
-     "from": "17:00",
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will close at 5pm on December 24 and 31.",
-     "source": "document-30663"
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -5206,45 +5191,45 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659"
+     "quote": "All City Pools will be CLOSED at 5:00pm on December 24 and December 31.",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will close at 5pm on December 24 and 31.",
+     "source": "document-30663"
     }
    ],
    "not_applied": [
     {
+     "quote": "Pool CLOSED every 4th Thursday for staff training 12:00 p.m. -2:00 p.m. (12/24)",
+     "source": "document-30664",
+     "reason": "12/24 is past; no other 4th Thursday falls in the window."
+    },
+    {
      "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
      "source": "swimming-pools",
-     "reason": "Maintenance has ended."
+     "reason": "Past maintenance."
     },
     {
      "quote": "Sava Pool is closed for Annual Maintenance Dec 2 and reopening on Dec 22.",
      "source": "sava-pool-220",
-     "reason": "Maintenance has ended."
+     "reason": "Past maintenance."
     },
     {
      "quote": "Sava 12/1/2026 12/19/2026 Reopen Dec 22",
      "source": "document-annual-maintenance-26-27",
      "reason": "Past maintenance."
-    },
-    {
-     "quote": "CLOSED12/24 FOR STAFF TRAINING",
-     "source": "document-30664",
-     "reason": "Past."
-    },
-    {
-     "quote": "Pool CLOSED every 4th Thursday for staff training 12:00 p.m. -2:00 p.m. (12/24)",
-     "source": "document-30664",
-     "reason": "Past; no other 4th Thursday in the window."
-    },
-    {
-     "quote": "Starts at 2:30 p.m. on the 4th Thursday of the month after staff training",
-     "source": "document-30664",
-     "reason": "Only applies on 4th Thursdays; none left in the window."
     }
    ],
    "uncertain": [
-    "Thursday December 31: the 3:30-5:30 p.m. lap swim ends at 5 p.m. because of the citywide early closure.",
-    "The pool page names the document 'Dec5-Jan2', but the sheet prints December 22 to January 2; the printed dates are used.",
+    "The document link is named 'Dec5-Jan2' but the sheet heading says December 22 to January 2. The heading is used.",
     "No schedule is printed for dates after January 2, 2027."
    ]
   }

@@ -420,7 +420,7 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
      "source": "document-30659"
     },
     {
@@ -468,14 +468,10 @@
      "source": "document-30664"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663",
-     "reason": "The notice does not state that it applies beyond Rossi Pool."
-    }
-   ],
-   "uncertain": []
+   "not_applied": [],
+   "uncertain": [
+    "Friday's Senior/Therapy/Access Swim is classified as senior; the schedule does not separately describe access eligibility."
+   ]
   },
   {
    "pool": "coffman-pool",
@@ -626,7 +622,7 @@
      "from": "09:00",
      "to": "10:30",
      "pool": null,
-     "quote": "Senior Swim/ Self-Guided Exercise 9:00am-10:30am",
+     "quote": "Senior Swim/ Self-Guided Exercise 9:00am-10:30am … Closed Friday December 25, 2026 & January 1, 2027",
      "source": "document-30658"
     },
     {
@@ -635,7 +631,7 @@
      "from": "11:00",
      "to": "13:00",
      "pool": null,
-     "quote": "Lap Swim 11:00am-1:00pm",
+     "quote": "Lap Swim 11:00am-1:00pm … Closed Friday December 25, 2026 & January 1, 2027",
      "source": "document-30658"
     },
     {
@@ -644,7 +640,7 @@
      "from": "14:00",
      "to": "15:00",
      "pool": null,
-     "quote": "Rec Swim 2:00pm-3:00pm",
+     "quote": "Rec Swim 2:00pm-3:00pm … Closed Friday December 25, 2026 & January 1, 2027",
      "source": "document-30658"
     },
     {
@@ -653,7 +649,7 @@
      "from": "15:30",
      "to": "17:30",
      "pool": null,
-     "quote": "Family Swim 3:30pm-5:30pm",
+     "quote": "Family Swim 3:30pm-5:30pm … Closed Friday December 25, 2026 & January 1, 2027",
      "source": "document-30658"
     },
     {
@@ -877,7 +873,7 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
      "source": "document-30659"
     },
     {
@@ -925,13 +921,7 @@
      "source": "document-30664"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663",
-     "reason": "The notice does not state that it applies beyond Rossi Pool."
-    }
-   ],
+   "not_applied": [],
    "uncertain": []
   },
   {
@@ -1483,7 +1473,7 @@
      "from": "17:00",
      "to": null,
      "pool": null,
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
      "source": "document-30659"
     },
     {
@@ -1531,13 +1521,7 @@
      "source": "document-30664"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663",
-     "reason": "The notice does not state that it applies beyond Rossi Pool."
-    }
-   ],
+   "not_applied": [],
    "uncertain": []
   },
   {
@@ -1995,7 +1979,7 @@
    ],
    "not_applied": [],
    "uncertain": [
-    "Family Swim (3 lanes + Small Pool) and Family Swim (2 lanes + Small Pool) also use lanes in an unnamed pool."
+    "Family Swim (3 lanes + Small Pool) also includes lanes in the larger pool; its printed name is not given."
    ]
   },
   {
@@ -2038,7 +2022,7 @@
      "program": "family",
      "from": "12:30",
      "to": "15:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 12:30pm – 3:30pm",
      "source": "document-30670"
     },
@@ -2056,7 +2040,7 @@
      "program": "family",
      "from": "15:30",
      "to": "17:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 3:30pm – 5:30pm",
      "source": "document-30670"
     },
@@ -2101,7 +2085,7 @@
      "program": "family",
      "from": "12:30",
      "to": "15:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 12:30pm – 3:30pm",
      "source": "document-30670"
     },
@@ -2119,7 +2103,7 @@
      "program": "family",
      "from": "15:30",
      "to": "17:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 3:30pm – 5:30pm",
      "source": "document-30670"
     },
@@ -2164,7 +2148,7 @@
      "program": "family",
      "from": "12:30",
      "to": "15:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) CLOSED (12/24) 12:30pm – 3:30pm",
      "source": "document-30670"
     },
@@ -2182,7 +2166,7 @@
      "program": "family",
      "from": "15:30",
      "to": "17:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 3:30pm – 5:30pm",
      "source": "document-30670"
     },
@@ -2227,7 +2211,7 @@
      "program": "family",
      "from": "12:30",
      "to": "15:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 12:30pm – 3:30pm",
      "source": "document-30670"
     },
@@ -2245,7 +2229,7 @@
      "program": "family",
      "from": "15:30",
      "to": "17:30",
-     "pool": "shallow",
+     "pool": null,
      "quote": "Rec/Family Swim (shallow) 3:30pm – 5:30pm",
      "source": "document-30670"
     },
@@ -2296,6 +2280,28 @@
      "from": null,
      "to": null,
      "pool": null,
+     "quote": "Holiday Closures December 25, 2026 January 1, 2027",
+     "source": "document-30670"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Holiday Closures December 25, 2026 January 1, 2027",
+     "source": "document-30670"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
      "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
      "source": "document-30658"
     },
@@ -2419,28 +2425,6 @@
      "pool": null,
      "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
      "source": "document-30664"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Holiday Closures December 25, 2026 January 1, 2027",
-     "source": "document-30670"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Holiday Closures December 25, 2026 January 1, 2027",
-     "source": "document-30670"
     },
     {
      "start_date": "2026-12-31",
@@ -2527,9 +2511,7 @@
      "reason": "Water exercise is excluded."
     }
    ],
-   "uncertain": [
-    "Senior Lap Swim (4 & shallow) uses lanes and a shallow area; the lanes' pool is not named."
-   ]
+   "uncertain": []
   },
   {
    "pool": "mission-community-pool",
@@ -2740,15 +2722,10 @@
      "source": "document-30664"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Mission TBD TBD",
-     "source": "document-annual-maintenance-26-27",
-     "reason": "Maintenance dates are unspecified."
-    }
-   ],
+   "not_applied": [],
    "uncertain": [
-    "mission-community-pool-217: Mission Pool is closed for the season and will reopen in mid-May 2027; exact closure and reopening dates are not printed."
+    "mission-community-pool-217: Mission Pool is closed for the season and will reopen in mid-May 2027; exact closing and reopening dates are not printed.",
+    "document-annual-maintenance-26-27: Mission maintenance dates are TBD."
    ]
   },
   {
@@ -3136,138 +3113,6 @@
      "source": "document-30662"
     },
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
-     "source": "document-30664"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
-     "source": "document-30664"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "closed",
@@ -3277,6 +3122,17 @@
      "pool": null,
      "quote": "All Pools will close at 5 PM on Thursday Dec 24 and 31.",
      "source": "swimming-pools"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -3332,15 +3188,141 @@
      "pool": null,
      "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
      "source": "document-30664"
-    }
-   ],
-   "not_applied": [
+    },
     {
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659",
-     "reason": "Garfield-specific program notice; citywide closing is separately recorded."
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
+     "source": "document-30664"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
+     "source": "document-30664"
     }
    ],
+   "not_applied": [],
    "uncertain": []
   },
   {
@@ -3357,7 +3339,7 @@
      "from": "07:30",
      "to": "09:30",
      "pool": null,
-     "quote": "Lap Swim 7:30am-9:30am",
+     "quote": "Lap Swim 7:30am-9:30am … Lap swim will end at 9:00am Sunday December 13th for training.",
      "source": "document-30663"
     },
     {
@@ -3546,7 +3528,7 @@
      "from": "12:30",
      "to": "15:45",
      "pool": null,
-     "quote": "Lap Swim 12:30pm-3:45pm",
+     "quote": "Lap Swim 12:30pm-3:45pm … Closed December 24th, 12pm-2pm",
      "source": "document-30663"
     },
     {
@@ -3571,160 +3553,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Holiday closures December 25 and January 1.",
-     "source": "document-30663"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
-     "source": "document-30664"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
-     "source": "document-30664"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "closed",
@@ -3734,6 +3562,17 @@
      "pool": null,
      "quote": "All Pools will close at 5 PM on Thursday Dec 24 and 31.",
      "source": "swimming-pools"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -3778,17 +3617,165 @@
      "pool": null,
      "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
      "source": "document-30664"
-    }
-   ],
-   "not_applied": [
+    },
     {
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659",
-     "reason": "Garfield-specific program notice; citywide closing is separately recorded."
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Holiday closures December 25 and January 1.",
+     "source": "document-30663"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Holiday closures December 25 and January 1.",
+     "source": "document-30663"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
+     "source": "document-30664"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
+     "source": "document-30664"
     }
    ],
+   "not_applied": [],
    "uncertain": [
-    "The printed Rossi schedule ends December 31; no later weekly schedule is supplied."
+    "The Wednesday lap swim ending at 3:30 is printed without am or pm; the afternoon placement indicates 3:30 pm."
    ]
   },
   {
@@ -4019,138 +4006,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
-     "source": "document-30658"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
-     "source": "document-30659"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
-     "source": "document-30660"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30661"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
-     "source": "document-30662"
-    },
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
-     "source": "document-30664"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
-     "source": "document-30664"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "closed",
@@ -4160,6 +4015,17 @@
      "pool": null,
      "quote": "All Pools will close at 5 PM on Thursday Dec 24 and 31.",
      "source": "swimming-pools"
+    },
+    {
+     "start_date": "2026-12-31",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": "17:00",
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed from 11 am to 2 pm on 12/24 for the staff meeting. Programs will end at 5 pm on 12/24 and 12/31",
+     "source": "document-30659"
     },
     {
      "start_date": "2026-12-31",
@@ -4204,15 +4070,141 @@
      "pool": null,
      "quote": "All city pools will be CLOSED at 5 p.m. on December 24TH & 31ST",
      "source": "document-30664"
-    }
-   ],
-   "not_applied": [
+    },
     {
-     "quote": "Programs will end at 5 pm on 12/24 and 12/31",
-     "source": "document-30659",
-     "reason": "Garfield-specific program notice; citywide closing is separately recorded."
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on 12/25/2026 in observance of Christmas and 1/1/27 for New Years",
+     "source": "document-30658"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be closed on Dec. 25- Christmas Day Jan.1- New Year's Day",
+     "source": "document-30659"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All Pools will be closed on Fridays 12/25/26 for Christmas and 1/1/27 for New Years",
+     "source": "document-30660"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30661"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED on December25 for Christmas and January 1 for New Years",
+     "source": "document-30662"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2026-12-25",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
+     "source": "document-30664"
+    },
+    {
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "All city pools will be CLOSED December 25TH for Christmas & January 1ST New Years",
+     "source": "document-30664"
     }
    ],
+   "not_applied": [],
    "uncertain": []
   }
  ],
