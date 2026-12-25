@@ -103,6 +103,9 @@ use a reviewed saved plan as described in the Terraform runbook.
 Set the production Worker secret `REVIEW_TO` to one verified owner address with
 `wrangler secret put REVIEW_TO --config worker/wrangler.toml`. Enter it at the
 prompt. Keep it out of Git, local development and preview configuration.
-Removing the secret stops the digest. Cloudflare Email Service manages the
+Removing the secret stops both the digest and schedule update emails.
+Only the schedule publish job has `id-token: write` in this workflow. It requests
+a short-lived GitHub identity for each notification. No email address or
+persistent notification token is stored in GitHub. Cloudflare Email Service manages the
 sending subdomain `review.swimfrancisco.com`. The Worker uses its native
 `EMAIL` binding and needs no email API token.

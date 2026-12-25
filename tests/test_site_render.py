@@ -159,7 +159,12 @@ def _canonical_spot_extras() -> dict[str, dict[str, object]]:
     return extras
 
 
-def test_all_spots_have_access_classification() -> None:
+def test_all_spots_have_access_classification(built_site: Path) -> None:
+    publishers = tomllib.loads((ROOT / "schedules" / "publishers.toml").read_text())
+    managed = {
+        pool["id"] for publisher in publishers["publisher"]
+        if publisher.get("live") for pool in publisher["pools"]
+    }
     valid_access_modes = {"public", "limited_public", "membership", "private"}
     valid_payment_models = {"free", "session", "day_pass", "membership", "therapy", "unknown"}
     valid_schedule_bases = {
@@ -181,7 +186,11 @@ def test_all_spots_have_access_classification() -> None:
         assert extra.get("payment_model") in valid_payment_models, path.name
         if extra.get("type") == "pool":
             schedules = extra.get("schedules") or []
-            assert schedules, f"{path.name}: pool has no schedules"
+            if not schedules:
+                # A live publisher can withdraw every date when its evidence changes.
+                assert path.stem in managed, f"{path.name}: pool has no schedules"
+                assert "Schedule not yet verified." in _read(built_site, path.stem)
+                continue
             for sched in schedules:
                 assert sched.get("schedule_basis") in valid_schedule_bases, path.name
                 # effective_start is required: the three active-schedule

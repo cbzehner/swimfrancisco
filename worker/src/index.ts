@@ -11,6 +11,7 @@ import recParkRecord from "../../schedules/record/rec-park/record.json" with { t
 import { assembleAndPersist } from "./assemble.ts";
 import { readConditionsRaw } from "./kv.ts";
 import { handlePosthog, isPosthogPath } from "./posthog.ts";
+import { receipt } from "./receipts.ts";
 import { sendReview } from "./review.ts";
 
 export interface Env {
@@ -98,6 +99,8 @@ export default {
     if (isPosthogPath(url.pathname)) {
       return handlePosthog(request, ctx);
     }
+
+    if (path === "/api/schedule-receipt") return receipt(request, env);
 
     if (path === "/api/conditions") {
       if (request.method !== "GET" && request.method !== "HEAD") {

@@ -13,6 +13,12 @@ Conditions responses use `cache-control: public, max-age=900, s-maxage=900`
 same-colo edge cache on a best-effort basis). The API is same-origin and sends no
 CORS headers. Map configuration uses `cache-control: no-store`.
 
+- `POST /api/schedule-receipt` accepts [schedule updates](../schedules/README.md#schedule-update-emails)
+  from the schedule workflow on main. The Worker verifies GitHub’s signed
+  identity against the repository, workflow, event and request body. It uses
+  the same owner address as the digest. KV records each successful send for
+  seven days by run, stage and commit. Duplicate suppression is best effort.
+
 ## Scheduled trigger
 
 A cron trigger runs hourly (`0 * * * *`, see `wrangler.toml`). The scheduled handler calls `assembleAndPersist`, which fetches upstream data and writes the `conditions` key to KV. With `REVIEW_TO` set, a separate task can email [schedule questions](../schedules/README.md#questions-for-the-city) to the owner and save sent IDs in the `review` key. Static schedule pages do not depend on the calendar day of the build, so the cron has no build side effect.

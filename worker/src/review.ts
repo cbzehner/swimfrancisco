@@ -9,7 +9,7 @@ export interface ReviewEnv {
 }
 
 const KEY = "review";
-const FROM = "schedules@review.swimfrancisco.com";
+export const FROM = "schedules@review.swimfrancisco.com";
 const DOCUMENT_URL = "https://recpark.sf.gov/DocumentCenter/View/";
 const FALLBACK_URL = "https://recpark.sf.gov/482/Swimming-Pools";
 // Unexpired ids are never evicted; a full ledger holds back new questions.
@@ -154,15 +154,22 @@ function body(questions: Question[]): string {
   return `Hello,\n\nCould you help with these questions about the public pool schedules?\n\n${entries.join("\n\n")}\n\nThank you!\n`;
 }
 
-export async function sendReview(env: ReviewEnv, record: unknown, now: Date): Promise<void> {
-  const { EMAIL, CONDITIONS } = env;
+export function ownerAddress(env: ReviewEnv) {
   const to = env.REVIEW_TO?.trim();
-  if (!to || !EMAIL) return;
+  if (!to) return;
   // Exactly one bare address. The value is never logged or put in an error.
   if (!/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(to)) {
     console.error("review digest skipped: REVIEW_TO is not a single email address");
     return;
   }
+
+  return to;
+}
+
+export async function sendReview(env: ReviewEnv, record: unknown, now: Date): Promise<void> {
+  const { EMAIL, CONDITIONS } = env;
+  const to = ownerAddress(env);
+  if (!to || !EMAIL) return;
 
   const today = pacificDay.format(now);
   const current = currentQuestions(record, today);

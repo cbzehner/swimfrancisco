@@ -70,6 +70,26 @@ just schedules-agents publish --preview         # decide again from the last rea
 
 The report is in `tmp/schedule-run/report.md`. Each workflow run also shows it.
 
+## Schedule update emails
+
+The publisher compares the previous and proposed pages for today through
+370 days ahead. It uses the site’s schedule logic for swim sessions, facility
+access and closures. Expired dates and changes to verification metadata alone
+stay quiet. The decision artifact includes the grouped differences in
+`receipt.json` when the workflow creates a commit.
+
+- Reductions and dates that become unverified trigger an early warning.
+  Publication continues while you check the source.
+- After the production check confirms the exact commit, the owner gets one
+  email summarizing all changed pools, with processing and verification times.
+- If promotion fails or production verification times out, the owner gets
+  an alert instead of confirmation. Runs that stop before preparing a change
+  or lose their runner still depend on GitHub monitoring.
+
+The Worker sends these messages separately from city questions. Failed
+delivery produces a workflow warning and does not block the schedule.
+A manual run with no staged changes tests authentication without sending mail.
+
 ## Questions for the city
 
 The hourly Worker checks the latest deployed Rec & Park record. It emails the
