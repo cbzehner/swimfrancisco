@@ -70,7 +70,7 @@ label = "Club hours"
 sessions = []
 effective_start = "2026-12-23"
 schedule_basis = "facility_hours"
-effective_end = "2027-01-05"
+effective_end = "2026-12-24"
 last_verified_at = "2026-12-23"
 
 [[extra.schedules.access_hours]]
@@ -130,6 +130,103 @@ reason = "Holiday hours"
 start_time = "17:00"
 end_time = "23:59"
 reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "10:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday hours"
+start_time = "14:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday hours"
+start_time = "17:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "20:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules]]
+sessions = []
+effective_start = "2026-12-25"
+schedule_basis = "facility_hours"
+effective_end = "2027-01-07"
+last_verified_at = "2026-12-25"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:00"
+end = "23:59"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:00"
+end = "23:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "20:00"
+label = "Club hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "20:00"
+label = "Club hours"
 
 [[extra.schedules.closures]]
 start = "2026-12-25"

@@ -19,56 +19,6 @@ access_summary = "Letterman Pool is part of the Presidio Community YMCA. The off
 [[extra.schedules]]
 sessions = []
 closures = []
-effective_start = "2026-12-09"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-09"
-last_verified_at = "2026-12-09"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:30"
-end = "20:30"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "05:30"
-end = "20:30"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "05:30"
-end = "20:30"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:30"
-end = "20:30"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "05:30"
-end = "20:30"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "16:30"
-label = "Facility hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "16:30"
-label = "Facility hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-12-10"
 schedule_basis = "facility_hours"
 effective_end = "2026-12-22"
@@ -120,7 +70,7 @@ label = "Facility hours"
 sessions = []
 effective_start = "2026-12-23"
 schedule_basis = "facility_hours"
-effective_end = "2027-01-05"
+effective_end = "2026-12-24"
 last_verified_at = "2026-12-23"
 
 [[extra.schedules.access_hours]]
@@ -180,6 +130,93 @@ reason = "Holiday hours"
 start_time = "13:30"
 end_time = "23:59"
 reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday closure"
+reason_code = "holiday_closure"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday hours"
+start_time = "13:30"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "10:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "15:30"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules]]
+sessions = []
+effective_start = "2026-12-25"
+schedule_basis = "facility_hours"
+effective_end = "2027-01-07"
+last_verified_at = "2026-12-25"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:30"
+end = "20:30"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "05:30"
+end = "20:30"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "05:30"
+end = "20:30"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "05:30"
+end = "20:30"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "05:30"
+end = "20:30"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "07:00"
+end = "16:30"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "07:00"
+end = "16:30"
+label = "Facility hours"
 
 [[extra.schedules.closures]]
 start = "2026-12-25"

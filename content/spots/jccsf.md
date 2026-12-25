@@ -19,176 +19,6 @@ access_summary = "Gallanter Family Aquatics Center access is tied to JCCSF Fitne
 
 [[extra.schedules]]
 closures = []
-effective_start = "2026-12-09"
-schedule_basis = "swim_schedule"
-effective_end = "2026-12-09"
-last_verified_at = "2026-12-09"
-
-[[extra.schedules.sessions]]
-day = "monday"
-type = "family_swim"
-start = "05:30"
-end = "12:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "monday"
-type = "lap_swim"
-start = "05:30"
-end = "21:45"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "monday"
-type = "family_swim"
-start = "13:30"
-end = "21:45"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "tuesday"
-type = "family_swim"
-start = "05:30"
-end = "11:30"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "tuesday"
-type = "lap_swim"
-start = "05:30"
-end = "21:45"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "tuesday"
-type = "family_swim"
-start = "14:00"
-end = "21:45"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "wednesday"
-type = "family_swim"
-start = "05:30"
-end = "12:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "wednesday"
-type = "lap_swim"
-start = "05:30"
-end = "21:45"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "wednesday"
-type = "family_swim"
-start = "13:30"
-end = "21:45"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "thursday"
-type = "family_swim"
-start = "05:30"
-end = "12:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "thursday"
-type = "lap_swim"
-start = "05:30"
-end = "21:45"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "thursday"
-type = "family_swim"
-start = "14:00"
-end = "21:45"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "friday"
-type = "family_swim"
-start = "05:30"
-end = "12:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "friday"
-type = "lap_swim"
-start = "05:30"
-end = "21:45"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "friday"
-type = "family_swim"
-start = "13:30"
-end = "21:45"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "saturday"
-type = "family_swim"
-start = "07:00"
-end = "08:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "saturday"
-type = "lap_swim"
-start = "07:00"
-end = "18:45"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "saturday"
-type = "family_swim"
-start = "14:00"
-end = "18:45"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "sunday"
-type = "family_swim"
-start = "07:00"
-end = "08:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "sunday"
-type = "lap_swim"
-start = "07:00"
-end = "18:00"
-pool = "lap"
-
-[[extra.schedules.sessions]]
-day = "sunday"
-type = "family_swim"
-start = "14:00"
-end = "18:00"
-pool = "rec"
-
-[[extra.schedules.sessions]]
-day = "sunday"
-type = "family_swim"
-start = "18:00"
-end = "18:45"
-pool = "rec"
-excluded_dates = [ "2026-12-20" ]
-
-[[extra.schedules.sessions]]
-day = "sunday"
-type = "lap_swim"
-start = "18:00"
-end = "18:45"
-pool = "lap"
-excluded_dates = [ "2026-12-20" ]
-
-[[extra.schedules]]
-closures = []
 effective_start = "2026-12-10"
 schedule_basis = "swim_schedule"
 effective_end = "2026-12-22"
@@ -360,7 +190,7 @@ excluded_dates = [ "2026-12-20" ]
 [[extra.schedules]]
 effective_start = "2026-12-23"
 schedule_basis = "swim_schedule"
-effective_end = "2027-01-05"
+effective_end = "2026-12-24"
 last_verified_at = "2026-12-23"
 
 [[extra.schedules.sessions]]
@@ -533,6 +363,215 @@ reason = "Holiday hours"
 start_time = "18:00"
 end_time = "23:59"
 reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-25"
+end = "2026-12-25"
+reason = "Holiday hours"
+start_time = "15:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2026-12-31"
+end = "2026-12-31"
+reason = "Holiday hours"
+start_time = "18:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "00:00"
+end_time = "07:00"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday hours"
+start_time = "15:00"
+end_time = "23:59"
+reason_code = "holiday_hours"
+
+[[extra.schedules]]
+effective_start = "2026-12-25"
+schedule_basis = "swim_schedule"
+effective_end = "2027-01-07"
+last_verified_at = "2026-12-25"
+
+[[extra.schedules.sessions]]
+day = "monday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "monday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "monday"
+type = "family_swim"
+start = "13:30"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "family_swim"
+start = "05:30"
+end = "11:30"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "family_swim"
+start = "14:00"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "13:30"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "family_swim"
+start = "14:00"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "13:30"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "07:00"
+end = "08:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "lap_swim"
+start = "07:00"
+end = "18:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "14:00"
+end = "18:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
+start = "07:00"
+end = "08:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "lap_swim"
+start = "07:00"
+end = "18:00"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
+start = "14:00"
+end = "18:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
+start = "18:00"
+end = "18:45"
+pool = "rec"
+excluded_dates = []
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "lap_swim"
+start = "18:00"
+end = "18:45"
+pool = "lap"
+excluded_dates = []
 
 [[extra.schedules.closures]]
 start = "2026-12-25"

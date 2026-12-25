@@ -1,0 +1,173 @@
+{
+  "cost_estimate": "deterministic",
+  "details": {
+    "direct_source": {
+      "configuration": {
+        "capture": {
+          "browser_version": "159.0.8154.112",
+          "captured_at": "2026-12-25T21:08:40.188Z",
+          "configuration": {
+            "playwright_version": "1.61.1",
+            "script_sha256": "8c715b3686a63e2207373041c52928f79871b1b1097469c28c258f2112a78ef4"
+          },
+          "hashes": {
+            "rendered": "1235385070b63c02e0f9c63dd847e4a9b8dfe0c03e09276b327f74f130a75154",
+            "screenshot": "3e784fbd02182d85819666da4dcdd37d6ab42c4383f311f8bb6447c293b33694",
+            "source": "259b328377ceb0dc17c5464aa281e19cbbb71beff0c0b2fd9831279a3b15510f"
+          },
+          "method": "cloudflare_browser",
+          "requested_url": "https://www.ymcasf.org/location/chinatown-ymca/",
+          "status": 200,
+          "url": "https://www.ymcasf.org/location/chinatown-ymca/"
+        },
+        "freshness_days": 14,
+        "libraries": {
+          "httpx": "0.28.1",
+          "openpyxl": "3.1.5"
+        },
+        "parser_sha256": "37ded8fbb31a121b98d657b71ac647b29d723c519bd8f681d826ac0a60cbd48d",
+        "python": "3.13.18",
+        "schema_sha256": "2ac49e00aa8eca06219135b97a02cade0a76b0f8bc251291ef9c0de2ab8a07e8",
+        "source_identity": "original_bytes"
+      },
+      "freshness_days": 14,
+      "observed_on": "2026-12-25",
+      "requested_url": "https://www.ymcasf.org/location/chinatown-ymca/",
+      "sha256": "259b328377ceb0dc17c5464aa281e19cbbb71beff0c0b2fd9831279a3b15510f",
+      "url": "https://www.ymcasf.org/location/chinatown-ymca/"
+    },
+    "source_coverage": {
+      "issues": [],
+      "ok": true
+    }
+  },
+  "extracted_at": "2026-12-25T21:08:43.814210+00:00",
+  "model": "browser-html",
+  "payload": {
+    "access_exceptions": [
+      {
+        "date": "2026-12-31",
+        "end": "13:30",
+        "evidence": "Thursday, December 31 (New Year\u2019s Eve) 7:00 a.m. \u2013 2:00 p.m. Pool Hours: 8:00 a.m. \u2013 1:30 p.m. Thursday, December 31 (New Year\u2019s Eve) Pool Hours: 8:00 a.m. \u2013 1:30 p.m.",
+        "label": "Holiday pool hours",
+        "reason": "Thursday, December 31 (New Year\u2019s Eve) 7:00 a.m. \u2013 2:00 p.m. Pool Hours: 8:00 a.m. \u2013 1:30 p.m. Thursday, December 31 (New Year\u2019s Eve) Pool Hours: 8:00 a.m. \u2013 1:30 p.m.",
+        "reason_code": "holiday_hours",
+        "start": "08:00"
+      }
+    ],
+    "access_hours": [
+      {
+        "day": "monday",
+        "end": "13:00",
+        "evidence": "Monday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      },
+      {
+        "day": "monday",
+        "end": "19:30",
+        "evidence": "Monday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "14:30"
+      },
+      {
+        "day": "tuesday",
+        "end": "13:00",
+        "evidence": "Tuesday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      },
+      {
+        "day": "tuesday",
+        "end": "19:30",
+        "evidence": "Tuesday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "14:30"
+      },
+      {
+        "day": "wednesday",
+        "end": "13:00",
+        "evidence": "Wednesday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      },
+      {
+        "day": "wednesday",
+        "end": "19:30",
+        "evidence": "Wednesday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "14:30"
+      },
+      {
+        "day": "thursday",
+        "end": "13:00",
+        "evidence": "Thursday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      },
+      {
+        "day": "thursday",
+        "end": "19:30",
+        "evidence": "Thursday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "14:30"
+      },
+      {
+        "day": "friday",
+        "end": "13:00",
+        "evidence": "Friday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      },
+      {
+        "day": "friday",
+        "end": "19:30",
+        "evidence": "Friday: 8:00 am \u2013 1:00 pm, 2:30 pm \u2013 7:30 pm",
+        "label": "Pool hours",
+        "start": "14:30"
+      },
+      {
+        "day": "saturday",
+        "end": "15:30",
+        "evidence": "Saturday: 8:00 am \u2013 3:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      },
+      {
+        "day": "sunday",
+        "end": "15:30",
+        "evidence": "Sunday: 8:00 am \u2013 3:30 pm",
+        "label": "Pool hours",
+        "start": "08:00"
+      }
+    ],
+    "closures": [
+      {
+        "end": "2026-12-25",
+        "reason": "Friday, December 25 (Christmas Day) CLOSED",
+        "reason_code": "holiday",
+        "source_notices": [
+          {
+            "id": "41e5edb20febf453-1",
+            "text": "Friday, December 25 (Christmas Day) CLOSED"
+          },
+          {
+            "id": "518f07e3420729e3-1",
+            "text": "Friday, December 25 (Christmas Day) CLOSED"
+          }
+        ],
+        "start": "2026-12-25"
+      }
+    ],
+    "effective_end": "2026-12-31",
+    "effective_start": "2026-12-25",
+    "schedule_basis": "pool_hours",
+    "sessions": []
+  },
+  "pdf_sha256": "259b328377ceb0dc17c5464aa281e19cbbb71beff0c0b2fd9831279a3b15510f",
+  "prompt_sha256": "f61aea063461b7d02e6e993bc9cf3962503e1b69da06bee1ae5d2f1210a81de9",
+  "provider": "direct",
+  "schema_sha256": "2ac49e00aa8eca06219135b97a02cade0a76b0f8bc251291ef9c0de2ab8a07e8",
+  "source_pdf_url": "https://www.ymcasf.org/location/chinatown-ymca/",
+  "usage": {}
+}
