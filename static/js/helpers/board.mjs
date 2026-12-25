@@ -987,6 +987,83 @@ export function sessionsForDate(schedule, now) {
     .sort((left, right) => left.start - right.start);
 }
 
+// What one calendar date offers. "unverified" means no reviewed schedule
+// covers the date, which is different from a closure or a day without swims.
+export function dayOutlook(schedule, date) {
+  const active = resolveActiveSchedule(schedule, date);
+  const sessions = sessionsForDate(schedule, date).filter((session) => isDropInType(session.type));
+  if (sessions.length > 0) return { state: "swims", sessions, closure: null };
+  // Announced closures come before the schedule's own date boundaries.
+  const closure = active ? findBlockingWindowClosure(allClosures(active), formatISODate(date), 0, 1440) : null;
+  if (closure && !isScheduleBoundary(closure)) return { state: "closed", sessions, closure };
+  const state = !closure && hasNonEmptyArray(active, "sessions") ? "no_swims" : "unverified";
+  return { state, sessions, closure: null };
+}
+
+export function tomorrowOf(now) {
+  return dateWithDayOffset(now, 1);
+}
+
+// Swims most visitors can join. Senior and Parent and Tot swims have limits.
+function generalSwimsLeft(schedule, now) {
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  return sessionsForDate(schedule, now)
+    .filter(({ type, audience, end }) => (type === "lap_swim" || type === "family_swim") && !audience && end > nowMinutes)
+    .map((swim) => ({ swim, open: swim.start <= nowMinutes }));
+}
+
+export function generalSwimNow(schedule, now) {
+  return generalSwimsLeft(schedule, now).some(({ open }) => open);
+}
+
+// Other pools with a verified lap or family swim left today: open ones first,
+// then the nearest. Pools without verified hours are left out, so an empty
+// list never means that everything is closed.
+export function swimsNearby(pools, here, now, limit = 3) {
+  const origin = { latitude: here.lat, longitude: here.lng };
+  return pools
+    .filter(({ slug }) => slug !== here.slug)
+    .flatMap((pool) => {
+      const [best] = generalSwimsLeft(pool, now).sort((a, b) => b.open - a.open
+        || (a.open ? Number(b.swim.type === "lap_swim") - Number(a.swim.type === "lap_swim") : 0)
+        || a.swim.start - b.swim.start);
+      return best ? [{ slug: pool.slug, name: pool.name, miles: distanceMiles(origin, pool), ...best }] : [];
+    })
+    .sort((a, b) => b.open - a.open || a.miles - b.miles)
+    .slice(0, limit);
+}
+
+// What a pool page told its visitor, for analytics. Each field answers one
+// question; a combined status could not separate "expired" from "closed".
+export function describeAnswer(schedule, now) {
+  const active = resolveActiveSchedule(schedule, now);
+  const today = formatISODate(now);
+  const end = active?.effective_end || null;
+  const trust = !active ? "unverified"
+    : end && end < today ? "expired"
+      : active.effective_start && active.effective_start > today ? "not_started"
+        : "verified";
+  const answer = {
+    schedule: trust,
+    days_left: end ? Math.round((Date.parse(end) - Date.parse(today)) / 86_400_000) : null,
+  };
+  if (!scheduleHasSessions(schedule, now) && scheduleHasAccessSchedule(schedule, now)) {
+    const swim = { ACCESS: "access_open", CLOSED: "access_closed" }[computeAccessStatus(schedule, now).status] || "unknown";
+    return { ...answer, basis: "access", swim, tomorrow: "not_applicable" };
+  }
+  const outlook = dayOutlook(schedule, now);
+  return { ...answer, basis: "swim", swim: swimAnswer(outlook, schedule, now), tomorrow: dayOutlook(schedule, tomorrowOf(now)).state };
+}
+
+function swimAnswer(outlook, schedule, now) {
+  if (outlook.state === "unverified") return "unknown";
+  if (outlook.state !== "swims") return outlook.state;
+  if (generalSwimNow(schedule, now)) return "open_now";
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  if (outlook.sessions.some(({ start, end }) => start <= nowMinutes && nowMinutes < end)) return "restricted_now";
+  return outlook.sessions.some(({ start }) => start > nowMinutes) ? "later_today" : "done_today";
+}
+
 function distanceMiles(origin, spot) {
   if (!Number.isFinite(spot.lat) || !Number.isFinite(spot.lng)) return Infinity;
   const radians = (degrees) => degrees * Math.PI / 180;

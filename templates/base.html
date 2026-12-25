@@ -39,6 +39,17 @@
   {% block site_chrome %}{% endblock %}
   <main id="main" tabindex="-1">
     {% block content %}{% endblock %}
+    {# In the page body because phones hide the site footer. #}
+    <details class="feedback" data-feedback hidden>
+      <summary>{{ trans(key='feedback_prompt', lang=lang) }}</summary>
+      <form class="ph-no-capture">
+        <label for="feedback-message">{{ trans(key='feedback_message', lang=lang) }}</label>
+        <textarea id="feedback-message" name="message" rows="4" maxlength="1000" required aria-describedby="feedback-hint"></textarea>
+        <p id="feedback-hint">{{ trans(key='feedback_hint', lang=lang) }}</p>
+        <button type="submit">{{ trans(key='feedback_send', lang=lang) }}</button>
+        <p data-feedback-status role="status"></p>
+      </form>
+    </details>
   </main>
   <footer class="site-footer">
     <p class="site-footer-credit">{{ trans(key='footer_credit', lang=lang) }} <a href="https://x.com/cbzehner" rel="me noopener" target="_blank">@cbzehner</a></p>

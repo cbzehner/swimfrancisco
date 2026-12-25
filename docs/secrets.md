@@ -98,12 +98,13 @@ use a reviewed saved plan as described in the Terraform runbook.
 - [Keyring provider](https://secretspec.dev/providers/keyring/)
 - [Sandbox custom secrets](https://docs.docker.com/reference/cli/sbx/secret/set-custom/)
 
-## Schedule review email
+## Owner email
 
 Set the production Worker secret `REVIEW_TO` to one verified owner address with
 `wrangler secret put REVIEW_TO --config worker/wrangler.toml`. Enter it at the
 prompt. Keep it out of Git, local development and preview configuration.
-Removing the secret stops both the digest and schedule update emails.
+Removing the secret stops the schedule digest, schedule update emails and visitor
+feedback. The feedback form then tells visitors that their message did not send.
 The agent publisher and the older extraction job have `id-token: write`. Each requests
 a short-lived GitHub identity for each notification. No email address or
 persistent notification token is stored in GitHub. Cloudflare Email Service manages the

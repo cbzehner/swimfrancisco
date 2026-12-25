@@ -139,6 +139,16 @@ export function closureReasonLabel(reasonCode, fallback = "") {
   return key ? t(key, sourceStringFallback(fallback || reasonCode)) : sourceStringFallback(fallback);
 }
 
+// A closure running to midnight or from midnight is stored as a range, but
+// "17:00–23:59" reads as opening hours. Name the end that matters.
+export function closedHoursLabel(start, end) {
+  const closed = t("status_closed_window", "Closed");
+  if (start === "00:00" && end === "23:59") return closed;
+  if (end === "23:59") return t("status_closed_from", "Closed from %{time}").replace("%{time}", start);
+  if (start === "00:00") return t("status_closed_until", "Closed until %{time}").replace("%{time}", end);
+  return `${closed} ${start}\u2013${end}`;
+}
+
 export function statusNextLabel(result, placeholder = "—") {
   if (!result || result.next === placeholder) return placeholder;
   const args = result.nextArgs || {};
@@ -150,7 +160,7 @@ export function statusNextLabel(result, placeholder = "—") {
     case "closed_through":
       return `${t("status_closed_through", "Closed through")} ${formatLocalizedISODate(args.iso)}`;
     case "closed_window":
-      return `${t("status_closed_window", "Closed")} ${args.start}\u2013${args.end}`;
+      return closedHoursLabel(args.start, args.end);
     case "not_verified":
       return t("status_not_verified", "SCHEDULE NOT YET VERIFIED");
     case "closes":

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { closureReasonLabel, formatLocalizedISODate, sessionLabel, statusLabel } from "../../static/js/helpers/i18n.mjs";
+import { closedHoursLabel, closureReasonLabel, formatLocalizedISODate, sessionLabel, statusLabel, statusNextLabel } from "../../static/js/helpers/i18n.mjs";
 
 test("NO SESSION uses each locale's runtime catalog", () => {
   const previousWindow = globalThis.window;
@@ -118,6 +118,33 @@ test("Parent and Tot is labeled by who may swim, not as plain family swim", () =
       assert.match(label, /6/, lang);
       assert.notEqual(label, sessionLabel({ type: "family_swim" }), lang);
       if (lang !== "en") assert.notEqual(label, "PARENT & TOT (UP TO 6)", lang);
+    }
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
+test("a partial closure says when the pool is shut, never an open-looking range to midnight", () => {
+  const previousWindow = globalThis.window;
+  try {
+    globalThis.window = undefined;
+    assert.equal(closedHoursLabel("17:00", "23:59"), "Closed from 17:00");
+    assert.equal(closedHoursLabel("00:00", "07:00"), "Closed until 07:00");
+    assert.equal(closedHoursLabel("12:00", "14:00"), "Closed 12:00\u201314:00");
+    assert.equal(closedHoursLabel("00:00", "23:59"), "Closed");
+    assert.equal(
+      statusNextLabel({ next: "x", nextKind: "closed_window", nextArgs: { start: "17:00", end: "23:59" } }),
+      "Closed from 17:00",
+    );
+    for (const lang of ["es", "fil", "vi", "zh-Hant"]) {
+      const catalog = JSON.parse(readFileSync(new URL(`../../data/i18n/${lang}.json`, import.meta.url), "utf8"));
+      globalThis.window = { SWIMFRANCISCO_I18N: catalog };
+      for (const [start, end, shown] of [["17:00", "23:59", "17:00"], ["00:00", "07:00", "07:00"]]) {
+        const label = closedHoursLabel(start, end);
+        assert.ok(label.includes(shown), `${lang}: ${label}`);
+        assert.doesNotMatch(label, /23:59|00:00|%\{|Closed/, lang);
+      }
     }
   } finally {
     if (previousWindow === undefined) delete globalThis.window;

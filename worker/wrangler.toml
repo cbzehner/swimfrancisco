@@ -30,8 +30,15 @@ binding = "CONDITIONS"
 id = "3b9bd339595448b3b1e057d44bea7f49"
 preview_id = "71167f5251b447c3aea11e6d3805cf8b"
 
-# Sends the schedule-question digest (src/review.ts). It stays off unless the
+# Sends owner email: schedule questions and receipts (src/review.ts,
+# src/receipts.ts) and visitor feedback (src/feedback.ts). It stays off unless the
 # REVIEW_TO secret is set, which is done for production only.
 [[send_email]]
 name = "EMAIL"
 allowed_sender_addresses = ["schedules@review.swimfrancisco.com"]
+
+# Per-visitor limit on the public feedback form, checked before any email.
+[[ratelimits]]
+name = "FEEDBACK_LIMIT"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

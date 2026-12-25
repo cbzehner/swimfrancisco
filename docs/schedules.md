@@ -360,6 +360,12 @@ cancellation supplies `excluded_dates` for that session; it does not broaden a
 facility closure. Pool-specific closures affect only matching physical pools.
 The board and Today list apply exclusions and partial closures in Pacific time;
 weekly rows show the physical pool and excluded dates. Expired windows show CHECK.
+Each pool page also answers for tomorrow, using only the schedule that covers that
+date. When the last schedule has ended, the page says new hours are unconfirmed,
+links the official page and collapses the old timetable. While a pool has no lap or
+family swim running, its page lists up to three other public pools with a verified
+one left today, from `/agent/public-pools.json`. Pools without verified hours are
+left out, so an empty list does not mean that everything is closed.
 
 Unchanged originals with matching configurations reuse their extraction without
 model calls. One changed member reuses the other; the bundle is rebuilt and

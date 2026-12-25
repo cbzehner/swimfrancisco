@@ -210,6 +210,28 @@ function buildIndex(spots, generatedAt) {
   };
 }
 
+// What a pool page needs to suggest swims at the other public pools
+// (static/js/detail.js). Only fields that decide when a swim happens.
+function buildPublicPools(spots) {
+  return spots
+    .filter((spot) => spot.type === "pool" && (spot.access.access_mode || "public") === "public")
+    .map(({ slug, name, location: { lat, lng }, pool }) => ({
+      slug,
+      name,
+      lat,
+      lng,
+      schedules: (pool.schedules || []).map((schedule) => ({
+        ...pick(schedule, ["effective_start", "effective_end"]),
+        sessions: (schedule.sessions || []).map((session) => pick(session, [
+          "day", "type", "start", "end", "audience", "physical_pool", "excluded_dates",
+        ])),
+        closures: (schedule.closures || []).map((closure) => pick(closure, [
+          "start", "end", "start_time", "end_time", "physical_pool",
+        ])),
+      })),
+    }));
+}
+
 export async function generateAgentData({
   outputDir = defaultOutputDir,
   generatedAt = null,
@@ -229,6 +251,8 @@ export async function generateAgentData({
 
   const index = buildIndex(spots, generatedAt);
   await writeFile(join(outputDir, "index.json"), `${JSON.stringify(index, null, 2)}\n`);
+
+  await writeFile(join(outputDir, "public-pools.json"), `${JSON.stringify(buildPublicPools(spots))}\n`);
 
   for (const spot of spots) {
     const payload = { ...spot, generated_at: generatedAt };

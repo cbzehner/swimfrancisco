@@ -1,6 +1,7 @@
 import { mountBoard } from "./board.js";
 import { mountConditions } from "./conditions.js";
 import { mountDetail } from "./detail.js";
+import { mountFeedback } from "./feedback.js";
 import { mountMap } from "./map.js";
 import { mountChrome } from "./chrome.js";
 
@@ -22,8 +23,9 @@ export function mountSite(root = document, { now = () => new Date() } = {}) {
     } }) : null;
   const detail = root.querySelector(".detail-root, section.conditions") ? mountDetail(root, { now }) : null;
   const chrome = mountChrome(root);
+  const feedback = mountFeedback(root);
   return {
     refresh() { for (const component of [board, feed, detail]) component?.refresh(); },
-    dispose() { for (const component of [board, feed, detail, map, chrome]) component?.dispose(); },
+    dispose() { for (const component of [board, feed, detail, map, chrome, feedback]) component?.dispose(); },
   };
 }

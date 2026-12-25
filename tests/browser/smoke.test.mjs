@@ -713,6 +713,170 @@ for (const engine of ["webkit", "chromium"]) {
     assert.deepEqual(await rows.locator(".row-label").allTextContents(), ["", "NOW"]);
   });
 
+  const poolPage = (schedule) => `
+      <script>window.SWIMFRANCISCO_I18N = ${JSON.stringify(englishLabels)}; window.told = []; window.posthog = { capture: (name, props) => window.told.push([name, props]) };</script>
+      <div class="detail-root" data-slug="here" data-lat="37.75" data-lng="-122.45" data-official-url="https://example.org/pool"
+           data-spots-url="/es/spots/" data-schedule='${JSON.stringify(schedule)}'>
+        <span data-field="status"></span><span data-field="next"></span>
+        <section class="today-block"><p class="today-block-heading"></p><ul class="today-block-list"></ul></section>
+        <section class="tomorrow-block" hidden><p class="tomorrow-block-heading"></p><p class="tomorrow-block-note" hidden></p><ul class="tomorrow-block-list"></ul></section>
+        <section class="nearby-block" hidden><p class="nearby-block-heading">NEARBY</p><ul class="nearby-block-list"></ul></section>
+        ${schedule.schedules.map((window) => `
+        <section class="schedule-window" data-schedule-window="${window.effective_start}/${window.effective_end}">
+          <button class="schedule-window-summary" aria-expanded="true">Dates</button>
+          <div class="schedule-window-content"><table class="weekly-grid"><tbody><tr><td>grid</td></tr></tbody></table></div>
+        </section>`).join("")}
+      </div><script type="module" src="/js/app.js"></script>`;
+  const winter = { schedules: [{
+    effective_start: "2026-12-22", effective_end: "2027-01-02",
+    sessions: [
+      { day: "thursday", type: "lap_swim", start: "12:00", end: "14:00" },
+      { day: "friday", type: "lap_swim", start: "09:00", end: "11:00" },
+      { day: "saturday", type: "lap_swim", start: "10:00", end: "12:00" },
+      { day: "sunday", type: "lap_swim", start: "10:00", end: "12:00" },
+    ],
+    closures: [{ start: "2027-01-01", end: "2027-01-01", reason: "Holiday Closure" }],
+  }] };
+
+  test(`[${engine}] a pool page answers for tomorrow and never lends it an ended schedule`, async (t) => {
+    const page = await fixturePage(t, engine, poolPage(winter), { time: "2026-12-31T17:00:00Z", timezoneId: "Asia/Tokyo" });
+    await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
+    await page.goto(`${baseURL}/fixture`);
+    const heading = page.locator(".tomorrow-block-heading");
+    const note = page.locator(".tomorrow-block-note");
+    const times = page.locator(".tomorrow-block-list .time");
+    assert.equal(await heading.textContent(), "TOMORROW · FRIDAY");
+    assert.equal(await note.textContent(), "CLOSED — HOLIDAY CLOSURE");
+    assert.equal(await times.count(), 0);
+    assert.deepEqual(await page.evaluate(() => window.told.filter(([name]) => name === "pool_answer_shown")), [
+      ["pool_answer_shown", { slug: "", basis: "swim", schedule: "verified", swim: "later_today", tomorrow: "closed", days_left: 2 }],
+    ]);
+
+    await page.clock.setSystemTime(new Date("2027-01-01T20:00:00Z"));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    assert.equal(await heading.textContent(), "TOMORROW · SATURDAY");
+    assert.deepEqual(await times.allTextContents(), ["10:00–12:00"]);
+    assert.equal(await note.isHidden(), true);
+    assert.equal(await page.locator(".schedule-window-content").isVisible(), true);
+
+    // The last verified day: Sunday has weekly hours, but nothing confirms them.
+    await page.clock.setSystemTime(new Date("2027-01-02T20:00:00Z"));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    assert.equal(await note.textContent(), "SCHEDULE NOT YET VERIFIED");
+    assert.equal(await times.count(), 0);
+    assert.equal(await page.evaluate(() => window.told.filter(([name]) => name === "pool_answer_shown").length), 1, "a refresh is not another page view");
+
+    // A tab left open past the last day folds the old hours away once.
+    const grid = page.locator(".schedule-window-content");
+    assert.equal(await grid.isVisible(), true);
+    await page.clock.setSystemTime(new Date("2027-01-03T20:00:00Z"));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    assert.equal(await grid.isVisible(), false);
+    await page.locator(".schedule-window-summary").click();
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    assert.equal(await grid.isVisible(), true, "a refresh keeps the hours the visitor reopened");
+  });
+
+  test(`[${engine}] a closure without a specific reason says closed once`, async (t) => {
+    const schedule = { schedules: [{ effective_start: "2026-12-01", effective_end: "2027-01-07", sessions: [],
+      closures: [{ start: "2026-12-25", end: "2027-01-07", reason: "Scheduled closure", reason_code: "other" }] }] };
+    const labels = readFileSync(join(ROOT, "data/i18n/dynamic-labels.json"), "utf8");
+    const page = await fixturePage(t, engine, `<script>window.SWIMFRANCISCO_DYNAMIC_LABELS = { closure_reason: ${labels}.closure_reason };</script>${poolPage(schedule)}`, { time: "2026-12-31T18:00:00Z" });
+    await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
+    await page.goto(`${baseURL}/fixture`);
+    assert.equal(await page.locator('[data-field="status"]').textContent(), "CLOSED TODAY");
+    assert.equal(await page.locator(".tomorrow-block-note").textContent(), "CLOSED");
+  });
+
+  test(`[${engine}] a long closure reason wraps on a narrow phone`, async (t) => {
+    const schedule = { schedules: [{ effective_start: "2026-12-01", effective_end: "2027-01-07", sessions: [],
+      closures: [{ start: "2026-12-25", end: "2027-01-07", reason: "Closed for repairs; anticipated reopening summer 2026" }] }] };
+    const page = await fixturePage(t, engine, `<link rel="stylesheet" href="/main.css">${poolPage(schedule)}`, { time: "2026-12-31T18:00:00Z" });
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
+    await page.goto(`${baseURL}/fixture`);
+    const note = page.locator(".tomorrow-block-note");
+    assert.match(await note.textContent(), /REOPENING SUMMER 2026/);
+    const right = await note.evaluate((node) => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect().right; });
+    assert.ok(right <= 320, `the note ends at ${right}px`);
+  });
+
+  test(`[${engine}] a lapsed schedule folds away behind a warning and the official link`, async (t) => {
+    const page = await fixturePage(t, engine, poolPage(winter), { time: "2027-01-03T18:30:00Z" });
+    await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
+    await page.goto(`${baseURL}/fixture`);
+    const notice = page.locator(".schedule-expired-notice");
+    assert.match(await notice.textContent(), /haven't confirmed new hours yet.*Schedule ended Jan 2, 2027/i);
+    assert.equal(await notice.locator("a").getAttribute("href"), "https://example.org/pool");
+    assert.equal(await page.locator(".schedule-window-content").isVisible(), false);
+    assert.equal(await page.locator(".today-block").isHidden(), true);
+    assert.equal(await page.locator(".tomorrow-block").isHidden(), true, "two unverified days need one warning, not two");
+    await page.locator(".schedule-window-summary").click();
+    assert.equal(await page.locator(".schedule-window-content").isVisible(), true, "the old hours stay available");
+  });
+
+  test(`[${engine}] nearby swims appear only when this pool has none running`, async (t) => {
+    let requests = 0;
+    const near = { slug: "near", name: "Near Pool", lat: 37.76, lng: -122.45, schedules: [{ effective_start: "2026-12-01", effective_end: "2026-12-31",
+      sessions: [{ day: "thursday", type: "family_swim", start: "09:00", end: "11:00" }] }] };
+    const page = await fixturePage(t, engine, poolPage(winter), { time: "2026-12-31T18:00:00Z" });
+    await page.route("**/agent/public-pools.json", (route) => { requests += 1; return route.fulfill({ json: [near, { ...near, slug: "here" }] }); });
+    await page.goto(`${baseURL}/fixture`);
+    const row = page.locator(".nearby-block-list li");
+    await row.waitFor({ state: "attached" });
+    assert.equal(await row.count(), 1);
+    assert.match(await row.textContent(), /Near Pool.*FAMILY · OPEN UNTIL 11:00.*0\.7 mi/);
+    const link = row.locator("a");
+    assert.equal(await link.getAttribute("href"), "/es/spots/near/");
+    await link.evaluate((node) => { node.addEventListener("click", (event) => event.preventDefault()); node.click(); });
+    assert.deepEqual(await page.evaluate(() => window.told.find(([name]) => name === "spot_opened")),
+      ["spot_opened", { slug: "near", spot_type: "pool", source: "nearby", status_at_click: "OPEN" }]);
+
+    await page.clock.setSystemTime(new Date("2026-12-31T20:30:00Z"));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    assert.equal(await page.locator(".nearby-block").isHidden(), true, "this pool's own lap swim is running");
+    await page.clock.setSystemTime(new Date("2026-12-31T23:30:00Z"));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    assert.equal(await page.locator(".nearby-block").isHidden(), true, "nothing nearby is left today");
+    assert.equal(requests, 1);
+  });
+
+  test(`[${engine}] feedback sends once, keeps the text after a failure, and never sends it to analytics`, async (t) => {
+    const context = await browsers[engine].newContext(devices["iPhone 13"]);
+    t.after(() => context.close());
+    const page = await context.newPage();
+    const posts = [];
+    let status = 503;
+    await page.route("**/ingest/**", (route) => route.abort());
+    await page.route("**/api/feedback", (route) => { posts.push(route.request().postDataJSON()); return route.fulfill({ status }); });
+    await page.goto(`${baseURL}/es/spots/sava-pool/`);
+    await page.evaluate(() => { window.told = []; window.posthog = { capture: (...args) => window.told.push(args) }; });
+    const words = JSON.parse(readFileSync(join(ROOT, "data/i18n/es.json"), "utf8"));
+    const form = page.locator("[data-feedback]");
+    await form.locator("summary").tap();
+    await form.locator("textarea").fill("  Falta la piscina de los domingos  ");
+    await form.locator("button").tap();
+    await page.waitForFunction((text) => document.querySelector("[data-feedback-status]").textContent === text, words.feedback_failed);
+    assert.match(await form.locator("textarea").inputValue(), /domingos/);
+    assert.deepEqual(await page.evaluate(() => window.told), []);
+    status = 204;
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.unroute("**/api/feedback");
+    await page.route("**/api/feedback", async (route) => { posts.push(route.request().postDataJSON()); await held; return route.fulfill({ status }); });
+    await form.locator("button").tap();
+    await page.waitForFunction(() => document.querySelector("[data-feedback] button").disabled);
+    assert.equal(await form.locator("textarea").isEditable(), false, "text typed while sending would be lost");
+    release();
+    await page.waitForFunction((text) => document.querySelector("[data-feedback-status]").textContent === text, words.feedback_thanks);
+    assert.equal(await form.locator("textarea").inputValue(), "");
+    assert.equal(await form.locator("textarea").isEditable(), true);
+    assert.deepEqual(posts, Array(2).fill({ message: "Falta la piscina de los domingos", page: "/es/spots/sava-pool/" }));
+    assert.deepEqual(await page.evaluate(() => window.told), [["feedback_sent", { page: "/es/spots/sava-pool/" }]]);
+    const box = await form.locator("button").boundingBox();
+    assert.ok(box.height >= 40, "the send button must be easy to tap");
+  });
+
   test(`[${engine}] detail replaces stale today rows and rolls over at Pacific midnight`, async (t) => {
     const schedule = { schedules: [
       {
@@ -799,9 +963,11 @@ for (const engine of ["webkit", "chromium"]) {
 
     await page.clock.setSystemTime(new Date("2026-10-05T19:00:00Z"));
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-    assert.equal(await activeWindow.locator(".schedule-expired-notice").isVisible(), true);
-    assert.match(await activeWindow.locator(".schedule-expired-notice").textContent(), /Schedule ended/i);
-    assert.equal(await activeWindow.locator('[data-today="true"]').count(), 0, "an expired grid must not highlight today");
+    const lapsedWindow = page.locator('[data-schedule-window="2026-09-07/2026-09-30"]');
+    assert.equal(await activeWindow.count(), 0, "no ended schedule stays open");
+    assert.equal(await lapsedWindow.locator(".schedule-expired-notice").isVisible(), true);
+    assert.match(await lapsedWindow.locator(".schedule-expired-notice").textContent(), /Schedule ended/i);
+    assert.equal(await lapsedWindow.locator('[data-today="true"]').count(), 0, "an expired grid must not highlight today");
 
     await page.clock.setSystemTime(new Date("2026-09-06T03:54:00Z"));
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));

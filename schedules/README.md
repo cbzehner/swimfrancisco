@@ -95,7 +95,7 @@ A manual agent run with no staged changes tests authentication without sending m
 ## Questions for the city
 
 The hourly Worker checks the latest deployed Rec & Park record. It emails the
-[configured owner](../docs/secrets.md#schedule-review-email) a plain-text
+[configured owner](../docs/secrets.md#owner-email) a plain-text
 message with official links. Check the questions, edit them and forward them
 to the city if useful. Only you contact the city. Email never changes hours.
 

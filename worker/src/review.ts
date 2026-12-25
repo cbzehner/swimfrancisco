@@ -52,7 +52,7 @@ interface Ledger {
   ids: string[];
 }
 
-const pacificDay = new Intl.DateTimeFormat("en-CA", {
+export const pacificDay = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Los_Angeles",
   year: "numeric",
   month: "2-digit",

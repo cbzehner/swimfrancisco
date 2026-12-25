@@ -173,6 +173,16 @@
   {%- endif -%}
 {%- endmacro closure_reason %}
 
+{# Same wording as closedHoursLabel in static/js/helpers/i18n.mjs. #}
+{% macro closed_hours(start, end, active_lang) -%}
+  {%- set closed = trans(key='status_closed_window', lang=active_lang) -%}
+  {%- if not start or not end or start == "00:00" and end == "23:59" -%}{{- closed -}}
+  {%- elif end == "23:59" -%}{{- trans(key='status_closed_from', lang=active_lang) | replace(from="%{time}", to=start) -}}
+  {%- elif start == "00:00" -%}{{- trans(key='status_closed_until', lang=active_lang) | replace(from="%{time}", to=end) -}}
+  {%- else -%}{{- closed }} {{ start }}–{{ end -}}
+  {%- endif -%}
+{%- endmacro closed_hours %}
+
 {% macro access_window_label(label, active_lang) -%}
   {%- set dynamic_labels = load_data(path="data/i18n/dynamic-labels.json") -%}
   {%- set dynamic_label = dynamic_labels.access_window.by_source[label] | default(value=false) -%}
@@ -229,6 +239,11 @@
   {% if extra.type == "pool" %}
     {% set_global schedules = extra.schedules | default(value=[]) %}
     <div class="detail-root"
+         data-slug="{{ canonical_page.slug }}"
+         data-lat="{{ extra.lat }}"
+         data-lng="{{ extra.lng }}"
+         data-official-url="{{ extra.website | default(value='') }}"
+         data-spots-url="{{ get_url(path='@/spots/_index.md', lang=lang) }}"
          data-schedule='{{ schedule_macros::data_schedule(extra=extra) }}'>
 
       <section class="status-slab">
@@ -247,6 +262,17 @@
       <section class="today-block" data-field="today" hidden>
         <p class="today-block-heading"></p>
         <ul class="today-block-list"></ul>
+      </section>
+
+      <section class="tomorrow-block" data-field="tomorrow" hidden>
+        <p class="tomorrow-block-heading"></p>
+        <p class="tomorrow-block-note" hidden></p>
+        <ul class="tomorrow-block-list"></ul>
+      </section>
+
+      <section class="nearby-block" data-field="nearby" hidden>
+        <p class="nearby-block-heading">{{ trans(key='nearby_swims_today', lang=lang) }}</p>
+        <ul class="nearby-block-list"></ul>
       </section>
 
       {% for window_schedule in schedules %}
@@ -429,13 +455,15 @@
             <div class="closure-banner" data-notice-start="{{ c.start }}" data-notice-end="{{ c.end }}">
               <span class="closure-banner-date">
                 {% if c.start == c.end %}
-                  {{ self::format_iso_date(iso=c.start, active_lang=lang, with_year=false) }}{% if c.start_time and c.end_time %} {{ c.start_time }}–{{ c.end_time }}{% endif %}
+                  {{ self::format_iso_date(iso=c.start, active_lang=lang, with_year=false) }}
                 {% else %}
                   {{ self::format_iso_date(iso=c.start, active_lang=lang, with_year=false) }} – {{ self::format_iso_date(iso=c.end, active_lang=lang, with_year=false) }}
                 {% endif %}
               </span>
+              <span class="closure-banner-hours">{{ self::closed_hours(start=c.start_time | default(value=""), end=c.end_time | default(value=""), active_lang=lang) }}</span>
               {% if c.physical_pool %}<span class="closure-banner-zone">{{ c.physical_pool | upper }}</span>{% endif %}
-              <span class="closure-banner-reason">{{ self::closure_reason(reason=c.reason, reason_code=c.reason_code | default(value=""), active_lang=lang) }}</span>
+              {% set reason_label = self::closure_reason(reason=c.reason, reason_code=c.reason_code | default(value=""), active_lang=lang) %}
+              {% if reason_label | trim != trans(key='status_closed_window', lang=lang) %}<span class="closure-banner-reason">{{ reason_label }}</span>{% endif %}
             </div>
           {% endfor %}
         </section>

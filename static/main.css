@@ -973,12 +973,16 @@ table.board tbody tr.flap td {
   text-transform: uppercase;
 }
 
-.today-block {
+.today-block,
+.tomorrow-block,
+.nearby-block {
   margin: 8px 14px 0;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
 }
-.today-block-heading {
+.today-block-heading,
+.tomorrow-block-heading,
+.nearby-block-heading {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
@@ -986,7 +990,10 @@ table.board tbody tr.flap td {
   color: var(--muted);
   margin: 0 0 8px;
 }
-.today-block-list {
+.today-block-list,
+.tomorrow-block-list,
+.nearby-block-list,
+.tomorrow-block-note {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -999,9 +1006,16 @@ table.board tbody tr.flap td {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.today-block-list li { display: contents; }
+/* One line of text, so it must wrap instead of filling a grid column. */
+.tomorrow-block-note { display: block; }
+.today-block-list li,
+.tomorrow-block-list li,
+.nearby-block-list li { display: contents; }
 .today-block-list .time { font-family: var(--mono); }
 .today-block-list .row-label { color: var(--red); }
+.nearby-block-list { grid-template-columns: fit-content(40%) 1fr max-content; }
+.nearby-block-list a { color: var(--ink); }
+.nearby-block-list .miles { color: var(--muted); }
 
 .schedule-window {
   margin: 16px 0 0;
@@ -1186,6 +1200,7 @@ table.weekly-grid tr { display: contents; }
   text-transform: uppercase;
 }
 .closure-banner-date  { color: var(--red); font-family: var(--display); }
+.closure-banner-hours { font-family: var(--display); }
 .closure-banner-zone  { color: var(--muted); }
 .closure-banner-reason { color: var(--ink-2); }
 
@@ -1456,6 +1471,7 @@ body.map-page main {
   background: var(--paper-2);
   color: var(--ink);
 }
+body.map-page .feedback,
 body.map-page .site-footer {
   display: none;
 }
@@ -1562,6 +1578,47 @@ body.map-page .site-footer {
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
+.feedback {
+  margin: 32px 14px 0;
+  max-width: 56ch;
+}
+.feedback summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 13px;
+  padding: 12px 0;
+}
+.feedback label,
+.feedback p {
+  display: block;
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.feedback textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  /* Below 16px, iOS zooms the page when the field gets focus. */
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.feedback button {
+  padding: 12px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  cursor: pointer;
+}
+.feedback button:disabled { opacity: 0.5; cursor: default; }
+
 .site-footer {
   max-width: none;
   margin: 24px 0 0;

@@ -633,8 +633,6 @@ def _expected_static_banner_date_labels(schedules: list) -> list[str]:
                 continue
             if closure["start"] == closure["end"]:
                 label = _en_date_label(closure["start"])
-                if closure.get("start_time") and closure.get("end_time"):
-                    label += f" {closure['start_time']}–{closure['end_time']}"
             else:
                 label = f"{_en_date_label(closure['start'])} – {_en_date_label(closure['end'])}"
             labels.append(label)
@@ -642,6 +640,68 @@ def _expected_static_banner_date_labels(schedules: list) -> list[str]:
             if effective_start <= exception["date"] <= effective_end:
                 labels.append(f"{_en_date_label(exception['date'])} {exception['start']}–{exception['end']}")
     return labels
+
+
+def test_every_closure_notice_says_the_pool_is_closed(built_site: Path) -> None:
+    """A bare "17:00–23:59 HOLIDAY HOURS" reads as open until midnight."""
+    words = {
+        locale["code"]: tomllib.loads((ROOT / "i18n" / "ui" / f"{locale['code']}.toml").read_text())
+        for locale in _locales()
+    }
+
+    def expected(closure: dict, ui: dict) -> str:
+        start, end = closure.get("start_time"), closure.get("end_time")
+        if not start or not end or (start, end) == ("00:00", "23:59"):
+            return ui["status_closed_window"]
+        if end == "23:59":
+            return ui["status_closed_from"].replace("%{time}", start)
+        if start == "00:00":
+            return ui["status_closed_until"].replace("%{time}", end)
+        return f"{ui['status_closed_window']} {start}–{end}"
+
+    for spot_md in sorted(p for p in (ROOT / "content" / "spots").glob("*.md") if len(p.suffixes) == 1 and not p.stem.startswith("_")):
+        frontmatter, _ = _markdown_frontmatter_and_body(spot_md)
+        closures = [
+            closure
+            for schedule in frontmatter.get("extra", {}).get("schedules") or []
+            for closure in schedule.get("closures") or []
+            if closure["end"] >= (schedule.get("effective_start") or "0000-00-00")
+            and closure["start"] <= (schedule.get("effective_end") or "9999-12-31")
+        ]
+        for code, ui in words.items():
+            prefix = "" if code == "en" else f"{code}/"
+            page = built_site / f"{prefix}spots" / spot_md.stem / "index.html"
+            rendered = re.findall(r'<span class="?closure-banner-hours"?>(.*?)</span>', page.read_text(), flags=re.S)
+            for reason in re.findall(r'<span class="?closure-banner-reason"?>(.*?)</span>', page.read_text(), flags=re.S):
+                assert reason.strip().lower() != ui["status_closed"].lower(), (code, spot_md.stem, "says closed twice")
+            assert [" ".join(text.split()) for text in rendered] == [expected(c, ui) for c in closures], (code, spot_md.stem)
+
+
+def test_closure_reasons_are_escaped_exactly_once(tmp_path: Path) -> None:
+    """Publisher wording must not become markup, or show entity codes."""
+    _require_zola()
+    site = tmp_path / "site"
+    for name in ("content", "templates", "data", "static", "i18n"):
+        shutil.copytree(ROOT / name, site / name)
+    shutil.copy(ROOT / "config.toml", site)
+    spot = site / "content" / "spots" / "sava-pool.md"
+    front, body = spot.read_text().split("+++\n", 2)[1:]
+    front = re.sub(r"\[\[extra\.schedules.*", "", front, flags=re.S) + """[[extra.schedules]]
+effective_start = "2026-06-01"
+effective_end = "2026-08-01"
+
+[[extra.schedules.closures]]
+start = "2026-07-04"
+end = "2026-07-04"
+reason = "Repairs (4/7) & <b>paint</b>"
+"""
+    spot.write_text(f"+++\n{front}+++\n{body}")
+    built = subprocess.run(["zola", "build", "--output-dir", str(tmp_path / "out")], cwd=site, capture_output=True, text=True)
+    assert built.returncode == 0, built.stderr
+    page = (tmp_path / "out" / "spots" / "sava-pool" / "index.html").read_text()
+    reasons = re.findall(r'<span class="?closure-banner-reason"?>(.*?)</span>', page, flags=re.S)
+    assert [html.unescape(reason.strip()) for reason in reasons] == ["Repairs (4/7) & <b>paint</b>"]
+    assert "<b>" not in reasons[0]
 
 
 def test_board_water_cells_render_in_every_locale(built_site: Path) -> None:

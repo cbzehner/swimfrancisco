@@ -275,3 +275,30 @@ test("main Workers Builds metadata requires the checked out commit", async () =>
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("the nearby-pools file holds every public pool and only the fields that decide a swim", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "swimfrancisco-agent-"));
+  try {
+    await generateAgentData({ outputDir: dir });
+    const pools = await readJson(join(dir, "public-pools.json"));
+    const index = await readJson(join(dir, "index.json"));
+    const expected = index.spots.filter((spot) => spot.type === "pool" && (spot.access_mode || "public") === "public").map((spot) => spot.slug);
+    assert.ok(expected.length > 0);
+    assert.deepEqual(pools.map((pool) => pool.slug), expected);
+    for (const pool of pools) {
+      assert.ok(Number.isFinite(pool.lat) && Number.isFinite(pool.lng), pool.slug);
+      const full = await readJson(join(dir, "spots", `${pool.slug}.json`));
+      assert.equal(pool.schedules.length, (full.pool.schedules || []).length);
+      pool.schedules.forEach((schedule, index) => {
+        const source = full.pool.schedules[index];
+        assert.equal(schedule.effective_end, source.effective_end);
+        assert.deepEqual(schedule.sessions.map(({ day, start, end, excluded_dates }) => [day, start, end, excluded_dates]),
+          (source.sessions || []).map(({ day, start, end, excluded_dates }) => [day, start, end, excluded_dates]));
+        assert.equal(schedule.closures.length, (source.closures || []).length);
+      });
+    }
+    assert.doesNotMatch(JSON.stringify(pools), /source_/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

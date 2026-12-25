@@ -15,12 +15,17 @@ import {
   computeDetailStatus,
   computeWindowAvailability,
   computeNextOpenOffset,
+  dayOutlook,
+  describeAnswer,
   findActiveClosure,
   findNextDropIn,
+  formatHHMM,
+  generalSwimNow,
   getHorizonOptions,
   PLACEHOLDER,
   resolveActiveSchedule,
   resolveHorizon,
+  swimsNearby,
 } from "../../static/js/helpers/board.mjs";
 
 const koretPath = new URL("../../content/spots/koret-center.md", import.meta.url);
@@ -1128,4 +1133,118 @@ test("the board prefers a swim open to everyone over a restricted one at the sam
   const next = computeStatus({ sessions: [session("family_swim", "parent_tot"), session("lap_swim")] }, before);
   assert.equal(next.status, "CLOSED");
   assert.equal(next.bestWindow.type, "lap_swim");
+});
+
+// --- Pool page: the day view, nearby swims, and what the page told someone ---
+
+const holidayWeek = {
+  schedules: [{
+    effective_start: "2026-12-22",
+    effective_end: "2027-01-02",
+    sessions: [
+      { day: "thursday", type: "lap_swim", start: "12:00", end: "14:00" },
+      { day: "thursday", type: "family_swim", start: "16:00", end: "18:00" },
+      { day: "friday", type: "lap_swim", start: "09:00", end: "11:00" },
+      { day: "saturday", type: "senior_swim", start: "09:00", end: "10:00" },
+      { day: "saturday", type: "lap_swim", start: "10:00", end: "12:00" },
+      { day: "sunday", type: "lap_swim", start: "10:00", end: "12:00" },
+    ],
+    closures: [
+      { start: "2026-12-31", end: "2026-12-31", start_time: "17:00", end_time: "23:59", reason: "Holiday Hours" },
+      { start: "2027-01-01", end: "2027-01-01", reason: "Holiday Closure", reason_code: "holiday_closure" },
+    ],
+  }],
+};
+const at = (text) => new Date(`${text}:00`);
+const hours = (sessions) => sessions.map(({ start, end }) => `${formatHHMM(start)}-${formatHHMM(end)}`);
+
+test("a day outlook tells swims, closures, swimless days and unverified dates apart", () => {
+  const eve = dayOutlook(holidayWeek, at("2026-12-31T08:00"));
+  assert.equal(eve.state, "swims");
+  assert.deepEqual(hours(eve.sessions), ["12:00-14:00", "16:00-17:00"], "an early close cuts the last swim short");
+
+  const newYear = dayOutlook(holidayWeek, at("2027-01-01T08:00"));
+  assert.equal(newYear.state, "closed");
+  assert.equal(newYear.closure.reason, "Holiday Closure");
+  assert.deepEqual(newYear.sessions, []);
+
+  assert.equal(dayOutlook(holidayWeek, at("2026-12-29T08:00")).state, "no_swims");
+  // Sunday, January 3 has a weekly session but no verified schedule.
+  const lapsed = dayOutlook(holidayWeek, at("2027-01-03T08:00"));
+  assert.equal(lapsed.state, "unverified");
+  assert.deepEqual(lapsed.sessions, []);
+  assert.equal(dayOutlook(null, at("2027-01-03T08:00")).state, "unverified");
+  assert.equal(dayOutlook({ schedules: [{ access_hours: [{ day: "sunday", start: "06:00", end: "20:00" }] }] }, at("2027-01-03T08:00")).state, "unverified");
+});
+
+test("a closure announced past the end of a schedule is still a closure", () => {
+  const schedule = structuredClone(holidayWeek);
+  schedule.schedules[0].closures.push({ start: "2027-01-18", end: "2027-01-18", reason: "Holiday Closure" });
+  assert.equal(dayOutlook(schedule, at("2027-01-18T08:00")).state, "closed");
+});
+
+test("nearby swims are verified lap or family swims left today, open ones first, then nearest", () => {
+  const pool = (slug, lat, sessions, extra = {}) => ({
+    slug, name: slug, lat, lng: -122.45,
+    schedules: [{ effective_start: "2026-12-01", effective_end: "2026-12-31", sessions: sessions.map(([type, start, end, more]) => ({ day: "tuesday", type, start, end, ...more })), ...extra }],
+  });
+  const pools = [
+    pool("here", 37.75, [["lap_swim", "09:00", "12:00"]]),
+    pool("later-near", 37.751, [["lap_swim", "13:00", "14:00"]]),
+    pool("open-far", 37.80, [["family_swim", "09:00", "11:00"]]),
+    pool("open-near", 37.76, [["family_swim", "09:00", "10:30"], ["lap_swim", "09:30", "11:30"]]),
+    pool("senior-only", 37.752, [["senior_swim", "09:00", "12:00"]]),
+    pool("tots-only", 37.752, [["family_swim", "09:00", "12:00", { audience: "parent_tot" }]]),
+    pool("finished", 37.752, [["lap_swim", "07:00", "09:00"]]),
+    pool("expired", 37.752, [["lap_swim", "09:00", "12:00"]], { effective_end: "2026-12-15" }),
+    pool("closed", 37.752, [["lap_swim", "09:00", "12:00"]], { closures: [{ start: "2026-12-29", end: "2026-12-29", reason: "Maintenance" }] }),
+    pool("closing-early", 37.77, [["lap_swim", "09:00", "12:00"]], { closures: [{ start: "2026-12-29", end: "2026-12-29", start_time: "11:00", end_time: "23:59" }] }),
+  ];
+  const here = { slug: "here", lat: 37.75, lng: -122.45 };
+  const found = swimsNearby(pools, here, at("2026-12-29T10:00"), 10);
+  assert.deepEqual(
+    found.map(({ slug, open, swim }) => [slug, open, swim.type, formatHHMM(swim.start), formatHHMM(swim.end)]),
+    [
+      ["open-near", true, "lap_swim", "09:30", "11:30"],
+      ["closing-early", true, "lap_swim", "09:00", "11:00"],
+      ["open-far", true, "family_swim", "09:00", "11:00"],
+      ["later-near", false, "lap_swim", "13:00", "14:00"],
+    ],
+  );
+  assert.ok(found[0].miles > 0.6 && found[0].miles < 0.8, String(found[0].miles));
+  assert.equal(swimsNearby(pools, here, at("2026-12-29T10:00")).length, 3);
+  assert.deepEqual(swimsNearby(pools, here, at("2026-12-29T22:00")), []);
+});
+
+test("a senior-only or tots-only swim does not count as open to most visitors", () => {
+  const senior = { sessions: [{ day: "tuesday", type: "senior_swim", start: "09:00", end: "11:00" }] };
+  const tots = { sessions: [{ day: "tuesday", type: "family_swim", audience: "parent_tot", start: "09:00", end: "11:00" }] };
+  const lap = { sessions: [{ day: "tuesday", type: "lap_swim", start: "09:00", end: "11:00" }] };
+  assert.equal(generalSwimNow(senior, at("2026-12-29T10:00")), false);
+  assert.equal(generalSwimNow(tots, at("2026-12-29T10:00")), false);
+  assert.equal(generalSwimNow(lap, at("2026-12-29T10:00")), true);
+  assert.equal(generalSwimNow(lap, at("2026-12-29T11:00")), false);
+});
+
+test("the recorded answer keeps schedule trust, today's swims and tomorrow apart", () => {
+  const answer = (when, schedule = holidayWeek) => describeAnswer(schedule, at(when));
+  assert.deepEqual(answer("2026-12-31T08:00"),
+    { basis: "swim", schedule: "verified", swim: "later_today", tomorrow: "closed", days_left: 2 });
+  assert.equal(answer("2026-12-31T12:30").swim, "open_now");
+  assert.equal(answer("2026-12-31T17:30").swim, "done_today");
+  assert.deepEqual(answer("2027-01-01T08:00"),
+    { basis: "swim", schedule: "verified", swim: "closed", tomorrow: "swims", days_left: 1 });
+  assert.equal(answer("2027-01-02T09:30").swim, "restricted_now");
+  assert.deepEqual(answer("2027-01-02T13:00"),
+    { basis: "swim", schedule: "verified", swim: "done_today", tomorrow: "unverified", days_left: 0 });
+  assert.deepEqual(answer("2027-01-04T13:00"),
+    { basis: "swim", schedule: "expired", swim: "unknown", tomorrow: "unverified", days_left: -2 });
+  assert.equal(answer("2026-12-20T13:00").schedule, "not_started");
+  assert.equal(answer("2026-12-29T13:00").swim, "no_swims");
+  assert.deepEqual(answer("2026-12-29T13:00", { schedules: [] }),
+    { basis: "swim", schedule: "unverified", swim: "unknown", tomorrow: "unverified", days_left: null });
+  const club = { schedules: [{ access_hours: [{ day: "tuesday", start: "06:00", end: "20:00" }] }] };
+  assert.deepEqual(answer("2026-12-29T13:00", club),
+    { basis: "access", schedule: "verified", swim: "access_open", tomorrow: "not_applicable", days_left: null });
+  assert.equal(answer("2026-12-29T21:00", club).swim, "access_closed");
 });

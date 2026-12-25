@@ -5,10 +5,12 @@
 // - Cron (hourly): where configured, email new pool schedule questions.
 // - HTTP: GET /api/conditions → slug-keyed bulk record from KV.
 // - HTTP: GET /api/map-config → public browser map configuration.
+// - HTTP: POST /api/feedback → email a visitor's message to the owner.
 // - HTTP: /ingest/* → PostHog reverse proxy.
 
 import recParkRecord from "../../schedules/record/rec-park/record.json" with { type: "json" };
 import { assembleAndPersist } from "./assemble.ts";
+import { feedback } from "./feedback.ts";
 import { readConditionsRaw } from "./kv.ts";
 import { handlePosthog, isPosthogPath } from "./posthog.ts";
 import { receipt } from "./receipts.ts";
@@ -20,6 +22,7 @@ export interface Env {
   // Production-only secret; without it no digest is sent.
   REVIEW_TO?: string;
   EMAIL?: SendEmail;
+  FEEDBACK_LIMIT: RateLimit;
 }
 
 // Data refreshes hourly via cron. The Worker writes successful conditions
@@ -101,6 +104,8 @@ export default {
     }
 
     if (path === "/api/schedule-receipt") return receipt(request, env);
+
+    if (path === "/api/feedback") return feedback(request, env);
 
     if (path === "/api/conditions") {
       if (request.method !== "GET" && request.method !== "HEAD") {
