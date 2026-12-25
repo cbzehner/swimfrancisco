@@ -974,14 +974,14 @@ table.board tbody tr.flap td {
 }
 
 .today-block,
-.tomorrow-block,
+.day-block,
 .nearby-block {
   margin: 8px 14px 0;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
 }
 .today-block-heading,
-.tomorrow-block-heading,
+.day-block-heading,
 .nearby-block-heading {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -991,9 +991,9 @@ table.board tbody tr.flap td {
   margin: 0 0 8px;
 }
 .today-block-list,
-.tomorrow-block-list,
+.day-block-list,
 .nearby-block-list,
-.tomorrow-block-note {
+.day-block-note {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -1007,15 +1007,37 @@ table.board tbody tr.flap td {
   letter-spacing: 0.06em;
 }
 /* One line of text, so it must wrap instead of filling a grid column. */
-.tomorrow-block-note { display: block; }
+.day-block-note { display: block; }
 .today-block-list li,
-.tomorrow-block-list li,
+.day-block-list li,
 .nearby-block-list li { display: contents; }
 .today-block-list .time { font-family: var(--mono); }
 .today-block-list .row-label { color: var(--red); }
 .nearby-block-list { grid-template-columns: fit-content(40%) 1fr max-content; }
 .nearby-block-list a { color: var(--ink); }
 .nearby-block-list .miles { color: var(--muted); }
+
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 420px;
+  margin: 0 0 14px;
+}
+.day-picker button {
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 11px;
+  cursor: pointer;
+}
+/* Days without hours look quieter; the text below says why. */
+.day-picker button:not([data-state="swims"], [data-state="access"]) { border-color: var(--rule); color: var(--muted); }
+.day-picker button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
 .schedule-window {
   margin: 16px 0 0;

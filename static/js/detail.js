@@ -6,9 +6,11 @@
 import {
   computeAccessStatus,
   computeDetailStatus,
+  dateWithDayOffset,
   dayOutlook,
   describeAnswer,
   formatHHMM,
+  formatISODate,
   generalSwimNow,
   readNumberAttribute,
   readScheduleAttribute,
@@ -17,7 +19,6 @@ import {
   scheduleHasSessions,
   sessionsForDate,
   swimsNearby,
-  tomorrowOf,
 } from "./helpers/board.mjs";
 import {
   closedHoursLabel,
@@ -148,6 +149,16 @@ function sessionRow(session, label = "") {
   return row;
 }
 
+function accessRow({ start, end }) {
+  const row = document.createElement("li");
+  row.append(
+    textSpan("time", `${formatHHMM(start)}–${formatHHMM(end)}`),
+    textSpan("program", t("status_access", "ACCESS")),
+    textSpan("row-label", ""),
+  );
+  return row;
+}
+
 function textSpan(className, text) {
   const span = document.createElement("span");
   span.className = className;
@@ -157,7 +168,7 @@ function textSpan(className, text) {
 
 function dayNote({ state, closure }) {
   if (state === "closed") {
-    const reason = closureReasonCaps(closure.reason_code, closure.reason);
+    const reason = closure ? closureReasonCaps(closure.reason_code, closure.reason) : "";
     return reason ? `${t("status_closed", "CLOSED")} — ${reason}` : t("status_closed", "CLOSED");
   }
   return state === "unverified"
@@ -165,21 +176,59 @@ function dayNote({ state, closure }) {
     : t("no_drop_in_hours", "NO DROP-IN HOURS");
 }
 
-// Tomorrow is resolved on its own date, so a schedule that ends today never
-// lends its weekly hours to tomorrow.
-function renderTomorrowBlock(root, schedule, now) {
-  const block = root.querySelector(".tomorrow-block");
-  if (!block) return;
-  const tomorrow = tomorrowOf(now);
-  const outlook = dayOutlook(schedule, tomorrow);
-  const accessOnly = !scheduleHasSessions(schedule, now) && scheduleHasAccessSchedule(schedule, now);
-  const nothingKnown = outlook.state === "unverified" && dayOutlook(schedule, now).state === "unverified";
-  block.hidden = accessOnly || nothingKnown;
-  block.querySelector(".tomorrow-block-heading").textContent = `${t("tomorrow_caps", "TOMORROW")} · ${dayFullLabel(DAYS[tomorrow.getDay()])}`;
-  block.querySelector(".tomorrow-block-list").replaceChildren(...outlook.sessions.map((session) => sessionRow(session)));
-  const note = block.querySelector(".tomorrow-block-note");
-  note.hidden = outlook.state === "swims";
-  note.textContent = note.hidden ? "" : dayNote(outlook);
+const DAYS_AHEAD = 6;
+
+// The rest of the week, one day at a time, starting on tomorrow. Today has its
+// own block above. Each day is resolved on its own date, so a schedule that
+// ends sooner never lends its weekly hours to a later day.
+function createDayPicker(root, signal) {
+  const block = root?.querySelector(".day-block");
+  if (!block) return { render() {} };
+  const picker = block.querySelector(".day-picker");
+  const heading = block.querySelector(".day-block-heading");
+  const note = block.querySelector(".day-block-note");
+  const list = block.querySelector(".day-block-list");
+  let chosen = null; // An ISO date; null follows tomorrow.
+  let latest;
+
+  // The buttons stay in place across refreshes, so focus does too.
+  const buttons = Array.from({ length: DAYS_AHEAD }, (_, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.addEventListener("click", () => {
+      chosen = button.dataset.date;
+      render(...latest);
+      capture("pool_day_selected", { slug: spotSlug(), days_ahead: index + 1, state: button.dataset.state });
+    }, { signal });
+    return button;
+  });
+  picker.replaceChildren(...buttons);
+
+  function render(schedule, now) {
+    latest = [schedule, now];
+    const days = buttons.map((button, index) => {
+      const date = dateWithDayOffset(now, index + 1);
+      const day = { iso: formatISODate(date), name: DAYS[date.getDay()], outlook: dayOutlook(schedule, date) };
+      button.dataset.date = day.iso;
+      button.dataset.state = day.outlook.state;
+      button.textContent = dayShortLabel(day.name);
+      return day;
+    });
+    const selected = days.find(({ iso }) => iso === chosen) ?? days[0];
+    days.forEach((day, index) => buttons[index].setAttribute("aria-pressed", String(day === selected)));
+
+    const nothingKnown = [dayOutlook(schedule, now), ...days.map(({ outlook }) => outlook)].every(({ state }) => state === "unverified");
+    block.hidden = nothingKnown;
+    heading.textContent = selected === days[0]
+      ? `${t("tomorrow_caps", "TOMORROW")} · ${dayFullLabel(selected.name)}`
+      : `${dayFullLabel(selected.name)} · ${formatLocalizedISODate(selected.iso)}`;
+    const { state, sessions, access } = selected.outlook;
+    list.replaceChildren(...sessions.map((session) => sessionRow(session)), ...access.map(accessRow));
+    note.hidden = state === "swims" || state === "access";
+    note.textContent = note.hidden ? "" : dayNote(selected.outlook);
+  }
+
+  return { render };
 }
 
 // Suggest other pools only while this one has no swim that most visitors can
@@ -332,7 +381,6 @@ function refresh(root, schedule, now) {
   const day = DAYS[now.getDay()];
   applyStatusSlab(root, schedule, now);
   renderTodayBlock(root, schedule, now, day);
-  renderTomorrowBlock(root, schedule, now);
   const activeKey = `${active?.effective_start || ""}/${active?.effective_end || ""}`;
   for (const cell of root.querySelectorAll("[data-schedule-window] .weekly-grid [data-day]")) {
     const scheduleWindow = cell.closest("[data-schedule-window]");
@@ -354,11 +402,13 @@ export function mountDetail(document = globalThis.document, { now = () => new Da
     }, { signal: controller.signal });
   }
   initPrintWindows(document, controller.signal);
+  const dayPicker = createDayPicker(root, controller.signal);
   const nearby = createNearby(root, controller.signal);
   const update = () => {
     if (controller.signal.aborted || !root || !schedule) return;
     const wallClock = pacificWallClockDate(now());
     refresh(root, schedule, wallClock);
+    dayPicker.render(schedule, wallClock);
     nearby.render(schedule, wallClock);
   };
   update();

@@ -45,14 +45,14 @@ export function formatHHMM(totalMinutes) {
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 }
 
-function formatISODate(date) {
+export function formatISODate(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
 
-function dateWithDayOffset(now, offset) {
+export function dateWithDayOffset(now, offset) {
   const date = new Date(now);
   date.setDate(date.getDate() + offset);
   return date;
@@ -989,19 +989,26 @@ export function sessionsForDate(schedule, now) {
 
 // What one calendar date offers. "unverified" means no reviewed schedule
 // covers the date, which is different from a closure or a day without swims.
+// "access" is facility hours only; it never counts as swimming.
 export function dayOutlook(schedule, date) {
   const active = resolveActiveSchedule(schedule, date);
   const sessions = sessionsForDate(schedule, date).filter((session) => isDropInType(session.type));
-  if (sessions.length > 0) return { state: "swims", sessions, closure: null };
+  const outlook = { state: "unverified", sessions, access: [], closure: null };
+  if (sessions.length > 0) return { ...outlook, state: "swims" };
+  if (!active) return outlook;
+  const dateISO = formatISODate(date);
+  const closures = allClosures(active);
   // Announced closures come before the schedule's own date boundaries.
-  const closure = active ? findBlockingWindowClosure(allClosures(active), formatISODate(date), 0, 1440) : null;
-  if (closure && !isScheduleBoundary(closure)) return { state: "closed", sessions, closure };
-  const state = !closure && hasNonEmptyArray(active, "sessions") ? "no_swims" : "unverified";
-  return { state, sessions, closure: null };
-}
-
-export function tomorrowOf(now) {
-  return dateWithDayOffset(now, 1);
+  const closure = findBlockingWindowClosure(closures, dateISO, 0, 1440);
+  if (closure) return isScheduleBoundary(closure) ? outlook : { ...outlook, state: "closed", closure };
+  if (hasNonEmptyArray(active, "sessions")) return { ...outlook, state: "no_swims" };
+  const access = accessWindowsForDate(active, date).flatMap((window) => (
+    availableSegmentsAfterClosures(window.start, window.end, closures, dateISO, window)
+      .map((segment) => ({ ...window, ...segment }))
+  ));
+  if (access.length > 0) return { ...outlook, state: "access", access };
+  // Weekly facility hours that skip this day mean the facility is closed.
+  return hasNonEmptyArray(active, "access_hours") ? { ...outlook, state: "closed" } : outlook;
 }
 
 // Swims most visitors can join. Senior and Parent and Tot swims have limits.
@@ -1047,12 +1054,13 @@ export function describeAnswer(schedule, now) {
     schedule: trust,
     days_left: end ? Math.round((Date.parse(end) - Date.parse(today)) / 86_400_000) : null,
   };
+  const tomorrow = dayOutlook(schedule, dateWithDayOffset(now, 1)).state;
   if (!scheduleHasSessions(schedule, now) && scheduleHasAccessSchedule(schedule, now)) {
     const swim = { ACCESS: "access_open", CLOSED: "access_closed" }[computeAccessStatus(schedule, now).status] || "unknown";
-    return { ...answer, basis: "access", swim, tomorrow: "not_applicable" };
+    return { ...answer, basis: "access", swim, tomorrow };
   }
   const outlook = dayOutlook(schedule, now);
-  return { ...answer, basis: "swim", swim: swimAnswer(outlook, schedule, now), tomorrow: dayOutlook(schedule, tomorrowOf(now)).state };
+  return { ...answer, basis: "swim", swim: swimAnswer(outlook, schedule, now), tomorrow };
 }
 
 function swimAnswer(outlook, schedule, now) {

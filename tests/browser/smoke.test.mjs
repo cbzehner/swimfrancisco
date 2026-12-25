@@ -719,7 +719,7 @@ for (const engine of ["webkit", "chromium"]) {
            data-spots-url="/es/spots/" data-schedule='${JSON.stringify(schedule)}'>
         <span data-field="status"></span><span data-field="next"></span>
         <section class="today-block"><p class="today-block-heading"></p><ul class="today-block-list"></ul></section>
-        <section class="tomorrow-block" hidden><p class="tomorrow-block-heading"></p><p class="tomorrow-block-note" hidden></p><ul class="tomorrow-block-list"></ul></section>
+        <section class="day-block" hidden><div class="day-picker" role="group"></div><p class="day-block-heading"></p><p class="day-block-note" hidden></p><ul class="day-block-list"></ul></section>
         <section class="nearby-block" hidden><p class="nearby-block-heading">NEARBY</p><ul class="nearby-block-list"></ul></section>
         ${schedule.schedules.map((window) => `
         <section class="schedule-window" data-schedule-window="${window.effective_start}/${window.effective_end}">
@@ -742,9 +742,9 @@ for (const engine of ["webkit", "chromium"]) {
     const page = await fixturePage(t, engine, poolPage(winter), { time: "2026-12-31T17:00:00Z", timezoneId: "Asia/Tokyo" });
     await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
     await page.goto(`${baseURL}/fixture`);
-    const heading = page.locator(".tomorrow-block-heading");
-    const note = page.locator(".tomorrow-block-note");
-    const times = page.locator(".tomorrow-block-list .time");
+    const heading = page.locator(".day-block-heading");
+    const note = page.locator(".day-block-note");
+    const times = page.locator(".day-block-list .time");
     assert.equal(await heading.textContent(), "TOMORROW · FRIDAY");
     assert.equal(await note.textContent(), "CLOSED — HOLIDAY CLOSURE");
     assert.equal(await times.count(), 0);
@@ -777,6 +777,67 @@ for (const engine of ["webkit", "chromium"]) {
     assert.equal(await grid.isVisible(), true, "a refresh keeps the hours the visitor reopened");
   });
 
+  test(`[${engine}] the day picker answers for any day this week and follows the calendar`, async (t) => {
+    const page = await fixturePage(t, engine, poolPage(winter), { time: "2026-12-29T17:00:00Z", timezoneId: "Asia/Tokyo" });
+    await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
+    await page.goto(`${baseURL}/fixture`);
+    const days = page.locator(".day-picker button");
+    const pressed = page.locator('.day-picker button[aria-pressed="true"]');
+    const heading = page.locator(".day-block-heading");
+    const times = page.locator(".day-block-list .time");
+    const note = page.locator(".day-block-note");
+    const restore = () => page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    // From Tuesday, December 29.
+    assert.deepEqual(await days.allTextContents(), ["WED", "THU", "FRI", "SAT", "SUN", "MON"]);
+    assert.equal(await pressed.textContent(), "WED");
+    assert.equal(await heading.textContent(), "TOMORROW · WEDNESDAY");
+    assert.equal(await note.textContent(), "NO DROP-IN HOURS");
+
+    await days.filter({ hasText: "THU" }).click();
+    assert.equal(await heading.textContent(), "THURSDAY · DEC 31, 2026");
+    assert.deepEqual(await times.allTextContents(), ["12:00–14:00"]);
+    assert.equal(await note.isHidden(), true);
+    await days.filter({ hasText: "FRI" }).click();
+    assert.equal(await note.textContent(), "CLOSED — HOLIDAY CLOSURE");
+    assert.equal(await times.count(), 0);
+    await days.filter({ hasText: "SUN" }).click();
+    assert.equal(await note.textContent(), "SCHEDULE NOT YET VERIFIED", "the ended schedule's Sunday hours must not appear");
+    assert.deepEqual(await days.evaluateAll((nodes) => nodes.map((node) => node.dataset.state)),
+      ["no_swims", "swims", "closed", "swims", "unverified", "unverified"]);
+    assert.deepEqual(await page.evaluate(() => window.told.filter(([name]) => name === "pool_day_selected").map(([, props]) => props)), [
+      { slug: "", days_ahead: 2, state: "swims" },
+      { slug: "", days_ahead: 3, state: "closed" },
+      { slug: "", days_ahead: 5, state: "unverified" },
+    ]);
+
+    // A refresh keeps the choice and the keyboard position. Midnight keeps the date.
+    await days.filter({ hasText: "SAT" }).focus();
+    await page.keyboard.press("Enter");
+    await restore();
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), "SAT");
+    await page.clock.setSystemTime(new Date("2026-12-30T17:00:00Z"));
+    await restore();
+    assert.deepEqual(await days.allTextContents(), ["THU", "FRI", "SAT", "SUN", "MON", "TUE"]);
+    assert.equal(await heading.textContent(), "SATURDAY · JAN 2, 2027");
+    // Once the chosen day arrives, the picker returns to tomorrow.
+    await page.clock.setSystemTime(new Date("2027-01-02T17:00:00Z"));
+    await restore();
+    assert.equal(await heading.textContent(), "TOMORROW · SUNDAY");
+  });
+
+  test(`[${engine}] a facility-hours-only pool shows access hours and its coming closure`, async (t) => {
+    const club = { schedules: [{ effective_start: "2026-12-01", effective_end: "2027-01-03",
+      access_hours: [{ day: "saturday", start: "07:30", end: "16:30" }],
+      closures: [{ start: "2026-12-28", end: "2027-01-03", reason: "Maintenance" }] }] };
+    const page = await fixturePage(t, engine, poolPage(club), { time: "2026-12-25T18:00:00Z" });
+    await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
+    await page.goto(`${baseURL}/fixture`);
+    assert.equal(await page.locator(".day-block").isVisible(), true);
+    assert.match(await page.locator(".day-block-list").textContent(), /07:30–16:30ACCESS/);
+    await page.locator(".day-picker button").nth(2).click();
+    assert.equal(await page.locator(".day-block-note").textContent(), "CLOSED — MAINTENANCE");
+  });
+
   test(`[${engine}] a closure without a specific reason says closed once`, async (t) => {
     const schedule = { schedules: [{ effective_start: "2026-12-01", effective_end: "2027-01-07", sessions: [],
       closures: [{ start: "2026-12-25", end: "2027-01-07", reason: "Scheduled closure", reason_code: "other" }] }] };
@@ -785,7 +846,7 @@ for (const engine of ["webkit", "chromium"]) {
     await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
     await page.goto(`${baseURL}/fixture`);
     assert.equal(await page.locator('[data-field="status"]').textContent(), "CLOSED TODAY");
-    assert.equal(await page.locator(".tomorrow-block-note").textContent(), "CLOSED");
+    assert.equal(await page.locator(".day-block-note").textContent(), "CLOSED");
   });
 
   test(`[${engine}] a long closure reason wraps on a narrow phone`, async (t) => {
@@ -795,7 +856,7 @@ for (const engine of ["webkit", "chromium"]) {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.route("**/agent/public-pools.json", (route) => route.fulfill({ status: 404 }));
     await page.goto(`${baseURL}/fixture`);
-    const note = page.locator(".tomorrow-block-note");
+    const note = page.locator(".day-block-note");
     assert.match(await note.textContent(), /REOPENING SUMMER 2026/);
     const right = await note.evaluate((node) => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect().right; });
     assert.ok(right <= 320, `the note ends at ${right}px`);
@@ -810,7 +871,7 @@ for (const engine of ["webkit", "chromium"]) {
     assert.equal(await notice.locator("a").getAttribute("href"), "https://example.org/pool");
     assert.equal(await page.locator(".schedule-window-content").isVisible(), false);
     assert.equal(await page.locator(".today-block").isHidden(), true);
-    assert.equal(await page.locator(".tomorrow-block").isHidden(), true, "two unverified days need one warning, not two");
+    assert.equal(await page.locator(".day-block").isHidden(), true, "two unverified days need one warning, not two");
     await page.locator(".schedule-window-summary").click();
     assert.equal(await page.locator(".schedule-window-content").isVisible(), true, "the old hours stay available");
   });

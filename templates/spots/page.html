@@ -264,10 +264,11 @@
         <ul class="today-block-list"></ul>
       </section>
 
-      <section class="tomorrow-block" data-field="tomorrow" hidden>
-        <p class="tomorrow-block-heading"></p>
-        <p class="tomorrow-block-note" hidden></p>
-        <ul class="tomorrow-block-list"></ul>
+      <section class="day-block" data-field="day" hidden>
+        <div class="day-picker" role="group" aria-label="{{ trans(key='choose_day', lang=lang) }}"></div>
+        <p class="day-block-heading" aria-live="polite"></p>
+        <p class="day-block-note" hidden></p>
+        <ul class="day-block-list"></ul>
       </section>
 
       <section class="nearby-block" data-field="nearby" hidden>

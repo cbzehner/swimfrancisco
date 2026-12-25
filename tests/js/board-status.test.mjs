@@ -1174,7 +1174,28 @@ test("a day outlook tells swims, closures, swimless days and unverified dates ap
   assert.equal(lapsed.state, "unverified");
   assert.deepEqual(lapsed.sessions, []);
   assert.equal(dayOutlook(null, at("2027-01-03T08:00")).state, "unverified");
-  assert.equal(dayOutlook({ schedules: [{ access_hours: [{ day: "sunday", start: "06:00", end: "20:00" }] }] }, at("2027-01-03T08:00")).state, "unverified");
+});
+
+test("a facility-hours-only pool answers with access hours and closures, never swims", () => {
+  const club = { schedules: [{
+    effective_start: "2026-12-01", effective_end: "2027-01-09",
+    access_hours: [{ day: "saturday", start: "07:30", end: "16:30", label: "Pool hours" }, { day: "monday", start: "06:00", end: "20:30" }],
+    closures: [
+      { start: "2026-12-28", end: "2027-01-03", reason: "Pool Closed" },
+      { start: "2027-01-09", end: "2027-01-09", start_time: "12:00", end_time: "23:59", reason: "Early close" },
+    ],
+  }] };
+  const open = dayOutlook(club, at("2026-12-26T08:00"));
+  assert.equal(open.state, "access");
+  assert.deepEqual(open.sessions, []);
+  assert.deepEqual(hours(open.access), ["07:30-16:30"]);
+  assert.deepEqual(hours(dayOutlook(club, at("2027-01-09T08:00")).access), ["07:30-12:00"]);
+  const shut = dayOutlook(club, at("2026-12-28T08:00"));
+  assert.equal(shut.state, "closed");
+  assert.equal(shut.closure.reason, "Pool Closed");
+  assert.equal(dayOutlook(club, at("2027-01-05T08:00")).state, "closed", "no posted hours on a Tuesday");
+  assert.equal(dayOutlook(club, at("2027-01-11T08:00")).state, "unverified");
+  assert.equal(describeAnswer(club, at("2026-12-27T08:00")).tomorrow, "closed");
 });
 
 test("a closure announced past the end of a schedule is still a closure", () => {
@@ -1245,6 +1266,6 @@ test("the recorded answer keeps schedule trust, today's swims and tomorrow apart
     { basis: "swim", schedule: "unverified", swim: "unknown", tomorrow: "unverified", days_left: null });
   const club = { schedules: [{ access_hours: [{ day: "tuesday", start: "06:00", end: "20:00" }] }] };
   assert.deepEqual(answer("2026-12-29T13:00", club),
-    { basis: "access", schedule: "verified", swim: "access_open", tomorrow: "not_applicable", days_left: null });
+    { basis: "access", schedule: "verified", swim: "access_open", tomorrow: "closed", days_left: null });
   assert.equal(answer("2026-12-29T21:00", club).swim, "access_closed");
 });
