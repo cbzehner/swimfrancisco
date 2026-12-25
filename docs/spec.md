@@ -229,7 +229,7 @@ Airport departure board aesthetic. Split-flap animation.
 - **Endpoints:**
   - `GET /api/conditions` — slug-keyed conditions for every spot (board + detail pages)
   - `GET /api/map-config` — public CARTO basemap configuration for the browser; `503` when `CARTO_BASEMAP_API_KEY` is not bound
-  - `POST /api/feedback` — emails a visitor's message to the owner. It accepts same-origin JSON up to 1,000 characters, limits each visitor to about 3 a minute, and stops at about 25 a day. The Worker stores only a daily count. `503` when `REVIEW_TO` is not set, as in previews and local development
+  - `POST /api/feedback` — emails a visitor's message to the owner. It accepts same-origin JSON up to 1,000 characters, limits each visitor to about 3 a minute, and stops at about 25 a day. The Worker stores only a daily count. Only `swimfrancisco.com` sends; previews and local development return `503`
   - `/ingest/*` — same-origin reverse proxy for PostHog analytics
   - Everything else is served from the Zola build as static assets
 - **Per-spot record shape** (`SpotConditions` in `worker/src/assemble.ts`):

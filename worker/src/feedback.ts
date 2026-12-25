@@ -1,5 +1,6 @@
 // Visitor feedback: emails one short message to the site owner. The message is
-// not stored or logged. The only possible recipient is REVIEW_TO.
+// not stored or logged. The only possible recipient is REVIEW_TO, and only
+// the production host sends.
 import { FROM, ownerAddress, pacificDay, type ReviewEnv } from "./review.ts";
 
 export interface FeedbackEnv extends ReviewEnv {
@@ -38,13 +39,17 @@ export async function feedback(request: Request, env: FeedbackEnv, now = new Dat
   const parsed = parse(await request.text());
   if (!parsed) return reply(400);
 
+  // Branch previews can inherit the production secret and storage.
+  if (new URL(request.url).hostname !== "swimfrancisco.com") return reply(503);
   const to = ownerAddress(env);
   if (!to || !env.EMAIL) return reply(503);
   const key = `feedback/${pacificDay.format(now)}`;
   try {
-    // Approximate: simultaneous messages can read the same count.
+    // Approximate: simultaneous messages can read the same count. Count first,
+    // so that a storage failure stops email instead of removing the limit.
     const count = Number(await env.CONDITIONS.get(key)) + 1;
     if (count > DAILY_LIMIT) return reply(429);
+    await env.CONDITIONS.put(key, String(count), { expirationTtl: 172_800 });
     await env.EMAIL.send({
       from: FROM,
       to,
@@ -53,12 +58,9 @@ export async function feedback(request: Request, env: FeedbackEnv, now = new Dat
         parsed.message,
         `Page\n${parsed.page ? `https://swimfrancisco.com${parsed.page}` : "Unknown"}`,
         "Anyone can use this form, so be careful with links.",
-        ...(count === DAILY_LIMIT ? [`This is message ${DAILY_LIMIT} today. The form is off until tomorrow.`] : []),
+        ...(count === DAILY_LIMIT ? ["This is the last message today. The form is off until tomorrow."] : []),
       ].join("\n\n") + "\n",
     });
-    // The message has gone out, so a failed count must not ask for a resend.
-    await env.CONDITIONS.put(key, String(count), { expirationTtl: 172_800 })
-      .catch(() => console.warn("feedback count not saved"));
     return reply(204);
   } catch {
     // Provider errors can contain the recipient's address.

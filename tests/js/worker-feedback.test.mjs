@@ -75,24 +75,41 @@ test("the last message of the day says the form is off, and the next is refused"
   const { post, sent, kv } = harness();
   kv.set("feedback/2026-12-26", "24");
   assert.equal((await post(good)).status, 204);
-  assert.match(sent[0].text, /message 25 today/);
+  assert.match(sent[0].text, /last message today/);
   assert.equal((await post(good)).status, 429);
   assert.equal(sent.length, 1);
 });
 
-test("failures reveal no address, and a delivered message is never reported as failed", async (t) => {
+test("failures reveal no address and no message", async (t) => {
   const logs = [];
   for (const level of ["error", "warn"]) t.mock.method(console, level, (...args) => logs.push(args.join(" ")));
   const failing = harness({ EMAIL: { send: async () => { throw new Error("owner@example.com bounced"); } } });
   const response = await failing.post(good);
   assert.equal(response.status, 503);
   assert.equal(await response.text(), "");
-  assert.equal(failing.kv.size, 0, "a failed send does not use up the day");
-
-  const uncounted = harness();
-  uncounted.env.CONDITIONS.put = async () => { throw new Error("quota"); };
-  assert.equal((await uncounted.post(good)).status, 204);
+  assert.deepEqual([...failing.kv.values()], ["1"], "an attempt counts, so a failing provider cannot be retried all day");
 
   assert.equal((await harness({ REVIEW_TO: undefined }).post(good)).status, 503);
   assert.doesNotMatch(logs.join("\n"), /owner@example|Sunday lap/);
+});
+
+test("without a saved count nothing is sent, so the daily limit always holds", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const { post, sent, env } = harness();
+  env.CONDITIONS.put = async () => { throw new Error("quota"); };
+  for (let i = 0; i < 3; i += 1) assert.equal((await post(good)).status, 503);
+  assert.equal(sent.length, 0);
+});
+
+test("a preview shares the owner address but sends nothing", async () => {
+  const { env, sent, kv } = harness();
+  const preview = "https://abc123-swimfrancisco.example.workers.dev";
+  const body = JSON.stringify(good);
+  const response = await feedback(new Request(`${preview}/api/feedback`, {
+    method: "POST", body,
+    headers: { origin: preview, "content-type": "application/json", "content-length": String(Buffer.byteLength(body)) },
+  }), env, now);
+  assert.equal(response.status, 503);
+  assert.equal(sent.length, 0);
+  assert.equal(kv.size, 0);
 });
