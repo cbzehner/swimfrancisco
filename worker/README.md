@@ -15,7 +15,7 @@ CORS headers. Map configuration uses `cache-control: no-store`.
 
 ## Scheduled trigger
 
-A cron trigger runs hourly (`0 * * * *`, see `wrangler.toml`). The scheduled handler calls `assembleAndPersist`, which fetches upstream data and writes the single `conditions` key to KV. Static schedule pages do not depend on the calendar day of the build, so the cron has no build side effect.
+A cron trigger runs hourly (`0 * * * *`, see `wrangler.toml`). The scheduled handler calls `assembleAndPersist`, which fetches upstream data and writes the `conditions` key to KV. With `REVIEW_TO` set, a separate task can email [schedule questions](../schedules/README.md#questions-for-the-city) to the owner and save sent IDs in the `review` key. Static schedule pages do not depend on the calendar day of the build, so the cron has no build side effect.
 
 Temperature selection rejects station observations that are 24 hours old
 and daily MUR satellite observations that are 72 hours old. Missing,
@@ -48,7 +48,7 @@ To populate immediately:
 wrangler triggers deploy         # register the cron
 ```
 
-Then run the cron from the dashboard: Workers & Pages → `swimfrancisco` → Triggers → Cron Triggers → **Run**. Wrangler 4 has no `wrangler cron trigger` command.
+Running the cron can also send the daily schedule email. To run it, open Workers & Pages → `swimfrancisco` → Triggers → Cron Triggers → **Run**. Wrangler 4 has no `wrangler cron trigger` command.
 
 ## Local dev
 

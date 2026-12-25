@@ -29,3 +29,9 @@ run_worker_first = ["/api/*", "/__scheduled", "/ingest/*"]
 binding = "CONDITIONS"
 id = "3b9bd339595448b3b1e057d44bea7f49"
 preview_id = "71167f5251b447c3aea11e6d3805cf8b"
+
+# Sends the schedule-question digest (src/review.ts). It stays off unless the
+# REVIEW_TO secret is set, which is done for production only.
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["schedules@review.swimfrancisco.com"]

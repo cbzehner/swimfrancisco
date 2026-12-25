@@ -8,7 +8,8 @@ custom-domain binding).
 
 Push to `main` auto-deploys via Workers Builds after GitHub CI passes for
 the exact commit. The Worker's hourly cron refreshes environmental
-conditions; schedule pages remain correct across date changes without a
+conditions and checks for [pool schedule questions](../schedules/README.md#questions-for-the-city).
+Schedule pages remain correct across date changes without a
 calendar-driven rebuild.
 
 ## Current production path
@@ -525,6 +526,8 @@ In the dashboard: Worker → Settings → Triggers should show one cron
 
 ### 8. Bootstrap KV immediately
 
+**Run** also checks for schedule questions and can email the configured owner.
+
 Fresh KV returns `503 conditions not yet available` until the first hourly
 cron tick that collects at least one usable temperature or tide reading. Force a populate via the dashboard: Workers & Pages →
 `swimfrancisco` → Triggers → Cron Triggers → next to `0 * * * *`, click
@@ -553,11 +556,13 @@ accepted by CI. The hourly Worker invocation refreshes conditions separately.
 
 ## Hourly conditions cron
 
-The Worker's `scheduled` handler runs one side effect on every tick:
+The Worker's `scheduled` handler runs these tasks hourly.
 
 - Calls `assembleAndPersist(env.CONDITIONS)` for the hourly NOAA/NDBC
   refresh. This remains true at Pacific midnight and across daylight saving
   transitions.
+- Calls `sendReview` when configured. It can email the owner and save the
+  question IDs in the `review` KV key.
 
 Tail the Worker to watch a firing:
 
@@ -577,6 +582,9 @@ wrangler tail --format pretty
   `terraform apply`.
 
 ### Cron health
+
+`sendReview failed` marks a failed digest. Check the email binding and KV
+before triggering another run. A message may have gone out before a KV failure.
 
 `assembleAndPersist` logs source and KV failures, and a rejected refresh
 remains a failed scheduled task. If the cron stops firing, the `scheduled`

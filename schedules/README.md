@@ -69,6 +69,24 @@ just schedules-agents publish --preview         # decide again from the last rea
 
 The report is in `tmp/schedule-run/report.md`. Each workflow run also shows it.
 
+## Questions for the city
+
+The hourly Worker checks the latest deployed Rec & Park record. It emails the
+[configured owner](../docs/secrets.md#schedule-review-email) a plain-text
+message with official links. Check the questions, edit them and forward them
+to the city if useful. Only you contact the city. Email never changes hours.
+
+The publisher records questions about disputed hours in dated schedules,
+unfamiliar programs flagged by a reader on a cited PDF, and schedule end dates
+both readers agree on. The Worker asks about hours up to 14 days ahead and
+replacement schedules within seven days of expiry. It skips records at least
+14 days old. Technical failures stay in GitHub.
+
+The Worker targets one message per Pacific day with new questions only.
+The private `review` key in the conditions KV namespace holds the send date
+and question IDs. A failed send retries on the next tick. A duplicate is
+possible if delivery succeeds but saving the IDs fails or two ticks overlap.
+
 ## When you get an alert
 
 An issue assigned to you means one of these:

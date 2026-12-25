@@ -2,17 +2,23 @@
 // - Cron (hourly): walk each open-water spot's temp-source chain (USGS,
 //   NOAA, NDBC, ERDDAP, MUR SST) and NOAA tide predictions; assemble
 //   per-spot records; write KV.
+// - Cron (hourly): where configured, email new pool schedule questions.
 // - HTTP: GET /api/conditions → slug-keyed bulk record from KV.
 // - HTTP: GET /api/map-config → public browser map configuration.
 // - HTTP: /ingest/* → PostHog reverse proxy.
 
+import recParkRecord from "../../schedules/record/rec-park/record.json" with { type: "json" };
 import { assembleAndPersist } from "./assemble.ts";
 import { readConditionsRaw } from "./kv.ts";
 import { handlePosthog, isPosthogPath } from "./posthog.ts";
+import { sendReview } from "./review.ts";
 
 export interface Env {
   CONDITIONS: KVNamespace;
   CARTO_BASEMAP_API_KEY?: string;
+  // Production-only secret; without it no digest is sent.
+  REVIEW_TO?: string;
+  EMAIL?: SendEmail;
 }
 
 // Data refreshes hourly via cron. The Worker writes successful conditions
@@ -108,7 +114,17 @@ export default {
     return errorResponse(404, "not found", NEGATIVE_CACHE_CONTROL);
   },
 
-  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    // Its own task, so neither job can fail or delay the other.
+    if (env.REVIEW_TO && env.EMAIL) {
+      ctx.waitUntil(
+        sendReview(env, recParkRecord, new Date(event.scheduledTime)).catch((err) => {
+          console.error("sendReview failed:", err);
+          throw err;
+        }),
+      );
+    }
+
     // Every hourly tick refreshes conditions. Static schedule pages are
     // date-independent, so this path has no build or calendar-day side effect.
     ctx.waitUntil(

@@ -22,6 +22,7 @@ import { byPool, decidePublisher, describe } from "./decide.mjs";
 import { doubts } from "./jev.mjs";
 import { detail } from "./alert.mjs";
 import { unfamiliar } from "./programs.mjs";
+import { reviewQuestions } from "./review-mail.mjs";
 import { pageErrors, schedulesFor, siteByPool, siteTimes, updatePage } from "./pages.mjs";
 import { splitFrontMatter } from "../scripts/lib/spot-frontmatter.mjs";
 
@@ -256,6 +257,29 @@ export async function publishPublisher({ publisher, state, today, root = ROOT, p
   return result;
 }
 
+/** Replaces the city's questions in its record, so an unsound run leaves none behind. */
+export async function saveReview(result, { root = ROOT, today } = {}) {
+  if (result.publisher !== "rec-park") return;
+  const directory = join(root, "schedules/record", result.publisher);
+  const file = join(directory, "record.json");
+  let metadata;
+  try {
+    metadata = await json(file);
+  } catch (error) {
+    // No record, or one nothing can read: there are no questions in it to clear.
+    if (error.code === "ENOENT" || error instanceof SyntaxError) return;
+    throw error;
+  }
+  // The publish result already reports a reading that cannot be loaded.
+  const record = await loadRecord(directory).catch(() => null);
+  const review = reviewQuestions(record, result);
+  // The Worker filters expired questions. A date rolling off alone needs no deploy.
+  const current = (rows) => rows.filter(({ date }) => !today || date >= today);
+  if (Array.isArray(metadata.review) && JSON.stringify(current(metadata.review)) === JSON.stringify(current(review))) return;
+  await save(`${file}.next`, { ...metadata, review });
+  await rename(`${file}.next`, file);
+}
+
 const answers = (extra, dates) => dates.map((date) => JSON.stringify([siteTimes(extra, date), siteByPool(extra, date)]));
 const lastDate = (windows) => (windows ?? []).map((window) => window.effective_end).sort().at(-1) ?? "";
 
@@ -327,6 +351,7 @@ async function main() {
   if (today !== pacificToday()) throw new Error("The reading is from another day");
   const results = await Promise.all(publishers.map((publisher) => publishPublisher({
     publisher, state: states[publisher.id] ?? { status: "failed", errors: ["nothing was read"] }, today, preview: args.includes("--preview") })));
+  if (!args.includes("--preview")) for (const result of results) await saveReview(result, { today });
   await save(join(directory, "results.json"), { today, results });
   await writeFile(join(directory, "report.md"), report(results, today));
   console.log(report(results, today));

@@ -97,3 +97,12 @@ use a reviewed saved plan as described in the Terraform runbook.
 - [SecretSpec profiles](https://secretspec.dev/concepts/profiles/)
 - [Keyring provider](https://secretspec.dev/providers/keyring/)
 - [Sandbox custom secrets](https://docs.docker.com/reference/cli/sbx/secret/set-custom/)
+
+## Schedule review email
+
+Set the production Worker secret `REVIEW_TO` to one verified owner address with
+`wrangler secret put REVIEW_TO --config worker/wrangler.toml`. Enter it at the
+prompt. Keep it out of Git, local development and preview configuration.
+Removing the secret stops the digest. Cloudflare Email Service manages the
+sending subdomain `review.swimfrancisco.com`. The Worker uses its native
+`EMAIL` binding and needs no email API token.
