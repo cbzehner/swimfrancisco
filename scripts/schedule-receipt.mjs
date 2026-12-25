@@ -1,12 +1,13 @@
-// The publisher calls this after committing, then after promotion and smoke.
-// Never run it in the job that reads untrusted schedules.
+// Only publishers can call this. The agent workflow isolates its read job.
+// The older extraction job already owns promotion and runs this in the
+// checked worktree. Neither workflow chooses the recipient.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { splitFrontMatter } from "./lib/spot-frontmatter.mjs";
 import { scheduleChanges } from "../schedules/receipt.mjs";
-import { loadPublishers } from "../schedules/run.mjs";
+import { loadPublishers, pacificToday } from "../schedules/run.mjs";
 
 const endpoint = "https://swimfrancisco.com/api/schedule-receipt";
 const file = "tmp/schedule-run/receipt.json";
@@ -40,7 +41,7 @@ export async function prepare(today, commit = git("rev-parse", "HEAD")) {
   for (const path of git("diff", "--name-only", commit + "^", commit, "--", "content/spots").split("\n")) {
     const id = /^content\/spots\/([a-z0-9-]+)\.md$/.exec(path)?.[1];
     if (!id) continue;
-    const publisher = publishers.find((p) => p.live && p.pools.some((pool) => pool.id === id));
+    const publisher = publishers.find((p) => p.pools.some((pool) => pool.id === id));
     if (!publisher) continue;
     const pages = [commit + "^", commit].map((ref) => splitFrontMatter(git("show", ref + ":" + path), path).front);
     const changes = scheduleChanges(pages[0].extra, pages[1].extra, today).sort(compare);
@@ -55,7 +56,7 @@ export async function prepare(today, commit = git("rev-parse", "HEAD")) {
     }
     pools.push({ id, name: pages[0].title, source, changes });
   }
-  return { commit, processed: new Date().toISOString(), pools: pools.sort((a, b) => compare(a.changes[0], b.changes[0])) };
+  return { commit, processed: git("show", "-s", "--format=%cI", commit), pools: pools.sort((a, b) => compare(a.changes[0], b.changes[0])) };
 }
 
 function describe({ first, last, days, before, after }) {
@@ -69,7 +70,7 @@ export function message({ commit, processed, pools }, stage, now = new Date()) {
   if (!selected.length) return null;
   const title = selected.length === 1 ? selected[0].name : `${selected.length} pools`;
   const lines = [
-    attention ? "The proposed update removes hours or marks dates unverified. Check the source before relying on the change. Publication is still pending."
+    attention ? "This update removes hours or marks dates unverified. It may go live before you check the source."
       : stage === "live" ? "The site is serving the update and production checks passed."
       : "Publication failed or timed out. Check the workflow before assuming these changes are live.",
     `Processed ${dateTime.format(new Date(processed))} Pacific`,
@@ -81,7 +82,7 @@ export function message({ commit, processed, pools }, stage, now = new Date()) {
   for (const { id, name, source, changes } of selected) {
     const rows = attention ? changes.filter(({ kind }) => ["withdrawn", "reduced"].includes(kind)) : changes;
     lines.push("", name, ...rows.slice(0, 5).map(describe));
-    if (rows.length > 5) lines.push(`Plus ${rows.length - 5} more changes. See receipt.json in the workflow’s decision artifact.`);
+    if (rows.length > 5) lines.push(`Plus ${rows.length - 5} more changes. See receipt.json in the workflow run’s artifacts.`);
     lines.push(`https://swimfrancisco.com/spots/${id}/`, `Source  ${source}`);
   }
   if (stage === "live") lines.push("", `https://github.com/cbzehner/swimfrancisco/commit/${commit}`);
@@ -104,7 +105,12 @@ export async function deliver(payload, env = process.env, request = fetch) {
 
 async function main(stage) {
   if (stage === "probe") return deliver({ stage });
-  if (stage === "attention") {
+  if (process.env.GITHUB_WORKFLOW === "schedules-extract") {
+    // Promotion may retry on a newer base. Compare only the final candidate.
+    const processed = new Date(git("show", "-s", "--format=%cI", "HEAD"));
+    mkdirSync("tmp/schedule-run", { recursive: true });
+    writeFileSync(file, JSON.stringify(await prepare(pacificToday(processed)), null, 2));
+  } else if (stage === "attention") {
     const { today } = JSON.parse(readFileSync("tmp/schedule-run/results.json", "utf8"));
     writeFileSync(file, JSON.stringify(await prepare(today), null, 2));
   }

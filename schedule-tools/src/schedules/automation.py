@@ -176,6 +176,12 @@ def leave_agent_pools(worktree: Path, build: dict, command=run_command) -> None:
 
 def save_evidence(root: Path, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
+    receipt = root / "tmp/schedule-run/receipt.json"
+    if receipt.is_file() and not receipt.is_symlink() and not receipt.parent.is_symlink():
+        try:
+            shutil.copyfile(receipt, destination / "receipt.json")
+        except OSError:
+            print("::warning::Could not archive the schedule receipt.")
     captures = root / "tmp/browser-capture"
     for source in captures.glob("**/*"):
         relative = source.relative_to(captures)
@@ -410,6 +416,22 @@ def automate(root: Path, *, mode: str, run_id: str, command=run_command, verify=
     previous: Path | None = None
     previous_base = ""
 
+    def notify(stage: str) -> None:
+        # The worktree already has the candidate, dependencies and local evidence.
+        # Never let a slow provider consume time reserved for smoke or archiving.
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            return
+        if stage == "attention" and job_deadline - time.time() < 25 * 60 + 30:
+            print("::warning::Skipped the early alert to preserve deployment verification time.")
+            return
+        try:
+            result = raw_command(["node", "scripts/schedule-receipt.mjs", stage], worktree, timeout=30)
+            if result.returncode == 0 and "::warning::" not in result.stdout:
+                return
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        print("::warning::Schedule notification failed.")
+
     def require_publication_time():
         # 22 minutes for promotion, 20 for live verification, five for evidence.
         if mode == "publish" and job_deadline - time.time() < 47 * 60:
@@ -544,6 +566,8 @@ def automate(root: Path, *, mode: str, run_id: str, command=run_command, verify=
                     state.setdefault("failure_code", promotion.get("failure_code") or "promotion_failed")
                     raise RuntimeError("Exact-commit CI or main promotion failed" if receipt_valid else "Invalid promotion receipt")
                 if result.returncode == 2 and promotion["status"] == "stale":
+                    if build_number == 2:
+                        raise RuntimeError("Main moved during both checked builds; no stale update was pushed")
                     previous, previous_base = worktree, base
                     continue
                 if promotion["status"] != "promoted" or not re.fullmatch(r"[a-f0-9]{40}", promotion.get("commit", "")):
@@ -553,16 +577,21 @@ def automate(root: Path, *, mode: str, run_id: str, command=run_command, verify=
                 build["stage"] = "deployment"
                 build["deployment"] = {"status": "unverified", "commit": promotion["commit"]}
                 save_state()
+                notify("attention")
                 verify(worktree, promotion["commit"], command)
                 build["deployment"]["status"] = "verified"
                 build["stage"] = "complete"
                 state["status"] = "published"
                 state["published_slugs"] = build["decisions"]["published_slugs"]
                 state["deployment_url"] = "https://swimfrancisco.com/agent/build.json"
+                notify("live")
                 return state
+            except Exception:
+                if build["stage"] in {"promotion", "deployment"}:
+                    notify("failed")
+                raise
             finally:
                 save_evidence(worktree, evidence / f"build-{build_number}")
-        raise RuntimeError("Main moved during both checked builds; no stale update was pushed")
     except Exception as error:
         state["status"] = "failed"
         state["error_type"] = type(error).__name__

@@ -7,6 +7,7 @@ const issuer = "https://token.actions.githubusercontent.com";
 const keys = createRemoteJWKSet(new URL(issuer + "/.well-known/jwks"));
 const repo = "cbzehner/swimfrancisco";
 const ref = "refs/heads/main";
+const publishers = ["schedules", "schedules-extract"].map((name) => `${repo}/.github/workflows/${name}.yml@${ref}`);
 const endpoint = "https://swimfrancisco.com/api/schedule-receipt";
 const headings = {
   live: "Schedule update live",
@@ -30,7 +31,7 @@ export async function receipt(request: Request, env: ReviewEnv, getKey: JWTVerif
       issuer, audience: endpoint + "/" + hash, algorithms: ["RS256"], requiredClaims: ["exp", "iat"], maxTokenAge: "5m", clockTolerance: 15,
     });
     if (payload.repository !== repo || payload.repository_id !== "1214793749" || payload.repository_owner_id !== "3886290"
-      || payload.ref !== ref || payload.workflow_ref !== `${repo}/.github/workflows/schedules.yml@${ref}`
+      || payload.ref !== ref || typeof payload.workflow_ref !== "string" || !publishers.includes(payload.workflow_ref)
       || !["schedule", "workflow_dispatch"].includes(String(payload.event_name))
       || typeof payload.run_id !== "string" || !/^\d+$/.test(payload.run_id)) return reject();
     run = payload.run_id;

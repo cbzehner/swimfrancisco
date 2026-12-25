@@ -783,3 +783,50 @@ def test_malformed_api_evidence_never_replaces_the_run_failure(runner, tmp_path,
     with pytest.raises(RuntimeError, match="discover failed"):
         run()
     assert summary.read_text().splitlines()[0] == "OpenAI usage: 0 in / 0 out across 3 requests"
+
+
+@pytest.mark.parametrize("outcome, expected", [
+    ("success", ["attention", "live"]),
+    ("stale", ["attention", "live"]),
+    ("promote", ["failed"]),
+    ("unverified", ["attention", "failed"]),
+    ("unchanged", []),
+    ("extract-only", []),
+])
+def test_owner_receipts_follow_the_final_publication(runner, monkeypatch, outcome, expected):
+    _, calls, controls, run = runner
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    controls.update(stale=int(outcome == "stale"), verify_failure=outcome == "unverified",
+                    changed=outcome != "unchanged", failure="promote" if outcome == "promote" else None)
+    if outcome in {"unverified", "promote"}:
+        with pytest.raises(RuntimeError):
+            run()
+    else:
+        run("extract-only" if outcome == "extract-only" else "publish")
+    assert [cmd[-1] for cmd in calls if "scripts/schedule-receipt.mjs" in cmd] == expected
+
+
+def test_notification_failure_cannot_stop_publication(runner, monkeypatch):
+    _, _, controls, run = runner
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    controls["failure"] = "scripts/schedule-receipt.mjs"
+    assert run()["status"] == "published"
+
+
+def test_two_stale_attempts_archive_the_failure_receipt(runner, monkeypatch):
+    root, calls, controls, run = runner
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    controls["stale"] = 2
+
+    def write_receipt(args):
+        if args[-1] == "failed":
+            checkout = next(Path(cmd[-2]) for cmd in reversed(calls) if cmd[:3] == ["git", "worktree", "add"])
+            directory = checkout / "tmp/schedule-run"
+            directory.mkdir(parents=True)
+            (directory / "receipt.json").write_text('{"pools": []}')
+
+    controls["after_command"] = write_receipt
+    with pytest.raises(RuntimeError, match="Main moved during both"):
+        run()
+    assert [cmd[-1] for cmd in calls if "scripts/schedule-receipt.mjs" in cmd] == ["failed"]
+    assert (root / "tmp/automation/build-2/receipt.json").is_file()

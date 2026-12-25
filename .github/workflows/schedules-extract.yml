@@ -65,6 +65,7 @@ jobs:
     permissions:
       contents: write
       actions: read
+      id-token: write # Notify the owner of changes to public schedules.
     env:
       TZ: America/Los_Angeles
       SCHEDULES_AUTOMATION_ENABLED: ${{ vars.SCHEDULES_AUTOMATION_ENABLED }}

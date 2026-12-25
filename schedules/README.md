@@ -72,14 +72,16 @@ The report is in `tmp/schedule-run/report.md`. Each workflow run also shows it.
 
 ## Schedule update emails
 
-The publisher compares the previous and proposed pages for today through
-370 days ahead. It uses the site’s schedule logic for swim sessions, facility
+Both schedule workflows compare the previous and proposed pages for today through
+370 days ahead. They use the site’s schedule logic for swim sessions, facility
 access and closures. Expired dates and changes to verification metadata alone
-stay quiet. The decision artifact includes the grouped differences in
-`receipt.json` when the workflow creates a commit.
+stay quiet. Each workflow archives grouped differences in `receipt.json` with its decision or automation artifacts.
 
 - Reductions and dates that become unverified trigger an early warning.
-  Publication continues while you check the source.
+  The agent workflow warns before promotion. The older workflow waits until
+  promotion succeeds to avoid alerts about discarded attempts. Both continue
+  without waiting for your review. If time is short, the older workflow gives
+  priority to production checks.
 - After the production check confirms the exact commit, the owner gets one
   email summarizing all changed pools, with processing and verification times.
 - If promotion fails or production verification times out, the owner gets
@@ -88,7 +90,7 @@ stay quiet. The decision artifact includes the grouped differences in
 
 The Worker sends these messages separately from city questions. Failed
 delivery produces a workflow warning and does not block the schedule.
-A manual run with no staged changes tests authentication without sending mail.
+A manual agent run with no staged changes tests authentication without sending mail.
 
 ## Questions for the city
 

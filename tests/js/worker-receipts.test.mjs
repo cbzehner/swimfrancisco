@@ -19,7 +19,7 @@ test("no messages for quiet runs, one after additions and early warning on lost 
   assert.match(live.text, /example.org\/schedule/);
   const lost = { ...pool, name: "Other Pool", changes: [{ ...change, kind: "withdrawn", before: "Closed", after: "Unverified" }] };
   const warning = message({ ...base, pools: [pool, lost] }, "attention");
-  assert.match(warning.text, /pending.*Closed → Unverified/s);
+  assert.match(warning.text, /may go live.*Closed → Unverified/s);
   assert.doesNotMatch(warning.text, /Example Pool/);
   assert.doesNotMatch(message(data, "failed").text, /Verified live|checks passed/);
 });
@@ -103,5 +103,11 @@ test("a small clock difference permits fresh tokens only", async () => {
   await assert.rejects(send(live, { iat: now + 120 }));
   await assert.rejects(send(live, { iat: now - 600 }));
   await send(live, { iat: now + 5 });
+  assert.equal(sent.length, 1);
+});
+
+test("the independent extraction publisher may send receipts from main", async () => {
+  const { send, sent } = harness();
+  await send(live, { workflow_ref: claims.workflow_ref.replace("schedules.yml", "schedules-extract.yml") });
   assert.equal(sent.length, 1);
 });

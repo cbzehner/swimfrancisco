@@ -104,7 +104,7 @@ Set the production Worker secret `REVIEW_TO` to one verified owner address with
 `wrangler secret put REVIEW_TO --config worker/wrangler.toml`. Enter it at the
 prompt. Keep it out of Git, local development and preview configuration.
 Removing the secret stops both the digest and schedule update emails.
-Only the schedule publish job has `id-token: write` in this workflow. It requests
+The agent publisher and the older extraction job have `id-token: write`. Each requests
 a short-lived GitHub identity for each notification. No email address or
 persistent notification token is stored in GitHub. Cloudflare Email Service manages the
 sending subdomain `review.swimfrancisco.com`. The Worker uses its native
