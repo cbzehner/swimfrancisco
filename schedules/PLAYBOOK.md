@@ -87,10 +87,13 @@ notice from the publisher gives its times. Then use those times.
 ## Evidence
 
 - Every row and change has a `quote`: the exact words from the source, including the
-  times you used. For a timetable, quote the whole cell, even when several programs
-  share it. Join lines with one space. When a fact needs two separate passages from
-  the page, such as hours and a rule about them, put " … " between them. `source` is
-  the id of the page.
+  times you used. For a weekly row, added session or program-specific closure,
+  quote the program name, pool, all its times, restrictions and exceptions.
+  Include all relevant cell-wide notes and closures. Include other programs only
+  when they share the same time range. For a cell-wide closure or special hours,
+  quote the whole cell. Join lines with one space. When
+  a fact needs two separate passages from the page, such as hours and a rule about
+  them, put " … " between them. `source` is the id of the page.
 - `not_applied`: every closure, cancellation, holiday or special-hours notice you
   read but did not use, with the reason. Lessons being cancelled is one example.
   Account for each notice on each source separately, even if the same closure is
