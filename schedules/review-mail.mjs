@@ -29,8 +29,9 @@ const healthy = (result) => result.publisher === "rec-park" && result.live && ["
   && !result.notes.some((note) => note.startsWith("The closure double-check did not run"));
 
 /** Rows of { pool, kind, date, document? }. Empty unless the run was sound. */
-export function reviewQuestions(record, result) {
+export function reviewQuestions(record, result, today = record?.read_on) {
   if (!record || !healthy(result)) return [];
+  const askThrough = addDays(today, 14); // Same horizon as the Worker digest.
   const sources = new Map(record.bundle.sources.map((source) => [source.id, source]));
   const readings = [record.reader, record.checker];
   const flags = readings.flatMap(({ pools }) => pools.flatMap(({ uncertain }) => uncertain ?? [])).flatMap((note) => {
@@ -61,6 +62,7 @@ export function reviewQuestions(record, result) {
     }
 
     for (const { date, reasons } of held) {
+      if (date < today || date > askThrough) continue;
       const covering = dated.map((entries) => entries.filter(({ window }) => !(window.start && date < window.start) && date <= window.end));
       if (covering.every((entries) => entries.length) && reasons.some((reason) => ASKABLE.some((pattern) => pattern.test(reason)))) {
         add(pool, "hours", date, onlyDocument(covering.flat()));

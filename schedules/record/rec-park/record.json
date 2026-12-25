@@ -310,12 +310,6 @@
    "document": "30649"
   },
   {
-   "pool": "balboa-pool",
-   "kind": "access",
-   "date": "2027-01-02",
-   "document": "30649"
-  },
-  {
    "pool": "coffman-pool",
    "kind": "next",
    "date": "2027-01-02",
@@ -356,5 +350,8 @@
    "date": "2027-01-02",
    "document": "30664"
   }
- ]
+ ],
+ "escalations": {
+  "19155005685c662b034c2cdc9c450c959815ab89fb42eec09d700c19c881a0a1": false
+ }
 }

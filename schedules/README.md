@@ -23,7 +23,8 @@ a later copy of the same schedule before treating the long session as correct.
 
 1. **read** captures each publisher's pages and documents. It reuses a reading for up to 14 days if the sources, instructions and models stay the same. Otherwise a reader (OpenAI) and a checker (Claude) each return facts
    with exact quotes. The checker also browses the official site for pages we missed.
-   A page it finds is captured, and both agents read again.
+   A page it finds is captured, and both agents read again. For Rec & Park,
+   Opus 5.6 then screens new questions about hours and programs for the owner.
 2. **publish** runs no agent. It works out every date from the record, proves that each
    page will show exactly that, and pushes the change.
 
@@ -76,9 +77,20 @@ The hourly Worker checks the latest deployed Rec & Park record. It emails the
 message with official links. Check the questions, edit them and forward them
 to the city if useful. Only you contact the city. Email never changes hours.
 
-The publisher records questions about disputed hours in dated schedules,
-unfamiliar programs flagged by a reader on a cited PDF, and schedule end dates
-both readers agree on. The Worker asks about hours up to 14 days ahead and
+Before a question about disputed hours or an unfamiliar program enters the
+digest, Claude Opus 5.6 checks the timetable excerpts and both readings.
+A label alone does not warrant an email when both readers agree. Conflicting
+age limits for the same session do. Opus cannot change hours, dismiss GitHub
+alerts or write the email.
+
+The read job batches new questions into one tool-free call with a five-minute
+timeout and a $2 CLI budget. The publish job checks each decision against the
+question, evidence, policy and model. It reuses matching decisions, including
+rejections. A missing decision keeps that question out of the digest and
+raises a GitHub alert. The next read retries.
+
+Requests for the next schedule bypass Opus when both readers agree on the
+end date. The Worker asks about hours up to 14 days ahead and
 replacement schedules within seven days of expiry. It skips records at least
 14 days old. Technical failures stay in GitHub.
 

@@ -19,6 +19,7 @@ import { CHECKER, READER, check, instructions, proveLocked, read } from "./agent
 import { addDays, datesBetween } from "./calendar.mjs";
 import { allowed, browsers, capture, fingerprint } from "./capture.mjs";
 import { byPool, decidePublisher, describe } from "./decide.mjs";
+import { askEscalation, candidatesFor } from "./escalation.mjs";
 import { doubts } from "./jev.mjs";
 import { detail } from "./alert.mjs";
 import { unfamiliar } from "./programs.mjs";
@@ -194,7 +195,9 @@ export async function readPublisher({ publisher, browser, today, root = ROOT, ag
     const current = fingerprint(sources);
     // Images are only for reading. The record keeps the text and the original PDFs.
     const bundle = { sources: sources.map(({ images, ...source }) => source) };
-    const record = { publisher: publisher.id, fingerprint: current, instructions: instructed, read_on: today, extra_pages: extra, models: { reader: READER.model, checker: CHECKER.model }, bundle, reader: answers[0].value, checker: answers[1].value };
+    const record = { publisher: publisher.id, fingerprint: current, instructions: instructed, read_on: today, extra_pages: extra, models: { reader: READER.model, checker: CHECKER.model }, bundle, reader: answers[0].value, checker: answers[1].value,
+      // Each decision is keyed by its evidence, so a new reading cannot inherit a stale one.
+      ...(previous?.escalations && { escalations: previous.escalations }) };
     await saveRecord(directory, work, { ...record, ...await doubleCheck(record) });
     return { status: "read", checkDisabled: !veto };
   } catch (error) {
@@ -257,8 +260,28 @@ export async function publishPublisher({ publisher, state, today, root = ROOT, p
   return result;
 }
 
+const UNCHECKED = "The review escalation check did not run or its evidence changed. Unchecked questions were not queued, and the next run retries.";
+
+/**
+ * Part of the read phase, which may call agents. Previews what publishing would ask
+ * the city, and adds decisions on the questions not yet cached to the state.
+ */
+export async function escalationState({ publisher, state, today, root = ROOT, agent }) {
+  if (publisher.id !== "rec-park") return state;
+  try {
+    const result = await publishPublisher({ publisher, state, today, root, preview: true });
+    const record = await loadRecord(join(root, "schedules/record", publisher.id)).catch(() => null);
+    const uncached = candidatesFor(record, result, reviewQuestions(record, result, today)).filter(({ key }) => typeof record.escalations?.[key] !== "boolean");
+    if (!uncached.length) return state;
+    return { ...state, escalation: { decisions: await askEscalation(uncached, { agent }) } };
+  } catch {
+    // The cause can quote the prompt or the answer, so none of it is passed on.
+    return { ...state, escalation: { error: UNCHECKED } };
+  }
+}
+
 /** Replaces the city's questions in its record, so an unsound run leaves none behind. */
-export async function saveReview(result, { root = ROOT, today } = {}) {
+export async function saveReview(result, { root = ROOT, today, escalation } = {}) {
   if (result.publisher !== "rec-park") return;
   const directory = join(root, "schedules/record", result.publisher);
   const file = join(directory, "record.json");
@@ -272,11 +295,20 @@ export async function saveReview(result, { root = ROOT, today } = {}) {
   }
   // The publish result already reports a reading that cannot be loaded.
   const record = await loadRecord(directory).catch(() => null);
-  const review = reviewQuestions(record, result);
+  const rows = reviewQuestions(record, result, today);
+  const candidates = candidatesFor(record, result, rows);
+  // Added only now: an earlier error would have dropped every question.
+  // Only a decision on exactly this evidence counts.
+  const known = { ...metadata.escalations, ...escalation?.decisions };
+  const decided = Object.fromEntries(candidates.filter(({ key }) => typeof known[key] === "boolean").map(({ key }) => [key, known[key]]));
+  if (escalation?.error || Object.keys(decided).length !== candidates.length) result.errors.push(UNCHECKED);
+  const refused = new Set(candidates.filter(({ key }) => decided[key] !== true).map(({ question }) => question));
+  const review = rows.filter((row) => !refused.has(row));
   // The Worker filters expired questions. A date rolling off alone needs no deploy.
-  const current = (rows) => rows.filter(({ date }) => !today || date >= today);
-  if (Array.isArray(metadata.review) && JSON.stringify(current(metadata.review)) === JSON.stringify(current(review))) return;
-  await save(`${file}.next`, { ...metadata, review });
+  const current = (list) => list.filter(({ date }) => !today || date >= today);
+  const learned = Object.keys(decided).some((key) => metadata.escalations?.[key] !== decided[key]);
+  if (!learned && Array.isArray(metadata.review) && JSON.stringify(current(metadata.review)) === JSON.stringify(current(review))) return;
+  await save(`${file}.next`, { ...metadata, review, ...(candidates.length && { escalations: decided }) });
   await rename(`${file}.next`, file);
 }
 
@@ -340,7 +372,8 @@ async function main() {
     let locked;
     const agents = { check, read: async (job) => { await (locked ??= proveLocked()); return read(job); } };
     try {
-      const states = await Promise.all(publishers.map(async (publisher) => [publisher.id, await readPublisher({ publisher, browser, today, agents, veto })]));
+      const states = await Promise.all(publishers.map(async (publisher) => [publisher.id,
+        await escalationState({ publisher, today, state: await readPublisher({ publisher, browser, today, agents, veto }) })]));
       await save(join(directory, "state.json"), { today, publishers: Object.fromEntries(states) });
     } finally {
       await browser.close();
@@ -351,7 +384,7 @@ async function main() {
   if (today !== pacificToday()) throw new Error("The reading is from another day");
   const results = await Promise.all(publishers.map((publisher) => publishPublisher({
     publisher, state: states[publisher.id] ?? { status: "failed", errors: ["nothing was read"] }, today, preview: args.includes("--preview") })));
-  if (!args.includes("--preview")) for (const result of results) await saveReview(result, { today });
+  if (!args.includes("--preview")) for (const result of results) await saveReview(result, { today, escalation: states[result.publisher]?.escalation });
   await save(join(directory, "results.json"), { today, results });
   await writeFile(join(directory, "report.md"), report(results, today));
   console.log(report(results, today));

@@ -11,6 +11,7 @@ import { sha256 } from "./sources.mjs";
 const here = (name) => fileURLToPath(new URL(name, import.meta.url));
 export const READER = { name: "reader", model: "gpt-6.1-terra" };
 export const CHECKER = { name: "checker", model: "claude-sonnet-5-6" };
+export const ESCALATOR = { name: "escalation", model: "claude-opus-5-6" };
 const TIMEOUT = 12 * 60_000;
 
 // Only what each program needs to run and sign in. Agents never see deploy tokens.
@@ -32,7 +33,7 @@ export function refuseSecrets(answer, env = process.env) {
 
 function run(command, args, options, input) {
   return new Promise((resolve, reject) => {
-    const child = execFile(command, args, { ...options, timeout: TIMEOUT, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+    const child = execFile(command, args, { timeout: TIMEOUT, ...options, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
       // Name the program and exit code only. Output can quote prompts or keys.
       if (error) reject(Object.assign(new Error(`${command} failed (${error.killed ? "timed out" : error.code})`), { stdout, stderr }));
       else resolve(stdout);
@@ -106,6 +107,20 @@ async function checkGroup({ publisher, bundle, today }) {
       "--permission-mode", "dontAsk", "--max-budget-usd", "3"],
     { cwd: directory, env: environment("ANTHROPIC_API_KEY") }, text));
     if (answer.is_error || !answer.structured_output) throw Object.assign(new Error("claude returned no facts"), { stdout: JSON.stringify(answer) });
+    return answer.structured_output;
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+/** One answer from the prompt alone: no tools, no MCP, an empty folder. */
+export async function escalate({ text, schema }) {
+  const directory = await mkdtemp(join(tmpdir(), "swim-escalation-"));
+  try {
+    const answer = JSON.parse(await run("claude", ["-p", "--model", ESCALATOR.model, "--output-format", "json", "--json-schema", JSON.stringify(schema),
+      "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--tools", "", "--permission-mode", "dontAsk", "--max-budget-usd", "2"],
+    { cwd: directory, env: environment("ANTHROPIC_API_KEY"), timeout: 5 * 60_000 }, text));
+    if (answer.is_error || !answer.structured_output) throw new Error("claude returned no decision");
     return answer.structured_output;
   } finally {
     await rm(directory, { recursive: true, force: true });

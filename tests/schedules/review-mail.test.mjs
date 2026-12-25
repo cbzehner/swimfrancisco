@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { askEscalation, candidatesFor } from "../../schedules/escalation.mjs";
 import { reviewQuestions } from "../../schedules/review-mail.mjs";
 import { saveReview } from "../../schedules/run.mjs";
 import { sendReview } from "../../worker/src/review.ts";
@@ -10,7 +11,7 @@ import { sendReview } from "../../worker/src/review.ts";
 const URL_BASE = "https://recpark.sf.gov/DocumentCenter/View/";
 const sheet = (id, number, flow = "Lap Swim 7:00am-8:00am") => ({ id, url: `${URL_BASE}${number}`, kind: "pdf", flow });
 const entry = ({ end = "2026-12-31", basis = "swim_schedule", source = "sheet", uncertain = [] } = {}) => ({
-  pool: "balboa-pool", basis, window: { start: "2026-12-01", end }, weekly: [{ source, quote: "PRIVATE QUOTE" }], uncertain,
+  pool: "balboa-pool", basis, changes: [], window: { start: "2026-12-01", end }, weekly: [{ source, quote: "PRIVATE QUOTE" }], uncertain,
 });
 const record = ({ reader = [entry()], checker = [entry()], sources = [sheet("sheet", 111)] } = {}) => ({
   publisher: "rec-park", read_on: "2026-12-25", bundle: { sources }, reader: { pools: reader }, checker: { pools: checker },
@@ -86,9 +87,16 @@ test("questions go from the record to the mail, and a failed run clears them", a
   for (const [name, value] of Object.entries({ record: metadata, reader, checker })) await writeFile(join(directory, `${name}.json`), JSON.stringify(value));
   const saved = async () => JSON.parse(await readFile(join(directory, "record.json"), "utf8"));
 
-  await saveReview(result([held("2026-12-28", "The two readings differ")]), { root });
+  const differing = result([held("2026-12-28", "The two readings differ")]);
+  await saveReview(structuredClone(differing), { root });
+  assert.deepEqual((await saved()).review, [row("next", "2026-12-31", "111")], "no hours question without a decision");
+
+  const decisions = await askEscalation(candidatesFor(record(), differing), { agent: async () => ({ answers: [{ id: "q1", material: true }] }) });
+  await saveReview(differing, { root, escalation: { decisions } });
   const written = await saved();
-  assert.deepEqual(written, { ...metadata, review: [row("next", "2026-12-31", "111"), row("hours", "2026-12-28", "111")] });
+  assert.deepEqual(written, { ...metadata, review: [row("next", "2026-12-31", "111"), row("hours", "2026-12-28", "111")], escalations: decisions });
+  await saveReview(structuredClone(differing), { root });
+  assert.deepEqual(await saved(), written, "a cached decision is reused");
 
   const sent = [];
   const env = { REVIEW_TO: "owner@example.com", EMAIL: { send: async (message) => sent.push(message) }, CONDITIONS: { get: async () => null, put: async () => {} } };
@@ -109,4 +117,11 @@ test("questions go from the record to the mail, and a failed run clears them", a
   await writeFile(join(directory, "reader.json"), "{");
   await saveReview(result(), { root });
   assert.deepEqual((await saved()).review, []);
+});
+
+test("hours enter screening only when the digest can ask about them", () => {
+  const asked = result([held("2026-12-31", "The two readings differ")]);
+  const hours = (today) => reviewQuestions(record(), asked, today).filter((row) => row.kind === "hours");
+  assert.equal(hours("2026-12-16").length, 0);
+  assert.equal(hours("2026-12-17").length, 1);
 });
