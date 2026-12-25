@@ -110,7 +110,7 @@ test("non-API requests use configured static assets and the custom 404 page", as
   assert.equal(await missing.text(), "<h1>Page not found</h1>");
 });
 
-test("feedback is routed with its rate limit and stays off without an owner address", async () => {
+test("feedback is routed with its rate limit and stays off outside production", async () => {
   // reset() moves the server, so ask for its current address.
   const { origin } = (await server.listen()).url;
   const post = () => server.fetch("/api/feedback", {

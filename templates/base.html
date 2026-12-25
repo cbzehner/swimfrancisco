@@ -46,8 +46,9 @@
         <label for="feedback-message">{{ trans(key='feedback_message', lang=lang) }}</label>
         <textarea id="feedback-message" name="message" rows="4" maxlength="1000" required aria-describedby="feedback-hint"></textarea>
         <p id="feedback-hint">{{ trans(key='feedback_hint', lang=lang) }}</p>
-        <button type="submit">{{ trans(key='feedback_send', lang=lang) }}</button>
+        {# Above the button, clear of the fixed navigation bar on phones. #}
         <p data-feedback-status role="status"></p>
+        <button type="submit">{{ trans(key='feedback_send', lang=lang) }}</button>
       </form>
     </details>
   </main>

@@ -932,6 +932,11 @@ for (const engine of ["webkit", "chromium"]) {
     await page.waitForFunction((text) => document.querySelector("[data-feedback-status]").textContent === text, words.feedback_thanks);
     assert.equal(await form.locator("textarea").inputValue(), "");
     assert.equal(await form.locator("textarea").isEditable(), true);
+    // Phones keep a navigation bar over the bottom of the page.
+    assert.equal(await form.locator("[data-feedback-status]").evaluate((node) => {
+      const { left, top, height } = node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(left + 5, top + height / 2));
+    }), true, "the visitor must see that the message was sent");
     assert.deepEqual(posts, Array(2).fill({ message: "Falta la piscina de los domingos", page: "/es/spots/sava-pool/" }));
     assert.deepEqual(await page.evaluate(() => window.told), [["feedback_sent", { page: "/es/spots/sava-pool/" }]]);
     const box = await form.locator("button").boundingBox();
