@@ -185,7 +185,7 @@ test("a closure notice that neither agent reported holds its dates", () => {
   const usual = "Lap Swim 7:00am-9:00am";
   const day = (text, date = "2027-01-12", entry = facts([swim("07:00", "09:00", usual)])) => on(date, [entry], `${usual}\n${text}`);
   for (const text of ["Pool closed January 12", "The pool will be CLOSED on Jan. 5th and 12th for training", "No lap swim 1/12", "Closed January 10 - January 15 for maintenance", "Holiday hours: January 11, 2027, to January 13, 2027"]) {
-    assert.match(day(text).reasons.join(), /neither agent used/, text);
+    assert.match(day(text).reasons.join(), /could not verify the notice/, text);
   }
   assert.equal(day("Pool closed January 13").publish, true, "another date");
   assert.equal(day("Pool closed January 12, 2026").publish, true, "another year");
@@ -217,7 +217,7 @@ test("a notice explained for one cause does not excuse a second notice on the sa
     const text = `Lap Swim 7:00am-9:00am\n${order.map((quote) => `${quote}.`).join(" ")}`;
     const day = on("2027-01-12", [facts([swim("07:00", "09:00", "Lap Swim 7:00am-9:00am")], [], { not_applied: [explain(lessons)] })], text);
     assert.equal(day.publish, false, order.join(" / "));
-    assert.match(day.reasons.join(), /neither agent used[\s\S]*Pool closed/);
+    assert.match(day.reasons.join(), /could not verify the notice[\s\S]*Pool closed/);
   }
   // A reported change on the same date explains its own notice and nothing else.
   const gap = notice("closed", "2027-01-12", "Lap swim closed 8:00-8:30am January 12", { program: "lap", from: "08:00", to: "08:30" });
@@ -428,4 +428,284 @@ test("a replacement boundary requires the same pool, program and dates", () => {
     const issues = factIssues(facts([], [closed, moved]), {sources:[{id:"s", text:quote + "\n" + moved.quote}]});
     assert.ok(issues.some(({fact}) => fact === closed));
   }
+});
+
+// Public pool archive review. Synthetic data only.
+test("an all-day lap range around a nested one is held; a split morning publishes", () => {
+  const afternoon = "Lap Swim 3:30-5:00 PM";
+  const day = (to, morning) => on("2027-01-12", [facts([swim("07:00", to, morning), swim("15:30", "17:00", afternoon)])], `${morning}\n${afternoon}`);
+  const misread = day("20:30", "Lap Swim 7:00 AM-8:30 PM");
+  assert.equal(misread.publish, false);
+  assert.match(misread.reasons.join(), /overlap/);
+  const split = day("08:30", "Lap Swim 7:00-8:30 AM");
+  assert.deepEqual([split.publish, split.times], [true, { lap: [["07:00", "08:30"], ["15:30", "17:00"]] }]);
+});
+
+test("Parent and Tot and lap swim can run at the same time", () => {
+  const quote = "Lap Swim (Main Pool) Parent and Tot Swim (Small Pool) 10am-11am";
+  const rows = [swim("10:00", "11:00", quote, { pool: "main" }), swim("10:00", "11:00", quote, { program: "parent_tot", pool: "small" })];
+  const day = on("2027-01-12", [facts(rows)], quote);
+  assert.deepEqual([day.publish, day.times], [true, { lap: [["10:00", "11:00"]], parent_tot: [["10:00", "11:00"]] }]);
+});
+
+const AUTUMN_MORNING = "All pools closed October 20 9am-12:30pm";
+const AUTUMN_MIDDAY = "All pools closed September 24 and October 22 11am-2pm";
+const AUTUMN_DATES = ["2027-09-24", "2027-10-20", "2027-10-22"];
+const autumnClosures = [
+  notice("closed", "2027-10-20", AUTUMN_MORNING, { from: "09:00", to: "12:30" }),
+  ...["2027-09-24", "2027-10-22"].map((date) => notice("closed", date, AUTUMN_MIDDAY, { from: "11:00", to: "14:00" })),
+];
+const autumn = (changes = autumnClosures, rest = {}) => facts(
+  ["wednesday", "friday"].flatMap((day) => [swim("07:00", "16:00", "Lap Swim 7am-4pm", { day }), swim("10:00", "15:00", "Family Swim 10am-3pm", { day, program: "family" })]),
+  changes, { window: { start: "2027-09-01", end: "2027-10-31" }, ...rest });
+const autumnDays = (a, b) => {
+  const days = decideAll([[a], [b]], ["Lap Swim 7am-4pm", "Family Swim 10am-3pm", AUTUMN_MORNING, AUTUMN_MIDDAY].join("\n"), "2027-09-20");
+  return AUTUMN_DATES.map((date) => dayOf(days, date));
+};
+
+test("part-day closures for all pools cut every program and keep the hours outside them", () => {
+  const days = autumnDays(autumn(), autumn());
+  assert.deepEqual(days.map(({ reasons }) => reasons), [[], [], []]);
+  const midday = { lap: [["07:00", "11:00"], ["14:00", "16:00"]], family: [["10:00", "11:00"], ["14:00", "15:00"]] };
+  assert.deepEqual(days.map(({ times }) => times), [midday, { lap: [["07:00", "09:00"], ["12:30", "16:00"]], family: [["12:30", "15:00"]] }, midday]);
+});
+
+test("an all-pools closure that either reading leaves out is held", () => {
+  for (const [a, b] of [[autumn(), autumn([])], [autumn([]), autumn()], [autumn([]), autumn([])]]) {
+    assert.deepEqual(autumnDays(a, b).map(({ publish }) => publish), [false, false, false]);
+  }
+});
+
+test("an all-pools closure applied from one page may be dismissed as a repeat on another", () => {
+  const repeated = autumn(autumnClosures, { not_applied: [AUTUMN_MORNING, AUTUMN_MIDDAY].map((quote) => ({ quote, source: "index", reason: "Already applied" })) });
+  const pages = [["Lap Swim 7am-4pm", "Family Swim 10am-3pm", AUTUMN_MORNING, AUTUMN_MIDDAY], [AUTUMN_MORNING + ".", AUTUMN_MIDDAY + "."]];
+  const days = decidePool({ readings: [[repeated], [structuredClone(repeated)]], today: "2027-09-20",
+    bundle: { sources: ["s", "index"].map((id, index) => ({ id, text: pages[index].join("\n") })) } });
+  assert.deepEqual(AUTUMN_DATES.map((date) => dayOf(days, date).publish), [true, true, true]);
+});
+
+test("a marker shorthand is read only in a closure range", () => {
+  const issues = (quote, rest) => factIssues(facts([], [notice("closed", "2027-01-12", quote, rest)]), { sources: [{ id: "s", text: quote }] });
+  assert.deepEqual(issues("Pool closed January 12 12p-2pm", { from: "12:00", to: "14:00" }), []);
+  assert.notDeepEqual(issues("Pool closed January 12 12-2pm lane 3", { from: "00:00", to: "14:00" }), []);
+  assert.notDeepEqual(factIssues(facts([swim("12:00", "14:00", "Lap Swim 12p-2pm")]), { sources: [{ id: "s", text: "Lap Swim 12p-2pm" }] }), []);
+});
+
+test("a bare end needs a full clock reading that the page does not continue", () => {
+  const issues = (to, quote, text) => factIssues(facts([swim("14:00", to, quote)]), { sources: [{ id: "s", text }] });
+  assert.deepEqual(issues("15:30", "Lap Swim 2:00pm-3:30", "Lap Swim 2:00pm-3:30 (3)"), []);
+  assert.deepEqual(issues("15:30", "Lap Swim 2:00pm-3:30 (3)", "Lap Swim 2:00 p.m. – 3:30 (3)"), []);
+  for (const text of ["Lap Swim 2:00pm-3:30am", "Lap Swim 2:00pm-3:30 p.m.", "Lap Swim 2:00pm-3:30\nam"]) {
+    assert.notDeepEqual(issues("15:30", "Lap Swim 2:00pm-3:30", text), [], text);
+  }
+  assert.notDeepEqual(issues("15:00", "Lap Swim 2pm-3", "Lap Swim 2pm-3 (3)"), []);
+  assert.notDeepEqual(issues("13:30", "Lap Swim 2:00pm-1:30", "Lap Swim 2:00pm-1:30 (3)"), []);
+});
+
+test("the same suffix spelled out elsewhere does not hold a bare session end", () => {
+  const quote = "Lap Swim 2:00pm-3:30 (3)";
+  const other = "Rec/Family Swim 2:00pm-3:30pm (3)";
+  const issues = (text) => factIssues(facts([swim("14:00", "15:30", quote)]), { sources: [{ id: "s", text }] });
+  assert.deepEqual(issues(`${quote}\n${other}`), []);
+  assert.deepEqual(issues(`${other}\n${quote}`), []);
+  for (const bad of ["2:00pm-3:30am", "2:00pm-3:30-5:00pm", "2:00pm-3:30 to 5:00pm", "12:00pm-3:30"]) {
+    assert.notDeepEqual(issues(`${quote}\n${other}\n${bad}`), [], bad);
+  }
+  // With no bare occurrence, nothing shows the quote was not cut short.
+  assert.notDeepEqual(issues(other), []);
+  // A closure keeps the strict reading.
+  const closure = notice("closed", "2027-01-12", quote, { from: "14:00", to: "15:30" });
+  assert.notDeepEqual(factIssues(facts([], [closure]), { sources: [{ id: "s", text: `${quote}\n${other}` }] }), []);
+});
+
+test("a very long lap session beside short ones is held; long hours alone are not", () => {
+  const long = "Lap Swim 7:00am-8:30pm";
+  const short = "Lap Swim 7:00am-9:00am";
+  const usual = [swim("07:00", "20:30", long)];
+  const day = (rows) => on("2027-01-12", [facts(rows)], `${long}\n${short}`);
+  assert.match(day([...usual, swim("07:00", "09:00", short, { day: "wednesday" })]).reasons.join(), /implausibly long/);
+  assert.equal(day(usual).publish, true);
+});
+
+test("citing an all-pools closure without applying it is still held", () => {
+  const dismissed = autumn([], { not_applied: [AUTUMN_MORNING, AUTUMN_MIDDAY].map((quote) => ({ quote, source: "s", reason: "Not public swim" })) });
+  assert.deepEqual(autumnDays(dismissed, structuredClone(dismissed)).map(({ publish }) => publish), [false, false, false]);
+});
+
+test("both readers must close every program and pool during a citywide closure", () => {
+  for (const wrong of [{ effect: "hours" }, { program: "family" }, { pool: "small" }]) {
+    const reading = autumn(autumnClosures.map(change => ({ ...change, ...wrong })));
+    assert.deepEqual(autumnDays(reading, reading).map(day => day.publish), [false, false, false], JSON.stringify(wrong));
+  }
+});
+
+test("omitted or dismissed monthly closures hold only the affected Thursdays", () => {
+  for (const nth of ["4th", "fourth"]) {
+    const quote = `All city pools will be CLOSED every ${nth} Thursday of the month from 12pm-2pm for training`;
+    const lap = "Lap Swim 10am-3pm";
+    for (const not_applied of [[], [{ quote, source: "s", reason: "Ignored" }]]) {
+      const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })], [], {
+        window: { start: "2027-01-20", end: "2027-01-31" }, not_applied });
+      const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+      assert.equal(dayOf(days, "2027-01-21").publish, true);
+      assert.equal(dayOf(days, "2027-01-28").publish, false);
+    }
+  }
+});
+
+test("citywide cutoffs close the evening, even when both readers reverse the cutoff", () => {
+  const quote = "All pools close at 5pm on January 28";
+  const lap = "Lap Swim 3pm-7pm";
+  const result = (rest) => {
+    const reading = facts([swim("15:00", "19:00", lap, { day: "thursday" })],
+      [notice("closed", "2027-01-28", quote, rest)], { window: { start: "2027-01-20", end: "2027-01-31" } });
+    return dayOf(decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20"), "2027-01-28");
+  };
+  assert.deepEqual(result({ from: "17:00" }).times, { lap: [["15:00", "17:00"]] });
+  assert.equal(result({ to: "17:00" }).publish, false);
+  assert.equal(result({}).publish, false);
+});
+
+test("readers cannot dismiss weekly, monthly or temporary citywide closures", () => {
+  const lap = "Lap Swim 10am-3pm";
+  for (const quote of ["All pools are temporarily closed January 28", "All pools closed every Thursday from 12pm-2pm",
+    "All pools will be closed on the 4th Thursday of every month from 12pm-2pm"]) {
+    const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })], [], {
+      window: { start: "2027-01-20", end: "2027-01-31" }, not_applied: [{ quote, source: "s", reason: "Ignored" }] });
+    const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+    assert.equal(dayOf(days, "2027-01-28").publish, false, quote);
+    assert.equal(dayOf(days, "2027-01-21").publish, !quote.includes("every Thursday"), quote);
+  }
+});
+
+test("using only the wrong endpoint of a citywide window cannot reopen it", () => {
+  const reading = autumn(autumnClosures.map(change => ({ ...change, from: change.to, to: null })));
+  assert.deepEqual(autumnDays(reading, reading).map(day => day.publish), [false, false, false]);
+});
+
+test("a window under an all-pools heading requires both clock readings", () => {
+  const quote = "Closed January 28 12pm-2pm";
+  const lap = "Lap Swim 10am-3pm";
+  const result = (rest) => {
+    const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })],
+      [notice("closed", "2027-01-28", quote, rest)], { window: { start: "2027-01-20", end: "2027-01-31" } });
+    return dayOf(decideAll([[reading], [reading]], [lap, "All pools", quote].join("\n"), "2027-01-20"), "2027-01-28");
+  };
+  assert.equal(result({ from: "14:00" }).publish, false);
+  assert.equal(result({}).publish, false);
+  assert.equal(result({ from: "12:00", to: "14:00" }).publish, true);
+});
+
+test("a date range after a cutoff is not a second clock range", () => {
+  const quote = "All pools close at 5pm on January 4-8";
+  const changes = [notice("closed", "2027-01-04", quote, { from: "17:00", end_date: "2027-01-08" })];
+  assert.deepEqual(factIssues(facts([], changes), { sources: [{ id: "s", text: quote }] }), []);
+});
+
+test("a closure window in the heading constrains the change", () => {
+  const quote = "All pools 12pm-2pm\nClosed January 28";
+  const lap = "Lap Swim 10am-3pm";
+  const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })],
+    [notice("closed", "2027-01-28", quote, { from: "14:00" })], { window: { start: "2027-01-20", end: "2027-01-31" } });
+  const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+  assert.equal(dayOf(days, "2027-01-28").publish, false);
+});
+
+test("distinct windows in one citywide notice need verification", () => {
+  const quote = "All pools closed January 28 9am-11am and 1pm-2pm";
+  const lap = "Lap Swim 10am-3pm";
+  const changes = [["09:00", "11:00"], ["13:00", "14:00"]].map(([from, to]) => notice("closed", "2027-01-28", quote, { from, to }));
+  const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })], changes, { window: { start: "2027-01-20", end: "2027-01-31" } });
+  const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+  assert.match(dayOf(days, "2027-01-28").reasons.join(), /could not verify the notice/);
+});
+
+test("citywide closures must account for the printed times even with no openings left", () => {
+  const lap = "Lap Swim 10am-3pm";
+  const date = "2027-01-28";
+  const result = (text, changes) => {
+    const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })], changes,
+      { window: { start: "2027-01-20", end: "2027-01-31" } });
+    return dayOf(decideAll([[reading], [reading]], [lap, text].join("\n"), "2027-01-20"), date);
+  };
+  const noon = "All pools close at noon on January 28";
+  const cutoff = notice("closed", date, noon, { from: "12:00" });
+  assert.deepEqual(result(noon, [cutoff]).times, { lap: [["10:00", "12:00"]] });
+  assert.equal(result(noon, [notice("closed", date, noon, { to: "12:00" })]).publish, false);
+  assert.equal(result("All pools 12pm-2pm\nClosed January 28", [notice("closed", date, "Closed January 28")]).publish, false);
+  const undatedTime = "All pools closed January 28";
+  assert.equal(result(noon + ".\n" + undatedTime, [notice("closed", date, undatedTime)]).publish, false);
+  assert.equal(result(noon + ".\n" + undatedTime, [cutoff, notice("closed", date, undatedTime)]).publish, false);
+});
+
+test("a midnight cutoff cannot establish an all-day closure", () => {
+  const quote = "All pools close at midnight on January 12";
+  const issues = factIssues(facts([], [notice("closed", "2027-01-12", quote, { from: "00:00" })]), { sources: [{ id: "s", text: quote }] });
+  assert.ok(issues.length);
+});
+
+test("citywide shorthand windows require both endpoints for every range separator", () => {
+  const lap = "Lap Swim 10am-3pm";
+  for (const range of ["12p to 2pm", "12 p until 2 pm", "12p till 2pm", "12p–2pm", "12p-2pm"]) {
+    const quote = "All pools closed January 28 from " + range;
+    const result = (rest) => {
+      const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })],
+        [notice("closed", "2027-01-28", quote, rest)], { window: { start: "2027-01-20", end: "2027-01-31" } });
+      return dayOf(decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20"), "2027-01-28");
+    };
+    assert.equal(result({ from: "14:00" }).publish, false, range);
+    assert.equal(result({ from: "12:00", to: "14:00" }).publish, true, range);
+  }
+});
+
+test("a citywide interval the scanner cannot pair never proves a cutoff", () => {
+  const lap = "Lap Swim 10am-3pm";
+  for (const text of ["between noon and 2pm", "12p through 2pm", "12:00 until 2pm"]) {
+    const quote = "All pools closed January 28 " + text;
+    const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })],
+      [notice("closed", "2027-01-28", quote, { from: "14:00" })], { window: { start: "2027-01-20", end: "2027-01-31" } });
+    const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+    assert.equal(dayOf(days, "2027-01-28").publish, false, text);
+  }
+});
+
+test("unresolved time markers cannot prove an all-day citywide closure", () => {
+  const lap = "Lap Swim 10am-3pm";
+  for (const marker of ["12p-2p", "12 p to 2 p", "from 12 to 2", "at 5p", "12-2"]) {
+    const quote = "All pools closed January 28 " + marker;
+    const reading = facts([swim("10:00", "15:00", lap, { day: "thursday" })],
+      [notice("closed", "2027-01-28", quote)], { window: { start: "2027-01-20", end: "2027-01-31" } });
+    const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+    assert.equal(dayOf(days, "2027-01-28").publish, false, marker);
+  }
+});
+
+test("a trailing meridiem or extra window cannot be dropped from a citywide closure", () => {
+  const lap = "Lap Swim 7am-4pm";
+  for (const [window, from, to] of [["1:00-3:00p", "01:00", "03:00"], ["9am-11am and 1p-3p", "09:00", "11:00"],
+    ["9am-11am and 1 to 3", "09:00", "11:00"], ["1:00-3:00", "01:00", "03:00"]]) {
+    const quote = "All pools closed January 28 from " + window;
+    const reading = facts([swim("07:00", "16:00", lap, { day: "thursday" })],
+      [notice("closed", "2027-01-28", quote, { from, to })], { window: { start: "2027-01-20", end: "2027-01-31" } });
+    const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-20");
+    assert.equal(dayOf(days, "2027-01-28").publish, false, window);
+  }
+});
+
+test("a parsed closure window separates a date from later bare hours", () => {
+  const quote = "All pools closed January 2 9am-11am and 3 to 5";
+  const lap = "Lap Swim 7am-6pm";
+  const reading = facts([swim("07:00", "18:00", lap, { day: "saturday" })],
+    [notice("closed", "2027-01-02", quote, { from: "09:00", to: "11:00" })], { window: { start: "2027-01-01", end: "2027-01-05" } });
+  const days = decideAll([[reading], [reading]], [lap, quote].join("\n"), "2027-01-01");
+  assert.equal(dayOf(days, "2027-01-02").publish, false);
+});
+
+test("a truncated citation cannot erase the whole afternoon", () => {
+  const lap = "Lap Swim 1pm-5pm";
+  const quote = "All pools closed January 28 12pm";
+  const reading = facts([swim("13:00", "17:00", lap, { day: "thursday" })],
+    [notice("closed", "2027-01-28", quote, { from: "12:00" })], { window: { start: "2027-01-20", end: "2027-01-31" } });
+  const days = decideAll([[reading], [reading]], [lap, quote + "-2pm"].join("\n"), "2027-01-20");
+  assert.equal(dayOf(days, "2027-01-28").publish, false);
 });

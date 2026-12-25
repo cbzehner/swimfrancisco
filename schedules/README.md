@@ -4,6 +4,19 @@ Two agents read what each pool publishes. Code puts a date on the site only when
 agree and every rule passes. Any other date shows CHECK with a link to the pool's own
 page. Only publishers marked `live = true` change swimmers’ pages.
 
+Rec & Park uses this workflow for all nine city pools. A citywide training closure
+applies even if a pool’s own sheet shows regular hours. Each reader must account
+for each copy. Cite the timed notice when another copy omits the hours. The checks
+can also confirm a repeated cutoff across sheets.
+If a citywide closure notice gives several distinct time windows, the checks
+hold affected openings until the source makes each window clear. A matching
+quote alone cannot establish which dates or programs each window covers.
+A maintenance notice that clearly names another pool applies only there.
+
+A lap session over ten hours on a schedule that also lists lap sessions of four
+hours or less goes to CHECK. Compare the printed AM and PM markers and look for
+a later copy of the same schedule before treating the long session as correct.
+
 ## One run
 
 `.github/workflows/schedules.yml` runs every morning in two jobs.

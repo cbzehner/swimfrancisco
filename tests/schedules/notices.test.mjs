@@ -207,3 +207,215 @@ test("different headings over identical date lines are separate notices", () => 
   const entries = reading({ explained: ["January 12, 2027 Closed"] });
   assert.ok(missed([entries, entries], ["Swim Lessons\nJanuary 12, 2027\nClosed\nMain Pool\nJanuary 12, 2027\nClosed"]).has("2027-01-12"));
 });
+
+// Public pool archive review. Synthetic pages only.
+const ALL_POOLS = "All Pools will close at 5 PM on Thursday Dec 24 and 31.";
+const leftOver = (text, quotes) => {
+  const entries = reading({ changes: quotes.flatMap(([quote, ...days]) => days.map((date) => ({ source: "s", start_date: date, end_date: date, effect: "closed", from: "17:00", quote }))) });
+  return unexplained({ readings: [entries, entries], sources: [{ id: "s", kind: "page", text }], today, only: false });
+};
+
+test("an undated closures label does not hold dates its quoted notice already explains", () => {
+  assert.deepEqual([...leftOver(`Facility Closures\n- ${ALL_POOLS}`, [[ALL_POOLS, "2026-12-24", "2026-12-31"]])], []);
+});
+
+test("the notice under a closures label still holds when nobody quotes it", () => {
+  assert.deepEqual([...leftOver(`Facility Closures\n- ${ALL_POOLS}`, []).keys()].sort(), ["2026-12-24", "2026-12-31"]);
+});
+
+test("a dated closures heading is not explained by the notice below it", () => {
+  const quote = "All Pools close at 5 PM December 31";
+  assert.deepEqual([...leftOver(`Holiday Closures December 24\n- ${quote}`, [[quote, "2026-12-31"]]).keys()], ["2026-12-24"]);
+});
+
+const CITY_CLOSING = "All city pools will close at 5pm on December 24 and 31.";
+const REPEATS = [ALL_POOLS, "All Pools will be closed at 5pm on Thursdays 12/24/26 and 12/31/26"];
+const heldRepeat = (repeat, change = {}, printed = CITY_CLOSING) => {
+  const entries = reading({ explained: [repeat], changes: ["2026-12-24", "2026-12-31"].map((date) => ({
+    source: "s", start_date: date, end_date: date, effect: "closed", program: null, pool: null, from: "17:00", to: null, quote: CITY_CLOSING, ...change })) });
+  return [...unexplained({ readings: [entries, entries], sources: [{ id: "s", text: printed }, { id: "index", text: repeat }], today, only: true }).keys()].sort();
+};
+
+test("a differently worded closing time repeats an applied all-pools closure", () => {
+  for (const repeat of REPEATS) {
+    for (const to of [null, "23:59", "24:00"]) assert.deepEqual(heldRepeat(repeat, { to }), [], `${repeat} ${to}`);
+  }
+});
+
+test("only an unrestricted, grounded closure from the same time proves a repeat", () => {
+  const both = ["2026-12-24", "2026-12-31"];
+  for (const repeat of REPEATS) {
+    for (const change of [{ effect: "hours", to: "23:59" }, { effect: "added" }, { program: "lap" }, { pool: "warm" }, { from: "16:00" }, { from: null }, { to: "19:00" },
+      { quote: "All city pools will close at 4pm on December 24 and 31." }, { quote: "All city pools closed December 24 and 31." }, { source: "gone" }]) {
+      assert.deepEqual(heldRepeat(repeat, change), both, `${repeat} ${JSON.stringify(change)}`);
+    }
+    assert.deepEqual(heldRepeat(repeat, {}, "Lap Swim 9am-11am"), both, "the applied page does not print the closure");
+  }
+  for (const repeat of [
+    "All Pools will close at 4 PM on Thursday Dec 24 and 31.",
+    "All Pools will close at 5 on Thursday Dec 24 and 31.",
+    "All Pools will close at 5 PM for lessons on Thursday Dec 24 and 31.",
+    "All Pools will close at 5 PM on Thursday Dec 24 and 31 for lap swim.",
+  ]) assert.deepEqual(heldRepeat(repeat), both, repeat);
+});
+
+const BOTH = ["2026-12-24", "2026-12-31"];
+// Nobody dismisses anything on the "index" page: each reader only applied the citywide closure.
+const unaccounted = (printed, { second = {}, quote = CITY_CLOSING } = {}) => {
+  const applied = (change) => [{ weekly: [], closed_days: [], not_applied: [], changes: BOTH.map((date) => ({
+    source: "s", start_date: date, end_date: date, effect: "closed", program: null, pool: null, from: "17:00", to: null, quote, ...change })) }];
+  return [...unexplained({ readings: [applied(), applied(second)], names: ["Harbor Pool"], others: ["North Beach Pool", "Balboa Pool"], sources: [{ id: "s", text: quote }, { id: "index", text: printed }], today, only: true }).keys()].sort();
+};
+
+test("an unaccounted strict repeat needs no dismissal", () => {
+  for (const repeat of [...REPEATS,
+    "North Beach Pool will be CLOSED at 5:00pm on December 24 and December 31.",
+    "Balboa pool will close at 5pm on Dec. 24th and Dec. 31st",
+  ]) assert.deepEqual(unaccounted(repeat), [], repeat);
+});
+
+test("both readers need the applied closure to cover a repeat", () => {
+  for (const second of [{ program: "lap" }, { from: "18:00" }, { effect: "hours" }]) {
+    assert.deepEqual(unaccounted(ALL_POOLS, { second }), BOTH, JSON.stringify(second));
+  }
+});
+
+test("a known pool's copy is a target, never the proof", () => {
+  assert.deepEqual(unaccounted(ALL_POOLS, { quote: "Balboa pool will close at 5pm on December 24 and 31." }), BOTH);
+  assert.deepEqual(unaccounted("Sava pool will close at 5pm on December 24 and 31."), BOTH);
+  assert.deepEqual(unaccounted("Balboa pool will close at 4pm on December 24 and 31."), BOTH);
+});
+
+const windows = (hours) => `Lap Swim (8)\nCLOSED (12/24, 12/31)\n${hours}\nFamily Swim (4)\nCLOSED (12/24, 12/31)\n${hours}`;
+
+test("a closed window inside the closure is covered under any heading", () => {
+  assert.deepEqual(unaccounted(windows("6:00pm – 7:00pm")), []);
+  assert.deepEqual(unaccounted(windows("5:00pm - 6:00pm")), []);
+});
+
+test("an earlier or unclear window is not covered", () => {
+  for (const hours of ["4:00pm – 7:00pm", "6:00 – 7:00pm", "6:00pm – 7:00", "6:00am – 7:00am", "6:00pm – 5:30pm"]) {
+    assert.deepEqual(unaccounted(windows(hours)), BOTH, hours);
+  }
+});
+
+test("the same repeat under different headings gets no bypass", () => {
+  const repeat = "All pools close at 5pm on December 24 and 31.";
+  assert.deepEqual(unaccounted(`Lessons\n${repeat}\nDeck\n${repeat}`), BOTH);
+});
+
+test("a recurring notice does not inherit its neighbor's dates", () => {
+  const first = "• All City Pools will be CLOSED at\n5:00pm on December 24 and\nDecember 31.";
+  const text = `${first}\n• All city pools will be CLOSED\nevery 4th\nThursday of the month\nfrom 12pm-2pm for Aquatics\nDivision Training`;
+  const found = notices(text, today, [...BOTH, "2027-01-28"]);
+  assert.equal(found.length, 2);
+  assert.deepEqual([...found[1].dates], [today, "2027-01-28"]);
+  assert.deepEqual([...found[0].dates].sort(), BOTH);
+  assert.deepEqual(unaccounted("Balboa pool will close at 5pm on Dec. 24th and Dec. 31st", { quote: text.split("\n• ")[0] }), []);
+});
+
+// Rossi cites the shared page for its citywide closure. That does not make every notice there Rossi's.
+const CITYWIDE = "All city pools closed January 5";
+const heldAtRossi = (other) => {
+  const entries = reading({ changes: [{ source: "index", start_date: "2027-01-05", end_date: "2027-01-05", effect: "closed", quote: CITYWIDE }] });
+  return [...unexplained({ readings: [entries, entries], sources: [{ id: "index", kind: "page", text: `${CITYWIDE}.\n${other}.` }],
+    today: "2027-01-05", only: false, names: ["Rossi Pool"], others: ["Sava Pool"] }).keys()];
+};
+
+test("another pool's named maintenance on a used shared page does not hold this pool", () => {
+  assert.deepEqual(heldAtRossi("Sava Pool closed January 12 for annual maintenance"), []);
+});
+
+test("a mention of another pool that leaves the subject open still holds", () => {
+  for (const notice of [
+    "Sava Pool and Rossi closed January 12 for annual maintenance",
+    "Sava Pool closed January 12 for annual maintenance and so is every other site",
+    "Sava Pool closed January 12 for annual maintenance\nalong with our other site",
+    "Our warm pool and\nSava Pool closed January 12 for annual maintenance",
+    "Rossi Pool\nSava Pool closed January 12 for annual maintenance",
+    "Sava Pool closed January 12",
+  ]) assert.deepEqual(heldAtRossi(notice), ["2027-01-12"], notice);
+});
+
+test("a subject heading over a closure is not skipped as a label", () => {
+  const found = leftOver(`Sava Pool Closures\n- ${ALL_POOLS}`, [[ALL_POOLS, "2026-12-24", "2026-12-31"]]);
+  assert.deepEqual([...found.keys()].sort(), ["2026-12-24", "2026-12-31"]);
+});
+
+test("citywide, unnamed and own-name notices on a used shared page still hold", () => {
+  for (const notice of ["All city pools closed January 12", "Pool closed January 12 for annual maintenance", "Rossi Pool closed January 12 for annual maintenance"]) {
+    assert.deepEqual(heldAtRossi(notice), ["2027-01-12"], notice);
+  }
+});
+
+
+test("a pool's own closing time can confirm the same citywide cutoff", () => {
+  for (const quote of ["Harbor Pool will be closed at 5pm on December 24 and 31.", "Programs will end at 5 pm on 12/24 and 12/31"]) {
+    assert.deepEqual(unaccounted(ALL_POOLS, { quote }), []);
+    assert.deepEqual(unaccounted("All pools close at 4pm on 12/24 and 12/31", { quote }), BOTH);
+  }
+  assert.deepEqual(unaccounted(ALL_POOLS, { quote: "Other programs will end at 5 pm on 12/24 and 12/31" }), BOTH);
+});
+
+test("a wrapped PDF maintenance bullet only closes the named pool", () => {
+  const quote = "All pools closed January 5";
+  const entries = reading({ changes: [{ source: "s", start_date: "2027-01-05", end_date: "2027-01-05", effect: "closed", quote }] });
+  const flow = quote + ".\n• Harbor Pool will be CLOSED\n1/12-1/19 for annual\nmaintenance.\nPool Info:";
+  const days = (name, other) => unexplained({ readings: [entries, entries], sources: [{ id: "s", kind: "pdf", flow, text: flow }],
+    today, only: false, names: [name], others: [other] });
+  assert.equal(days("East Pool", "Harbor Pool").size, 0);
+  assert.equal(days("Harbor Pool", "East Pool").size, 8);
+});
+
+test("an explicit heading can still date a recurring notice", () => {
+  assert.deepEqual(closed("January 12\nPool closed every Tuesday for training"), ["2027-01-12"]);
+});
+
+test("every city pool includes pools that did not cite that PDF", () => {
+  const flow = "Every city pool is closed January 12";
+  const entries = reading({ changes: [] });
+  const held = unexplained({ readings: [entries, entries], sources: [{ id: "other", kind: "pdf", flow, text: flow }], today });
+  assert.ok(held.has("2027-01-12"));
+});
+
+test("a monthly closure listing its dates stops at the printed dates", () => {
+  const [notice] = notices("Closed every 4th Thursday of the month for training 8/27, 9/24, 10/22", "2026-08-01", ["2026-09-24", "2026-12-24"]);
+  assert.deepEqual([...notice.dates], ["2026-08-27", "2026-09-24", "2026-10-22"]);
+});
+
+test("a dismissed training copy must match the applied citywide closure", () => {
+  const proof = "All city pools will be closed every 4th Thursday of the month from 12pm-2pm for training";
+  const held = (quote) => {
+    const entries = [{ weekly: [], changes: [{ source: "s", start_date: today, end_date: today, effect: "closed", from: "12:00", to: "14:00", quote: proof }],
+      not_applied: [{ source: "other", quote, reason: "Repeated" }] }];
+    return unexplained({ readings: [entries, entries], sources: [{ id: "s", text: proof }, { id: "other", text: quote }], today, horizon: [today] }).has(today);
+  };
+  assert.equal(held(proof.replace("12pm", "12p")), false);
+  assert.equal(held(proof.replace("city ", "").replace("12pm-", "12 pm – ")), false);
+  assert.equal(held(proof.replace("12pm-", "11am-")), true);
+});
+
+test("a starting date does not suppress later weekly closures", () => {
+  const [notice] = notices("All pools closed every Thursday starting January 7", today, ["2027-01-28"]);
+  assert.ok(notice.dates.has("2027-01-28"));
+});
+
+test("citywide scope can wrap across a line on an unused sheet", () => {
+  const entries = reading({});
+  const sources = [{ id: "other", kind: "pdf", text: "All city\npools closed January 28" }];
+  assert.ok(unexplained({ readings: [entries, entries], sources, today, only: false }).has("2027-01-28"));
+});
+
+test("a dash bullet keeps its own recurrence after a wrapped date", () => {
+  const text = "- All pools close at 5pm on Dec 24 and\nDec 31.\n- All city pools will be closed every 4th Thursday";
+  const found = notices(text, today, [...BOTH, "2027-01-28"]);
+  assert.deepEqual([...found.at(-1).dates], [today, "2027-01-28"]);
+});
+
+test("a list label cannot hide the subject of an unused PDF closure", () => {
+  const entries = reading({});
+  for (const subject of ["All Pools", "Rossi Pool"]) {
+    const sources = [{ id: "other", kind: "pdf", text: subject + "\nFacility Closures:\n- Closed January 12 12pm-2pm" }];
+    assert.ok(unexplained({ readings: [entries, entries], sources, names: ["Rossi Pool"], today, only: false }).has("2027-01-12"), subject);
+  }
+});

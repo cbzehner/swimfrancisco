@@ -9,6 +9,7 @@
 
 [[publisher]]
 id = "rec-park"
+live = true
 name = "San Francisco Recreation and Parks"
 domains = ["recpark.sf.gov", "sfrecpark.org"]  # moved to recpark.sf.gov in December 2026
 follow = '/DocumentCenter/View/\d+(?!.*deck-rules)'

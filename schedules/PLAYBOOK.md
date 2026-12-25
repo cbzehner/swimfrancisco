@@ -74,8 +74,12 @@ center has special hours on a date, record them as `hours` for the pool too, unl
 the source gives the pool its own hours that day.
 
 A notice that covers all of the publisher's pools applies to every one of them, even
-if a pool's own page does not repeat it. Record it for each pool, with the page it
-came from. When two notices for the same date differ, record both.
+if a pool's own page does not repeat it. For each affected pool, record a separate
+`closed` change for every source in this prompt that prints the citywide closure,
+including other pools’ sheets. Quote each copy. When two notices for the same
+date differ, record both. If one copy omits the hours another gives, cite the
+timed copy for the change and explain the incomplete copy in `not_applied`.
+Never infer an all-day closure from that incomplete copy.
 
 A training day or closure printed without times closes the whole day, unless another
 notice from the publisher gives its times. Then use those times.
@@ -91,7 +95,6 @@ notice from the publisher gives its times. Then use those times.
   read but did not use, with the reason. Lessons being cancelled is one example.
   Account for each notice on each source separately, even if the same closure is
   repeated elsewhere. Quote the full notice with its date and the affected activity.
-  For a citywide closure, include the notice in each affected pool's reading.
 - `uncertain`: what the source leaves unclear, naming the date and program. For a
   public swim you cannot classify as any program above, such as "Adaptive Swim", add
   `UNFAMILIAR PUBLIC SWIM <source id>:` and a short note. Do not add a row for it.
