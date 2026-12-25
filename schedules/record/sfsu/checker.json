@@ -11,7 +11,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-24",
+     "start_date": "2026-12-25",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -22,47 +22,67 @@
      "source": "facilities"
     },
     {
-     "start_date": "2026-12-24",
+     "start_date": "2026-12-25",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "The Mashouf Wellness Center will be closed Saturday, December 19, 2026 through Sunday, January 3, 2027.",
+     "quote": "Mashouf Wellness Center Hours of Operation … Winter Break Facility Closure (12/19/2026 - 1/3/2027)",
+     "source": "facilities"
+    },
+    {
+     "start_date": "2026-12-25",
+     "end_date": "2027-01-03",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Winter Break Closure The Mashouf Wellness Center will be closed Saturday, December 19, 2026 through Sunday, January 3, 2027.",
      "source": "campus-recreation"
     }
    ],
    "not_applied": [
     {
-     "quote": "Winter Break Facility Closure (12/19/2026 - 1/3/2027)",
+     "quote": "Mashouf Wellness Center Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: 6:30 a.m. – 7 p.m.",
      "source": "facilities",
-     "reason": "Building-wide closure for the same dates. It agrees with the Natatorium closure already recorded."
+     "reason": "Building finals hours; the dates are past."
     },
     {
-     "quote": "Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Natatorium Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities",
-     "reason": "Natatorium finals hours ended before today."
+     "reason": "Pool finals hours; the dates are past."
     },
     {
-     "quote": "Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: 6:30 a.m. – 7 p.m.",
+     "quote": "Climbing Wall Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Thursday: 1 p.m. – 6 p.m. Friday - Sunday: Closed",
      "source": "facilities",
-     "reason": "Mashouf Wellness Center finals hours ended before today."
+     "reason": "Climbing wall, not the pool; the dates are past."
     },
     {
-     "quote": "Climbing Wall Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Thursday: 1 p.m. – 6 p.m. Friday - Sunday: Closed Winter Break Closure (12/19/2026 - 1/3/2027)",
+     "quote": "Climbing Wall Hours of Operation … Winter Break Closure (12/19/2026 - 1/3/2027)",
      "source": "facilities",
-     "reason": "Applies to the climbing wall, not the pool."
+     "reason": "Applies to the climbing wall. The pool's own closure is recorded separately."
     },
     {
-     "quote": "Outdoor Resource Center (ORC) Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 6 p.m. Winter Break Closure (12/19/2026 - 1/3/2027)",
+     "quote": "Outdoor Resource Center (ORC) Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 6 p.m.",
      "source": "facilities",
-     "reason": "Applies to the Outdoor Resource Center, not the pool."
+     "reason": "Outdoor Resource Center, not the pool; the dates are past."
+    },
+    {
+     "quote": "Outdoor Resource Center (ORC) Hours of Operation … Winter Break Closure (12/19/2026 - 1/3/2027)",
+     "source": "facilities",
+     "reason": "Applies to the Outdoor Resource Center. The pool's own closure is recorded separately."
+    },
+    {
+     "quote": "Hours of Operation Monday–Thursday: 10 a.m. – 8 p.m. Friday–Saturday: Noon – 4 p.m. Sunday: Closed",
+     "source": "aquatics-and-safety",
+     "reason": "Undated hours matching the Fall 2026 regular hours. They are superseded today by the Winter Break Closure."
     }
    ],
    "uncertain": [
-    "The aquatics-and-safety page still prints undated hours (Monday–Thursday 10 a.m. – 8 p.m., Friday–Saturday Noon – 4 p.m., Sunday closed). These match the Fall 2026 regular hours and do not override the dated winter break closure.",
-    "The member portal (member.campusrec.sfsu.edu) could not be checked because access to it was denied, so any notice posted only there is not reflected."
+    "The aquatics page still shows the Natatorium's usual hours (Monday–Saturday open) and does not mention the 2026-12-19 to 2027-01-03 closure. The facilities and Campus Recreation pages both show the closure."
    ]
   },
   {
@@ -79,7 +99,7 @@
      "from": "12:00",
      "to": "16:00",
      "pool": null,
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities"
     },
     {
@@ -88,7 +108,7 @@
      "from": "12:00",
      "to": "16:00",
      "pool": null,
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities"
     },
     {
@@ -97,7 +117,7 @@
      "from": "12:00",
      "to": "16:00",
      "pool": null,
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities"
     },
     {
@@ -106,7 +126,7 @@
      "from": "12:00",
      "to": "16:00",
      "pool": null,
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities"
     },
     {
@@ -115,39 +135,52 @@
      "from": "12:00",
      "to": "16:00",
      "pool": null,
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities"
     }
    ],
    "closed_days": [
     {
      "day": "saturday",
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m. Saturday – Sunday: Closed",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) … Saturday – Sunday: Closed",
      "source": "facilities"
     },
     {
      "day": "sunday",
-     "quote": "Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 4 p.m. Saturday – Sunday: Closed",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) … Saturday – Sunday: Closed",
      "source": "facilities"
     }
    ],
    "changes": [],
-   "not_applied": [],
+   "not_applied": [
+    {
+     "quote": "Mashouf Wellness Center Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Thursday: 8 a.m. – 7 p.m. Friday – Sunday: 9 a.m. – 5 p.m.",
+     "source": "facilities",
+     "reason": "Building hours. The Natatorium has its own hours for this period."
+    },
+    {
+     "quote": "MWC Facility Winter Hours Monday – Thursday 8 a.m. – 7 p.m. Friday – Sunday 9 a.m. – 5 p.m.",
+     "source": "campus-recreation",
+     "reason": "Undated building hours, not pool hours."
+    },
+    {
+     "quote": "Climbing Wall Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 6 p.m. Saturday – Sunday: Closed",
+     "source": "facilities",
+     "reason": "Climbing wall, not the pool."
+    },
+    {
+     "quote": "Outdoor Resource Center (ORC) Hours of Operation … Winter Break Hours (effective 1/4/2027) Monday – Friday: Noon – 6 p.m. Saturday – Sunday: Closed",
+     "source": "facilities",
+     "reason": "Outdoor Resource Center, not the pool."
+    }
+   ],
    "uncertain": [
-    "No end date is printed for the Winter Break Hours effective 1/4/2027, and no Spring 2027 Natatorium schedule is printed.",
-    "These are Natatorium open hours only. No drop-in swim sessions or lane availability are printed.",
-    "No holiday hours are printed for dates after 1/4/2027, such as Monday 1/18/2027."
+    "No end date is printed for the Winter Break Hours that start 2027-01-04, and no Spring 2027 Natatorium hours are printed.",
+    "Only Natatorium opening hours are printed. No lap or family swim sessions are listed, so these hours do not confirm what swimming is available at a given time.",
+    "No holiday exceptions after 2027-01-04 (for example 2027-01-18) are printed on the pages read.",
+    "The member portal (https://member.campusrec.sfsu.edu/) could not be checked because permission to fetch it was denied. It may hold schedule or closure information not reflected here."
    ]
   }
  ],
- "other_pages": [
-  {
-   "url": "https://www.sfsu.edu/departments/campus-recreation",
-   "why": "Confirms the Mashouf Wellness Center is closed Saturday, December 19, 2026 through Sunday, January 3, 2027, and lists the building's winter hours."
-  },
-  {
-   "url": "https://www.sfsu.edu/departments/campus-recreation/aquatics-and-safety",
-   "why": "Shows undated pool hours matching the fall schedule, with no winter closure notice. A swimmer reading only this page could think the pool is open now."
-  }
- ]
+ "other_pages": []
 }

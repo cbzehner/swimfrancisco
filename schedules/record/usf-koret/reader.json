@@ -153,17 +153,6 @@
     },
     {
      "start_date": "2027-01-18",
-     "end_date": "2027-01-22",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-01-18",
      "end_date": "2027-01-18",
      "effect": "closed",
      "program": null,
@@ -171,6 +160,17 @@
      "to": null,
      "pool": null,
      "quote": "Martin Luther King Jr. Day Monday, 1/18 CLOSED",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-19",
+     "end_date": "2027-01-22",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
      "source": "hours"
     },
     {
@@ -193,17 +193,6 @@
      "to": "19:00",
      "pool": null,
      "quote": "President's Day Monday, 2/15 7:00 a.m. - 7:00 p.m.",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-03-13",
-     "end_date": "2027-03-13",
-     "effect": "hours",
-     "program": null,
-     "from": "06:00",
-     "to": "20:00",
-     "pool": null,
-     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
      "source": "hours"
     },
     {
@@ -343,104 +332,24 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "No dates are given."
+     "reason": "No dates are given; the dated pool closure is recorded from building-updates."
     },
     {
      "quote": "Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
      "source": "facilities",
-     "reason": "No specific dates are given."
+     "reason": "No specific closure dates are given."
     },
     {
-     "quote": "Labor Day Monday, 9/7 7:00 a.m. - 7:00 p.m. pool closes at 7:00 p.m.",
+     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
      "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Fall Break Monday , 10/19 - Tuesday, 10/20 7:00 a.m. - 7:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Thanksgiving Wednesday, 11/25 6:00 a.m. - 6:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Thanksgiving Thursday, 11/26 and Friday, 11/27 CLOSED",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Thanksgiving Saturday, 11/28 and Sunday, 11/29 10:00 a.m. - 5:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Finals Week Friday, 12/11 7:00 a.m. - 7:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Finals Week Saturday, 12/12 and Sunday, 12/13 8:00 a.m. - 5:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Finals Week Monday, 12/14 - Friday, 12/18 7:00 a.m. - 7:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Finals Week Saturday, 12/19 - Sunday, 12/20 10:00 a.m. - 5:00 p.m.",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "5/24 - 8/23 Weekdays, Monday - Friday 7:00 a.m. - 7:00 p.m. pool closes at 7:00 p.m.",
-     "source": "hours",
-     "reason": "Summer 2026 hours are past."
-    },
-    {
-     "quote": "5/24 - 8/23 Weekends, Saturday 8:00 a.m. - 5:00 p.m. pool closes at 4:00 p.m.",
-     "source": "hours",
-     "reason": "Summer 2026 hours are past."
-    },
-    {
-     "quote": "5/24 - 8/23 Weekends, Sunday CLOSED",
-     "source": "hours",
-     "reason": "Summer 2026 hours are past."
-    },
-    {
-     "quote": "Memorial Day Monday, 5/25 CLOSED",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Juneteenth Friday, 6/19 CLOSED",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "4th of July Saturday, 7/4 CLOSED",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Koret Power Outages Saturday, 7/11 CLOSED",
-     "source": "hours",
-     "reason": "Past."
-    },
-    {
-     "quote": "Koret Power Outages Wednesday, 7/15 CLOSED",
-     "source": "hours",
-     "reason": "Past."
+     "reason": "March 13, 2027 is Saturday, and the separate weekend notice gives different hours for that date."
     }
    ],
    "uncertain": [
-    "The undated '*Pool CLOSED' notice on koret does not say when the closure ends.",
-    "On 2027-03-13, hours gives conflicting building hours: 06:00–20:00 and 10:00–17:00. It also calls March 13 Friday in the first notice, although it calls the same date Saturday in the second.",
-    "The special-hours notices give building hours and do not specify separate pool hours for those dates.",
-    "The indoor-swimming page says lap lanes are open during all pool hours, but does not print a timed lap-swim schedule."
+    "The pool is closed through December 31, 2026, and the building is closed through January 3, 2027.",
+    "The page says lap lanes are open during all pool hours, but does not print timed lap sessions.",
+    "The special-hours notices give building hours without separate pool hours; actual pool hours on those dates are not specified.",
+    "The Spring Break notice says Friday, March 13, 2027, but March 13 is Saturday; its intended date and hours are unclear."
    ]
   }
  ],

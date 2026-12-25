@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-24",
-     "end_date": "2026-12-24",
-     "effect": "hours",
-     "program": null,
-     "from": "06:00",
-     "to": "14:00",
-     "pool": null,
-     "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
-     "source": "thegateway"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
      "effect": "closed",
@@ -119,9 +108,15 @@
      "source": "thegateway"
     }
    ],
-   "not_applied": [],
+   "not_applied": [
+    {
+     "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
+     "source": "thegateway",
+     "reason": "The date is before today."
+    }
+   ],
    "uncertain": [
-    "The page does not specify pool hours; the weekly and holiday hours shown are facility hours."
+    "The source gives club hours but does not state pool-specific hours or swim sessions."
    ]
   }
  ],

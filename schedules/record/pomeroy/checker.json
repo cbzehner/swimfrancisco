@@ -14,7 +14,7 @@
      "from": "08:00",
      "to": "08:55",
      "pool": null,
-     "quote": "8am - 8:55am Lap Swim",
+     "quote": "Slow lap swimming only. Land a closed lane for in-place exercising and resting open lane for general resting and exercising. Please note, this is not for vigorous exercise. … 8am - 8:55am Lap Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -23,7 +23,7 @@
      "from": "08:00",
      "to": "08:55",
      "pool": null,
-     "quote": "8am - 8:55am Lap Swim",
+     "quote": "Slow lap swimming only. Land a closed lane for in-place exercising and resting open lane for general resting and exercising. Please note, this is not for vigorous exercise. … 8am - 8:55am Lap Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -32,7 +32,7 @@
      "from": "08:00",
      "to": "08:55",
      "pool": null,
-     "quote": "8am - 8:55am Lap Swim",
+     "quote": "Slow lap swimming only. Land a closed lane for in-place exercising and resting open lane for general resting and exercising. Please note, this is not for vigorous exercise. … 8am - 8:55am Lap Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -41,7 +41,7 @@
      "from": "08:00",
      "to": "08:55",
      "pool": null,
-     "quote": "8am - 8:55am Lap Swim",
+     "quote": "Slow lap swimming only. Land a closed lane for in-place exercising and resting open lane for general resting and exercising. Please note, this is not for vigorous exercise. … 8am - 8:55am Lap Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -50,7 +50,7 @@
      "from": "08:00",
      "to": "08:55",
      "pool": null,
-     "quote": "8am - 8:55am Lap Swim",
+     "quote": "Slow lap swimming only. Land a closed lane for in-place exercising and resting open lane for general resting and exercising. Please note, this is not for vigorous exercise. … 8am - 8:55am Lap Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -59,7 +59,7 @@
      "from": "09:00",
      "to": "09:55",
      "pool": null,
-     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "quote": "Therapeutic Swimming … Open Swim Your own therapy. No lanes, can be 1-on-1 with participants. No Lane Lines are provided during this time. … 9am - 9:55am Open Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -68,7 +68,7 @@
      "from": "09:00",
      "to": "09:55",
      "pool": null,
-     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "quote": "Therapeutic Swimming … Open Swim Your own therapy. No lanes, can be 1-on-1 with participants. No Lane Lines are provided during this time. … 9am - 9:55am Open Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -77,7 +77,7 @@
      "from": "09:00",
      "to": "09:55",
      "pool": null,
-     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "quote": "Therapeutic Swimming … Open Swim Your own therapy. No lanes, can be 1-on-1 with participants. No Lane Lines are provided during this time. … 9am - 9:55am Open Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -86,7 +86,7 @@
      "from": "09:00",
      "to": "09:55",
      "pool": null,
-     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
+     "quote": "Therapeutic Swimming … Open Swim Your own therapy. No lanes, can be 1-on-1 with participants. No Lane Lines are provided during this time. … 9am - 9:55am Open Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -95,25 +95,7 @@
      "from": "09:00",
      "to": "09:55",
      "pool": null,
-     "quote": "Therapeutic Swimming … 9am - 9:55am Open Swim",
-     "source": "therapeutic-swim"
-    },
-    {
-     "day": "monday",
-     "program": "senior",
-     "from": "13:00",
-     "to": "14:55",
-     "pool": null,
-     "quote": "Therapeutic Swimming … 1pm - 2:55pm Open Swim",
-     "source": "therapeutic-swim"
-    },
-    {
-     "day": "tuesday",
-     "program": "senior",
-     "from": "13:00",
-     "to": "14:55",
-     "pool": null,
-     "quote": "Therapeutic Swimming … 1pm - 2:55pm Open Swim",
+     "quote": "Therapeutic Swimming … Open Swim Your own therapy. No lanes, can be 1-on-1 with participants. No Lane Lines are provided during this time. … 9am - 9:55am Open Swim",
      "source": "therapeutic-swim"
     },
     {
@@ -122,7 +104,7 @@
      "from": "18:00",
      "to": "18:55",
      "pool": null,
-     "quote": "6pm - 6:55pm Lap Swim",
+     "quote": "Slow lap swimming only. Land a closed lane for in-place exercising and resting open lane for general resting and exercising. Please note, this is not for vigorous exercise. … 6pm - 6:55pm Lap Swim",
      "source": "therapeutic-swim"
     }
    ],
@@ -135,7 +117,7 @@
    ],
    "changes": [
     {
-     "start_date": "2026-12-24",
+     "start_date": "2026-12-25",
      "end_date": "2027-01-04",
      "effect": "closed",
      "program": null,
@@ -150,37 +132,39 @@
     {
      "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26 - 11.28 - Thanksgiving",
      "source": "pool",
-     "reason": "The dates are before today (2026-12-24)."
+     "reason": "Past dates (Thanksgiving 2026)."
     },
     {
      "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
      "source": "therapeutic-swim",
-     "reason": "The dates are before today (2026-12-24)."
+     "reason": "Past dates (Thanksgiving 2026)."
     },
     {
      "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
      "source": "swim-lessons",
-     "reason": "The dates are before today (2026-12-24)."
+     "reason": "Past dates (Thanksgiving 2026)."
     }
    ],
    "uncertain": [
-    "The pool is closed today. The notice runs December 21, 2026 to January 4, 2027, and is read as including January 4. The swim lessons page says Session 1, 2027 starts January 4, so the reopening date should be confirmed.",
-    "The schedule text has lost its table columns and prints no effective dates. Confirm the day assignments on the live page or with aquatics@prrcsf.org or 415.665.4241.",
-    "Lap Swim 8am and Open Swim 9am each appear five times. They are assigned Tuesday to Saturday because Pool Hours show Monday opening at 10AM and Sunday closed.",
-    "Open Swim 1pm - 2:55pm is assigned to Monday and Tuesday by inference. The 1pm row has six entries for six days, and the two Open Swim entries are printed first.",
-    "Lap Swim 6pm - 6:55pm is assigned to Thursday because it is the only day with Pool Hours running to 7PM.",
-    "Lap Swim 11am - 11:55am appears once, and its weekday cannot be determined. No row was added.",
-    "Open Swim 2pm - 2:55pm appears once, and its weekday cannot be determined. No row was added.",
-    "Lap Swim 5pm - 5:55pm appears once, and its weekday cannot be determined. No row was added.",
-    "Open Swim is classed as senior (therapy swim) because it is on the Therapeutic Swim page and described as 'Your own therapy'. The page does not limit it to seniors. It also links an application for the program, so it may not be open to walk-ins.",
-    "Rec Swim on the swim lessons page was left out. It is offered by registration and enrollment, not as a drop-in swim."
+    "The pool is closed today. The notice says 'to January 4, 2027' and does not say whether Monday, January 4 is closed or is the reopening day. It is recorded as closed. The lessons page says Session 1, 2027 starts January 4.",
+    "The weekly therapeutic schedule prints no start or end dates, so it may change when the pool reopens in January 2027.",
+    "Day columns were lost in the page text. Tuesday to Saturday for the 8am lap swim and 9am open swim is inferred: there are five cells each, and only those five days have the pool open at 8am (Monday opens at 10am). Check against the live page.",
+    "Thursday for the 6pm - 6:55pm lap swim is inferred: it is the only day the pool hours (8AM - 7PM) allow it.",
+    "11am - 11:55am Lap Swim: one session, day not determinable, so no row was added.",
+    "1pm - 2:55pm Open Swim: two sessions, days not determinable, so no rows were added.",
+    "2pm - 2:55pm Open Swim: one session, day not determinable, so no row was added.",
+    "5pm - 5:55pm Lap Swim: one session, day not determinable (Monday, Thursday or Friday fit the pool hours), so no row was added.",
+    "Monday has no rows because no session can be firmly placed on it. The pool hours show it is open Monday 10AM - 6PM.",
+    "Open Swim is recorded as senior (therapy swim) because it is listed under Therapeutic Swimming and described as 'Your own therapy'. It is not a family or recreation swim.",
+    "The therapeutic swim page asks people to fill out an application, so these sessions may not be open to walk-ins. The application PDF could not be read (the fetch of its redirect was denied).",
+    "Rec Swim (family, adult must accompany children) appears on the swim-lessons timetable at 12pm - 1pm, 2pm - 3pm (two cells) and 3pm - 4pm. Days are not determinable, and it has a Register button, so it may require enrollment rather than allow drop-in. No rows were added."
    ]
   }
  ],
  "other_pages": [
   {
-   "url": "https://www.prrcsf.org/swim-lessons",
-   "why": "Lists lesson Session 1, 2027 as January 4 - February 20th, which bears on whether the pool closure still includes January 4."
+   "url": "https://www.prrcsf.org/s/RecSwim_01-27_fillable.pdf",
+   "why": "Recreational Swim registration form for 2027, linked from the swim-lessons page. It may give the Rec Swim days, dates and whether drop-in is allowed. Its contents were not read: it redirects to static1.squarespace.com, and a fetch from that host was denied."
   }
  ]
 }

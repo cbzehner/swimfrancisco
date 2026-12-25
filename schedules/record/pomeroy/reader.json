@@ -26,22 +26,22 @@
     {
      "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26 - 11.28 - Thanksgiving",
      "source": "pool",
-     "reason": "The listed dates have passed; no year is printed."
+     "reason": "The Thanksgiving closure dates have passed."
     },
     {
      "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
      "source": "therapeutic-swim",
-     "reason": "The listed dates have passed; no year is printed."
+     "reason": "The Thanksgiving closure dates have passed."
     },
     {
      "quote": "Upcoming Pool Closure Dates: Thursday, Friday and Saturday 11.26-11.28 - Thanksgiving",
      "source": "swim-lessons",
-     "reason": "The listed dates have passed; no year is printed."
+     "reason": "The Thanksgiving closure dates have passed."
     }
    ],
    "uncertain": [
-    "The supplied text flattens the timetable columns, so the weekdays for the printed Lap Swim and Rec Swim sessions cannot be determined reliably. The referenced page images were not available to inspect.",
-    "The therapeutic schedule does not print an effective date range."
+    "The supplied timetable text does not preserve the weekday columns, so the days for Lap Swim and Rec Swim sessions cannot be assigned reliably.",
+    "The therapeutic-swim page describes Open Swim as self-directed therapy and exercise; it is unclear whether it qualifies as a listed swim program rather than excluded self-guided exercise."
    ]
   }
  ],

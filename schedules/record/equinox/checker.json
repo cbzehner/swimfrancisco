@@ -9,33 +9,6 @@
    },
    "weekly": [
     {
-     "day": "friday",
-     "program": "access",
-     "from": "05:00",
-     "to": "21:00",
-     "pool": null,
-     "quote": "Friday 5:00am – 9:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "saturday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Saturday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Sunday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
      "day": "monday",
      "program": "access",
      "from": "05:00",
@@ -61,16 +34,43 @@
      "pool": null,
      "quote": "Wednesday 5:00am – 10:00pm",
      "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Thursday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Saturday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Sunday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
     }
    ],
    "closed_days": [],
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "Thursday has no labelled row. The page shows 'Today 5:00am – 10:00pm', which is probably Thursday 2026-12-24 if the page was saved today, but it does not name the day, so no Thursday row or closure is recorded.",
-    "No pool hours or swim schedule are printed. The rows are the club's building hours, and the pool may open later or close earlier.",
-    "No Christmas Eve (2026-12-24), Christmas Day (2026-12-25), New Year's Eve or New Year's Day notice is printed. The 'Friday 5:00am – 9:00pm' row may be the usual Friday or may not reflect holiday hours on 2026-12-25. Confirm with the club at (415) 633-3900.",
-    "A second set of hours in the page's closed sections (Monday to Friday 9:00am – 8:00pm, Saturday and Sunday 9:00am – 5:00pm) has no heading there. It appears to be the Spa hours and was not used."
+    "Friday has no labelled club hours. The list shows \"Today 5:00am – 9:00pm\" in the position before Saturday, so it is probably the day the page was saved, likely a Friday. It is not recorded as Friday's usual hours.",
+    "It is unclear whether \"Today 5:00am – 9:00pm\" applies to Friday 2026-12-25 (Christmas Day). The page prints no save date and no holiday notice, so no change is recorded. Confirm Christmas Day and other holiday hours with the club at (415) 633-3900.",
+    "No pool hours or swim schedule are printed, only the building's hours. Actual pool or lap swim times may differ.",
+    "The second list in the closed sections (Monday–Friday 9:00am – 8:00pm, Saturday–Sunday 9:00am – 5:00pm) has no label in the saved text. It appears to be the spa hours (the page has a \"SPA HOURS\" section, and a fresh fetch read them as spa hours), so it is not used."
    ]
   }
  ],

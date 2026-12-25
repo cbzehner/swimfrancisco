@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-24",
-     "end_date": "2026-12-24",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "17:00",
-     "pool": null,
-     "quote": "Thursday, December 24 Christmas Eve All Gyms: 7 am - 5 pm",
-     "source": "gym-and-facilities-updates"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
      "effect": "hours",
@@ -123,26 +112,31 @@
     {
      "quote": "Labor Day Hours Monday, September 1st Embarcadero: CLOSED All Other Gyms: 7 am - 8 pm **No Group Fitness Classes",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday hours and class notice."
+     "reason": "Past notice."
     },
     {
      "quote": "Labor day hours - Monday, 9/7 Embarcadero CLOSED All Other Gyms 7 AM - 8 PM **Group Classes will be limited from 9/4 - 9/7. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday hours and class notice."
+     "reason": "Past notice."
     },
     {
      "quote": "THanksgiving Holiday Hours Updated as of 11/23/26 Thursday, November 26 Thanksgiving Day Embarcadero: CLOSED All Other Locations: 7 AM - 2 PM Friday, November 27 Black Friday Embarcadero: 7 AM - 8 PM All Other Locations: Normal Hours **Limited Group Fitness Classes 11/26 - 11/29. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday hours and class notice."
+     "reason": "Past notice."
     },
     {
      "quote": "Sunday, December 20 FITNESS SF Employee Holiday Party Marin, Oakland, & Polk: 7 am - 3:30 pm All Other Gyms: 7 am - 4 pm",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday hours."
+     "reason": "Past notice."
+    },
+    {
+     "quote": "Thursday, December 24 Christmas Eve All Gyms: 7 am - 5 pm",
+     "source": "gym-and-facilities-updates",
+     "reason": "Past notice."
     }
    ],
    "uncertain": [
-    "The page gives facility hours but does not specify pool hours or current open-swim times."
+    "The sources do not print current pool-specific hours or drop-in swim times. Facility hours do not establish when the pool is open."
    ]
   }
  ],

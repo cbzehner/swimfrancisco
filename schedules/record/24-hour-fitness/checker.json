@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-24",
-     "end_date": "2026-12-24",
-     "effect": "hours",
-     "program": null,
-     "from": "05:00",
-     "to": "14:00",
-     "pool": null,
-     "quote": "Thursday, December 24 - Closes at 2 p.m.",
-     "source": "holiday-hours"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
      "effect": "closed",
@@ -99,10 +88,10 @@
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "05:00",
-     "to": "18:00",
+     "from": "18:00",
+     "to": null,
      "pool": null,
      "quote": "Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours"
@@ -112,7 +101,7 @@
     {
      "quote": "Thursday, November 26 - Closes at 2 p.m.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "Thanksgiving early closing is before today."
     },
     {
      "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
@@ -120,19 +109,24 @@
      "reason": "Date is before today."
     },
     {
+     "quote": "Thursday, December 24 - Closes at 2 p.m.",
+     "source": "holiday-hours",
+     "reason": "Christmas Eve early closing is before today."
+    },
+    {
      "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Saturday time. No change."
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Saturday time (6 a.m.). No change to the usual week."
     },
     {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time. No change."
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time (5 a.m.). No change to the usual week."
     }
    ],
    "uncertain": [
-    "No pool or swim hours are printed. The rows are gym hours, and the page only lists an 'Indoor Lap Pool' as an amenity, so pool availability within these hours is not confirmed.",
-    "The holiday page says 'some gyms will have alternate hours' and 'Hours subject to change. Check your gym to confirm.' The Potrero page prints '*Holiday Hours' but no club-specific times, so the December 24, 25 and 31 hours are the company-wide ones."
+    "No pool hours or swim sessions are printed. The access rows are gym (building) hours, so lap pool availability within them is not confirmed for any day.",
+    "The holiday page says \"Hours subject to change.\" and \"some gyms will have alternate hours / modified GX class schedules. Check your gym to confirm.\" The Potrero page prints no dated holiday hours of its own, so the December 25 and December 31 hours are not confirmed for this club."
    ]
   },
   {
@@ -210,17 +204,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-24",
-     "end_date": "2026-12-24",
-     "effect": "hours",
-     "program": null,
-     "from": "00:00",
-     "to": "14:00",
-     "pool": null,
-     "quote": "Thursday, December 24 - Closes at 2 p.m.",
-     "source": "holiday-hours"
-    },
-    {
      "start_date": "2026-12-25",
      "end_date": "2026-12-25",
      "effect": "closed",
@@ -234,23 +217,12 @@
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "00:00",
-     "to": "18:00",
+     "from": "18:00",
+     "to": null,
      "pool": null,
      "quote": "Thursday, December 31 - Closes at 6 p.m.",
-     "source": "holiday-hours"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "hours",
-     "program": null,
-     "from": "05:00",
-     "to": "21:00",
-     "pool": null,
-     "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours"
     }
    ],
@@ -258,7 +230,7 @@
     {
      "quote": "Thursday, November 26 - Closes at 2 p.m.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "Thanksgiving early closing is before today."
     },
     {
      "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
@@ -266,15 +238,25 @@
      "reason": "Date is before today."
     },
     {
+     "quote": "Thursday, December 24 - Closes at 2 p.m.",
+     "source": "holiday-hours",
+     "reason": "Christmas Eve early closing is before today."
+    },
+    {
      "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Ocean's usual Saturday opening is already 5am, so there is no change."
+     "reason": "Ocean's usual Saturday opening is already 5 a.m., so either reading matches the usual week."
+    },
+    {
+     "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "Ocean's usual Friday hours start at 12 a.m., but it is not open 24 hours every day, so it is unclear whether the 5 a.m. rule for 24/7 clubs applies. No change recorded."
     }
    ],
    "uncertain": [
-    "No pool or swim hours are printed. The rows are gym hours, and the page only lists an 'Indoor Lap Pool' as an amenity, so pool availability within these hours, including overnight, is not confirmed.",
-    "January 1, 2027: the source does not say whether Ocean counts as a '24/7 club'. Its usual Friday opening is midnight, so it was treated as one and reopens at 5am. Confirm with the club.",
-    "The holiday page says 'some gyms will have alternate hours' and 'Hours subject to change. Check your gym to confirm.' The Ocean page prints '*Holiday Hours' but no club-specific times, so the holiday hours are the company-wide ones."
+    "No pool hours or swim sessions are printed. The access rows are gym (building) hours, so lap pool availability, including overnight, is not confirmed for any day.",
+    "January 1, 2027, access: Ocean may open at 12 a.m. (its usual Friday time) or at 5 a.m. (if treated as a 24/7 club). Do not rely on access before 5 a.m.",
+    "The holiday page says \"Hours subject to change.\" and \"some gyms will have alternate hours / modified GX class schedules. Check your gym to confirm.\" The Ocean page prints no dated holiday hours of its own, so the December 25 and December 31 hours are not confirmed for this club."
    ]
   }
  ],
