@@ -15,17 +15,16 @@ access_mode = "public"
 payment_model = "session"
 
 [[extra.schedules]]
-sessions = []
-effective_start = "2026-12-23"
+effective_start = "2026-12-25"
+effective_end = "2027-01-07"
 schedule_basis = "temporarily_closed"
-effective_end = "2027-04-30"
-last_verified_at = "2026-12-23"
+last_verified_at = "2026-12-25"
 
 [[extra.schedules.closures]]
-start = "2026-12-23"
-end = "2027-04-30"
-reason = "Seasonal closure"
-reason_code = "seasonal_closure"
+start = "2026-12-25"
+end = "2027-01-07"
+reason = "Scheduled closure"
+reason_code = "other"
 +++
 
 The only city-operated outdoor pool in San Francisco. Built in 1916, the 90' x 40' pool sits between Linda and Valencia streets in the heart of the Mission District and operates seasonally. The 2026 season ends on November 21. Programs include lap swim, senior swim, recreation swim, water aerobics, and lessons.

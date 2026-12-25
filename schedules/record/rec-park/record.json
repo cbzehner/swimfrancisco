@@ -1,8 +1,8 @@
 {
  "publisher": "rec-park",
  "fingerprint": "c70c3c2bd821bcbb26351cc92865af72cd9aab7f45e95f7f4f2843bc199c35c4",
- "instructions": "241209c39d7478b92be979c3a54e13c7e2a15c09d43e10ee7625a8a5ddc82270",
- "read_on": "2026-12-24",
+ "instructions": "2ac42257bcfaf346169213fd00d2210da390ad79b63d18a8f962b1ad7d5d863d",
+ "read_on": "2026-12-25",
  "extra_pages": [],
  "models": {
   "reader": "gpt-6.1-terra",
