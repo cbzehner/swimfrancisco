@@ -11,12 +11,14 @@ const HAZARDS = {
   high_surf: () => t("alert_high_surf", "High surf"),
   rip_currents: () => t("alert_rip_currents", "Rip currents"),
   coastal_flooding: () => t("alert_coastal_flooding", "Coastal flooding"),
+  tornado: () => t("alert_tornado", "Tornado"),
   thunderstorm: () => t("alert_thunderstorm", "Severe thunderstorm"),
   marine_weather: () => t("alert_marine_weather", "Dangerous weather on the water"),
   strong_wind: () => t("alert_strong_wind", "Strong wind"),
 };
 const ADVICE = {
   leave: () => t("alert_advice_leave", "Leave the beach and move to high ground now."),
+  shelter: () => t("alert_advice_shelter", "Get out of the water and take shelter indoors now."),
   avoid: () => t("alert_advice_avoid", "Stay out of the water."),
   check: () => t("alert_advice_check", "Check the latest forecast before you swim."),
 };

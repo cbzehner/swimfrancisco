@@ -12,8 +12,35 @@ test("the strongest alert in force decides the advice", () => {
   assert.deepEqual(pick([alert("High Surf Advisory"), alert("Tsunami Warning")]), ["leave", ["tsunami", "high_surf"]]);
   assert.deepEqual(pick([alert("Wind Advisory")]), ["check", ["strong_wind"]]);
   assert.deepEqual(pick([alert("Special Marine Warning")]), ["avoid", ["marine_weather"]]);
+  assert.deepEqual(pick([alert("Hurricane Force Wind Warning")]), ["avoid", ["strong_wind"]]);
+  assert.deepEqual(pick([alert("High Surf Warning"), alert("Tornado Warning")]), ["shelter", ["tornado", "high_surf"]]);
+  assert.deepEqual(pick([alert("Severe Thunderstorm Warning")]), ["shelter", ["thunderstorm"]]);
+  assert.deepEqual(pick([alert("Tornado Warning"), alert("Tsunami Warning")])[0], "leave");
   assert.deepEqual(pick([alert("Dense Fog Advisory")]), [null, []]);
   assert.deepEqual(pick([]), [null, []]);
+});
+
+test("advice never disappears when an alert is upgraded", () => {
+  const ladders = [
+    ["Tsunami Watch", "Tsunami Advisory", "Tsunami Warning"],
+    ["Severe Thunderstorm Watch", "Tornado Watch", "Severe Thunderstorm Warning", "Tornado Warning"],
+    ["Coastal Flood Watch", "Coastal Flood Advisory", "Coastal Flood Warning"],
+    ["Storm Surge Watch", "Storm Surge Warning"],
+    ["High Surf Advisory", "High Surf Warning"],
+    ["Hazardous Seas Watch", "Hazardous Seas Warning"],
+    ["High Wind Watch", "Wind Advisory", "High Wind Warning", "Extreme Wind Warning"],
+    ["Gale Watch", "Gale Warning", "Storm Watch", "Storm Warning", "Hurricane Force Wind Watch", "Hurricane Force Wind Warning"],
+    ["Tropical Storm Watch", "Tropical Storm Warning"],
+    ["Hurricane Watch", "Hurricane Warning"],
+  ];
+  const strength = { check: 0, avoid: 1, shelter: 2, leave: 3 };
+  for (const ladder of ladders) {
+    for (const event of ladder) {
+      const [advice] = pick([alert(event)]);
+      assert.ok(advice in strength, `${event} must give advice`);
+      if (event.endsWith("Warning")) assert.ok(strength[advice] >= strength.avoid, `${event} must say to stay out`);
+    }
+  }
 });
 
 test("the same alert for the bay and the coast is listed once", () => {
@@ -42,7 +69,9 @@ test("only real, current alerts are read, and a malformed reply is an error", ()
   assert.deepEqual(readAlerts({ features: [feature({}), feature({ status: "Test" }), feature({ messageType: "Cancel" })] }),
     [{ event: "High Surf Advisory", onset: "2026-12-25T21:32:00Z", ends: null }]);
   assert.deepEqual(readAlerts({ features: [] }), []);
-  for (const body of [null, {}, { features: "x" }, { features: [{}] }, { features: [feature({}), feature({ event: undefined })] }, { features: [feature({ status: undefined })] }]) assert.throws(() => readAlerts(body));
+  for (const body of [null, {}, { features: "x" }, { features: [{}] }, { features: [feature({}), feature({ event: undefined })] }, { features: [feature({ status: undefined })] },
+    { features: [feature({ onset: "soon" })] }, { features: [feature({ ends: 5 })] },
+    { features: [feature({ ends: "5" })] }, { features: [feature({ ends: "2026-12-27T00:00:00" })] }, { features: [feature({ onset: "2026-13-40T00:00:00Z" })] }]) assert.throws(() => readAlerts(body));
 });
 
 test("an outage is reported and never cached or shown as no alerts", async (t) => {

@@ -127,8 +127,8 @@ website = "https://www.nps.gov/safr/index.htm"
 noaa_tide_station = "9414290"
 access_mode = "public"
 payment_model = "free"
-description_short = "Protected cove, calm water, popular with swim clubs"
-hazards = ["boat traffic outside cove", "cold water year-round"]
+description_short = "Sheltered cove with swim clubs on the beach. Cold, tidal and no lifeguards"
+hazards = ["no lifeguards on duty", "cold water year-round"]
 common_distances = ["0.25mi to breakwater", "1mi loop"]
 
 # Ordered fallback chain; the Worker uses the first source that returns

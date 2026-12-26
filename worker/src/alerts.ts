@@ -20,7 +20,16 @@ interface Options {
   now?: () => Date;
 }
 
-const time = (value: unknown) => (typeof value === "string" && Number.isFinite(Date.parse(value)) ? value : null);
+// Date.parse alone would read "5" as a day in 2001.
+const TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
+// A missing time is normal. An unreadable one is not: it could start a warning
+// early or make it look endless.
+function time(value: unknown): string | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string" || !TIMESTAMP.test(value) || !Number.isFinite(Date.parse(value))) throw new Error("alerts response has an unreadable time");
+  return value;
+}
 
 export function readAlerts(body: unknown): Alert[] {
   const features = (body as { features?: unknown } | null)?.features;
