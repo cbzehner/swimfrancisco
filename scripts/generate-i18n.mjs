@@ -37,7 +37,12 @@ const SPOT_TRANSLATABLE_EXTRA_FIELDS = [
 ];
 
 function usage() {
-  console.error("Usage: node scripts/generate-i18n.mjs <generate|check>");
+  console.error("Usage: node scripts/generate-i18n.mjs <generate|materialize|check>");
+}
+
+function isIgnoredArtifact(relPath) {
+  return relPath.startsWith("data/i18n/")
+    || /^content\/(?:_index|map\/_index|spots\/_index|spots\/[^/]+)\.[^/]+\.md$/.test(relPath);
 }
 
 async function readToml(file) {
@@ -53,11 +58,14 @@ function parseFrontMatter(text, file) {
   return { front, body: body.trim() };
 }
 
-async function writeIfChanged(file, text, { dryRun = false, changed = [], written = new Set() } = {}) {
-  written.add(path.relative(ROOT, file));
+async function writeIfChanged(file, text, { dryRun = false, ignoredOnly = false, checkTrackedOnly = false, changed = [], written = new Set() } = {}) {
+  const rel = path.relative(ROOT, file);
+  written.add(rel);
+  if (ignoredOnly && !isIgnoredArtifact(rel)) return false;
+  if (checkTrackedOnly && isIgnoredArtifact(rel)) return false;
   const prior = existsSync(file) ? await readFile(file, "utf8") : null;
   if (prior === text) return false;
-  changed.push(path.relative(ROOT, file));
+  changed.push(rel);
   if (!dryRun) {
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, text);
@@ -534,7 +542,7 @@ async function removeStaleGeneratedArtifacts({ dryRun = false, changed = [], wri
   }
 }
 
-async function generateConfig({ dryRun = false, changed = [], written = new Set(), sources } = {}) {
+async function generateConfig({ dryRun = false, ignoredOnly = false, checkTrackedOnly = false, changed = [], written = new Set(), sources } = {}) {
   const current = await readToml(CONFIG_PATH);
   const { locales, ui } = sources;
   const defaultLocale = locales.locales.find((locale) => locale.is_default);
@@ -558,10 +566,10 @@ async function generateConfig({ dryRun = false, changed = [], written = new Set(
     };
   }
 
-  return writeIfChanged(CONFIG_PATH, tomlText(next), { dryRun, changed, written });
+  return writeIfChanged(CONFIG_PATH, tomlText(next), { dryRun, ignoredOnly, checkTrackedOnly, changed, written });
 }
 
-async function generateRuntimeData({ dryRun = false, changed = [], written = new Set(), sources, dynamicLabels } = {}) {
+async function generateRuntimeData({ dryRun = false, ignoredOnly = false, checkTrackedOnly = false, changed = [], written = new Set(), sources, dynamicLabels } = {}) {
   const { locales, ui } = sources;
   const dynamicLabelPayload = dynamicLabelData(dynamicLabels);
   const defaultLocale = locales.locales.find((locale) => locale.is_default);
@@ -570,12 +578,12 @@ async function generateRuntimeData({ dryRun = false, changed = [], written = new
   for (const code of sourceLocaleCodes(locales)) {
     const runtimeUi = Object.fromEntries(runtimeKeys.map((key) => [key, ui[code][key]]));
     const file = path.join(DATA_I18N_DIR, `${code}.json`);
-    await writeIfChanged(file, `${JSON.stringify(runtimeUi, null, 2)}\n`, { dryRun, changed, written });
+    await writeIfChanged(file, `${JSON.stringify(runtimeUi, null, 2)}\n`, { dryRun, ignoredOnly, checkTrackedOnly, changed, written });
   }
   await writeIfChanged(
     DATA_DYNAMIC_LABELS_JSON_PATH,
     `${JSON.stringify(dynamicLabelPayload, null, 2)}\n`,
-    { dryRun, changed, written },
+    { dryRun, ignoredOnly, checkTrackedOnly, changed, written },
   );
 }
 
@@ -613,7 +621,7 @@ function sectionMarkdown(section) {
   return `+++\n${tomlText(section)}+++\n`;
 }
 
-async function generateSectionPages({ dryRun = false, changed = [], written = new Set(), sources } = {}) {
+async function generateSectionPages({ dryRun = false, ignoredOnly = false, checkTrackedOnly = false, changed = [], written = new Set(), sources } = {}) {
   const { locales } = sources;
   const defaultLocale = locales.locales.find((locale) => locale.is_default);
 
@@ -624,12 +632,12 @@ async function generateSectionPages({ dryRun = false, changed = [], written = ne
       if (!section) throw new Error(`i18n/sections/${code}.toml is missing ${sectionKey}`);
       const suffix = code === defaultLocale.code ? "" : `.${code}`;
       const file = path.join(CONTENT_DIR, `${target}${suffix}.md`);
-      await writeIfChanged(file, sectionMarkdown(section), { dryRun, changed, written });
+      await writeIfChanged(file, sectionMarkdown(section), { dryRun, ignoredOnly, checkTrackedOnly, changed, written });
     }
   }
 }
 
-async function generateSpotPages({ dryRun = false, changed = [], written = new Set(), sources } = {}) {
+async function generateSpotPages({ dryRun = false, ignoredOnly = false, checkTrackedOnly = false, changed = [], written = new Set(), sources } = {}) {
   const { locales } = sources;
   const defaultLocale = locales.locales.find((locale) => locale.is_default);
 
@@ -641,22 +649,22 @@ async function generateSpotPages({ dryRun = false, changed = [], written = new S
       if (code === defaultLocale.code) {
         const file = path.join(CONTENT_SPOTS_DIR, `${slug}.md`);
         const currentText = existsSync(file) ? await readFile(file, "utf8") : "";
-        await writeIfChanged(file, canonicalSpotMarkdown(currentText, slug, spot), { dryRun, changed, written });
+        await writeIfChanged(file, canonicalSpotMarkdown(currentText, slug, spot), { dryRun, ignoredOnly, checkTrackedOnly, changed, written });
       } else {
         const file = path.join(CONTENT_SPOTS_DIR, `${slug}.${code}.md`);
-        await writeIfChanged(file, spotMarkdown(slug, spot), { dryRun, changed, written });
+        await writeIfChanged(file, spotMarkdown(slug, spot), { dryRun, ignoredOnly, checkTrackedOnly, changed, written });
       }
     }
   }
 }
 
-async function generateAll({ dryRun = false } = {}) {
+async function generateAll({ dryRun = false, ignoredOnly = false, checkTrackedOnly = false } = {}) {
   const sources = await loadSources();
   const dynamicLabels = await loadDynamicLabels();
   await validateSources(sources, dynamicLabels);
   const changed = [];
   const written = new Set();
-  const opts = { dryRun, changed, written, sources, dynamicLabels };
+  const opts = { dryRun, ignoredOnly, checkTrackedOnly, changed, written, sources, dynamicLabels };
   await generateConfig(opts);
   await generateRuntimeData(opts);
   await generateSectionPages(opts);
@@ -676,8 +684,13 @@ async function main() {
     if (changed.length > 0) console.log(`generated ${changed.length} i18n artifact(s)`);
     return;
   }
+  if (command === "materialize") {
+    const changed = await generateAll({ ignoredOnly: true });
+    if (changed.length > 0) console.log(`materialized ${changed.length} gitignored i18n artifact(s)`);
+    return;
+  }
   if (command === "check") {
-    const changed = await generateAll({ dryRun: true });
+    const changed = await generateAll({ dryRun: true, checkTrackedOnly: true });
     if (changed.length > 0) {
       console.error("i18n artifacts are out of date:");
       for (const file of changed) console.error(`- ${file}`);

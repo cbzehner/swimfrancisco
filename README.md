@@ -6,22 +6,13 @@ Pool hours are derived from official facility sources and may be wrong. The boar
 
 ## Operator entry point
 
-Use [`docs/schedules.md`](docs/schedules.md) for the current schedule runbook:
-`content/spots/*.md` is the canonical schedule data, while `data/<slug>/...`
-retains source and attestation evidence. The normal local checks are
-`just schedules-extract --direct` for free sources, optional
-`just schedules-extract --provider openai` for PDF extraction, and `just check`
-before a content change is published. Current blocking decisions are listed by
-After discovery, current blocking decisions are listed by
-`just schedules discover-blocking`; captures still awaiting human review are
-listed by `just schedules pending-reviews`.
-
-Use `just schedules-review` for an explicit correction, then
-`just schedules project <slug>` when a reviewed snapshot needs projection.
-Follow the exact source, review, and deployment evidence in the schedules
-runbook; [`docs/deploy.md`](docs/deploy.md) is the deployment boundary and
-labels the pending production-release design separately from the current
-Workers Builds path.
+Use [`schedules/README.md`](schedules/README.md) for the current schedule runbook:
+`content/spots/*.md` is the canonical schedule data, while `schedules/record/<publisher>/`
+retains captured sources and dual-agent readings. Run `just schedules-agents --preview`
+to preview decisions without editing pages (it still invokes agents when readings need
+refreshing), and run `just check` before publishing code changes. Historical pre-retirement
+snapshots from the retired Python extractor are preserved at Git tag `legacy-schedules-archive`.
+[`docs/deploy.md`](docs/deploy.md) is the deployment boundary.
 
 ## Architecture
 
@@ -36,11 +27,11 @@ data/i18n/       generated runtime/Zola localization artifacts
 templates/       Zola/Tera templates (base, index, spots/page)
 static/          plain JS (app, board, conditions, detail, map), main.css
 worker/          Cloudflare Worker source (TypeScript)
-schedule-tools/  uv-managed Python pool schedule extractor
+schedules/       Dual-agent JS schedule pipeline and publisher records
 scripts/         generators and smoke checks run by just/npm
 terraform/       Cloudflare KV, DNS, and custom-domain state
 tests/           Python, node:test, and real-browser suites
-docs/            spec.md, deploy.md, schedules.md, testing-webkit.md, …
+docs/            spec.md, deploy.md, testing-webkit.md, …
 ```
 
 ## Local development
@@ -50,9 +41,9 @@ Requires [Nix](https://nixos.org/download/) and [devenv](https://devenv.sh/). Af
 ```sh
 devenv shell          # enter the Nix-managed dev environment
 just serve            # run the site with live reload at http://127.0.0.1:1111
-just build            # refresh bulletin fingerprint/count and produce public/
-just test-i18n        # verify translation catalogs and generated artifacts
-zola check            # validate links and content
+just build            # materialize i18n, refresh bulletin, and produce public/
+just test-i18n        # verify translation catalogs and tracked generated artifacts
+zola check            # validate links and content (after `just build` or `just i18n-artifacts`)
 ```
 
 Production-parity local preview:
@@ -78,21 +69,18 @@ repository's devenv and dependency lockfiles.
 ## Tests
 
 ```sh
-just test-python      # Python pipeline + site-render tests
+just test-python      # site-render, Worker mapping, CI and sandbox contract tests
 just test-js          # pure rules/controllers + isolated Worker HTTP contracts (node:test)
 just typecheck-worker # Worker TypeScript
-just test-browser     # WebKit + Chromium regressions and swim-decision rules
-just test-e2e         # user journeys through a fresh local Worker (e2e)
-just check            # tests + browser regressions + e2e + build
+just test-browser     # WebKit + Chromium regressions and local-Worker user journeys
+just check            # tests + browser regressions/journeys + build
 ```
 
-`just test-browser` drives a freshly built site in real browser engines —
-the WebKit-only regressions nothing else can catch (see
-`docs/testing-webkit.md`). One-time setup per machine: `just browsers`.
-See [e2e user journeys](docs/testing-e2e.md) for coverage, reports, and the
-first-pass framework evaluation. These tests use exact interactions and
-assertions, so they need no model login or API key.
-A devenv-managed pre-push hook runs `just test test-browser test-e2e`; bypass
+`just test-browser` drives a freshly built site through a local Cloudflare
+Worker in real browser engines — catching both WebKit-only regressions (see
+`docs/testing-webkit.md`) and end-to-end user journeys. One-time setup per
+machine: `just browsers`.
+A devenv-managed pre-push hook runs `just test test-browser`; bypass
 deliberately with `git push --no-verify`.
 
 ## Deploy
@@ -101,11 +89,11 @@ Pushes to `main` auto-deploy through Cloudflare Workers Builds after CI passes f
 
 ## Adding or updating spots
 
-Create a new file at `content/spots/<slug>.md` with TOML frontmatter. See `docs/spec.md` for the full schema (fields differ between `type = "pool"` and `type = "open_water"`). Rebuild with `zola build`.
+Create a new file at `content/spots/<slug>.md` with TOML frontmatter, add matching entries to `i18n/spots/*.toml`, and rebuild with `just build`. See `docs/spec.md` for the full schema (fields differ between `type = "pool"` and `type = "open_water"`).
 
 For new **open-water** spots, regenerate the committed Worker station mapping with `node scripts/generate-worker-spots.mjs` (also run by `just typecheck-worker`); `tests/test_worker_spots.py` fails if it drifts. Pools do not need worker changes.
 
-For pool schedule refreshes, use the local extractor in `docs/schedules.md`. It lives in `schedule-tools/`, is `uv`-managed, uses explicitly granted [SecretSpec credentials](docs/secrets.md), saves raw review artifacts under `data/<slug>/<date>-<sha12>/`, and locks reviewed payloads via a committed `reviewed.json` in the same directory. Git keeps the source snapshot (`source.pdf` / `source.html` / `source.xlsx` / `source.csv`), `source.sha256`, provider JSON, and `reviewed.json`. `npm run build` and `just build` refresh `data/bulletin.json`; when the reviewed schedule fingerprint changes, the visible bulletin number bumps automatically.
+For pool schedule refreshes, use the dual-agent pipeline in [`schedules/README.md`](schedules/README.md). `npm run build` and `just build` refresh `data/bulletin.json`; when published pool schedules in `content/spots/` change, the visible bulletin number bumps automatically.
 
 ## Adding or updating translations
 
@@ -126,15 +114,14 @@ Source of truth:
 
 Generated artifacts:
 
-- `config.toml` Zola language and translation blocks.
-- `data/i18n/*` runtime/Zola lookup data.
-- localized section pages and spot pages under `content/`.
+- Tracked: `config.toml` Zola language/translation blocks and canonical English section/spot pages under `content/`.
+- Gitignored build outputs (materialized by `npm run build` and `just i18n-artifacts`): `data/i18n/*` and localized `content/**/*.<locale>.md` pages.
 
-Do not hand-edit generated localized pages for translation changes. Run `npm run generate-i18n` after catalog edits, and keep `npm run check-i18n` green so locale lists, keys, placeholders, dynamic labels, and generated files do not drift.
+Do not hand-edit generated localized pages for translation changes. Run `npm run generate-i18n` after catalog edits, and keep `npm run check-i18n` green so locale lists, keys, placeholders, dynamic labels, and tracked generated files do not drift.
 
 ## Tech stack
 
-Zola, plain JS (no build step for frontend), Leaflet (map pages only), Cloudflare Workers Builds + KV, devenv/Nix for the dev shell, uv/Python for the local schedule extractor.
+Zola, plain JS (no build step for frontend), Leaflet (map pages only), Cloudflare Workers Builds + KV, devenv/Nix for the dev shell, Node.js for the dual-agent schedule pipeline.
 
 ## Known gaps
 
@@ -152,7 +139,7 @@ GPL-3.0-only. See [`LICENSE`](LICENSE). Leaflet and the bundled fonts keep their
 ## Links
 
 - [`docs/spec.md`](docs/spec.md) — product spec and content schema
-- [`docs/schedules.md`](docs/schedules.md) — pool schedule extraction workflow
-- [`docs/schedules-decision-log.md`](docs/schedules-decision-log.md) — dated evidence behind that workflow
+- [`schedules/README.md`](schedules/README.md) — dual-agent pool schedule workflow
+- [`docs/schedules-decision-log.md`](docs/schedules-decision-log.md) — dated evidence behind schedule rules
 - [`docs/deploy.md`](docs/deploy.md) — deploy runbook
 - [`worker/README.md`](worker/README.md) — Worker-specific notes

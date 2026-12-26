@@ -349,7 +349,7 @@ export function decidePool({ readings: answersGiven, bundle, today, suspected = 
     // Open hours that skip a weekday do not say the pool is closed then.
     const silent = times && !open && readings.some((entries) => {
       const entry = entryFor(entries, date);
-      return entry && ["pool_hours", "facility_hours"].includes(entry.basis) && !changesOn(entry, date).length
+      return entry && ["pool_hours", "facility_hours"].includes(entry.basis) && !closedAllDay(entry, date)
         && !entry.weekly.some((row) => row.day === weekday(date)) && !entry.closed_days.some(({ day }) => day === weekday(date));
     });
     if (silent) reasons.push("The source does not say whether the pool opens on this weekday");

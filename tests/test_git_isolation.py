@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize("command", [
-    [sys.executable, "-m", "pytest", "-q", "tests/test_hold_failing_pools.py"],
+    [sys.executable, "-m", "pytest", "-q", "tests/test_worker_spots.py"],
     ["node", "--test", "tests/js/build-ci.test.mjs"],
 ], ids=["python", "node"])
 def test_tests_leave_the_repository_a_hook_names_alone(command, tmp_path):

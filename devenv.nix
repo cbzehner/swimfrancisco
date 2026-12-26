@@ -16,7 +16,7 @@
   ];
 
   languages.python.enable = true;
-  languages.python.uv.enable = true;
+  languages.python.package = pkgs.python3.withPackages (ps: [ ps.pytest ]);
 
   languages.javascript.enable = true;
   languages.javascript.npm.enable = true;
@@ -34,7 +34,7 @@
   # browsers`. Bypass deliberately with `git push --no-verify`.
   git-hooks.hooks.integration-tests = {
     enable = true;
-    entry = "just test test-browser test-e2e";
+    entry = "just test test-browser";
     pass_filenames = false;
     stages = [ "pre-push" ];
   };
@@ -44,13 +44,13 @@
   processes.worker.start.enable = !config.devenv.isTesting;
   processes.seed-conditions.start.enable = !config.devenv.isTesting;
 
-  # Agent JSON under static/agent is a gitignored build artifact derived from
-  # content/spots, so regenerate it before each Zola build.
+  # Agent JSON and localized pages are gitignored build artifacts derived from
+  # content/spots and i18n/, so regenerate them before each Zola build.
   processes.zola.exec = ''
     watchexec --no-vcs-ignore \
-      --watch content --watch templates --watch static --watch config.toml \
-      --ignore 'static/agent/**' \
-      -- sh -c 'node scripts/generate-agent-data.mjs && zola build --base-url http://localhost:8787'
+      --watch content --watch i18n --watch templates --watch static --watch config.toml \
+      --ignore 'static/agent/**' --ignore 'content/*.*.md' --ignore 'content/**/*.*.md' \
+      -- sh -c 'node scripts/generate-i18n.mjs materialize && node scripts/generate-agent-data.mjs && zola build --base-url http://localhost:8787'
   '';
   # Wrangler dev snapshots `public/` at startup and doesn't hot-reload static
   # assets. Wrap it in a watchexec that restarts the server whenever the Zola

@@ -75,7 +75,9 @@ export function openRows(facts, date) {
   const hours = changes.filter(({ effect }) => effect === "hours");
   // Posted hours replace open hours. They only limit swim sessions, because a
   // building that opens longer does not add a swim.
-  const access = facts.weekly.some((row) => row.program === "access") ? hours.filter((change) => !change.program || change.program === "access") : [];
+  const access = (["pool_hours", "facility_hours"].includes(facts.basis) || facts.weekly.some((row) => row.program === "access"))
+    ? hours.filter((change) => !change.program || change.program === "access")
+    : [];
   if (access.length) rows = [...rows.filter((row) => row.program !== "access"), ...access.map((change) => ({ program: "access", pool: label(change.pool), times: [span(change)] }))];
   for (const row of rows.filter(({ program }) => program !== "access")) {
     const limits = hours.filter((change) => affects(change, row)).map(span);

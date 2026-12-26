@@ -14,7 +14,7 @@ same-colo edge cache on a best-effort basis). The API is same-origin and sends n
 CORS headers. Map configuration uses `cache-control: no-store`.
 
 - `POST /api/schedule-receipt` accepts [schedule updates](../schedules/README.md#schedule-update-emails)
-  from the two schedule workflows on main. The Worker verifies GitHub’s signed
+  from the `schedules.yml` workflow on main. The Worker verifies GitHub’s signed
   identity against the repository, workflow, event and request body. It uses
   the same owner address as the digest. KV records each successful send for
   seven days by run, stage and commit. Duplicate suppression is best effort.

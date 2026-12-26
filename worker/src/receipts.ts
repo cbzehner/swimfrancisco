@@ -7,7 +7,7 @@ const issuer = "https://token.actions.githubusercontent.com";
 const keys = createRemoteJWKSet(new URL(issuer + "/.well-known/jwks"));
 const repo = "cbzehner/swimfrancisco";
 const ref = "refs/heads/main";
-const publishers = ["schedules", "schedules-extract"].map((name) => `${repo}/.github/workflows/${name}.yml@${ref}`);
+const publishers = [`${repo}/.github/workflows/schedules.yml@${ref}`];
 const endpoint = "https://swimfrancisco.com/api/schedule-receipt";
 const headings = {
   live: "Schedule update live",

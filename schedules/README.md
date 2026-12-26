@@ -98,16 +98,14 @@ The report is in `tmp/schedule-run/report.md`. Each workflow run also shows it.
 
 ## Schedule update emails
 
-Both schedule workflows compare the previous and proposed pages for today through
-370 days ahead. They use the site’s schedule logic for swim sessions, facility
+The schedule workflow compares the previous and proposed pages for today through
+370 days ahead. It uses the site's schedule logic for swim sessions, facility
 access and closures. Expired dates and changes to verification metadata alone
-stay quiet. Each workflow archives grouped differences in `receipt.json` with its decision or automation artifacts.
+stay quiet. Each run archives grouped differences in `receipt.json` with its
+decision artifacts.
 
-- Reductions and dates that become unverified trigger an early warning.
-  The agent workflow warns before promotion. The older workflow waits until
-  promotion succeeds to avoid alerts about discarded attempts. Both continue
-  without waiting for your review. If time is short, the older workflow gives
-  priority to production checks.
+- Reductions and dates that become unverified trigger an early warning before
+  promotion, without waiting for your review.
 - After the production check confirms the exact commit, the owner gets one
   email summarizing all changed pools, with processing and verification times.
 - If promotion fails or production verification times out, the owner gets
@@ -116,7 +114,7 @@ stay quiet. Each workflow archives grouped differences in `receipt.json` with it
 
 The Worker sends these messages separately from city questions. Failed
 delivery produces a workflow warning and does not block the schedule.
-A manual agent run with no staged changes tests authentication without sending mail.
+A manual run with no staged changes tests authentication without sending mail.
 
 ## Questions for the city
 
@@ -157,6 +155,7 @@ An issue assigned to you means one of these:
   says nothing about public swimming.
 - **A page could not be captured.** Check whether the publisher moved it.
 - **The run stopped.** Check the deployed revision and the run. Promotion can succeed before the smoke check fails.
+- **Schedule automation is not running reliably.** The daily `schedules-watchdog` workflow opens this issue if `schedules.yml` is inactive or lacks a successful scheduled `read` or `publish` job within 36 hours.
 
 - **A source may list a new swim program.** Open the publisher’s source in the record.
   Either reader can flag a new program. A separate PDF text check also looks for
@@ -169,14 +168,17 @@ For a new audience or activity, review the schema, calendar, page mapping, filte
 and translations together. Add a test that follows the new session to the displayed
 schedule. Keep simultaneous sessions distinct, as with lap swim and Parent and Tot.
 
-The older workflow skips live pools during browser capture, bulk extraction,
-publication and pruning. It keeps their previous snapshots for rollback.
+The legacy Python schedule pipeline was retired at Git tag `legacy-schedules-archive`.
+Publishers without `live = true` (currently `ymca`, `equinox`, `pomeroy`, and `usf-koret`)
+are still read in preview mode for verification, but do not auto-publish and raise no
+operator alert when their pages expire; their pages stay static and fall back to `CHECK`
+with official links once their current windows end (Chinatown YMCA and Koret: 2026-12-31;
+Equinox: 2027-01-05; Presidio/Stonestown/Embarcadero YMCA and Pomeroy: 2027-01-07) until
+they are promoted to `live = true`.
 
-To take a publisher off the agents, remove `live = true`. Its pages then stay as they
-are, and the older pipeline may update them again.
-
-To correct wrong hours now, remove `live = true`, fix `content/spots/<pool>.md`, and
-push. Then find out which rule should have caught it.
+To pause a publisher, remove `live = true` from `schedules/publishers.toml`, fix
+`content/spots/<pool>.md` (or clear its schedules to show `CHECK`), and push. Then fix the
+underlying rule in `PLAYBOOK.md` or `decide.mjs`, replay the record, and re-enable `live = true`.
 
 To correct a wrong club hour or pool price now, remove `live = true` from its `[[visit]]`
 entry, correct or delete the group in `data/visits.json`, and push. A run leaves the

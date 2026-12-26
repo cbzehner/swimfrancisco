@@ -1,56 +1,61 @@
-import { test } from "node:test";
+import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const INPUT_PATHS = [
+  "config.toml",
+  "content",
+  "i18n",
+  "scripts/generate-i18n.mjs",
+  "scripts/lib/spot-frontmatter.mjs",
+  "static/js",
+  "templates",
+];
 
-function archiveHead(target) {
-  const archivePath = path.join(target, "head.tar");
-  const archive = spawnSync("git", ["archive", "--format=tar", "-o", archivePath, "HEAD"], {
-    cwd: ROOT,
+let templateDir;
+
+before(() => {
+  templateDir = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-template-"));
+  for (const rel of INPUT_PATHS) {
+    const src = path.join(ROOT, rel);
+    if (!existsSync(src)) continue;
+    const dst = path.join(templateDir, rel);
+    mkdirSync(path.dirname(dst), { recursive: true });
+    cpSync(src, dst, { recursive: true, dereference: true });
+  }
+  const nodeModules = path.join(ROOT, "node_modules");
+  if (existsSync(nodeModules)) {
+    symlinkSync(nodeModules, path.join(templateDir, "node_modules"), "dir");
+  }
+  const init = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "generate"], {
+    cwd: templateDir,
     encoding: "utf8",
   });
-  assert.equal(archive.status, 0, archive.stderr || "git archive failed");
+  assert.equal(init.status, 0, init.stderr || "initial generate-i18n failed");
+  rmSync(path.join(templateDir, "node_modules"), { force: true });
+});
 
-  const extract = spawnSync("tar", ["-xf", archivePath, "-C", target], {
-    encoding: "utf8",
-  });
-  assert.equal(extract.status, 0, extract.stderr || "tar extract failed");
-  rmSync(archivePath, { force: true });
+after(() => {
+  if (templateDir) rmSync(templateDir, { recursive: true, force: true });
+});
 
+function stageFixture(target) {
+  cpSync(templateDir, target, { recursive: true, dereference: true });
   const nodeModules = path.join(ROOT, "node_modules");
   if (existsSync(nodeModules)) {
     symlinkSync(nodeModules, path.join(target, "node_modules"), "dir");
   }
 }
 
-function overlayWorkingGenerator(target) {
-  for (const file of readdirSync(path.join(ROOT, "content/spots"))) {
-    if (/^[^.]+\.md$/.test(file)) writeFileSync(path.join(target, "content/spots", file), readFileSync(path.join(ROOT, "content/spots", file)));
-  }
-  for (const file of [
-    "scripts/generate-i18n.mjs",
-    "scripts/lib/spot-frontmatter.mjs",
-    "i18n/dynamic-labels.toml",
-    "i18n/ui/en.toml",
-    "i18n/ui/es.toml",
-    "i18n/ui/fil.toml",
-    "i18n/ui/vi.toml",
-    "i18n/ui/zh-Hant.toml",
-  ]) {
-    writeFileSync(path.join(target, file), readFileSync(path.join(ROOT, file)));
-  }
-}
-
 test("generate-i18n removes stale localized spot pages", () => {
   const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-stale-"));
   try {
-    archiveHead(worktree);
-    overlayWorkingGenerator(worktree);
+    stageFixture(worktree);
     const stalePath = path.join(worktree, "content", "spots", "not-a-spot.es.md");
     writeFileSync(stalePath, "+++\ntitle = \"Gone\"\nslug = \"not-a-spot\"\n[extra]\nlocalized_from = \"hamilton-pool\"\n+++\n");
 
@@ -75,8 +80,7 @@ test("generate-i18n removes stale localized spot pages", () => {
 test("generate-i18n removes stale locale spot files even without localized_from", () => {
   const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-stale-filename-"));
   try {
-    archiveHead(worktree);
-    overlayWorkingGenerator(worktree);
+    stageFixture(worktree);
     const stalePath = path.join(worktree, "content", "spots", "not-a-spot.es.md");
     writeFileSync(stalePath, "+++\ntitle = \"Gone\"\nslug = \"not-a-spot\"\n+++\n");
 
@@ -101,8 +105,7 @@ test("generate-i18n removes stale locale spot files even without localized_from"
 test("generate-i18n strips localized_from from English spot pages without deleting them", () => {
   const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-canonical-localized-from-"));
   try {
-    archiveHead(worktree);
-    overlayWorkingGenerator(worktree);
+    stageFixture(worktree);
     const englishPath = path.join(worktree, "content", "spots", "hamilton-pool.md");
     const original = readFileSync(englishPath, "utf8");
     writeFileSync(englishPath, original.replace("[extra]\n", "[extra]\nlocalized_from = \"hamilton-pool\"\n"));
@@ -123,8 +126,7 @@ test("generate-i18n strips localized_from from English spot pages without deleti
 test("check-i18n fails when a locale UI catalog loses a key", () => {
   const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-"));
   try {
-    archiveHead(worktree);
-    overlayWorkingGenerator(worktree);
+    stageFixture(worktree);
     const catalogPath = path.join(worktree, "i18n", "ui", "es.toml");
     const original = readFileSync(catalogPath, "utf8");
     const corrupted = original.replace(/^access = .+\n/m, "");
@@ -146,8 +148,7 @@ for (const [table, field] of [["closures", "reason"], ["access_exceptions", "lab
   test(`check-i18n rejects unmapped nested schedule ${table}`, () => {
     const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-window-"));
     try {
-      archiveHead(worktree);
-      overlayWorkingGenerator(worktree);
+      stageFixture(worktree);
       const spotPath = path.join(worktree, "content/spots/hamilton-pool.md");
       const original = readFileSync(spotPath, "utf8");
       const closing = original.indexOf("\n+++", 4);
@@ -169,8 +170,7 @@ for (const [table, field] of [["closures", "reason"], ["access_exceptions", "lab
 test("access exceptions accept a known reason code with unmapped prose, but still validate uncoded prose", () => {
   const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-access-exception-code-"));
   try {
-    archiveHead(worktree);
-    overlayWorkingGenerator(worktree);
+    stageFixture(worktree);
     const spot = path.join(worktree, "content/spots/hamilton-pool.md");
     const original = readFileSync(spot, "utf8");
     const closing = original.indexOf("\n+++", 4);
@@ -199,8 +199,7 @@ test("access exceptions accept a known reason code with unmapped prose, but stil
 test("closure display codes allow raw wording changes and reject unknown codes", () => {
   const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-closure-code-"));
   try {
-    archiveHead(worktree);
-    overlayWorkingGenerator(worktree);
+    stageFixture(worktree);
     const spot = path.join(worktree, "content/spots/hamilton-pool.md");
     const original = readFileSync(spot, "utf8");
     const changed = original.replace(/reason = "[^"]+"/, 'reason = "Preserved uncataloged original wording"');
@@ -211,6 +210,28 @@ test("closure display codes allow raw wording changes and reject unknown codes",
     const reject = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "generate"], { cwd: worktree, encoding: "utf8" });
     assert.notEqual(reject.status, 0);
     assert.match(reject.stderr, /missing canonical display code/);
+  } finally {
+    rmSync(worktree, { recursive: true, force: true });
+  }
+});
+
+test("materialize writes only gitignored i18n outputs and check still catches tracked drift", () => {
+  const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-materialize-"));
+  try {
+    stageFixture(worktree);
+    rmSync(path.join(worktree, "data", "i18n"), { recursive: true, force: true });
+    const englishPath = path.join(worktree, "content", "spots", "hamilton-pool.md");
+    const edited = readFileSync(englishPath, "utf8").replace(/^title = .+$/m, 'title = "Local Unsaved Edit"');
+    writeFileSync(englishPath, edited);
+
+    const materialize = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "materialize"], { cwd: worktree, encoding: "utf8" });
+    assert.equal(materialize.status, 0, materialize.stderr);
+    assert.equal(existsSync(path.join(worktree, "data", "i18n", "en.json")), true);
+    assert.equal(readFileSync(englishPath, "utf8"), edited, "materialize must not overwrite tracked English pages");
+
+    const check = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "check"], { cwd: worktree, encoding: "utf8" });
+    assert.notEqual(check.status, 0);
+    assert.match(`${check.stdout}\n${check.stderr}`, /content\/spots\/hamilton-pool\.md/);
   } finally {
     rmSync(worktree, { recursive: true, force: true });
   }

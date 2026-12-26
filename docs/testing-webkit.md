@@ -39,8 +39,8 @@ counts as verified.
 ## Setup (one-time per machine)
 
 Use the [project sandbox](sandboxes.md), which installs the locked browsers.
-Outside the sandbox, Playwright-core is a root npm dependency; install both
-suites' browsers once:
+Outside the sandbox, Playwright-core is a root npm dependency; install the
+browsers once:
 
 ```sh
 devenv shell -- just browsers
@@ -55,6 +55,7 @@ runs**, and your test silently exercises nothing. Always rebuild with a
 local base-url:
 
 ```sh
+just i18n-artifacts
 zola build --base-url http://localhost:8923 --force
 (cd public && python3 -m http.server 8923 &)
 ```
@@ -127,4 +128,4 @@ verified green for the horizon control as of `e530880`:
 pkill -f "http.server 8923"
 ```
 
-The additional [e2e journey suite](testing-e2e.md) runs against a real local Worker.
+`just test-browser` runs these WebKit/Chromium regressions and the end-to-end user journeys together against a real local Worker.

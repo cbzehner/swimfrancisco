@@ -709,3 +709,30 @@ test("a truncated citation cannot erase the whole afternoon", () => {
   const days = decideAll([[reading], [reading]], [lap, quote + "-2pm"].join("\n"), "2027-01-20");
   assert.equal(dayOf(days, "2027-01-28").publish, false);
 });
+
+test("a timed closure on an omitted pool_hours weekday holds CHECK instead of publishing all-day closed", () => {
+  const mon = "Monday 06:00-20:00";
+  const quote = "Pool closed Tuesday January 12 12:00pm-1:00pm for maintenance";
+  const reading = facts(
+    [swim("06:00", "20:00", mon, { day: "monday", program: "access" })],
+    [notice("closed", "2027-01-12", quote, { from: "12:00", to: "13:00" })],
+    { basis: "pool_hours", window: { start: "2027-01-11", end: "2027-01-13" } },
+  );
+  const days = decideAll([[reading], [reading]], [mon, quote].join("\n"), "2027-01-11");
+  const tuesday = dayOf(days, "2027-01-12");
+  assert.equal(tuesday.publish, false);
+  assert.match(tuesday.reasons.join("; "), /does not say whether the pool opens on this weekday/);
+});
+
+test("special pool_hours apply even when all weekly rows are omitted", () => {
+  const quote = "Special hours Tuesday January 12 08:00-14:00";
+  const reading = facts(
+    [],
+    [notice("hours", "2027-01-12", quote, { from: "08:00", to: "14:00" })],
+    { basis: "pool_hours", window: { start: "2027-01-11", end: "2027-01-13" } },
+  );
+  const days = decideAll([[reading], [reading]], quote, "2027-01-11");
+  const tuesday = dayOf(days, "2027-01-12");
+  assert.equal(tuesday.publish, true);
+  assert.deepEqual(tuesday.times, { access: [["08:00", "14:00"]] });
+});

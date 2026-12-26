@@ -386,21 +386,17 @@ test("automation CI lookup pins the temporary branch and never accepts main's ru
 
 test("generated path allowlist excludes credentials, source code, and unexpected artifact names", () => {
   for (const path of [
-    "content/spots/mission-community-pool.md", "content/spots/mission-community-pool.zh-Hant.md",
-    "data/bulletin.json", "data/i18n/en.json", "schedule-tools/src/schedules/registry.toml",
-    "data/i18n/dynamic-labels.json",
-    "data/mission-community-pool/2026-09-02-67f2a420e8fc/source.pdf",
-    "data/mission-community-pool/2026-09-02-67f2a420e8fc/openai-gpt-5-5-2026-04-23.json",
-    "data/mission-community-pool/2026-09-02-67f2a420e8fc/openai-gpt-6-2027-01-30.json",
-    "data/north-beach-pool/2026-09-06-67f2a420e8fc/source-bundle.json",
-    "data/north-beach-pool/2026-09-06-67f2a420e8fc/openai-pool-bundle.json",
+    "content/spots/mission-community-pool.md",
+    "data/bulletin.json",
+    "schedules/record/rec-park/record.json", "schedules/record/rec-park/document-30660.pdf",
   ]) assert.equal(generatedSchedulePath(path), true, path);
   for (const path of [
     ".env", ".github/workflows/ci.yml", "schedule-tools/src/schedules/publish.py",
+    "schedule-tools/src/schedules/registry.toml",
     "content/spots/../../.env", "content/spots/pool.md\n", "data/i18n/private.json",
+    "data/i18n/en.json", "data/i18n/dynamic-labels.json", "content/spots/mission-community-pool.zh-Hant.md",
     "data/dynamic-labels.json", "data/i18n/fi.json", "content/spots/mission-community-pool.fi.md",
-    "data/pool/2026-09-02-67f2a420e8fc/request.json", "data/pool/2026-09-02-67f2a420e8fc/other-model.json",
-    "data/north-beach-pool/2026-09-06-67f2a420e8fc/bundle.json",
+    "data/pool/2026-09-02-67f2a420e8fc/reviewed.json",
   ]) assert.equal(generatedSchedulePath(path), false, path);
 });
 
@@ -426,7 +422,7 @@ const baselineRemote = (() => {
   return remote;
 })();
 
-function promotionRepository(t, { path = "content/spots/test-pool.md", symlink = false, prune = false, partialPrune = false } = {}) {
+function promotionRepository(t, { path = "content/spots/test-pool.md", symlink = false } = {}) {
   const directory = mkdtempSync(join(tmpdir(), "swim-promotion-test-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const remote = join(directory, "origin.git");
@@ -436,26 +432,11 @@ function promotionRepository(t, { path = "content/spots/test-pool.md", symlink =
   const git = (args) => command(work, args);
   git(["config", "user.name", "Schedule test"]);
   git(["config", "user.email", "test@example.invalid"]);
-  const prunedSnapshot = "data/test-pool/2026-09-02-67f2a420e8fc/reviewed.json";
-  if (prune || partialPrune) {
-    mkdirSync(join(work, "data/test-pool/2026-09-02-67f2a420e8fc"), { recursive: true });
-    writeFileSync(join(work, prunedSnapshot), "{}\n");
-    git(["add", prunedSnapshot]);
-    // The partial case leaves a sibling behind, so deleting the review alone
-    // would turn a reviewed capture back into a pending one.
-    if (partialPrune) {
-      writeFileSync(join(work, "data/test-pool/2026-09-02-67f2a420e8fc/source.sha256"), "a".repeat(64) + "\n");
-      git(["add", "data/test-pool/2026-09-02-67f2a420e8fc/source.sha256"]);
-    }
-    git(["commit", "-m", "Obsolete capture"]);
-    git(["push", "origin", "main"]);
-  }
   const base = git(["rev-parse", "HEAD"]).trim();
   mkdirSync(join(work, "content/spots"), { recursive: true });
   if (symlink) symlinkSync("../../seed.txt", join(work, path));
   else writeFileSync(join(work, path), "generated schedule\n");
   git(["add", path]);
-  if (prune || partialPrune) git(["rm", "-q", prunedSnapshot]);
   git(["commit", "-m", "Accepted schedule"]);
   const candidate = git(["rev-parse", "HEAD"]).trim();
   const branch = "auto/schedules/123-1-1";
@@ -489,49 +470,6 @@ test("stage rejects unexpected paths before changing the index", (t) => {
   assert.equal(repository.git(["diff", "--cached", "--name-only"]), "");
 });
 
-test("stage ignores extraction timestamps but preserves direct validity changes", (t) => {
-  const repository = promotionRepository(t);
-  const path = "data/test-pool/2026-09-02-67f2a420e8fc/direct-test.json";
-  mkdirSync(join(repository.work, "data/test-pool/2026-09-02-67f2a420e8fc"), { recursive: true });
-  const artifact = { provider: "direct", extracted_at: "yesterday", payload: { effective_start: "2026-09-01", sessions: [] } };
-  writeFileSync(join(repository.work, path), JSON.stringify(artifact));
-  repository.git(["add", path]);
-  repository.git(["commit", "-m", "Direct capture"]);
-  writeFileSync(join(repository.work, path), JSON.stringify({ ...artifact, extracted_at: "today" }));
-  assert.equal(stageScheduleChanges(repository).changed, false);
-  writeFileSync(join(repository.work, path), JSON.stringify({ ...artifact, payload: { ...artifact.payload, effective_start: "2026-09-02" } }));
-  assert.equal(stageScheduleChanges(repository).changed, true);
-  writeFileSync(join(repository.work, path), JSON.stringify({ ...artifact, payload: { ...artifact.payload, sessions: [{ day: "monday" }] } }));
-  assert.equal(stageScheduleChanges(repository).changed, true);
-});
-
-test("stage treats PDF dates as facts, not direct-source clock metadata", (t) => {
-  const repository = promotionRepository(t);
-  const path = "data/test-pool/2026-09-02-67f2a420e8fc/openai-gpt-5-5-2026-04-23.json";
-  mkdirSync(join(repository.work, "data/test-pool/2026-09-02-67f2a420e8fc"), { recursive: true });
-  writeFileSync(join(repository.work, path), JSON.stringify({ provider: "openai", payload: { effective_start: "2026-09-01" } }));
-  repository.git(["add", path]);
-  repository.git(["commit", "-m", "PDF capture"]);
-  writeFileSync(join(repository.work, path), JSON.stringify({ provider: "openai", payload: { effective_start: "2026-09-02" } }));
-  assert.equal(stageScheduleChanges(repository).changed, true);
-});
-
-test("stage commits a pruned snapshot dir but no other deletion", (t) => {
-  const repository = promotionRepository(t);
-  const snapshot = "data/test-pool/2026-09-02-67f2a420e8fc";
-  mkdirSync(join(repository.work, snapshot), { recursive: true });
-  writeFileSync(join(repository.work, snapshot, "source.sha256"), "a".repeat(64) + "\n");
-  writeFileSync(join(repository.work, snapshot, "reviewed.json"), "{}\n");
-  repository.git(["add", snapshot]);
-  repository.git(["commit", "-m", "Obsolete capture"]);
-
-  rmSync(join(repository.work, snapshot), { recursive: true });
-  const staged = stageScheduleChanges(repository);
-  assert.deepEqual(staged.paths.sort(), [`${snapshot}/reviewed.json`, `${snapshot}/source.sha256`]);
-  assert.equal(staged.changed, true);
-  assert.equal(repository.git(["diff", "--cached", "--name-status"]).trim().split("\n").every((line) => line.startsWith("D\t")), true);
-});
-
 for (const path of ["content/spots/test-pool.md", "data/bulletin.json"]) {
   test(`stage refuses to commit the deletion of ${path}`, (t) => {
     const repository = promotionRepository(t);
@@ -545,32 +483,6 @@ for (const path of ["content/spots/test-pool.md", "data/bulletin.json"]) {
     assert.throws(() => stageScheduleChanges(repository), /without deletions/);
   });
 }
-
-test("stage refuses to delete part of a snapshot dir", (t) => {
-  const repository = promotionRepository(t);
-  const snapshot = "data/test-pool/2026-09-02-67f2a420e8fc";
-  mkdirSync(join(repository.work, snapshot), { recursive: true });
-  writeFileSync(join(repository.work, snapshot, "source.sha256"), "a".repeat(64) + "\n");
-  writeFileSync(join(repository.work, snapshot, "reviewed.json"), "{}\n");
-  repository.git(["add", snapshot]);
-  repository.git(["commit", "-m", "Reviewed capture"]);
-
-  rmSync(join(repository.work, snapshot, "reviewed.json"));
-  assert.throws(() => stageScheduleChanges(repository), /whole snapshot dir/);
-});
-
-test("promotion refuses a commit that deletes part of a snapshot dir", async (t) => {
-  const repository = promotionRepository(t, { partialPrune: true });
-  await assert.rejects(promoteScheduleCommit(repository.options), /whole snapshot dir/);
-  assert.equal(repository.remoteHead(), repository.base);
-});
-
-test("promotion accepts a commit that only prunes snapshot dirs", async (t) => {
-  const repository = promotionRepository(t, { prune: true });
-  const result = await promoteScheduleCommit(repository.options);
-  assert.equal(result.status, "promoted");
-  assert.equal(repository.remoteHead(), repository.candidate);
-});
 
 test("promotion checks the exact temporary-branch commit before fast-forwarding main", async (t) => {
   const repository = promotionRepository(t);
@@ -632,29 +544,24 @@ test("only regular schedule data skips the code tests; any doubt runs them all",
     return git(["rev-parse", "HEAD"]).trim();
   };
   git(["init", "-q"]);
-  const capture = "data/sava-pool/2026-12-22-39efe532dcd7";
-  const base = commitFiles({ "content/spots/sava-pool.md": "old", [`${capture}/reviewed.json`]: "old", "tests/a.py": "old" });
+  const base = commitFiles({ "content/spots/sava-pool.md": "old", "tests/a.py": "old" });
   const data = commitFiles({ "content/spots/sava-pool.md": "new", "data/bulletin.json": "{}" });
   assert.equal(changeScope(base, data, git), "data");
   const code = commitFiles({ "content/spots/sava-pool.md": "newer", "tests/a.py": "new" });
   assert.equal(changeScope(data, code, git), "code");
   assert.equal(changeScope(base, code, git), "code");
-  // Automation deletes whole snapshot dirs and nothing else.
   const deletion = (paths, from) => {
     git(["checkout", "-q", "--detach", from]);
     git(["rm", "-q", ...paths]);
     git(["commit", "-qm", "delete"]);
     return changeScope(from, git(["rev-parse", "HEAD"]).trim(), git);
   };
-  const full = commitFiles({ [`${capture}/source.html`]: "page", "tests/a.py": "new" });
-  assert.equal(deletion([`${capture}/reviewed.json`, `${capture}/source.html`], full), "data");
-  assert.equal(deletion([`${capture}/reviewed.json`], full), "code");
-  assert.equal(deletion(["content/spots/sava-pool.md"], full), "code");
+  assert.equal(deletion(["content/spots/sava-pool.md"], data), "code");
   // A publisher's record drops a document it no longer prints.
   const record = "schedules/record/rec-park";
-  git(["checkout", "-q", "--detach", full]);
+  git(["checkout", "-q", "--detach", data]);
   const read = commitFiles({ [`${record}/reader.json`]: "{}", [`${record}/document-30660.pdf`]: "pdf" });
-  assert.equal(changeScope(full, read, git), "data");
+  assert.equal(changeScope(data, read, git), "data");
   assert.equal(deletion([`${record}/document-30660.pdf`], read), "data");
   assert.equal(deletion([`${record}/reader.json`], read), "code");
   assert.equal(generatedSchedulePath("data/visits.json"), true);

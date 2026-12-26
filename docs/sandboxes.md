@@ -94,8 +94,7 @@ Agents can use the project's `playwright-core` package inside devenv with
 `chromium.connectOverCDP('http://127.0.0.1:9222')`. Playwright 1.61.1 is
 required for the Ubuntu 26.04 ARM browser builds used by the base image.
 The image bootstraps Nix, devenv, and display services. Project tools and
-libraries come from `devenv.nix`, `devenv.lock`, `package-lock.json`, and
-the Python lockfile. Setup pins the browser's Node package from that
+libraries come from `devenv.nix`, `devenv.lock`, and `package-lock.json`. Setup pins the browser's Node package from that
 environment, so browser startup can run alongside other devenv commands.
 Browser binaries and system libraries are installed
 by the project's locked Playwright CLI during source setup.
@@ -107,7 +106,7 @@ NSS database; TLS verification stays enabled.
 
 ## Credentials and login prompts
 
-For TypeSafe, OpenAI, dedicated Cloudflare tokens, and Terraform R2 keys, use
+For TypeSafe (Jev), dedicated Cloudflare tokens, and Terraform R2 keys, use
 [Task credentials](secrets.md). These are explicit task grants; normal
 sandbox creation does not require those SecretSpec keys.
 

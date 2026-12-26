@@ -1,15 +1,15 @@
 # Swim Francisco (`cbzehner/swimfrancisco`)
 
 - Brand: `cbzehner` (Linear team: `CBZ`).
-- Check: `devenv test` (wraps `just check`: i18n, Python, JS, Worker typecheck, browser, e2e, and build).
+- Check: `devenv test` (wraps `just check`: i18n, Python, JS, Worker typecheck, browser, and build).
 - Preview mode: `provider` (Cloudflare Workers Builds branch previews; locally run `devenv up` for `http://localhost:8787`).
 - Global principles & blueprint (workstation-local): `~/Developer/cbzehner/config/PRINCIPLES.md` and `~/Developer/cbzehner/config/docs/repo-blueprint.md`.
 
-Zola static site with plain JavaScript, a Cloudflare Worker, and Python schedule tools. See [README.md](README.md) for layout and commands.
+Zola static site with plain JavaScript, a Cloudflare Worker, and a Node.js dual-agent schedule pipeline. See [README.md](README.md) for layout and commands.
 
 - Keep tools in `devenv.nix` and dependencies in project lockfiles. Use TOML for authored config and JSON for generated data.
 - Edit spot content in `content/spots/` and translations in `i18n/`. Regenerate localized pages instead of editing generated files.
-- Derive schedules from reviewed official sources ([spec](docs/spec.md), [schedules](docs/schedules.md)). Keep facility access hours separate from swim sessions, and keep membership-only spots opt-in.
+- Derive schedules from reviewed official sources ([spec](docs/spec.md), [schedules](schedules/README.md)). Keep facility access hours separate from swim sessions, and keep membership-only spots opt-in.
 - Publish a fact that can change only if it updates itself from its source or takes itself down when it cannot be confirmed. Otherwise link to the source. Do not rely on someone rechecking it. Standing safety warnings on spot pages stay up.
 - Use the [project sandbox](docs/sandboxes.md) when outside it, and do not nest sandboxes.
 - Run focused checks while editing and `devenv test` (`just check`) before delivering code. For UI changes, run `devenv up` and inspect `http://localhost:8787` in the shared guest browser so the Worker is included.

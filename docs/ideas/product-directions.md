@@ -1,8 +1,6 @@
 # Swim Francisco Product Directions
 
-Product ideas extracted from the 2026-04-17 review. These are
-intentionally kept out of the fix plan (`docs/plans/archived/review-followup.md`)
-so they do not get mixed with bug work.
+Product ideas extracted from the 2026-04-17 review, kept separate from bug-fix plans.
 
 ## 1. Swim Windows
 

@@ -13,7 +13,7 @@ sandbox-attach name="swimfrancisco":
 sandbox-exec name="swimfrancisco" *command:
     sandbox_name="$1"; shift; python3 scripts/sandbox.py exec "$sandbox_name" -- "$@"
 
-# Host Keychain -> sandbox proxy; profile is jev, extraction, or cloudflare.
+# Host Keychain -> sandbox proxy; profile is jev or cloudflare.
 sandbox-grant name profile:
     python3 scripts/sandbox.py grant "$1" --profile "$2"
 
@@ -33,15 +33,12 @@ sandbox-remove name="swimfrancisco":
 build:
     npm run build
 
-# Refresh committed generated artifacts (localized pages, bulletin) before
-# the full gate, so `test-i18n` checks the regenerated tree.
+# Refresh tracked generated artifacts (config.toml, English pages, bulletin)
+# before the full gate, so `test-i18n` checks the regenerated tree.
 release:
     npm run generate-i18n
     npm run generate-bulletin
     just check
-
-sync:
-    uv --project schedule-tools sync
 
 dev:
     devenv up
@@ -52,12 +49,16 @@ serve:
     npm run generate-agent-data
     zola serve --interface 127.0.0.1 --port 1111
 
+# Materialize gitignored localization build outputs without touching tracked files.
+i18n-artifacts:
+    node scripts/generate-i18n.mjs materialize
+
 # The site, the worker, and every schedule are Pacific; pinning TZ keeps a
 # test that reads the local clock from passing only on a Pacific machine.
-test-python:
-    TZ=America/Los_Angeles uv --project schedule-tools run pytest tests
+test-python: i18n-artifacts
+    TZ=America/Los_Angeles pytest tests
 
-test-js:
+test-js: i18n-artifacts
     TZ=America/Los_Angeles node --test tests/js/*.test.mjs tests/schedules/*.test.mjs
 
 typecheck-worker:
@@ -66,28 +67,21 @@ typecheck-worker:
 test-i18n:
     npm run check-i18n
 
-# Real-browser integration tests (WebKit + Chromium). Builds the site on an
-# ephemeral port and drives the regressions that node:test can't see.
-# One-time setup per machine: `just browsers`.
-test-browser:
+# Real-browser integration tests (WebKit + Chromium) and user journeys through
+# a fresh local Worker. One-time setup per machine: `just browsers`.
+test-browser: i18n-artifacts
     TZ=America/Los_Angeles node --test tests/browser/*.test.mjs
-
-test-e2e:
-    npm run test:e2e
 
 browsers:
     node node_modules/playwright-core/cli.js install webkit chromium
-    ./node_modules/.bin/e2e-web install webkit chromium
 
 test: test-i18n test-python test-js typecheck-worker
 
-check: test test-browser test-e2e build
+check: test test-browser build
 
 # What a commit of published schedules must pass. CI runs this instead of
 # `check` when only generated schedule data changed.
 check-data: test-i18n
-    uv --project schedule-tools run python -c 'from schedules.registry import load_registry; load_registry()'
-    uv --project schedule-tools run pytest tests/test_reviewed_data.py
     npm run build
 
 smoke-production *args:
@@ -101,15 +95,3 @@ refresh-conditions:
 # See schedules/README.md. Add --preview to change no page.
 schedules-agents *args:
     node schedules/run.mjs "$@"
-
-schedules *args:
-    uv --project schedule-tools run schedules "$@"
-
-schedules-extract *args:
-    uv --project schedule-tools run schedules extract "$@"
-
-schedules-review *args:
-    uv --project schedule-tools run schedules review "$@"
-
-schedules-eval *args:
-    uv --project schedule-tools run schedules eval "$@"

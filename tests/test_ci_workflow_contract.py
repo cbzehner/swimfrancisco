@@ -16,40 +16,31 @@ def test_runner_is_pinned_and_total_minutes_are_bounded():
     assert "timeout-minutes: 15" in CI
 
 
-def test_browser_cache_separates_os_arch_and_both_playwright_versions():
+def test_browser_cache_separates_os_arch_and_playwright_version():
     metadata = step("Resolve browser cache identity")
     assert "/etc/os-release" in metadata
     assert "os=$ID-$VERSION_ID" in metadata
     assert 'require("playwright-core/package.json").version' in metadata
-    assert 'createRequire(require.resolve("@e2e-dev/web"))' in metadata
-    assert 'engineRequire("playwright-core/package.json").version' in metadata
     cache = step("Cache Playwright browsers")
-    assert "browsers-v2-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-" in cache
-    assert "${{ steps.browsers.outputs.regressions }}-${{ steps.browsers.outputs.journeys }}" in cache
+    assert "browsers-v3-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-" in cache
+    assert "${{ steps.browsers.outputs.playwright }}" in cache
     # Partial restores may cross versions, never OS releases or architectures.
-    assert "restore-keys: browsers-v2-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-" in cache
+    assert "restore-keys: browsers-v3-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-" in cache
 
 
-def test_both_downloads_are_skipped_only_for_an_exact_cache_hit():
-    for name, command in (
-        ("Install regression browsers", "node node_modules/playwright-core/cli.js install webkit chromium"),
-        ("Install e2e engine browsers", "./node_modules/.bin/e2e-web install webkit chromium"),
-    ):
-        download = step(name)
-        assert "steps.playwright-cache.outputs.cache-hit != 'true'" in download
-        assert command in download
+def test_browser_download_is_skipped_only_for_an_exact_cache_hit():
+    download = step("Install browsers")
+    assert "steps.playwright-cache.outputs.cache-hit != 'true'" in download
+    assert "node node_modules/playwright-core/cli.js install webkit chromium" in download
     dependencies = step("Install browser OS dependencies")
     assert "cache-hit" not in dependencies  # Binaries are cached, system packages are not.
     assert "install-deps webkit chromium" in dependencies
-    assert "--with-deps" not in CI  # Do not invoke apt again for each browser set.
-    assert "uv --project schedule-tools sync --locked" in CI
+    assert "--with-deps" not in CI  # Do not invoke apt again.
 
 
-def test_all_four_browsers_launch_before_the_expensive_suite():
+def test_both_browsers_launch_before_the_expensive_suite():
     preflight = step("Check browser launches")
     assert 'require("playwright-core")' in preflight
-    assert 'createRequire(require.resolve("@e2e-dev/web"))' in preflight
-    assert 'engineRequire("playwright-core")' in preflight
     assert '["webkit", "chromium"]' in preflight
     assert ".launch({ timeout: 10_000 })" in preflight
     assert "await browser.close()" in preflight
@@ -65,10 +56,14 @@ def test_every_push_runs_exactly_one_kind_of_check():
     data = step("Check schedule data")
     assert "if: steps.scope.outputs.scope == 'data'" in data
     assert "run: just check-data" in data
-    for name in ("Install browser OS dependencies", "Install regression browsers", "Install e2e engine browsers", "Check browser launches"):
+    for name in ("Install browser OS dependencies", "Install browsers", "Check browser launches"):
         assert "steps.scope.outputs.scope != 'data'" in step(name)
     justfile = (Path(__file__).parents[1] / "justfile").read_text()
     recipe = justfile.split("\ncheck-data:", 1)[1].split("\n\n", 1)[0]
-    assert "load_registry()" in recipe  # Automation also publishes registry.toml.
+    assert "npm run build" in recipe
     choose = step("Choose checks")
     assert '[ "$GITHUB_EVENT_NAME" = push ] || base=""' in choose  # Pull requests always run everything.
+
+
+def test_ci_runs_on_automation_branches_promotion_waits_for():
+    assert "auto/schedules/**" in CI.split("\npermissions:", 1)[0]

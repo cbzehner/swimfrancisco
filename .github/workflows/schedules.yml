@@ -1,7 +1,7 @@
 name: schedules
 
 # Agents read what each publisher prints, and code publishes what they agree on.
-# See docs/schedules.md. The jobs are separate on purpose: `read` runs agents over
+# See schedules/README.md. The jobs are separate on purpose: `read` runs agents over
 # untrusted pages and can only leave a record behind. `publish` runs no agent and is
 # the only job that can push.
 
@@ -18,8 +18,7 @@ on:
 permissions: {}
 
 concurrency:
-  # Shared with the older workflow, so the two never publish at the same time.
-  group: schedules-extract
+  group: schedules
   cancel-in-progress: false
 
 env:

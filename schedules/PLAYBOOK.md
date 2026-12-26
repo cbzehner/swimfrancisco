@@ -30,8 +30,14 @@ an ellipsis between them. Include multiple programs only if the cell gives them 
   add a `family` row for it. "Parent/Tot Lessons" are lessons, so skip them.
 - `senior`: senior, senior lap, senior/therapy or therapy swim.
 - `access`: open hours, only for `pool_hours` and `facility_hours`. Never call open
-  hours a swim session. If the page gives a rule for the pool ("opens 30 minutes
-  after, closes 30 minutes before"), apply it and use `pool_hours`.
+  hours a swim session. If a branch page gives an offset rule for the pool
+  ("opens 30 minutes after", "closes 30 minutes before") alongside building hours,
+  apply that rule to the building hours and use `pool_hours`. If another page
+  prints conflicting explicit pool hours, prefer the branch page's offset rule
+  only when the offset interval falls entirely within the explicit hours (and
+  note the conflict in `uncertain`). If the two intervals cross or the explicit
+  hours are narrower, omit that weekday from both `weekly` and `closed_days`
+  and explain the conflict in `uncertain`.
 
 A cell shared by several programs gets one row for each. If one program ends early
 ("lap until 4pm"), use that time for that program only.
@@ -48,8 +54,12 @@ Lane counts are not a pool. Where one pool prints separate Cool and Warm sheets,
 
 `closed_days` lists each weekday the source says is closed, with its quote. For
 `pool_hours` and `facility_hours`, every weekday needs either a row or a place here.
-If the source leaves a weekday out or its label is missing, list it in neither and
-explain it in `uncertain`. A timetable's missing weekday columns need no entry.
+When a weekday list labels the current day as "Today" alongside the other six
+weekdays, map "Today" to today's Pacific weekday only when today is not a holiday
+and the source states no special hours for today; otherwise leave that weekday out
+and explain it in `uncertain`. If the source leaves a weekday out or its label is
+missing, list it in neither and explain it in `uncertain`. A timetable's missing
+weekday columns need no entry.
 
 `window` is the printed start and end of the schedule. Use null when none is
 printed. If the publisher has several schedules for one pool, return the one that

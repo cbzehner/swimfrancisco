@@ -19,7 +19,6 @@ WORKSPACE = "/home/agent/workspace"
 SBX = shutil.which("sbx") or str(Path.home() / ".local/bin/sbx")
 SECRET_PROFILES = {
     "jev": ("jev", "TYPESAFE_API_KEY", "api.typesafe.ai"),
-    "extraction": ("extraction", "OPENAI_API_KEY", "api.openai.com"),
     "cloudflare": ("infrastructure", "CLOUDFLARE_API_TOKEN", "api.cloudflare.com"),
 }
 INFRASTRUCTURE_KEYS = ("CLOUDFLARE_API_TOKEN", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY")
@@ -140,8 +139,6 @@ def seed(name, agent, template):
     run(SBX, "exec", "-w", WORKSPACE, name, "devenv", "shell", "--", "npm", "ci")
     run(SBX, "exec", "-w", WORKSPACE, name, "devenv", "shell", "--", "node",
         "node_modules/playwright-core/cli.js", "install", "--with-deps", "chromium", "webkit")
-    run(SBX, "exec", "-w", WORKSPACE, name, "devenv", "shell", "--",
-        "./node_modules/.bin/e2e-web", "install", "--with-deps", "chromium", "webkit")
     # Pin the project's Node for browser startup without concurrent devenv evaluation.
     run(SBX, "exec", "-w", WORKSPACE, name, "devenv", "shell", "--", "bash", "-ec", '''
         node_package=$(dirname "$(dirname "$(readlink -f "$(command -v node)")")")

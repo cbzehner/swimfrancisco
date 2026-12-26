@@ -65,8 +65,11 @@ function accessWindow(entry, dates) {
   window.access_hours = entry.weekly.filter((row) => dates.some((date) => weekday(date) === row.day)).map((row) => ({ day: row.day, start: row.from, end: row.to, label }));
   for (const date of dates) {
     const target = openTimes(entry, date);
-    if (same(openTimes({ ...entry, changes: [] }, date), target)) continue;
-    const quotes = changesOn(entry, date).map((change) => change.quote).join(" ");
+    if (window.access_hours.length && same(openTimes({ ...entry, changes: [] }, date), target)) continue;
+    const quotes = [
+      ...changesOn(entry, date).map((change) => change.quote),
+      ...(entry.closed_days ?? []).filter(({ day }) => day === weekday(date)).map(({ quote }) => quote),
+    ].join(" ");
     if (!target.access) window.closures.push({ start: date, end: date, ...reasonFor(date, quotes, true) });
     const reason = holidayOn(date) ? reasonFor(date, quotes, false) : { reason: "Access hours change", reason_code: "access_change" };
     for (const [start, end] of target.access ?? []) window.access_exceptions.push({ date, start, end, label, ...reason });

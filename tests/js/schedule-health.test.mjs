@@ -4,34 +4,37 @@ import { automationHealth } from '../../scripts/lib/schedule-health.mjs';
 
 const now = '2026-10-20T20:00:00Z';
 const job = (name, completed_at, conclusion = 'success') => ({ name, completed_at, conclusion });
-const health = jobs => automationHealth({ workflowState: 'active', enabled: 'true', now, jobs });
+const health = jobs => automationHealth({ workflowState: 'active', now, jobs });
 
-test('an unchanged daily detection and weekly extraction are healthy', () => {
-  const report = health([job('detect', '2026-10-20T16:05:00Z'), job('extract', '2026-10-19T17:00:00Z')]);
+test('recent read and publish jobs are healthy', () => {
+  const report = health([job('read', '2026-10-20T13:15:00Z'), job('publish', '2026-10-20T13:20:00Z')]);
   assert.deepEqual(report.issues, []);
-  assert.equal(report.last_extraction_at, '2026-10-19T17:00:00Z');
+  assert.equal(report.last_read_at, '2026-10-20T13:15:00Z');
+  assert.equal(report.last_publish_at, '2026-10-20T13:20:00Z');
 });
 
-test('successful detection cannot hide a broken full extraction', () => {
-  assert.deepEqual(health([job('detect', '2026-10-20T16:05:00Z'),
-    job('extract', '2026-10-19T17:00:00Z', 'failure')]).issues.map(issue => issue.code), ['extraction_overdue']);
+test('a successful read cannot hide a broken publish job', () => {
+  assert.deepEqual(
+    health([job('read', '2026-10-20T13:15:00Z'), job('publish', '2026-10-20T13:20:00Z', 'failure')])
+      .issues.map(issue => issue.code),
+    ['publish_overdue'],
+  );
 });
 
 test('skipped and future jobs cannot provide a heartbeat', () => {
-  const report = health([job('extract', '2026-10-20T17:00:00Z', 'skipped'), job('detect', '2026-10-21T17:00:00Z')]);
-  assert.deepEqual(report.issues.map(issue => issue.code), ['detection_overdue', 'extraction_overdue']);
+  const report = health([job('publish', '2026-10-20T13:20:00Z', 'skipped'), job('read', '2026-10-21T13:15:00Z')]);
+  assert.deepEqual(report.issues.map(issue => issue.code), ['read_overdue', 'publish_overdue']);
 });
 
-test('disabled workflow and variable are explicit problems', () => {
-  const report = automationHealth({ workflowState: 'disabled_inactivity', enabled: '', now,
-    jobs: [job('extract', '2026-10-20T17:00:00Z')] });
-  assert.deepEqual(report.issues.map(issue => issue.code), ['workflow_disabled', 'automation_disabled']);
+test('disabled workflow is an explicit problem', () => {
+  const report = automationHealth({
+    workflowState: 'disabled_inactivity',
+    now,
+    jobs: [job('read', '2026-10-20T13:15:00Z'), job('publish', '2026-10-20T13:20:00Z')],
+  });
+  assert.deepEqual(report.issues.map(issue => issue.code), ['workflow_disabled']);
 });
 
-test('a recent full run also satisfies daily detection', () => {
-  assert.deepEqual(health([job('extract', '2026-10-20T17:00:00Z')]).issues, []);
-});
-
-test('coverage and reporting jobs do not count as source checks', () => {
-  assert.equal(health([job('coverage', '2026-10-20T17:00:00Z'), job('report', '2026-10-20T17:00:00Z')]).issues.length, 2);
+test('alert jobs alone do not count as schedule runs', () => {
+  assert.equal(health([job('alert', '2026-10-20T13:25:00Z')]).issues.length, 2);
 });
