@@ -34,7 +34,7 @@
   # browsers`. Bypass deliberately with `git push --no-verify`.
   git-hooks.hooks.integration-tests = {
     enable = true;
-    entry = "just test test-browser test-e2e";
+    entry = "just test test-browser";
     pass_filenames = false;
     stages = [ "pre-push" ];
   };

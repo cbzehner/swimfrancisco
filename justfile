@@ -66,22 +66,17 @@ typecheck-worker:
 test-i18n:
     npm run check-i18n
 
-# Real-browser integration tests (WebKit + Chromium). Builds the site on an
-# ephemeral port and drives the regressions that node:test can't see.
-# One-time setup per machine: `just browsers`.
+# Real-browser integration tests (WebKit + Chromium) and user journeys through
+# a fresh local Worker. One-time setup per machine: `just browsers`.
 test-browser:
     TZ=America/Los_Angeles node --test tests/browser/*.test.mjs
 
-test-e2e:
-    npm run test:e2e
-
 browsers:
     node node_modules/playwright-core/cli.js install webkit chromium
-    ./node_modules/.bin/e2e-web install webkit chromium
 
 test: test-i18n test-python test-js typecheck-worker
 
-check: test test-browser test-e2e build
+check: test test-browser build
 
 # What a commit of published schedules must pass. CI runs this instead of
 # `check` when only generated schedule data changed.

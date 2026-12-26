@@ -1,7 +1,7 @@
 # Swim Francisco (`cbzehner/swimfrancisco`)
 
 - Brand: `cbzehner` (Linear team: `CBZ`).
-- Check: `devenv test` (wraps `just check`: i18n, Python, JS, Worker typecheck, browser, e2e, and build).
+- Check: `devenv test` (wraps `just check`: i18n, Python, JS, Worker typecheck, browser, and build).
 - Preview mode: `provider` (Cloudflare Workers Builds branch previews; locally run `devenv up` for `http://localhost:8787`).
 - Global principles & blueprint (workstation-local): `~/Developer/cbzehner/config/PRINCIPLES.md` and `~/Developer/cbzehner/config/docs/repo-blueprint.md`.
 

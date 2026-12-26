@@ -94,10 +94,7 @@ jobs:
           . /etc/os-release
           echo "os=$ID-$VERSION_ID" >> "$GITHUB_OUTPUT"
           node --input-type=commonjs <<'NODE' >> "$GITHUB_OUTPUT"
-          const { createRequire } = require("node:module");
-          const engineRequire = createRequire(require.resolve("@e2e-dev/web"));
-          console.log(`regressions=${require("playwright-core/package.json").version}`);
-          console.log(`journeys=${engineRequire("playwright-core/package.json").version}`);
+          console.log(`playwright=${require("playwright-core/package.json").version}`);
           NODE
 
       - name: Cache Playwright browsers
@@ -107,24 +104,18 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           # Never restore the old OS-agnostic cache: WebKit revision paths do
-          # not distinguish Ubuntu ABIs. Both suites share this directory.
-          key: browsers-v2-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-${{ steps.browsers.outputs.regressions }}-${{ steps.browsers.outputs.journeys }}
-          restore-keys: browsers-v2-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-
+          # not distinguish Ubuntu ABIs.
+          key: browsers-v3-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-${{ steps.browsers.outputs.playwright }}
+          restore-keys: browsers-v3-${{ steps.browsers.outputs.os }}-${{ runner.arch }}-
 
       - name: Install browser OS dependencies
         if: steps.scope.outputs.scope != 'data'
-        # System packages are not cached. The locked Playwright versions use
-        # the same Ubuntu 24.04 package list; invoke apt only once.
-        # The preflight below launches both versions to detect dependency drift.
+        # System packages are not cached.
         run: node node_modules/playwright-core/cli.js install-deps webkit chromium
 
-      - name: Install regression browsers
+      - name: Install browsers
         if: steps.scope.outputs.scope != 'data' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: node node_modules/playwright-core/cli.js install webkit chromium
-
-      - name: Install e2e engine browsers
-        if: steps.scope.outputs.scope != 'data' && steps.playwright-cache.outputs.cache-hit != 'true'
-        run: ./node_modules/.bin/e2e-web install webkit chromium
 
       - name: Check browser launches
         if: steps.scope.outputs.scope != 'data'
@@ -132,15 +123,12 @@ jobs:
         # Fail before the long Python suite if a restored browser cannot run.
         run: |
           node --input-type=commonjs <<'NODE'
-          const { createRequire } = require("node:module");
-          const engineRequire = createRequire(require.resolve("@e2e-dev/web"));
+          const playwright = require("playwright-core");
           (async () => {
-            for (const playwright of [require("playwright-core"), engineRequire("playwright-core")]) {
-              for (const engine of ["webkit", "chromium"]) {
-                const browser = await playwright[engine].launch({ timeout: 10_000 });
-                console.log(`${engine}: ${browser.version()}`);
-                await browser.close();
-              }
+            for (const engine of ["webkit", "chromium"]) {
+              const browser = await playwright[engine].launch({ timeout: 10_000 });
+              console.log(`${engine}: ${browser.version()}`);
+              await browser.close();
             }
           })().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
@@ -152,12 +140,3 @@ jobs:
       - name: Check schedule data
         if: steps.scope.outputs.scope == 'data'
         run: just check-data
-
-      - name: Upload e2e failure evidence
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-report-and-traces
-          path: .e2e/
-          include-hidden-files: true
-          if-no-files-found: ignore

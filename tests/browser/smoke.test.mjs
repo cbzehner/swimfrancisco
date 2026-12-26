@@ -17,61 +17,61 @@
 
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { createServer } from "node:http";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, existsSync, statSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { createServer } from "node:net";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, extname, resolve } from "node:path";
+import { join, resolve } from "node:path";
 
 import { webkit, chromium, devices } from "playwright-core";
+import { parse } from "smol-toml";
 import { scheduledDay } from "../fixtures/scheduled-day.mjs";
 import { programSpots } from "../fixtures/board-spots.mjs";
 import { verifyPoolPage } from "../../scripts/smoke-production.mjs";
-import { buildSpotRecord } from "../../scripts/generate-agent-data.mjs";
+import { buildSpotRecord, generateAgentData } from "../../scripts/generate-agent-data.mjs";
 import { splitFrontMatter } from "../../scripts/lib/spot-frontmatter.mjs";
 import { evaluateBoard } from "../../static/js/helpers/board.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
 const englishLabels = JSON.parse(readFileSync(join(ROOT, "data/i18n/en.json"), "utf8"));
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".ico": "image/x-icon",
-  ".woff2": "font/woff2",
-  ".webmanifest": "application/manifest+json",
-  ".xml": "application/xml",
-  ".txt": "text/plain",
-};
 
 let outDir;
-let server;
+let kvDir;
+let worker;
 let baseURL;
 const browsers = {};
 
-function serveStatic(dir) {
-  return createServer((req, res) => {
-    const url = new URL(req.url, "http://localhost");
-    let path = join(dir, decodeURIComponent(url.pathname));
-    if (existsSync(path) && statSync(path).isDirectory()) path = join(path, "index.html");
-    if (!existsSync(path)) {
-      res.writeHead(404).end("not found");
-      return;
-    }
-    res.writeHead(200, { "content-type": MIME[extname(path)] ?? "application/octet-stream" });
-    res.end(readFileSync(path));
+function findFreePort() {
+  return new Promise((resolvePort, reject) => {
+    const server = createServer();
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      server.close((err) => (err ? reject(err) : resolvePort(port)));
+    });
   });
+}
+
+async function waitForServer(url, child, timeoutMs = 60_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) {
+      throw new Error(`wrangler dev exited early with code ${child.exitCode}`);
+    }
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`wrangler dev did not become ready at ${url} within ${timeoutMs}ms`);
 }
 
 before(async () => {
   outDir = mkdtempSync(join(tmpdir(), "sf-smoke-"));
-  server = serveStatic(outDir);
-  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-  baseURL = `http://127.0.0.1:${server.address().port}`;
+  kvDir = mkdtempSync(join(tmpdir(), "sf-smoke-kv-"));
+  const port = await findFreePort();
+  baseURL = `http://127.0.0.1:${port}`;
   // Build AFTER the port is known so module URLs are same-origin — a
   // production base_url here loads JS cross-origin, silently testing a
   // JS-free page (see docs/testing-webkit.md).
@@ -79,18 +79,66 @@ before(async () => {
     cwd: ROOT,
     stdio: "pipe",
   });
-  for (const [name, engine] of [["webkit", webkit], ["chromium", chromium]]) {
-    browsers[name] =
-      name === "chromium"
-        ? await engine.launch({ channel: "chrome" }).catch(() => engine.launch())
-        : await engine.launch();
-  }
+  await generateAgentData({ outputDir: join(outDir, "agent") });
+  worker = spawn(
+    process.execPath,
+    [
+      join(ROOT, "node_modules/wrangler/bin/wrangler.js"),
+      "dev",
+      "--config",
+      join(ROOT, "worker/wrangler.toml"),
+      "--name",
+      `swimfrancisco-browser-${port}`,
+      "--local",
+      "--ip",
+      "127.0.0.1",
+      "--port",
+      String(port),
+      "--inspector-port",
+      "0",
+      "--assets",
+      outDir,
+      "--persist-to",
+      kvDir,
+    ],
+    {
+      cwd: ROOT,
+      stdio: "ignore",
+      env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
+    },
+  );
+  const startup = await Promise.allSettled([
+    waitForServer(`${baseURL}/`, worker),
+    ...[["webkit", webkit], ["chromium", chromium]].map(async ([name, engine]) => {
+      const raw =
+        name === "chromium"
+          ? await engine.launch({ channel: "chrome" }).catch(() => engine.launch())
+          : await engine.launch();
+      // Keep every test offline from live PostHog through the Worker proxy.
+      browsers[name] = {
+        close: () => raw.close(),
+        async newContext(options) {
+          const context = await raw.newContext(options);
+          await context.route("**/ingest/**", (route) => route.fulfill({ status: 204, body: "" }));
+          return context;
+        },
+      };
+    }),
+  ]);
+  const failed = startup.find((result) => result.status === "rejected");
+  if (failed) throw failed.reason;
 });
 
 after(async () => {
   for (const browser of Object.values(browsers)) await browser?.close();
-  server?.close();
+  if (worker && worker.exitCode === null) {
+    const closed = new Promise((r) => worker.once("exit", r));
+    worker.kill("SIGTERM");
+    await Promise.race([closed, new Promise((r) => setTimeout(r, 5000))]);
+    if (worker.exitCode === null) worker.kill("SIGKILL");
+  }
   if (outDir) rmSync(outDir, { recursive: true, force: true });
+  if (kvDir) rmSync(kvDir, { recursive: true, force: true });
 });
 
 async function boardPage(t, engineName, contextOptions = {}) {
@@ -909,6 +957,7 @@ for (const engine of ["webkit", "chromium"]) {
     const posts = [];
     let status = 503;
     await page.route("**/ingest/**", (route) => route.abort());
+    await page.route("**/api/conditions", (route) => route.fulfill({ json: {} }));
     await page.route("**/api/feedback", (route) => { posts.push(route.request().postDataJSON()); return route.fulfill({ status }); });
     await page.goto(`${baseURL}/es/spots/sava-pool/`);
     await page.evaluate(() => { window.told = []; window.posthog = { capture: (...args) => window.told.push(args) }; });
@@ -1395,3 +1444,308 @@ test("[webkit/320px] conditions and filters remain visible and legible", async (
   assert.ok(layout.filterFontSizes.every((size) => size >= 10.5), "filter labels must remain readable");
   assert.ok(layout.statusSubFontSize >= 11, "next-status text must remain readable");
 });
+
+// End-to-end user journeys through the local Cloudflare Worker preview,
+// previously run in a separate `@e2e-dev/web` harness.
+const journeyThursday = scheduledDay(4);
+const journeyConditionsFixture = {
+  "aquatic-park": { water_temp_f: 61.2, updated_at: `${journeyThursday.iso}T08:00:00Z` },
+};
+const journeyVisibleRows = "table.board tbody tr:not([hidden])";
+const JOURNEY_TARGETS = [
+  { name: "chromium", engine: "chromium", hasTouch: false, contextOptions: { timezoneId: "Asia/Tokyo" } },
+  {
+    name: "narrow-webkit",
+    engine: "webkit",
+    hasTouch: true,
+    contextOptions: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, timezoneId: "Asia/Tokyo" },
+  },
+];
+
+async function waitForAssert(fn, message, timeoutMs = 10_000) {
+  const deadline = Date.now() + timeoutMs;
+  let lastError;
+  while (Date.now() < deadline) {
+    try {
+      await fn();
+      return;
+    } catch (err) {
+      lastError = err;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  }
+  throw lastError ?? new Error(message || "Timed out waiting for assertion");
+}
+
+async function journeyPage(t, target) {
+  const context = await browsers[target.engine].newContext(target.contextOptions);
+  t.after(() => context.close());
+  const page = await context.newPage();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(`const NativeDate = Date; const clockOffset = NativeDate.parse('${journeyThursday.iso}T09:00:00Z') - NativeDate.now(); window.Date = class extends NativeDate { constructor(...args) { if (args.length) super(...args); else super(NativeDate.now() + clockOffset); } static now() { return NativeDate.now() + clockOffset; } };`);
+  await page.route("**/ingest/**", (route) => route.fulfill({ status: 204, body: "" }));
+  await page.route("https://*.basemaps.cartocdn.com/**", (route) => route.abort());
+  const press = (locator) => (target.hasTouch ? locator.tap() : locator.click());
+  return { page, press };
+}
+
+async function deferredGeolocation(page) {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "geolocation", {
+      value: {
+        getCurrentPosition: (success, failure) => {
+          window.__geo = { success, failure };
+        },
+      },
+    });
+  });
+}
+
+for (const target of JOURNEY_TARGETS) {
+  test(`[journey/${target.name}] public board hydrates; each program and membership filter round trips`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await page.goto(`${baseURL}/`);
+    await waitForAssert(async () => {
+      assert.equal(await page.getByRole("button", { name: "ALL" }).getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator(`${journeyVisibleRows}[data-access-mode='public']`).count(), 14);
+      assert.equal(await page.locator(`${journeyVisibleRows}:not([data-access-mode='public'])`).count(), 0);
+      assert.equal(await page.locator(`${journeyVisibleRows}[data-type='pool'] .status-pill`).count(), 9);
+      const hydrated = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("table.board tbody tr:not([hidden])[data-type=pool] .status-pill"))
+          .every((cell) => /^(OPEN|CLOSED|CHECK|ACCESS|LIMITED)$/.test(cell.textContent?.trim() ?? "")),
+      );
+      assert.equal(hydrated, true);
+    });
+    for (const [label, token, type] of [["LAP", "lap", "lap_swim"], ["FAMILY", "family", "family_swim"], ["SENIOR", "senior", "senior_swim"], ["BEACH", "beach", "open_water"]]) {
+      await press(page.getByRole("button", { name: label }));
+      await waitForAssert(async () => {
+        assert.match(page.url(), new RegExp(`#${token}$`));
+        assert.equal(await page.getByRole("button", { name: label }).getAttribute("aria-pressed"), "true");
+      });
+      const matching = await page.evaluate(({ selector, program }) =>
+        Array.from(document.querySelectorAll(selector)).every((row) =>
+          program === "open_water"
+            ? row.getAttribute("data-type") === program
+            : (() => {
+                const schedule = JSON.parse(row.getAttribute("data-schedule"));
+                return (schedule.schedules ?? [schedule]).some((s) => s.sessions?.some((session) => session.type === program));
+              })(),
+        ), { selector: journeyVisibleRows, program: type });
+      assert.equal(matching, true);
+      assert.ok((await page.locator(journeyVisibleRows).count()) > 0);
+      await page.reload();
+      await waitForAssert(async () => {
+        assert.equal(await page.getByRole("button", { name: label }).getAttribute("aria-pressed"), "true");
+      });
+    }
+    await press(page.getByRole("button", { name: "ALL" }));
+    await press(page.getByRole("button", { name: "Include private, membership, and day-pass pools" }));
+    await waitForAssert(async () => {
+      assert.equal(await page.locator(journeyVisibleRows).count(), 30);
+      assert.match(page.url(), /#memberships$/);
+    });
+    await press(page.getByRole("button", { name: "Include private, membership, and day-pass pools" }));
+    await waitForAssert(async () => {
+      assert.equal(await page.locator(journeyVisibleRows).count(), 14);
+    });
+  });
+
+  test(`[journey/${target.name}] horizon, program and access survive board/map navigation and reset`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await page.goto(`${baseURL}/?when=tomorrow-morning#beach+memberships`);
+    await page.locator("[data-time-banner]").waitFor({ state: "visible" });
+    await waitForAssert(async () => assert.equal(await page.locator(journeyVisibleRows).count(), 5));
+    await press(page.getByRole("link", { name: "View map" }));
+    await page.waitForURL(/\/map\/\?when=tomorrow-morning#beach\+memberships$/);
+    await waitForAssert(async () => assert.equal(await page.locator(".sf-marker").count(), 5));
+    await press(page.getByRole("link", { name: "View board" }));
+    await page.waitForURL(/\/\?when=tomorrow-morning#beach\+memberships$/);
+    await page.locator("[data-time-banner]").waitFor({ state: "visible" });
+    await press(page.getByRole("link", { name: "View map" }));
+    await page.waitForURL(/\/map\/\?when=tomorrow-morning#beach\+memberships$/);
+    await waitForAssert(async () => assert.match((await page.locator("[data-time-banner-label]").textContent())?.trim() ?? "", /^Tomorrow Morning$/i));
+    await press(page.locator("[data-time-banner-reset]"));
+    await page.waitForURL(/\/map\/#beach\+memberships$/);
+    await page.locator("[data-time-banner]").waitFor({ state: "hidden" });
+    await press(page.getByRole("link", { name: "View board" }));
+    await page.waitForURL(/\/#beach\+memberships$/);
+    await page.locator('button[data-type="none"][aria-pressed]').waitFor();
+    await page.locator("[data-time-banner]").waitFor({ state: "hidden" });
+    await press(page.locator("[data-horizon-button]"));
+    await page.locator("[data-horizon-menu]").waitFor({ state: "visible" });
+    await page.keyboard.press("Escape");
+    await page.locator("[data-horizon-menu]").waitFor({ state: "hidden" });
+  });
+
+  test(`[journey/${target.name}] board to pool detail, directions, other lap pools and back`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await page.goto(`${baseURL}/`);
+    await press(page.locator("tr[data-slug='balboa-pool'] [data-cell='spot'] a"));
+    await page.waitForURL(/\/spots\/balboa-pool\/$/);
+    await waitForAssert(async () => {
+      assert.match((await page.locator("h1").textContent()) ?? "", /BALBOA/);
+      assert.equal((await page.locator("[data-field='status']").textContent())?.trim(), "CLOSED");
+      assert.equal((await page.locator("[data-field='next']").textContent())?.trim(), `LAP · THU ${journeyThursday.firstLap}`);
+      assert.deepEqual(
+        (await page.locator(".today-block .time").allTextContents()).map((s) => s.trim()),
+        journeyThursday.times,
+      );
+      assert.equal(await page.locator(".weekly-grid").first().isVisible(), true);
+    });
+    for (const provider of ["APPLE", "GOOGLE"]) {
+      const link = page.getByRole("link", { name: provider });
+      const destination = new URL(await link.getAttribute("href"));
+      assert.equal(destination.origin, provider === "APPLE" ? "https://maps.apple.com" : "https://www.google.com");
+      assert.equal(destination.pathname, provider === "APPLE" ? "/" : "/maps/dir/");
+      assert.equal(destination.searchParams.get(provider === "APPLE" ? "daddr" : "destination"), "51 Havelock St, San Francisco, CA 94112");
+      assert.equal(await link.getAttribute("target"), "_blank");
+    }
+    await press(page.locator(".weekly-grid-crossnav[href$='#lap']:visible").first());
+    await page.waitForURL(/\/#lap$/);
+    await waitForAssert(async () => assert.equal(await page.getByRole("button", { name: "LAP" }).getAttribute("aria-pressed"), "true"));
+    await page.goBack();
+    await page.waitForURL(/\/spots\/balboa-pool\/$/);
+    await press(page.locator(".back a"));
+    await page.waitForURL(/\/$/);
+  });
+
+  test(`[journey/${target.name}] every supported language has board, map and translated spot navigation`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await page.goto(`${baseURL}/`);
+    const locales = await page.evaluate(() =>
+      Array.from(document.querySelectorAll(".language-switcher a")).map((link) => ({
+        lang: link.getAttribute("lang"),
+        href: link.getAttribute("href"),
+      })),
+    );
+    assert.deepEqual(
+      locales.map((locale) => locale.lang),
+      parse(readFileSync(join(ROOT, "i18n/locales.toml"), "utf8")).locales.map((locale) => locale.code),
+    );
+    for (const locale of locales) {
+      const labels = JSON.parse(readFileSync(join(ROOT, `data/i18n/${locale.lang}.json`), "utf8"));
+      await page.goto(locale.href);
+      await waitForAssert(async () => {
+        assert.equal(await page.locator("html").getAttribute("lang"), locale.lang);
+        assert.equal(await page.locator(".language-switcher [aria-current='page']").getAttribute("lang"), locale.lang);
+        assert.equal((await page.locator("[data-type='family_swim']").textContent())?.trim(), labels.family);
+      });
+      await press(page.locator("tr[data-slug='balboa-pool'] [data-cell='spot'] a"));
+      await waitForAssert(async () => {
+        assert.equal(await page.locator("html").getAttribute("lang"), locale.lang);
+        assert.equal((await page.locator("[data-field='status']").textContent())?.trim(), labels.status_closed);
+        assert.equal((await page.locator(".today-block-heading").textContent())?.trim(), `${labels.today_caps} · ${labels.day_thursday}`);
+      });
+      await press(page.locator(".back a"));
+      await press(page.locator(".site-nav-link[data-target-path*='/map/']"));
+      await waitForAssert(async () => {
+        assert.equal(await page.locator("html").getAttribute("lang"), locale.lang);
+        assert.equal((await page.locator("[data-type='family_swim']").textContent())?.trim(), labels.family);
+        assert.equal(await page.locator(".sf-marker").count(), 14);
+      });
+    }
+  });
+
+  test(`[journey/${target.name}] map survives missing configuration and marker opens the correct spot`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    let tileRequests = 0;
+    await page.route("**/api/map-config", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "map configuration unavailable" }) }));
+    await page.route("https://*.basemaps.cartocdn.com/**", (route) => { tileRequests++; return route.abort(); });
+    await page.goto(`${baseURL}/map/#beach`);
+    await page.locator("[data-basemap-notice]").waitFor({ state: "visible" });
+    await waitForAssert(async () => assert.equal(await page.locator(".sf-marker").count(), 5));
+    const visibleMarker = await page.evaluate(() =>
+      Array.from(document.querySelectorAll(".sf-marker")).findIndex((marker) => {
+        const box = marker.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return !!hit && marker.contains(hit);
+      }),
+    );
+    assert.ok(visibleMarker >= 0);
+    const expectedHref = await page.locator("table.board tbody tr:not([hidden]) [data-cell=spot] a").nth(visibleMarker).getAttribute("href");
+    assert.equal(tileRequests, 0);
+    await press(page.locator(".sf-marker").nth(visibleMarker));
+    await page.locator(".sf-map-popup").waitFor({ state: "visible" });
+    assert.equal(await page.locator(".sf-map-popup-title").getAttribute("href"), expectedHref);
+    await press(page.locator(".sf-map-popup-title"));
+    await page.waitForURL(expectedHref);
+    await page.locator(".condition-slab").waitFor({ state: "visible" });
+  });
+
+  test(`[journey/${target.name}] open-water conditions load and unavailable data leaves navigation usable`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await page.route("**/api/conditions", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(journeyConditionsFixture) }));
+    await page.goto(`${baseURL}/spots/aquatic-park/`);
+    await waitForAssert(async () => assert.equal((await page.locator("[data-field='water_temp']").textContent())?.trim(), "61°F"));
+    await page.route("**/api/conditions", (route) => route.fulfill({ status: 503, contentType: "text/plain", body: "conditions not yet available" }));
+    await page.reload();
+    await waitForAssert(async () => assert.equal((await page.locator("[data-field='water_temp']").textContent())?.trim(), "—"));
+    await press(page.locator(".back a"));
+    await page.locator("table.board").waitFor({ state: "visible" });
+  });
+
+  test(`[journey/${target.name}] denied nearest sorting keeps the previous open sort coherent`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await deferredGeolocation(page);
+    await page.goto(`${baseURL}/#open`);
+    await waitForAssert(async () => assert.equal(await page.locator("[data-filter='open-now']").getAttribute("aria-pressed"), "true"));
+    const order = await page.evaluate(() => Array.from(document.querySelectorAll("table.board tbody tr:not([hidden])")).map((row) => row.getAttribute("data-slug")));
+    await press(page.getByRole("button", { name: "Sort by distance" }));
+    await page.evaluate(() => window.__geo.failure({ code: 1 }));
+    await waitForAssert(async () => {
+      assert.equal(await page.locator("[data-action='sort-distance']").getAttribute("aria-pressed"), "false");
+      assert.equal(await page.locator("[data-filter='open-now']").getAttribute("aria-pressed"), "true");
+      assert.match(page.url(), /#open$/);
+    });
+    assert.deepEqual(
+      await page.evaluate(() => Array.from(document.querySelectorAll("table.board tbody tr:not([hidden])")).map((row) => row.getAttribute("data-slug"))),
+      order,
+    );
+  });
+
+  test(`[journey/${target.name}] choosing open sort cancels a pending nearest result`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await deferredGeolocation(page);
+    await page.goto(`${baseURL}/`);
+    await press(page.getByRole("button", { name: "Sort by distance" }));
+    await press(page.getByRole("button", { name: "Sort by next open time" }));
+    await page.evaluate(() => window.__geo.success({ coords: { latitude: 37.77, longitude: -122.42 } }));
+    await waitForAssert(async () => {
+      assert.match(page.url(), /#open$/);
+      assert.equal(await page.locator("[data-action='sort-distance']").getAttribute("aria-pressed"), "false");
+      assert.equal(await page.locator("[data-filter='open-now']").getAttribute("aria-pressed"), "true");
+    });
+  });
+
+  test(`[journey/${target.name}] nearest success sorts pools by distance and clears on reload`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await deferredGeolocation(page);
+    await page.goto(`${baseURL}/`);
+    await press(page.getByRole("button", { name: "Sort by distance" }));
+    await page.evaluate(() => window.__geo.success({ coords: { latitude: 37.759, longitude: -122.414 } }));
+    await waitForAssert(async () => {
+      assert.match(page.url(), /#distance$/);
+      assert.equal(await page.locator("[data-action='sort-distance']").getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator("table.board tbody tr:not([hidden])").first().getAttribute("data-slug"), "mission-community-pool");
+    });
+    await page.reload();
+    await waitForAssert(async () => {
+      assert.match(page.url(), /\/$/);
+      assert.equal(await page.locator("[data-action='sort-distance']").getAttribute("aria-pressed"), "false");
+    });
+  });
+
+  test(`[journey/${target.name}] hash navigation cancels stale location callbacks even after a new request`, async (t) => {
+    const { page, press } = await journeyPage(t, target);
+    await deferredGeolocation(page);
+    await page.goto(`${baseURL}/`);
+    await press(page.getByRole("button", { name: "Sort by distance" }));
+    await page.evaluate(() => { window.__oldGeo = window.__geo; window.location.hash = "beach"; });
+    await waitForAssert(async () => assert.equal(await page.getByRole("button", { name: "BEACH" }).getAttribute("aria-pressed"), "true"));
+    await press(page.getByRole("button", { name: "Sort by distance" }));
+    await page.evaluate(() => window.__oldGeo.success({ coords: { latitude: 0, longitude: 0 } }));
+    await waitForAssert(async () => assert.match(page.url(), /#beach$/));
+    await page.evaluate(() => window.__geo.failure({ code: 1 }));
+    await waitForAssert(async () => assert.equal(await page.locator("[data-action='sort-distance']").getAttribute("aria-pressed"), "false"));
+  });
+}

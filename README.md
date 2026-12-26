@@ -81,18 +81,15 @@ repository's devenv and dependency lockfiles.
 just test-python      # Python pipeline + site-render tests
 just test-js          # pure rules/controllers + isolated Worker HTTP contracts (node:test)
 just typecheck-worker # Worker TypeScript
-just test-browser     # WebKit + Chromium regressions and swim-decision rules
-just test-e2e         # user journeys through a fresh local Worker (e2e)
-just check            # tests + browser regressions + e2e + build
+just test-browser     # WebKit + Chromium regressions and local-Worker user journeys
+just check            # tests + browser regressions/journeys + build
 ```
 
-`just test-browser` drives a freshly built site in real browser engines —
-the WebKit-only regressions nothing else can catch (see
-`docs/testing-webkit.md`). One-time setup per machine: `just browsers`.
-See [e2e user journeys](docs/testing-e2e.md) for coverage, reports, and the
-first-pass framework evaluation. These tests use exact interactions and
-assertions, so they need no model login or API key.
-A devenv-managed pre-push hook runs `just test test-browser test-e2e`; bypass
+`just test-browser` drives a freshly built site through a local Cloudflare
+Worker in real browser engines — catching both WebKit-only regressions (see
+`docs/testing-webkit.md`) and end-to-end user journeys. One-time setup per
+machine: `just browsers`.
+A devenv-managed pre-push hook runs `just test test-browser`; bypass
 deliberately with `git push --no-verify`.
 
 ## Deploy
