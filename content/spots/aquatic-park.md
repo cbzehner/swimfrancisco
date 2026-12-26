@@ -9,15 +9,15 @@ address = "499 Jefferson St, San Francisco, CA 94109"
 locale_label = "Aquatic Park"
 lat = 37.8063
 lng = -122.4223
-website = "https://sfrecpark.org/Facilities/Facility/Details/Aquatic-Park-200"
+website = "https://www.nps.gov/safr/index.htm"
 noaa_tide_station = "9414290"
 access_mode = "public"
 payment_model = "free"
 access_notes = [ "Club access is separate from swimming in the public cove.", "If you are new to bay swimming, connect with a club or experienced local swimmer before going alone." ]
 access_summary = "The Aquatic Park cove and beach are public and free. The South End and Dolphin clubhouses are separate volunteer clubs; use each club's visitor or membership process for showers, lockers, sauna, and organized club activities."
 common_distances = [ "0.25mi to breakwater", "1mi loop" ]
-description_short = "Protected cove, calm water, popular with swim clubs"
-hazards = [ "boat traffic outside cove", "cold water year-round" ]
+description_short = "Sheltered cove with swim clubs on the beach. Cold, tidal and no lifeguards"
+hazards = [ "no lifeguards on duty", "cold water year-round", "boat traffic, heaviest after mid-morning and on weekends", "runoff after heavy rain can contaminate the water" ]
 
 [[extra.temp_sources]]
 type = "usgs"
@@ -39,9 +39,9 @@ id = "37.81,-122.43"
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
 access = "Public day-use"
-hours = "Tue / Thu / Sat 09:00-18:00 Jun-Nov; 08:00-17:00 Dec-May"
-fee = "$12 day-use"
-note = "Public day-use is available Tuesday, Thursday, and Saturday with seasonal hours. Follow SERC's public day-use requirements before using the clubhouse."
+hours = "Tue / Thu / Sat 09:00-18:00"
+fee = "$12 cash/check or $13 card"
+note = "Public day-use is available Tuesday, Thursday, and Saturday. Sign the guest book and waiver, and pay at the entrance."
 source_url = "https://serc.com/faq"
 
 [[extra.clubs]]
@@ -57,14 +57,14 @@ source_url = "https://dolphinclub.org/swimming/"
 label = "Public cove"
 price = "Free"
 note = "No club membership required to swim from the public beach."
-url = "https://sfrecpark.org/Facilities/Facility/Details/Aquatic-Park-200"
+url = "https://www.nps.gov/safr/index.htm"
 access_mode = "public"
 payment_model = "free"
 
 [[extra.pricing]]
 label = "South End Rowing Club"
 price = "Day pass"
-note = "Public day-use Tue / Thu / Sat, 09:00-18:00 Jun-Nov and 08:00-17:00 Dec-May."
+note = "Public day-use Tue / Thu / Sat, 09:00-18:00."
 url = "https://serc.com/faq"
 access_mode = "limited_public"
 payment_model = "day_pass"
@@ -78,4 +78,4 @@ access_mode = "limited_public"
 payment_model = "day_pass"
 +++
 
-Aquatic Park is a protected cove on the northern waterfront, sheltered by a curved municipal pier. Calm conditions year-round make it the go-to open water training ground in the city. The [South End Rowing Club](https://serc.com/) and [Dolphin Club](https://dolphinclub.org/) both occupy clubhouses on the beach and run regular swims.
+Aquatic Park is a sheltered cove on the northern waterfront and the city's best-known place to swim in the bay. It is calmer than the open bay, but the water is cold and tidal, and there are no lifeguards. The [South End Rowing Club](https://serc.com/) and [Dolphin Club](https://dolphinclub.org/) have clubhouses on the beach and run regular swims for their members.

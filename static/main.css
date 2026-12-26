@@ -1600,6 +1600,20 @@ body.map-page .site-footer {
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
+.weather-alerts {
+  margin: 0 14px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  font-size: 14px;
+}
+.weather-alerts.has-alerts { border: 3px solid var(--red); background: var(--paper-2); }
+.weather-alerts p { margin: 0 0 6px; }
+.weather-alerts ul { margin: 0 0 8px; padding-left: 18px; }
+.weather-alerts-advice { font-family: var(--display); font-size: 20px; color: var(--red); }
+.weather-alerts-heading { font-weight: 700; }
+.weather-alerts-meta { color: var(--ink-2); }
+.weather-alerts a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+
 .feedback {
   margin: 32px 14px 0;
   max-width: 56ch;

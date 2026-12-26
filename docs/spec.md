@@ -123,7 +123,7 @@ address = "499 Jefferson St, San Francisco, CA 94109"
 locale_label = "Aquatic Park"
 lat = 37.8063
 lng = -122.4223
-website = "https://sfrecpark.org/Facilities/Facility/Details/Aquatic-Park-200"
+website = "https://www.nps.gov/safr/index.htm"
 noaa_tide_station = "9414290"
 access_mode = "public"
 payment_model = "free"
@@ -229,6 +229,7 @@ Airport departure board aesthetic. Split-flap animation.
 - **Endpoints:**
   - `GET /api/conditions` — slug-keyed conditions for every spot (board + detail pages)
   - `GET /api/map-config` — public CARTO basemap configuration for the browser; `503` when `CARTO_BASEMAP_API_KEY` is not bound
+  - `GET /api/alerts` — current National Weather Service alerts for San Francisco, read on demand and cached for five minutes; `502` when the service cannot be read. Beach pages show the ones that matter to swimmers, with fixed advice, and never state that there are none
   - `POST /api/feedback` — emails a visitor's message to the owner. It accepts same-origin JSON up to 1,000 characters, limits each visitor to about 3 a minute, and stops at about 25 a day. The Worker stores only a daily count. Only `swimfrancisco.com` sends; previews and local development return `503`
   - `/ingest/*` — same-origin reverse proxy for PostHog analytics
   - Everything else is served from the Zola build as static assets

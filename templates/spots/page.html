@@ -513,6 +513,13 @@
       <p class="description">{{ open_water_summary }}</p>
     {% endif %}
 
+    <section class="weather-alerts" data-alerts aria-label="{{ trans(key='alerts_heading', lang=lang) }}">
+      <p class="weather-alerts-advice" data-alerts-advice role="status" hidden></p>
+      <p class="weather-alerts-heading">{{ trans(key='alerts_heading', lang=lang) }}</p>
+      <ul data-alerts-list hidden></ul>
+      <p class="weather-alerts-meta"><span data-alerts-checked hidden></span> <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">{{ trans(key='alerts_link', lang=lang) }}</a></p>
+    </section>
+
     <section class="conditions condition-slab" data-slug="{{ canonical_page.slug }}">
       <p class="condition-label">{{ trans(key='water_temperature_live', lang=lang) }}</p>
       <p class="condition-temp"><span data-field="water_temp">—</span></p>

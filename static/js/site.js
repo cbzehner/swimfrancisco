@@ -1,3 +1,4 @@
+import { mountAlerts } from "./alerts.js";
 import { mountBoard } from "./board.js";
 import { mountConditions } from "./conditions.js";
 import { mountDetail } from "./detail.js";
@@ -22,10 +23,11 @@ export function mountSite(root = document, { now = () => new Date() } = {}) {
       map?.update(snapshot, conditions, instant);
     } }) : null;
   const detail = root.querySelector(".detail-root, section.conditions") ? mountDetail(root, { now }) : null;
+  const alerts = mountAlerts(root, { now });
   const chrome = mountChrome(root);
   const feedback = mountFeedback(root);
   return {
-    refresh() { for (const component of [board, feed, detail]) component?.refresh(); },
-    dispose() { for (const component of [board, feed, detail, map, chrome, feedback]) component?.dispose(); },
+    refresh() { for (const component of [board, feed, detail, alerts]) component?.refresh(); },
+    dispose() { for (const component of [board, feed, detail, alerts, map, chrome, feedback]) component?.dispose(); },
   };
 }

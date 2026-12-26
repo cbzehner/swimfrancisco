@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { swimAlerts } from "../../static/js/helpers/alerts.mjs";
+import { alerts, readAlerts } from "../../worker/src/alerts.ts";
+
+const now = new Date("2026-12-26T00:00:00Z");
+const alert = (event, overrides = {}) => ({ event, onset: "2026-12-25T21:32:00Z", ends: "2026-12-27T00:00:00Z", ...overrides });
+const pick = (list) => { const { items, advice } = swimAlerts(list, now); return [advice, items.map(({ hazard }) => hazard)]; };
+
+test("the strongest alert in force decides the advice", () => {
+  assert.deepEqual(pick([alert("Wind Advisory"), alert("Beach Hazards Statement")]), ["avoid", ["beach_hazards", "strong_wind"]]);
+  assert.deepEqual(pick([alert("High Surf Advisory"), alert("Tsunami Warning")]), ["leave", ["tsunami", "high_surf"]]);
+  assert.deepEqual(pick([alert("Wind Advisory")]), ["check", ["strong_wind"]]);
+  assert.deepEqual(pick([alert("Special Marine Warning")]), ["avoid", ["marine_weather"]]);
+  assert.deepEqual(pick([alert("Dense Fog Advisory")]), [null, []]);
+  assert.deepEqual(pick([]), [null, []]);
+});
+
+test("the same alert for the bay and the coast is listed once", () => {
+  assert.deepEqual(pick([alert("Gale Warning"), alert("Gale Warning"), alert("Small Craft Advisory")]), ["avoid", ["strong_wind"]]);
+  const later = alert("Gale Warning", { ends: "2026-12-28T00:00:00Z" });
+  assert.equal(swimAlerts([alert("Gale Warning"), later], now).items.length, 2);
+});
+
+test("an alert that has not started is listed with its start and only says check", () => {
+  const { items, advice } = swimAlerts([alert("High Surf Advisory", { onset: "2026-12-27T00:00:00Z", ends: "2026-12-28T00:00:00Z" })], now);
+  assert.equal(advice, "check");
+  assert.equal(items[0].onset, "2026-12-27T00:00:00Z");
+});
+
+test("an alert ends when the hazard does, and one without an end stays", () => {
+  const open = swimAlerts([alert("Tsunami Advisory", { ends: null })], now);
+  assert.equal(open.advice, "avoid");
+  assert.equal(open.items[0].ends, null, "no end time is shown when none is known");
+  assert.deepEqual(pick([alert("High Surf Warning", { ends: "2026-12-26T00:00:00Z" })]), [null, []]);
+  // Issued to say that there is no threat.
+  assert.deepEqual(pick([alert("Tsunami Information Statement")]), [null, []]);
+});
+
+test("only real, current alerts are read, and a malformed reply is an error", () => {
+  const feature = (properties) => ({ properties: { event: "High Surf Advisory", status: "Actual", messageType: "Update", effective: "2026-12-25T21:32:00Z", ...properties } });
+  assert.deepEqual(readAlerts({ features: [feature({}), feature({ status: "Test" }), feature({ messageType: "Cancel" })] }),
+    [{ event: "High Surf Advisory", onset: "2026-12-25T21:32:00Z", ends: null }]);
+  assert.deepEqual(readAlerts({ features: [] }), []);
+  for (const body of [null, {}, { features: "x" }, { features: [{}] }, { features: [feature({}), feature({ event: undefined })] }, { features: [feature({ status: undefined })] }]) assert.throws(() => readAlerts(body));
+});
+
+test("an outage is reported and never cached or shown as no alerts", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const stored = [];
+  const waits = [];
+  const options = (fetcher) => ({ fetcher, now: () => now, cache: { match: async () => undefined, put: async (key, value) => { stored.push(await value.json()); } } });
+  const ctx = { waitUntil: (promise) => waits.push(promise) };
+  const request = new Request("https://swimfrancisco.com/api/alerts");
+  for (const fetcher of [async () => new Response("", { status: 503 }), async () => Response.json({}), async () => { throw new Error("timeout"); }]) {
+    const response = await alerts(request, ctx, options(fetcher));
+    assert.equal(response.status, 502);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+  }
+  assert.equal(stored.length, 0);
+  let headers;
+  let source;
+  const good = await alerts(request, ctx, options(async (url, init) => { headers = init.headers; source = new URL(url); return Response.json({ features: [] }); }));
+  await Promise.all(waits);
+  assert.deepEqual(await good.json(), { checked_at: now.toISOString(), alerts: [] });
+  assert.equal(stored.length, 1);
+  // Land zone, county (thunderstorms), bay and coastal waters.
+  assert.deepEqual(source.searchParams.get("zone").split(","), ["CAZ006", "CAC075", "PZZ530", "PZZ545"]);
+  assert.ok(headers["user-agent"], "the service refuses anonymous clients");
+  assert.equal((await alerts(new Request(request, { method: "POST" }), ctx, options(fetch))).status, 405);
+});

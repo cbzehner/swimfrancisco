@@ -432,10 +432,11 @@ def test_open_water_item_list_sections_render(built_site: Path) -> None:
     # each section renders with its heading, class, and list items.
     html = _read(built_site, "aquatic-park")
     assert "<h2>Hazards</h2>" in html
-    assert "boat traffic outside cove" in html
+    assert "no lifeguards on duty" in html
     assert "<h2>Clubs</h2>" in html
     assert "South End Rowing Club" in html
-    assert "Tue / Thu / Sat 09:00-18:00 Jun-Nov; 08:00-17:00 Dec-May" in html
+    assert "Tue / Thu / Sat 09:00-18:00" in html
+    assert "$12 cash/check or $13 card" in html
     assert "Mon / Wed / Fri 08:00-17:00 May-Oct" in html
     assert "$12 cash/check or $12.67 card" in html
     assert "<h2>Common distances</h2>" in html
@@ -445,16 +446,16 @@ def test_open_water_item_list_sections_render(built_site: Path) -> None:
 def test_localized_spot_pages_store_translated_markdown(built_site: Path) -> None:
     aquatic = (built_site / "es" / "spots" / "aquatic-park" / "index.html").read_text()
     assert "<title>Aquatic Park condiciones de aguas abiertas y acceso — Swim Francisco</title>" in aquatic
-    assert "Natación en aguas abiertas en Aquatic Park, San Francisco: Cala protegida" in aquatic
-    assert "<p class=description>Cala protegida en la ribera norte" in aquatic
+    assert "Natación en aguas abiertas en Aquatic Park, San Francisco: Cala resguardada" in aquatic
+    assert "<p class=description>Cala resguardada con clubes de natación" in aquatic
     assert "La cala y la playa de Aquatic Park son públicas y gratuitas" in aquatic
     assert "Cala pública" in aquatic
-    assert "tráfico de embarcaciones fuera de la cala" in aquatic
+    assert "sin salvavidas de turno" in aquatic
     assert "0,25 mi hasta el rompeolas" in aquatic
-    assert "Aquatic Park es una cala protegida" in aquatic
-    assert "principal lugar de entrenamiento de aguas abiertas" in aquatic
+    assert "Aquatic Park es una cala resguardada" in aquatic
+    assert "el agua es fría, hay mareas y no hay salvavidas" in aquatic
     assert "The Aquatic Park cove and beach are public and free" not in aquatic
-    assert "boat traffic outside cove" not in aquatic
+    assert "no lifeguards on duty" not in aquatic
 
     aquatic_objects = _json_ld_objects(aquatic)
     aquatic_place = next(obj for obj in aquatic_objects if obj["@type"] == "Beach")
@@ -494,9 +495,9 @@ def test_localized_spot_pages_store_translated_markdown(built_site: Path) -> Non
     assert "PRIVATE INDOOR" not in jcc
 
     spanish_board = (built_site / "es" / "index.html").read_text()
-    assert "Cala protegida en la ribera norte" in spanish_board
+    assert "Cala resguardada con clubes de natación" in spanish_board
     assert "MEMBRESÍA CUBIERTA" in spanish_board
-    assert "Protected cove, calm water" not in spanish_board
+    assert "Sheltered cove with swim clubs" not in spanish_board
     assert "MEMBERSHIP INDOOR" not in spanish_board
 
     filipino_bakar = html.unescape((built_site / "fil" / "spots" / "ucsf-bakar" / "index.html").read_text())
@@ -568,7 +569,7 @@ def test_access_panel_renders_pricing_options(built_site: Path) -> None:
     assert "<h2>Access</h2>" in html
     assert "Public cove" in html
     assert "clubhouses are separate" in html
-    assert "Public day-use Tue / Thu / Sat, 09:00-18:00 Jun-Nov and 08:00-17:00 Dec-May" in html
+    assert "Public day-use Tue / Thu / Sat, 09:00-18:00." in html
     assert "Public day-use Mon / Wed / Fri" in html
 
     jcc = _read(built_site, "jccsf")
