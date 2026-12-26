@@ -10,7 +10,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const INPUT_PATHS = [
   "config.toml",
   "content",
-  "data/i18n",
   "i18n",
   "scripts/generate-i18n.mjs",
   "scripts/lib/spot-frontmatter.mjs",
@@ -29,6 +28,16 @@ before(() => {
     mkdirSync(path.dirname(dst), { recursive: true });
     cpSync(src, dst, { recursive: true, dereference: true });
   }
+  const nodeModules = path.join(ROOT, "node_modules");
+  if (existsSync(nodeModules)) {
+    symlinkSync(nodeModules, path.join(templateDir, "node_modules"), "dir");
+  }
+  const init = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "generate"], {
+    cwd: templateDir,
+    encoding: "utf8",
+  });
+  assert.equal(init.status, 0, init.stderr || "initial generate-i18n failed");
+  rmSync(path.join(templateDir, "node_modules"), { force: true });
 });
 
 after(() => {
@@ -201,6 +210,28 @@ test("closure display codes allow raw wording changes and reject unknown codes",
     const reject = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "generate"], { cwd: worktree, encoding: "utf8" });
     assert.notEqual(reject.status, 0);
     assert.match(reject.stderr, /missing canonical display code/);
+  } finally {
+    rmSync(worktree, { recursive: true, force: true });
+  }
+});
+
+test("materialize writes only gitignored i18n outputs and check still catches tracked drift", () => {
+  const worktree = mkdtempSync(path.join(tmpdir(), "swimfrancisco-i18n-materialize-"));
+  try {
+    stageFixture(worktree);
+    rmSync(path.join(worktree, "data", "i18n"), { recursive: true, force: true });
+    const englishPath = path.join(worktree, "content", "spots", "hamilton-pool.md");
+    const edited = readFileSync(englishPath, "utf8").replace(/^title = .+$/m, 'title = "Local Unsaved Edit"');
+    writeFileSync(englishPath, edited);
+
+    const materialize = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "materialize"], { cwd: worktree, encoding: "utf8" });
+    assert.equal(materialize.status, 0, materialize.stderr);
+    assert.equal(existsSync(path.join(worktree, "data", "i18n", "en.json")), true);
+    assert.equal(readFileSync(englishPath, "utf8"), edited, "materialize must not overwrite tracked English pages");
+
+    const check = spawnSync(process.execPath, ["scripts/generate-i18n.mjs", "check"], { cwd: worktree, encoding: "utf8" });
+    assert.notEqual(check.status, 0);
+    assert.match(`${check.stdout}\n${check.stderr}`, /content\/spots\/hamilton-pool\.md/);
   } finally {
     rmSync(worktree, { recursive: true, force: true });
   }

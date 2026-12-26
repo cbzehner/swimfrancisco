@@ -40,9 +40,9 @@ Requires [Nix](https://nixos.org/download/) and [devenv](https://devenv.sh/). Af
 ```sh
 devenv shell          # enter the Nix-managed dev environment
 just serve            # run the site with live reload at http://127.0.0.1:1111
-just build            # refresh bulletin fingerprint/count and produce public/
-just test-i18n        # verify translation catalogs and generated artifacts
-zola check            # validate links and content
+just build            # materialize i18n, refresh bulletin, and produce public/
+just test-i18n        # verify translation catalogs and tracked generated artifacts
+zola check            # validate links and content (after `just build` or `just i18n-artifacts`)
 ```
 
 Production-parity local preview:
@@ -113,11 +113,10 @@ Source of truth:
 
 Generated artifacts:
 
-- `config.toml` Zola language and translation blocks.
-- `data/i18n/*` runtime/Zola lookup data.
-- localized section pages and spot pages under `content/`.
+- Tracked: `config.toml` Zola language/translation blocks and canonical English section/spot pages under `content/`.
+- Gitignored build outputs (materialized by `npm run build` and `just i18n-artifacts`): `data/i18n/*` and localized `content/**/*.<locale>.md` pages.
 
-Do not hand-edit generated localized pages for translation changes. Run `npm run generate-i18n` after catalog edits, and keep `npm run check-i18n` green so locale lists, keys, placeholders, dynamic labels, and generated files do not drift.
+Do not hand-edit generated localized pages for translation changes. Run `npm run generate-i18n` after catalog edits, and keep `npm run check-i18n` green so locale lists, keys, placeholders, dynamic labels, and tracked generated files do not drift.
 
 ## Tech stack
 

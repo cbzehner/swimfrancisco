@@ -15,9 +15,9 @@ const workflowStatuses = new Set(["queued", "in_progress", "completed", "waiting
 const automationBranch = /^auto\/schedules\/\d+-\d+-[12]$/;
 
 export function generatedSchedulePath(path) {
-  return /^(?:data\/bulletin\.json|data\/i18n\/(?:dynamic-labels|en|es|fil|vi|zh-Hant)\.json)$/.test(path)
+  return path === "data/bulletin.json"
     || /^schedules\/record\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:(?:record|reader|checker)\.json|[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/.test(path)
-    || /^content\/spots\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.(?:es|fil|vi|zh-Hant))?\.md$/.test(path);
+    || /^content\/spots\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(path);
 }
 
 // A publisher's record keeps the documents it prints now. Git keeps the old ones.

@@ -383,14 +383,15 @@ test("automation CI lookup pins the temporary branch and never accepts main's ru
 
 test("generated path allowlist excludes credentials, source code, and unexpected artifact names", () => {
   for (const path of [
-    "content/spots/mission-community-pool.md", "content/spots/mission-community-pool.zh-Hant.md",
-    "data/bulletin.json", "data/i18n/en.json", "data/i18n/dynamic-labels.json",
+    "content/spots/mission-community-pool.md",
+    "data/bulletin.json",
     "schedules/record/rec-park/record.json", "schedules/record/rec-park/document-30660.pdf",
   ]) assert.equal(generatedSchedulePath(path), true, path);
   for (const path of [
     ".env", ".github/workflows/ci.yml", "schedule-tools/src/schedules/publish.py",
     "schedule-tools/src/schedules/registry.toml",
     "content/spots/../../.env", "content/spots/pool.md\n", "data/i18n/private.json",
+    "data/i18n/en.json", "data/i18n/dynamic-labels.json", "content/spots/mission-community-pool.zh-Hant.md",
     "data/dynamic-labels.json", "data/i18n/fi.json", "content/spots/mission-community-pool.fi.md",
     "data/pool/2026-09-02-67f2a420e8fc/reviewed.json",
   ]) assert.equal(generatedSchedulePath(path), false, path);

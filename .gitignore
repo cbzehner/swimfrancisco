@@ -17,6 +17,12 @@ devenv.local.yaml
 public/
 # Generated from content/spots by scripts/generate-agent-data.mjs
 static/agent/
+# Generated from i18n/ and canonical content/ by scripts/generate-i18n.mjs
+/data/i18n/
+/content/_index.*.md
+/content/map/_index.*.md
+/content/spots/_index.*.md
+/content/spots/*.*.md
 
 # Node
 node_modules/
@@ -53,6 +59,3 @@ test-results/
 
 # Worker build artifacts
 worker/out/
-
-# e2e reports, traces, replay cache and app logs
-.e2e/

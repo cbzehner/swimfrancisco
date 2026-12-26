@@ -33,8 +33,8 @@ sandbox-remove name="swimfrancisco":
 build:
     npm run build
 
-# Refresh committed generated artifacts (localized pages, bulletin) before
-# the full gate, so `test-i18n` checks the regenerated tree.
+# Refresh tracked generated artifacts (config.toml, English pages, bulletin)
+# before the full gate, so `test-i18n` checks the regenerated tree.
 release:
     npm run generate-i18n
     npm run generate-bulletin
@@ -49,12 +49,16 @@ serve:
     npm run generate-agent-data
     zola serve --interface 127.0.0.1 --port 1111
 
+# Materialize gitignored localization build outputs without touching tracked files.
+i18n-artifacts:
+    node scripts/generate-i18n.mjs materialize
+
 # The site, the worker, and every schedule are Pacific; pinning TZ keeps a
 # test that reads the local clock from passing only on a Pacific machine.
-test-python:
+test-python: i18n-artifacts
     TZ=America/Los_Angeles pytest tests
 
-test-js:
+test-js: i18n-artifacts
     TZ=America/Los_Angeles node --test tests/js/*.test.mjs tests/schedules/*.test.mjs
 
 typecheck-worker:
@@ -65,7 +69,7 @@ test-i18n:
 
 # Real-browser integration tests (WebKit + Chromium) and user journeys through
 # a fresh local Worker. One-time setup per machine: `just browsers`.
-test-browser:
+test-browser: i18n-artifacts
     TZ=America/Los_Angeles node --test tests/browser/*.test.mjs
 
 browsers:
