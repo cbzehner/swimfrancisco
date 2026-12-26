@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Special Club Hours - Christmas DATE 12/25/2026 CLUB HOURS Closed",
-     "source": "clubhome-aspx"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "hours",
@@ -110,75 +99,59 @@
    ],
    "not_applied": [
     {
-     "quote": "Zumba® Class (Cindy) Cancelled 12/25 only1",
+     "quote": "Cycle (Gordon) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim. The Christmas club closure is recorded separately."
+     "reason": "Fitness class cancellation on 12/31; not a public swim."
     },
     {
-     "quote": "Cycle (Ardeshir) Cancelled 12/25 only1",
+     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
+     "reason": "Fitness class cancellation on 12/31; not a public swim."
     },
     {
-     "quote": "Total Body (Patsy) Cancelled 12/25 only1",
+     "quote": "Yoga (Kai Tu) Cancelled 1/1 only2",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
+     "reason": "Fitness class cancellation on 1/1; not a public swim."
     },
     {
-     "quote": "Yoga (Kai Tu) Cancelled 12/25 only1",
+     "quote": "Zumba® Class (John) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
+     "reason": "Fitness class cancellation on 12/31; not a public swim."
     },
     {
-     "quote": "Cycle (Gordon) Cancelled 12/31 only2",
+     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
+     "reason": "Fitness class cancellation on 12/31; not a public swim."
     },
     {
-     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only2",
+     "quote": "Cancellation Reason(s): 1New Years Eve 2New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
-    },
-    {
-     "quote": "Zumba® Class (John) Cancelled 12/31 only2",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
-    },
-    {
-     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only2",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a public swim."
-    },
-    {
-     "quote": "Cancellation Reason(s): 1Christmas 2New Years Eve",
-     "source": "clubhome-aspx",
-     "reason": "Footnote explaining the class cancellations; it adds no pool change."
+     "reason": "Footnote giving reasons for the class cancellations only."
     },
     {
      "quote": "Body Works Plus Abs (Yukari)*Zumba® ClassTemporarilyUnavailable",
      "source": "clubhome-aspx",
-     "reason": "Concerns a fitness class and gives no date; not a pool closure."
+     "reason": "Concerns a fitness class, not the pool; no date printed."
     },
     {
      "quote": "Location Hours: ( Holiday hours may vary.)",
      "source": "clubhome-aspx",
-     "reason": "General caveat with no date or times. The dated special hours are recorded separately."
+     "reason": "General caveat with no date; the dated special hours are applied."
     },
     {
      "quote": "Kids Klub Hours: ( Holiday hours may vary.) Monday - Sunday Closed",
      "source": "clubhome-aspx",
-     "reason": "Applies to Kids Klub childcare, not the pool."
+     "reason": "Kids Klub childcare, not the pool."
     },
     {
      "quote": "Some facilities and amenities may be temporarily closed or subject to occupancy limits or other restrictions.",
      "source": "clubhome-aspx",
-     "reason": "General disclaimer with no date or named amenity."
+     "reason": "Generic disclaimer naming no facility or date."
     }
    ],
    "uncertain": [
-    "No pool or lap swim hours are printed. The weekly rows are building hours, so they do not show that the pool or a lap lane is free for that whole time.",
-    "No rule says whether the pool opens later or closes earlier than the club, including on 12/31/2026 and 01/01/2027.",
-    "Aqua Fit classes are listed at 9:00 AM and 6:00 PM. The page does not say whether lap lanes stay available during them, and the saved text does not clearly show which days they fall on."
+    "No pool hours or drop-in swim schedule is printed. The weekly rows and the 12/31 and 1/1 hours are club building hours, so actual pool access may differ.",
+    "Aqua Fit classes are listed at 09:00 AM and 06:00 PM; the page does not say whether lap swimming remains available during them, and the saved text does not clearly show which weekdays they run."
    ]
   }
  ],

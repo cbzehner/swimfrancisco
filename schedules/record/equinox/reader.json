@@ -9,6 +9,24 @@
    },
    "weekly": [
     {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Today 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Sunday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
      "day": "monday",
      "program": "access",
      "from": "05:00",
@@ -45,31 +63,19 @@
      "source": "sportsclubsanfrancisco"
     },
     {
-     "day": "saturday",
+     "day": "friday",
      "program": "access",
-     "from": "07:00",
-     "to": "19:00",
+     "from": "05:00",
+     "to": "21:00",
      "pool": null,
-     "quote": "Saturday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Sunday 7:00am – 7:00pm",
+     "quote": "Friday 5:00am – 9:00pm",
      "source": "sportsclubsanfrancisco"
     }
    ],
    "closed_days": [],
    "changes": [],
    "not_applied": [],
-   "uncertain": [
-    "Friday's usual facility hours are not printed: the page labels 5:00am – 9:00pm as 'Today' on 2026-12-25, without saying whether those are usual Friday hours.",
-    "Pool-specific hours are not printed."
-   ]
+   "uncertain": []
   }
  ],
  "other_pages": []

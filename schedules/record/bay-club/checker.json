@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Christmas Day (Fri, Dec 25): CLOSED",
-     "source": "thegateway"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "hours",
@@ -112,13 +101,23 @@
     {
      "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
      "source": "thegateway",
-     "reason": "The date is before today (2026-12-25)."
+     "reason": "The date is before today (2026-12-26)."
+    },
+    {
+     "quote": "Christmas Day (Fri, Dec 25): CLOSED",
+     "source": "thegateway",
+     "reason": "The date is before today (2026-12-26)."
+    },
+    {
+     "quote": "CANCELLED Location: placeholder Instructor: placeholder",
+     "source": "thegateway",
+     "reason": "Unfilled page template with no date or activity, so it is not a real cancellation notice."
     }
    ],
    "uncertain": [
-    "No pool hours or drop-in swim schedule (lap, family or other) is printed for The Gateway. The rows are building hours, so swim times within them are not confirmed, including for the 2026-12-31 and 2027-01-01 special hours.",
-    "The page mentions two heated pools but gives no separate hours for either.",
-    "The saved page's banner reads 'OPEN TODAY 6:00 am – 9:00 pm', which conflicts with 'Christmas Day (Fri, Dec 25): CLOSED' if read as today (2026-12-25). The page was probably saved on an earlier day, so the dated holiday notice was used."
+    "Only club (building) hours are printed. No pool hours, lap swim or family swim times are given for either of the two heated pools, so the access rows do not confirm that the pools are open or swimmable for all of those hours.",
+    "The page does not say whether the holiday hours on Dec 31 and Jan 1 apply to the pools differently from the building.",
+    "A fetch of the live club page on 2026-12-26 (a Saturday) reported a header of 'Open today 5:00 am – 9:00 pm', which conflicts with the printed Saturday hours of 7:00 am - 8:00 pm. The saved page shows 'OPEN TODAY 7:00 am – 8:00 pm'. The printed Saturday hours were used."
    ]
   }
  ],

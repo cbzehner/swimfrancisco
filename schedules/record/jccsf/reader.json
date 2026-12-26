@@ -13,7 +13,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -22,7 +22,7 @@
      "program": "family",
      "from": "13:30",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -31,7 +31,7 @@
      "program": "family",
      "from": "05:30",
      "to": "11:30",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Tuesday: 5:30 – 11:30 am, 2:00 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -40,7 +40,7 @@
      "program": "family",
      "from": "14:00",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Tuesday: 5:30 – 11:30 am, 2:00 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -49,7 +49,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -58,7 +58,7 @@
      "program": "family",
      "from": "13:30",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -67,7 +67,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Thursday: 5:30 am – Noon, 2:00 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -76,7 +76,7 @@
      "program": "family",
      "from": "14:00",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Thursday: 5:30 am – Noon, 2:00 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -85,7 +85,7 @@
      "program": "family",
      "from": "05:30",
      "to": "12:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Friday: 5:30 – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -94,7 +94,7 @@
      "program": "family",
      "from": "13:30",
      "to": "21:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Friday: 5:30 – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -103,7 +103,7 @@
      "program": "family",
      "from": "07:00",
      "to": "08:00",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -112,7 +112,7 @@
      "program": "family",
      "from": "14:00",
      "to": "18:45",
-     "pool": "rec",
+     "pool": "Rec Pool",
      "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
@@ -121,8 +121,8 @@
      "program": "family",
      "from": "07:00",
      "to": "08:00",
-     "pool": "rec",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
+     "pool": "Rec Pool",
+     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm. … *3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -130,8 +130,8 @@
      "program": "family",
      "from": "14:00",
      "to": "18:45",
-     "pool": "rec",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
+     "pool": "Rec Pool",
+     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm. … *3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -139,7 +139,7 @@
      "program": "lap",
      "from": "05:30",
      "to": "21:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     },
@@ -148,7 +148,7 @@
      "program": "lap",
      "from": "05:30",
      "to": "21:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     },
@@ -157,7 +157,7 @@
      "program": "lap",
      "from": "05:30",
      "to": "21:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     },
@@ -166,7 +166,7 @@
      "program": "lap",
      "from": "05:30",
      "to": "21:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     },
@@ -175,7 +175,7 @@
      "program": "lap",
      "from": "05:30",
      "to": "21:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     },
@@ -184,7 +184,7 @@
      "program": "lap",
      "from": "07:00",
      "to": "18:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS … Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     },
@@ -193,24 +193,13 @@
      "program": "lap",
      "from": "07:00",
      "to": "18:45",
-     "pool": "lap",
+     "pool": "Lap Pool",
      "quote": "AQUATICS CENTER HOURS … Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
      "source": "aquatics"
     }
    ],
    "closed_days": [],
    "changes": [
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "15:00",
-     "pool": null,
-     "quote": "Fri, 12/25/26 The Fitness Center is open 7:00 am – 3:00 pm for Christmas Day.",
-     "source": "hours"
-    },
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
@@ -372,9 +361,9 @@
     }
    ],
    "uncertain": [
-    "UNFAMILIAR PUBLIC SWIM aquatics: Adult Swim is listed Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm; its classification is unclear.",
-    "The aquatics center closes at 18:00 on the third Sunday of each month, affecting family and lap swim. The schedule has no printed end date, so the recurring exceptions cannot be expanded into a finite set of dates.",
-    "The detailed schedule shows changing lane availability; the weekly lap rows indicate when at least one lane is available, not how many."
+    "UNFAMILIAR PUBLIC SWIM aquatics: Adult Swim is listed Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm; it does not identify a matching program category.",
+    "The Aquatics Center closes at 18:00 on the third Sunday of each month, limiting both lap swim and afternoon family swim. No schedule end date is printed for expanding the recurring exception.",
+    "The supplied image for the remaining PDF pages could not be read; Friday and weekend lane-specific layouts cannot be verified from the extracted text."
    ]
   }
  ],

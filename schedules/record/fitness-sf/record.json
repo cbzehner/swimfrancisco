@@ -1,8 +1,8 @@
 {
  "publisher": "fitness-sf",
  "fingerprint": "84c96b586f8a2ab0852827b985d45fe5173cfbbb7497c1667d9b461a5c44f38b",
- "instructions": "cafd5fd1172661100074f36d1de0b70eace9808341cd7a64e8437024274a87ff",
- "read_on": "2026-12-25",
+ "instructions": "c8e8566ff2d17f4c09b81c90475813c775107acae7686b2d71c4bae7a80a679b",
+ "read_on": "2026-12-26",
  "extra_pages": [],
  "models": {
   "reader": "gpt-6.1-terra",

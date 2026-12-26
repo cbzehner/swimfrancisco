@@ -9,6 +9,15 @@
    },
    "weekly": [
     {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Sun: 7:00 am - 8:00 pm",
+     "source": "thegateway"
+    },
+    {
      "day": "monday",
      "program": "access",
      "from": "06:00",
@@ -61,30 +70,10 @@
      "pool": null,
      "quote": "Sat: 7:00 am - 8:00 pm",
      "source": "thegateway"
-    },
-    {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "20:00",
-     "pool": null,
-     "quote": "Sun: 7:00 am - 8:00 pm",
-     "source": "thegateway"
     }
    ],
    "closed_days": [],
    "changes": [
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Christmas Day (Fri, Dec 25): CLOSED",
-     "source": "thegateway"
-    },
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
@@ -112,12 +101,15 @@
     {
      "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
      "source": "thegateway",
-     "reason": "The date is before today."
+     "reason": "The date has passed."
+    },
+    {
+     "quote": "Christmas Day (Fri, Dec 25): CLOSED",
+     "source": "thegateway",
+     "reason": "The date has passed."
     }
    ],
-   "uncertain": [
-    "The source gives club hours but does not state pool-specific hours or swim sessions."
-   ]
+   "uncertain": []
   }
  ],
  "other_pages": []

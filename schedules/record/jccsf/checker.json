@@ -10,74 +10,11 @@
    "weekly": [
     {
      "day": "monday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "tuesday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "wednesday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "thursday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "friday",
-     "program": "lap",
-     "from": "05:30",
-     "to": "21:45",
-     "pool": "lap",
-     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "saturday",
-     "program": "lap",
-     "from": "07:00",
-     "to": "18:45",
-     "pool": "lap",
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "sunday",
-     "program": "lap",
-     "from": "07:00",
-     "to": "18:45",
-     "pool": "lap",
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
-     "source": "aquatics"
-    },
-    {
-     "day": "monday",
      "program": "family",
      "from": "05:30",
      "to": "12:00",
      "pool": "rec",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
+     "quote": "RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
     {
@@ -86,7 +23,7 @@
      "from": "13:30",
      "to": "21:45",
      "pool": "rec",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
+     "quote": "RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
     {
@@ -113,7 +50,7 @@
      "from": "05:30",
      "to": "12:00",
      "pool": "rec",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
+     "quote": "RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
     {
@@ -122,7 +59,7 @@
      "from": "13:30",
      "to": "21:45",
      "pool": "rec",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
+     "quote": "RECREATION & FAMILY SWIM Monday & Wednesday: 5:30 am – Noon, 1:30 – 9:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
     {
@@ -196,21 +133,73 @@
      "pool": "rec",
      "quote": "RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
+    },
+    {
+     "day": "monday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
+    },
+    {
+     "day": "tuesday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
+    },
+    {
+     "day": "wednesday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
+    },
+    {
+     "day": "thursday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
+    },
+    {
+     "day": "friday",
+     "program": "lap",
+     "from": "05:30",
+     "to": "21:45",
+     "pool": "lap",
+     "quote": "Monday – Friday: 5:30 am – 9:45 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
+    },
+    {
+     "day": "saturday",
+     "program": "lap",
+     "from": "07:00",
+     "to": "18:45",
+     "pool": "lap",
+     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
+    },
+    {
+     "day": "sunday",
+     "program": "lap",
+     "from": "07:00",
+     "to": "18:45",
+     "pool": "lap",
+     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm … The Lap Pool is available for lap swimming during Aquatics Center hours. Peak time is 4:00 – 7:00 pm every day.",
+     "source": "aquatics"
     }
    ],
    "closed_days": [],
    "changes": [
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "15:00",
-     "pool": null,
-     "quote": "Fri, 12/25/26 The Fitness Center is open 7:00 am – 3:00 pm for Christmas Day.",
-     "source": "hours"
-    },
     {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
@@ -241,7 +230,7 @@
      "from": "07:00",
      "to": "18:00",
      "pool": null,
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -252,7 +241,7 @@
      "from": "07:00",
      "to": "18:00",
      "pool": null,
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -263,7 +252,7 @@
      "from": "07:00",
      "to": "18:00",
      "pool": null,
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -274,7 +263,7 @@
      "from": "07:00",
      "to": "18:00",
      "pool": null,
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -307,7 +296,7 @@
      "from": "07:00",
      "to": "18:00",
      "pool": null,
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     },
     {
@@ -351,107 +340,112 @@
      "from": "07:00",
      "to": "18:00",
      "pool": null,
-     "quote": "Saturday & Sunday: 7:00 am – 6:45 pm* *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "*3rd Sunday of the Month: 7:00 am – 6:00 pm",
      "source": "aquatics"
     }
    ],
    "not_applied": [
     {
+     "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
+     "source": "aquatics",
+     "reason": "Lessons only; not public swim."
+    },
+    {
+     "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
+     "source": "aquatics",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
+     "source": "hours",
+     "reason": "Lessons only; not public swim."
+    },
+    {
+     "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
+     "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
+     "source": "hours",
+     "reason": "Lessons only."
+    },
+    {
      "quote": "Thu, 12/24/26 The Fitness Center is open 5:30 am – 6:00 pm for Christmas Eve.",
      "source": "hours",
-     "reason": "The date is before today."
+     "reason": "Date is before today."
     },
     {
-     "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
-     "source": "aquatics",
-     "reason": "Affects Swim School lessons only, not public swim."
-    },
-    {
-     "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
-     "source": "aquatics",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
-     "source": "aquatics",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
-     "source": "aquatics",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
-     "source": "aquatics",
-     "reason": "Lessons only. Building hours for these dates come from the hours page."
-    },
-    {
-     "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
-     "source": "aquatics",
-     "reason": "Lessons only. Building hours for this date come from the hours page."
-    },
-    {
-     "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
-     "source": "aquatics",
-     "reason": "Lessons only. Building hours for these dates come from the hours page."
-    },
-    {
-     "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
-     "source": "aquatics",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "DEC 21, 2026 – JAN 3, 2027 Swim School is closed for Winter Break.",
+     "quote": "Fri, 12/25/26 The Fitness Center is open 7:00 am – 3:00 pm for Christmas Day.",
      "source": "hours",
-     "reason": "Affects Swim School lessons only, not public swim."
-    },
-    {
-     "quote": "JAN 18, 2027 Swim School is closed for Martin Luther King Jr. Day.",
-     "source": "hours",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "FEB 15, 2027 Swim School is closed for Presidents’ Day.",
-     "source": "hours",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "MAR 29 – APR 4, 2027 Swim School is closed for Spring Break.",
-     "source": "hours",
-     "reason": "Lessons only."
-    },
-    {
-     "quote": "APR 21 – 22, 2027 Swim School is closed for Passover.",
-     "source": "hours",
-     "reason": "Lessons only. The building's own holiday notices are applied separately."
-    },
-    {
-     "quote": "MAY 31, 2027 Swim School is closed for Memorial Day.",
-     "source": "hours",
-     "reason": "Lessons only. The building's own holiday notice is applied separately."
-    },
-    {
-     "quote": "JUN 10 – 11, 2027 Swim School is closed for Shavuot.",
-     "source": "hours",
-     "reason": "Lessons only. The building's own holiday notices are applied separately."
-    },
-    {
-     "quote": "JUN 18, 2027 Swim School is closed for Juneteenth.",
-     "source": "hours",
-     "reason": "Lessons only."
+     "reason": "Date is before today."
     }
    ],
    "uncertain": [
-    "UNFAMILIAR PUBLIC SWIM aquatics: 'Adult Swim' Monday, Wednesday and Friday noon–1:30 pm, and Tuesday 11:30 am–12:30 pm, listed under Rec Pool Hours.",
-    "UNFAMILIAR PUBLIC SWIM hours: 'Adult Swim' Monday, Wednesday and Friday noon–1:30 pm, and Tuesday 11:30 am–12:30 pm.",
-    "UNFAMILIAR PUBLIC SWIM document-261013-aqu-poolschedules-oct26-jan27-updt-v2dm-pdf: 'ADULT SWIM' blocks in the Rec Pool on Monday, Tuesday, Wednesday and Friday.",
-    "Holiday hours are printed for the Fitness Center, not the pool. The pool usually closes 15 minutes before the Fitness Center, so on 12/25, 12/31, 1/1, 4/21, 5/31 and 6/10 swimming may end earlier than the recorded time.",
-    "Christmas Day (12/25, today): family and lap swim can only fall within 7:00 am–3:00 pm. The source does not say whether Friday's Adult Swim or other sessions run as usual on holidays.",
-    "No start or end date is printed for the schedule. The PDF file name suggests Oct 2026 to Jan 2027, so weekly times after January 2027 may change.",
-    "The 3rd Sunday early closing is printed with no end date. It was expanded from January through June 2027.",
-    "Swim School is closed Dec 21 – Jan 3 and on other listed dates. The source does not say whether the lesson areas in the pools open to the public then.",
-    "Lap lane availability varies by time of day and is subject to change. The lap rows mean at least one lane is shown as Lap Swim."
+    "UNFAMILIAR PUBLIC SWIM aquatics: 'Adult Swim', Monday, Wednesday & Friday Noon – 1:30 pm and Tuesday 11:30 am – 12:30 pm, listed under Rec Pool Hours.",
+    "UNFAMILIAR PUBLIC SWIM hours: the same 'Adult Swim' times are printed on the hours page.",
+    "UNFAMILIAR PUBLIC SWIM document-261013-aqu-poolschedules-oct26-jan27-updt-v2dm-pdf: 'ADULT SWIM' blocks in the rec pool.",
+    "No start or end date is printed on the schedule. The file name suggests Oct 2026 – Jan 2027, and the pages say 'Updated 11/18/26'.",
+    "Lap rows use the web page statement that lap swimming is available during Aquatics Center hours. The PDF shows the number of lanes varying through the day because of lessons and aqua fitness, and says availability is subject to change.",
+    "Page images were supplied for Monday to Thursday only. Friday to Sunday times rest on the web page summary; the PDF text is consistent with it but does not show block boundaries.",
+    "3rd Sunday early close (6:00 pm) has no end date. It was expanded from January to June 2027. It is printed under Aquatics Center hours, so rec and lap swim are both assumed to end at 6:00 pm.",
+    "Holiday hours are given for the Fitness Center, not the pool (Dec 31, Jan 1, Apr 21, May 31, Jun 10). The pool may close earlier than the building, for example 15 minutes before as on normal days.",
+    "Jan 18, Feb 15 and Jun 18, 2027: only Swim School closures are printed, so normal public swim hours are assumed."
    ]
   }
  ],

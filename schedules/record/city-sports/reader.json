@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Special Club Hours - Christmas DATE 12/25/2026 CLUB HOURS Closed",
-     "source": "clubhome-aspx"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "hours",
@@ -110,44 +99,29 @@
    ],
    "not_applied": [
     {
-     "quote": "Zumba® Class (Cindy) Cancelled 12/25 only1 … Cancellation Reason(s): 1Christmas 2New Years Eve",
+     "quote": "Cycle (Gordon) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
+     "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Cycle (Ardeshir) Cancelled 12/25 only1 … Cancellation Reason(s): 1Christmas 2New Years Eve",
+     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
+     "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Total Body (Patsy) Cancelled 12/25 only1 … Cancellation Reason(s): 1Christmas 2New Years Eve",
+     "quote": "Yoga (Kai Tu) Cancelled 1/1 only2 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
+     "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Yoga (Kai Tu) Cancelled 12/25 only1 … Cancellation Reason(s): 1Christmas 2New Years Eve",
+     "quote": "Zumba® Class (John) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
+     "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Cycle (Gordon) Cancelled 12/31 only2 … Cancellation Reason(s): 1Christmas 2New Years Eve",
+     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
-    },
-    {
-     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only2 … Cancellation Reason(s): 1Christmas 2New Years Eve",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
-    },
-    {
-     "quote": "Zumba® Class (John) Cancelled 12/31 only2 … Cancellation Reason(s): 1Christmas 2New Years Eve",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
-    },
-    {
-     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only2 … Cancellation Reason(s): 1Christmas 2New Years Eve",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation, not a swim session."
+     "reason": "Fitness class cancellation."
     }
    ],
    "uncertain": []

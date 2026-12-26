@@ -45,12 +45,21 @@
      "source": "sportsclubsanfrancisco"
     },
     {
+     "day": "friday",
+     "program": "access",
+     "from": "05:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Friday 5:00am – 9:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
      "day": "saturday",
      "program": "access",
      "from": "07:00",
      "to": "19:00",
      "pool": null,
-     "quote": "Saturday 7:00am – 7:00pm",
+     "quote": "Today 7:00am – 7:00pm",
      "source": "sportsclubsanfrancisco"
     },
     {
@@ -67,10 +76,10 @@
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "Friday has no labelled club hours. The list shows \"Today 5:00am – 9:00pm\" in the position before Saturday, so it is probably the day the page was saved, likely a Friday. It is not recorded as Friday's usual hours.",
-    "It is unclear whether \"Today 5:00am – 9:00pm\" applies to Friday 2026-12-25 (Christmas Day). The page prints no save date and no holiday notice, so no change is recorded. Confirm Christmas Day and other holiday hours with the club at (415) 633-3900.",
-    "No pool hours or swim schedule are printed, only the building's hours. Actual pool or lap swim times may differ.",
-    "The second list in the closed sections (Monday–Friday 9:00am – 8:00pm, Saturday–Sunday 9:00am – 5:00pm) has no label in the saved text. It appears to be the spa hours (the page has a \"SPA HOURS\" section, and a fresh fetch read them as spa hours), so it is not used."
+    "The page prints only club building hours. It lists an indoor pool but gives no pool hours or swim sessions, so lap or open swim times are unknown. The pool may not be open for all of the building's hours.",
+    "Saturday has no labelled row. It is taken from the 'Today' row (7:00am – 7:00pm) because 2026-12-26 is a Saturday, is not treated as a holiday, and no special hours are stated for it. This assumes the page was saved today.",
+    "No holiday hours or closures are printed, including for New Year's Eve (2026-12-31) or New Year's Day (2027-01-01). Regular hours on those dates are not confirmed.",
+    "A second set of hours (Monday–Friday 9:00am – 8:00pm, Saturday and Sunday 9:00am – 5:00pm) sits in a collapsed section. It appears to be the spa's hours (next to 'SPA HOURS See All Hours'), so it was not used."
    ]
   }
  ],

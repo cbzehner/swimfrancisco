@@ -18,7 +18,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "Mashouf Wellness Center Hours of Operation … Winter Break Facility Closure (12/19/2026 - 1/3/2027)",
+     "quote": "Winter Break Facility Closure (12/19/2026 - 1/3/2027)",
      "source": "facilities"
     },
     {
@@ -29,7 +29,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "Natatorium Hours of Operation … Winter Break Closure (12/19/2026 - 1/3/2027)",
+     "quote": "Winter Break Closure (12/19/2026 - 1/3/2027)",
      "source": "facilities"
     },
     {
@@ -46,34 +46,14 @@
    ],
    "not_applied": [
     {
-     "quote": "Mashouf Wellness Center Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: 6:30 a.m. – 7 p.m.",
+     "quote": "Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: 6:30 a.m. – 7 p.m.",
      "source": "facilities",
-     "reason": "The finals hours are in the past."
+     "reason": "Building special hours have passed."
     },
     {
-     "quote": "Natatorium Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 4 p.m.",
+     "quote": "Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 4 p.m.",
      "source": "facilities",
-     "reason": "The finals hours are in the past."
-    },
-    {
-     "quote": "Climbing Wall Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Thursday: 1 p.m. – 6 p.m. Friday - Sunday: Closed",
-     "source": "facilities",
-     "reason": "These past hours apply to the climbing wall."
-    },
-    {
-     "quote": "Climbing Wall Hours of Operation … Winter Break Closure (12/19/2026 - 1/3/2027)",
-     "source": "facilities",
-     "reason": "This notice applies to the climbing wall."
-    },
-    {
-     "quote": "Outdoor Resource Center (ORC) Hours of Operation … Fall 2026 Finals (12/14/2026 - 12/18/2026) Monday – Friday: Noon – 6 p.m.",
-     "source": "facilities",
-     "reason": "These past hours apply to the Outdoor Resource Center."
-    },
-    {
-     "quote": "Outdoor Resource Center (ORC) Hours of Operation … Winter Break Closure (12/19/2026 - 1/3/2027)",
-     "source": "facilities",
-     "reason": "This notice applies to the Outdoor Resource Center."
+     "reason": "Natatorium special hours have passed."
     }
    ],
    "uncertain": []
@@ -135,20 +115,18 @@
    "closed_days": [
     {
      "day": "saturday",
-     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) … Saturday – Sunday: Closed",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Saturday – Sunday: Closed",
      "source": "facilities"
     },
     {
      "day": "sunday",
-     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) … Saturday – Sunday: Closed",
+     "quote": "Natatorium Hours of Operation … Winter Break Hours (effective 1/4/2027) Saturday – Sunday: Closed",
      "source": "facilities"
     }
    ],
    "changes": [],
    "not_applied": [],
-   "uncertain": [
-    "The end date of the winter break hours is not printed."
-   ]
+   "uncertain": []
   }
  ],
  "other_pages": []

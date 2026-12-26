@@ -50,7 +50,7 @@
      "from": "05:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS Friday 05:00 AM - 09:00 PM",
+     "quote": "GYM HOURS … Friday 05:00 AM - 09:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -59,7 +59,7 @@
      "from": "06:00",
      "to": "20:00",
      "pool": null,
-     "quote": "GYM HOURS Saturday - Sunday 06:00 AM - 08:00 PM",
+     "quote": "GYM HOURS … Saturday - Sunday 06:00 AM - 08:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -68,50 +68,38 @@
      "from": "06:00",
      "to": "20:00",
      "pool": null,
-     "quote": "GYM HOURS Saturday - Sunday 06:00 AM - 08:00 PM",
+     "quote": "GYM HOURS … Saturday - Sunday 06:00 AM - 08:00 PM",
      "source": "potrero-sport"
     }
    ],
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m. Friday, December 25 - CLOSED Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "05:00",
-     "to": "18:00",
+     "from": "18:00",
+     "to": null,
      "pool": null,
-     "quote": "Monday - Thursday 05:00 AM - 10:00 PM … New Year’s Eve Thursday, December 31 - Closes at 6 p.m. Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours"
     }
    ],
    "not_applied": [
     {
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m. Friday, December 25 - CLOSED Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "Christmas Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "December 24 is past; December 26 reopening at the usual time does not change the weekly hours."
+     "reason": "Reopening at the usual time does not change the printed Saturday hours."
     },
     {
-     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m. Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "New Year’s Eve Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "January 1 reopening at the usual time does not change the weekly hours."
+     "reason": "Reopening at the usual time does not change the printed Friday hours."
     }
    ],
    "uncertain": [
-    "Pool-specific hours are not printed.",
-    "Holiday hours apply to most locations; the publisher says some gyms have alternate hours and to check the gym."
+    "Pool-specific hours are not printed. The holiday page says most locations follow these hours and some gyms have alternate hours; it does not confirm Potrero's December 31 hours."
    ]
   },
   {
@@ -137,7 +125,7 @@
      "from": "00:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "quote": "GYM HOURS … Tuesday - Thursday 12:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -146,7 +134,7 @@
      "from": "00:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "quote": "GYM HOURS … Tuesday - Thursday 12:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -155,7 +143,7 @@
      "from": "00:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "quote": "GYM HOURS … Tuesday - Thursday 12:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -164,7 +152,7 @@
      "from": "00:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS Friday 12:00 AM - 09:00 PM",
+     "quote": "GYM HOURS … Friday 12:00 AM - 09:00 PM",
      "source": "ocean-sport"
     },
     {
@@ -173,7 +161,7 @@
      "from": "05:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS Saturday - Sunday 05:00 AM - 09:00 PM",
+     "quote": "GYM HOURS … Saturday - Sunday 05:00 AM - 09:00 PM",
      "source": "ocean-sport"
     },
     {
@@ -182,46 +170,39 @@
      "from": "05:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS Saturday - Sunday 05:00 AM - 09:00 PM",
+     "quote": "GYM HOURS … Saturday - Sunday 05:00 AM - 09:00 PM",
      "source": "ocean-sport"
     }
    ],
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m. Friday, December 25 - CLOSED Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "00:00",
-     "to": "18:00",
+     "from": "18:00",
+     "to": null,
      "pool": null,
-     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM … New Year’s Eve Thursday, December 31 - Closes at 6 p.m. Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours"
     }
    ],
    "not_applied": [
     {
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m. Friday, December 25 - CLOSED Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
+     "quote": "Christmas Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "December 24 is past; December 26 reopening at 5 a.m. or the usual time does not change the weekly hours."
+     "reason": "Both stated reopening alternatives match the printed Saturday opening time."
+    },
+    {
+     "quote": "New Year’s Eve Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
+     "source": "holiday-hours",
+     "reason": "The applicable reopening time is unclear because Friday normally begins at midnight and the club is not open around the clock all week."
     }
    ],
    "uncertain": [
-    "Pool-specific hours are not printed.",
-    "Holiday hours apply to most locations; the publisher says some gyms have alternate hours and to check the gym.",
-    "On January 1, the source says reopening is at the usual time or 5 a.m. for a 24/7 club; Ocean's published week is not open 24/7, so the reopening time is unclear."
+    "Pool-specific hours are not printed. The holiday page says most locations follow these hours and some gyms have alternate hours; it does not confirm Ocean's December 31 hours.",
+    "The January 1 reopening time is unclear: Friday's usual opening is midnight, while the holiday notice specifies 5am for a 24/7 club."
    ]
   }
  ],

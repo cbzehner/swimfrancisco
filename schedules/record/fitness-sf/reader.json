@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "hours",
-     "program": null,
-     "from": "10:00",
-     "to": "14:00",
-     "pool": null,
-     "quote": "Friday, December 25 Christmas Day Embarcadero & Mid Market: CLOSED All Other Gyms: 10 am - 2 pm",
-     "source": "gym-and-facilities-updates"
-    },
-    {
      "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "hours",
@@ -112,31 +101,46 @@
     {
      "quote": "Labor Day Hours Monday, September 1st Embarcadero: CLOSED All Other Gyms: 7 am - 8 pm **No Group Fitness Classes",
      "source": "gym-and-facilities-updates",
-     "reason": "Past notice."
+     "reason": "Past holiday notice."
     },
     {
      "quote": "Labor day hours - Monday, 9/7 Embarcadero CLOSED All Other Gyms 7 AM - 8 PM **Group Classes will be limited from 9/4 - 9/7. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past notice."
+     "reason": "Past holiday notice."
     },
     {
      "quote": "THanksgiving Holiday Hours Updated as of 11/23/26 Thursday, November 26 Thanksgiving Day Embarcadero: CLOSED All Other Locations: 7 AM - 2 PM Friday, November 27 Black Friday Embarcadero: 7 AM - 8 PM All Other Locations: Normal Hours **Limited Group Fitness Classes 11/26 - 11/29. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past notice."
+     "reason": "Past holiday notice."
     },
     {
      "quote": "Sunday, December 20 FITNESS SF Employee Holiday Party Marin, Oakland, & Polk: 7 am - 3:30 pm All Other Gyms: 7 am - 4 pm",
      "source": "gym-and-facilities-updates",
-     "reason": "Past notice."
+     "reason": "Past special hours."
     },
     {
      "quote": "Thursday, December 24 Christmas Eve All Gyms: 7 am - 5 pm",
      "source": "gym-and-facilities-updates",
-     "reason": "Past notice."
+     "reason": "Past special hours."
+    },
+    {
+     "quote": "Friday, December 25 Christmas Day Embarcadero & Mid Market: CLOSED All Other Gyms: 10 am - 2 pm",
+     "source": "gym-and-facilities-updates",
+     "reason": "Past holiday notice."
+    },
+    {
+     "quote": "Pool (Fillmore Only) We will continue to follow state and local guidelines to ensure your safety. • Open swim and lessons will be added back consistent with state and local guidelines.",
+     "source": "gym-and-facilities-updates",
+     "reason": "No dates or session times are given."
+    },
+    {
+     "quote": "• Hot Tub will remain closed.",
+     "source": "gym-and-facilities-updates",
+     "reason": "This concerns the hot tub, not the pool."
     }
    ],
    "uncertain": [
-    "The sources do not print current pool-specific hours or drop-in swim times. Facility hours do not establish when the pool is open."
+    "The source prints building hours but no current pool-specific hours or timed swim sessions."
    ]
   }
  ],

@@ -17,204 +17,96 @@ access_notes = [ "Check the club page for current membership, guest access, and 
 access_summary = "24 Hour Fitness Ocean is a gym pool. The official club page lists an indoor lap pool, whirlpool, steam room, sauna, and current gym hours."
 
 [[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-07-06"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-22"
-last_verified_at = "2026-07-10"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "00:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "05:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "05:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-12-23"
-schedule_basis = "facility_hours"
-effective_end = "2026-12-23"
-last_verified_at = "2026-12-23"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "00:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "05:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "05:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2026-12-27"
+effective_end = "2026-12-31"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-30"
-last_verified_at = "2026-12-23"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "00:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "05:00"
-end = "21:00"
-label = "Gym hours"
+last_verified_at = "2026-12-26"
 
 [[extra.schedules.access_hours]]
 day = "sunday"
 start = "05:00"
 end = "21:00"
-label = "Gym hours"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "00:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "00:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "00:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-31"
+start = "00:00"
+end = "18:00"
+label = "Facility hours"
+reason = "Holiday Hours"
+reason_code = "holiday_hours"
 
 [[extra.schedules]]
-sessions = []
-closures = []
 effective_start = "2027-01-02"
+effective_end = "2027-01-08"
 schedule_basis = "facility_hours"
-effective_end = "2027-01-05"
-last_verified_at = "2026-12-23"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "05:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "00:00"
-end = "23:59"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "00:00"
-end = "21:00"
-label = "Gym hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "05:00"
-end = "21:00"
-label = "Gym hours"
+last_verified_at = "2026-12-26"
 
 [[extra.schedules.access_hours]]
 day = "sunday"
 start = "05:00"
 end = "21:00"
-label = "Gym hours"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "05:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "00:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "00:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "00:00"
+end = "23:59"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "00:00"
+end = "21:00"
+label = "Facility hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "05:00"
+end = "21:00"
+label = "Facility hours"
 
 [[extra.pricing]]
 label = "Gym member"
