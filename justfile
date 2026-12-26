@@ -13,7 +13,7 @@ sandbox-attach name="swimfrancisco":
 sandbox-exec name="swimfrancisco" *command:
     sandbox_name="$1"; shift; python3 scripts/sandbox.py exec "$sandbox_name" -- "$@"
 
-# Host Keychain -> sandbox proxy; profile is jev, extraction, or cloudflare.
+# Host Keychain -> sandbox proxy; profile is jev or cloudflare.
 sandbox-grant name profile:
     python3 scripts/sandbox.py grant "$1" --profile "$2"
 

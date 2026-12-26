@@ -19,7 +19,6 @@ WORKSPACE = "/home/agent/workspace"
 SBX = shutil.which("sbx") or str(Path.home() / ".local/bin/sbx")
 SECRET_PROFILES = {
     "jev": ("jev", "TYPESAFE_API_KEY", "api.typesafe.ai"),
-    "extraction": ("extraction", "OPENAI_API_KEY", "api.openai.com"),
     "cloudflare": ("infrastructure", "CLOUDFLARE_API_TOKEN", "api.cloudflare.com"),
 }
 INFRASTRUCTURE_KEYS = ("CLOUDFLARE_API_TOKEN", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY")

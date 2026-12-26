@@ -19,11 +19,11 @@ def test_default_profile_has_no_secrets():
     profiles = tomllib.loads((ROOT / "secretspec.toml").read_text())["profiles"]
     assert "default" not in profiles
     assert set(profiles["jev"]) == {"TYPESAFE_API_KEY"}
-    assert set(profiles["extraction"]) == {"OPENAI_API_KEY"}
+    assert "extraction" not in profiles
     assert set(profiles["infrastructure"]) == set(launcher.INFRASTRUCTURE_KEYS)
 
 
-@pytest.mark.parametrize("profile", ["jev", "extraction", "cloudflare"])
+@pytest.mark.parametrize("profile", ["jev", "cloudflare"])
 def test_proxy_grants_are_scoped_and_resolve_only_one_host_key(monkeypatch, profile):
     calls = []
     monkeypatch.setattr(launcher, "run", lambda *args, **kwargs: calls.append(args))
@@ -87,8 +87,9 @@ print("credential boundary passed")
 def test_proxy_metadata_never_crosses_sandbox_or_domain_boundaries(monkeypatch):
     records = {"custom_secrets": [
         {"scope": "test", "env": "TYPESAFE_API_KEY", "targets": ["api.typesafe.ai"], "placeholder": "sbx-cs-good"},
-        {"scope": "other", "env": "OPENAI_API_KEY", "targets": ["api.openai.com"], "placeholder": "sbx-cs-other"},
-        {"scope": "test", "env": "OPENAI_API_KEY", "targets": ["unrelated.example"], "placeholder": "sbx-cs-wrong-host"},
+        {"scope": "other", "env": "CLOUDFLARE_API_TOKEN", "targets": ["api.cloudflare.com"], "placeholder": "sbx-cs-other"},
+        {"scope": "test", "env": "CLOUDFLARE_API_TOKEN", "targets": ["unrelated.example"], "placeholder": "sbx-cs-wrong-host"},
+        {"scope": "test", "env": "OPENAI_API_KEY", "targets": ["api.openai.com"], "placeholder": "sbx-cs-retired"},
     ]}
     monkeypatch.setattr(launcher, "output", lambda *args: json.dumps(records).encode())
     assert launcher.proxy_flags("test") == ["--env", "TYPESAFE_API_KEY=sbx-cs-good"]

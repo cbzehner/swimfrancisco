@@ -55,9 +55,10 @@ function findFreePort() {
 async function waitForServer(url, child, logTail, timeoutMs = 60_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
-    if (child.exitCode !== null) {
+    if (child.exitCode !== null || child.signalCode !== null) {
       const tail = logTail().trim();
-      throw new Error(`wrangler dev exited early with code ${child.exitCode}${tail ? `\n${tail}` : ""}`);
+      const detail = child.signalCode ? `signal ${child.signalCode}` : `code ${child.exitCode}`;
+      throw new Error(`wrangler dev exited early with ${detail}${tail ? `\n${tail}` : ""}`);
     }
     try {
       const res = await fetch(url);
@@ -140,11 +141,11 @@ before(async () => {
 
 after(async () => {
   for (const browser of Object.values(browsers)) await browser?.close();
-  if (worker && worker.exitCode === null) {
+  if (worker && worker.exitCode === null && worker.signalCode === null) {
     const closed = new Promise((r) => worker.once("exit", r));
     worker.kill("SIGTERM");
     await Promise.race([closed, new Promise((r) => setTimeout(r, 5000).unref())]);
-    if (worker.exitCode === null) worker.kill("SIGKILL");
+    if (worker.exitCode === null && worker.signalCode === null) worker.kill("SIGKILL");
   }
   if (outDir) rmSync(outDir, { recursive: true, force: true });
   if (kvDir) rmSync(kvDir, { recursive: true, force: true });

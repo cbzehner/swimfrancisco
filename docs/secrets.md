@@ -49,14 +49,20 @@ The real API key is not copied into guest files or environment variables.
 Domain access does not limit the key's API permissions or spend; use a
 suitably scoped provider key.
 
-Local schedule runs (`just schedules-agents`) use logged-in `codex` and `claude`
-commands (see [`schedules/README.md`](../schedules/README.md)). Run them through
-`just sandbox-exec <name> devenv shell -- <command>`, or open a new session
-with `just sandbox-attach <name>`. These helpers read only registered placeholder
-metadata and pass it to the new guest process. Plain `sbx exec` and already
-open shells do not pick up newly granted placeholders. When the `jev` grant is
-active (`TYPESAFE_API_KEY` is set), `schedules/run.mjs` automatically enables
-paid Jev closure checks, including during `--preview`.
+Local schedule runs (`just schedules-agents`) run on the host with logged-in
+`codex` and `claude` commands (see [`schedules/README.md`](../schedules/README.md));
+the default sandbox installs only one agent CLI and does not allowlist publisher
+domains. To include the optional paid Jev closure check on the host, run:
+
+```sh
+secretspec run --provider keyring --profile jev -- just schedules-agents --preview
+```
+
+When `TYPESAFE_API_KEY` is present in the environment, `schedules/run.mjs`
+automatically enables paid Jev closure checks, including during `--preview`.
+Inside a sandbox, `just sandbox-exec <name> devenv shell -- <command>` or
+`just sandbox-attach <name>` picks up newly granted placeholders (plain `sbx exec`
+and already open shells do not).
 
 To replace the sandbox's default host Wrangler login with the dedicated
 Cloudflare token from the infrastructure profile:
