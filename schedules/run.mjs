@@ -24,6 +24,7 @@ import { doubts } from "./jev.mjs";
 import { detail } from "./alert.mjs";
 import { unfamiliar } from "./programs.mjs";
 import { reviewQuestions } from "./review-mail.mjs";
+import { decideVisit, loadVisits, publishVisit, saveVisits } from "./visits.mjs";
 import { pageErrors, schedulesFor, siteByPool, siteTimes, updatePage } from "./pages.mjs";
 import { splitFrontMatter } from "../scripts/lib/spot-frontmatter.mjs";
 
@@ -33,6 +34,9 @@ const REREAD_DAYS = 14;
 
 export const pacificToday = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(now);
 export const loadPublishers = async (root = ROOT) => parse(await readFile(join(root, "schedules/publishers.toml"), "utf8")).publisher;
+/** Places read for visitor hours and prices, in the shape the read phase takes. */
+export const loadVisitPlaces = async (root = ROOT) => (parse(await readFile(join(root, "schedules/publishers.toml"), "utf8")).visit ?? [])
+  .map((place) => ({ ...place, visit: true, pools: [{ id: place.id, name: place.name }] }));
 const json = async (path) => JSON.parse(await readFile(path, "utf8"));
 const save = (path, value) => writeFile(path, `${JSON.stringify(value, null, 1)}\n`);
 
@@ -87,9 +91,10 @@ const EXTRA_PAGES = 5;
 
 /**
  * Phase one. Saves a new record when both agents read a changed source, and returns
- * the state phase two needs. Holds no permission to change a page.
+ * the state phase two needs. Holds no permission to change a page. `again(record)` asks for
+ * a new reading of an unchanged source.
  */
-export async function readPublisher({ publisher, browser, today, root = ROOT, agents = { read, check }, asked = instructions, veto = null, captureWith = capture }) {
+export async function readPublisher({ publisher, browser, today, root = ROOT, agents = { read, check }, asked = instructions, veto = null, captureWith = capture, again = () => false }) {
   const directory = join(root, "schedules/record", publisher.id);
   const work = await mkdtemp(join(tmpdir(), `swim-${publisher.id}-`));
   try {
@@ -151,7 +156,7 @@ export async function readPublisher({ publisher, browser, today, root = ROOT, ag
       return changed ? { status: "unread", missing, errors: [`a page changed while others could not be captured: ${missing.map(({ url }) => url).join(", ")}`] }
         : { status: "unreachable", missing };
     }
-    const instructed = await asked();
+    const instructed = await asked(publisher);
     const doubleCheck = async (record) => {
       if (!veto) return {};
       try {
@@ -161,7 +166,7 @@ export async function readPublisher({ publisher, browser, today, root = ROOT, ag
         return { notes: [`The closure double-check did not run: ${error.message}`] };
       }
     };
-    if (previous?.fingerprint === fingerprint(sources) && previous.instructions === instructed && addDays(previous.read_on, REREAD_DAYS) > today && !pending.length) {
+    if (previous?.fingerprint === fingerprint(sources) && previous.instructions === instructed && addDays(previous.read_on, REREAD_DAYS) > today && !pending.length && !again(previous)) {
       if (veto && !previous.suspected) {
         // A retry never extends the reading or requires the two readers again.
         const { reader, checker, ...metadata } = previous;
@@ -260,6 +265,32 @@ export async function publishPublisher({ publisher, state, today, root = ROOT, p
   return result;
 }
 
+/** A disagreement is read again the next day, not reused for two weeks. */
+export const unsettled = (visit, today) => (record) => {
+  if (record.read_on >= today) return false;
+  try { return Object.keys(decideVisit({ visit, record, today }).held).length > 0; } catch { return true; }
+};
+
+/** Phase two for visitor hours and prices. They share one data file, so they are saved together. */
+export async function publishVisits({ visits, states, today, root = ROOT, preview = false }) {
+  const file = join(root, "data/visits.json");
+  const before = await loadVisits(file);
+  const entries = { ...before };
+  const results = [];
+  for (const visit of visits) {
+    const { [visit.id]: old = {} } = before;
+    const state = states[visit.id] ?? { status: "failed", errors: ["nothing was read"] };
+    const { result, entry } = await loadRecord(join(root, "schedules/record", visit.id))
+      .then((record) => publishVisit({ visit, record, state, old, today }))
+      // A source we saw but cannot decide from comes down. One nobody saw runs out.
+      .catch((error) => publishVisit({ visit, record: null, state: { ...state, errors: [error.message.split("\n")[0]] }, old, today }));
+    results.push(result);
+    if (visit.live) entries[visit.id] = entry;
+  }
+  if (!preview && visits.some(({ live }) => live)) await saveVisits(file, entries);
+  return results;
+}
+
 const UNCHECKED = "The review escalation check did not run or its evidence changed. Unchecked questions were not queued, and the next run retries.";
 
 /**
@@ -344,7 +375,7 @@ export function report(results, today) {
     lines.push(`## ${result.publisher}: ${result.status}${result.live ? "" : " (not live)"}`, "");
     for (const { url, error } of result.missing) lines.push(`- Not captured: ${detail(url)} (${detail(error)})`);
     for (const url of result.unread) lines.push(`- Found by the checker but not read: ${detail(url)}`);
-    for (const source of result.programs) lines.push(`- Possible unmapped public swim program in ${source}. Read the source.`);
+    for (const source of result.programs ?? []) lines.push(`- Possible unmapped public swim program in ${source}. Read the source.`);
     for (const error of result.errors) lines.push(`- Error: ${detail(error)}`);
     for (const note of result.notes) lines.push(`- ${detail(note)}`);
     for (const [id, { published, held, last }] of pools) {
@@ -360,8 +391,9 @@ async function main() {
   const args = process.argv.slice(2);
   const only = args.includes("--only") ? args[args.indexOf("--only") + 1]?.split(",") : null;
   const phase = ["read", "publish"].includes(args[0]) ? args[0] : "both";
-  const publishers = (await loadPublishers()).filter(({ id }) => !only || only.includes(id));
-  if (!publishers.length || (only && publishers.length !== only.length)) throw new Error("Unknown publisher");
+  const wanted = ({ id }) => !only || only.includes(id);
+  const [publishers, visits] = [(await loadPublishers()).filter(wanted), (await loadVisitPlaces()).filter(wanted)];
+  if (only ? publishers.length + visits.length !== only.length : !publishers.length) throw new Error("Unknown publisher");
   const directory = join(ROOT, "tmp/schedule-run");
   await mkdir(directory, { recursive: true });
   if (phase !== "publish") {
@@ -372,8 +404,11 @@ async function main() {
     let locked;
     const agents = { check, read: async (job) => { await (locked ??= proveLocked()); return read(job); } };
     try {
-      const states = await Promise.all(publishers.map(async (publisher) => [publisher.id,
-        await escalationState({ publisher, today, state: await readPublisher({ publisher, browser, today, agents, veto }) })]));
+      const states = await Promise.all([
+        ...publishers.map(async (publisher) => [publisher.id,
+          await escalationState({ publisher, today, state: await readPublisher({ publisher, browser, today, agents, veto }) })]),
+        ...visits.map(async (visit) => [visit.id, await readPublisher({ publisher: visit, browser, today, agents, again: unsettled(visit, today) })]),
+      ]);
       await save(join(directory, "state.json"), { today, publishers: Object.fromEntries(states) });
     } finally {
       await browser.close();
@@ -385,6 +420,7 @@ async function main() {
   const results = await Promise.all(publishers.map((publisher) => publishPublisher({
     publisher, state: states[publisher.id] ?? { status: "failed", errors: ["nothing was read"] }, today, preview: args.includes("--preview") })));
   if (!args.includes("--preview")) for (const result of results) await saveReview(result, { today, escalation: states[result.publisher]?.escalation });
+  results.push(...await publishVisits({ visits, states, today, preview: args.includes("--preview") }));
   await save(join(directory, "results.json"), { today, results });
   await writeFile(join(directory, "report.md"), report(results, today));
   console.log(report(results, today));

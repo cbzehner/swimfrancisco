@@ -142,3 +142,33 @@ pools = [
   { id = "24-hour-fitness-potrero", name = "Potrero Sport" },
   { id = "24-hour-fitness-ocean", name = "Ocean Sport" },
 ]
+
+# Visitor hours and prices. The same two agents read these with VISITS.md, apart from
+# swim schedules, and data/visits.json holds what they agree on.
+#
+# groups   what to read here: "hours", "fees" or "payment".
+# not      another place this one's pages describe. A quote that names it is refused.
+
+[[visit]]
+id = "south-end"
+name = "South End Rowing Club"
+groups = ["hours", "fees"]
+not = "dolphin"
+domains = ["serc.com"]
+pages = ["https://serc.com/faq", "https://serc.com/"]
+
+[[visit]]
+id = "dolphin-club"
+name = "Dolphin Club"
+groups = ["hours", "fees"]
+not = "south end"
+domains = ["dolphinclub.org"]
+pages = ["https://dolphinclub.org/swimming/", "https://dolphinclub.org/"]
+
+[[visit]]
+id = "city-pools"
+name = "San Francisco Recreation and Parks, city pools"
+groups = ["fees", "payment"]
+domains = ["recpark.sf.gov", "sfrecpark.org"]
+follow = '/DocumentCenter/View/\d+'
+pages = ["https://recpark.sf.gov/482/Swimming-Pools"]

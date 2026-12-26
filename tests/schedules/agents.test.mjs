@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile, chmod } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { check, proveLocked, read, refuseSecrets } from "../../schedules/agents.mjs";
+import { check, instructions, proveLocked, read, refuseSecrets } from "../../schedules/agents.mjs";
 
 // Stand-in programs that record how they were started.
 async function programs(t, answer) {
@@ -92,4 +92,19 @@ test("a successful group's discoveries survive another group failing", async (t)
     assert.deepEqual(error.other_pages, other_pages);
     return true;
   });
+});
+
+test("visitor hours and prices have their own playbook and schema, and no browsing", async (t) => {
+  const calls = await programs(t, { pools: [{ pool: "pool-0" }], other_pages: [] });
+  const { publisher, ...rest } = job(1);
+  const visit = { ...publisher, visit: true, groups: ["hours"] };
+  await read({ publisher: visit, ...rest });
+  await check({ publisher: visit, ...rest });
+  const [reader, checker] = await calls();
+  assert.match(reader.args[reader.args.indexOf("--output-schema") + 1], /visits\.schema\.json$/);
+  const pools = JSON.parse(checker.args[checker.args.indexOf("--json-schema") + 1]).properties.pools.items.properties;
+  assert.ok(pools.fees && !pools.weekly);
+  assert.equal(checker.args[checker.args.indexOf("--tools") + 1], "Read");
+  assert.equal(checker.args[checker.args.indexOf("--allowedTools") + 1], "Read(./**)");
+  assert.notEqual(await instructions(visit), await instructions(publisher));
 });

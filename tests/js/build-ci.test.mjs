@@ -654,6 +654,7 @@ test("only regular schedule data skips the code tests; any doubt runs them all",
   assert.equal(changeScope(full, read, git), "data");
   assert.equal(deletion([`${record}/document-30660.pdf`], read), "data");
   assert.equal(deletion([`${record}/reader.json`], read), "code");
+  assert.equal(generatedSchedulePath("data/visits.json"), true);
   assert.equal(generatedSchedulePath("schedules/run.mjs"), false);
   assert.equal(generatedSchedulePath("schedules/record/rec-park/run.mjs"), false);
   git(["checkout", "-q", "--detach", code]);

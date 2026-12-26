@@ -1,0 +1,299 @@
+{
+  "type": "object",
+  "properties": {
+    "pools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pool": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "enum": [
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday",
+                    "sunday"
+                  ]
+                },
+                "from": {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "season_start": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                },
+                "season_end": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "day",
+                "from",
+                "to",
+                "season_start",
+                "season_end",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "holidays_closed": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "quote",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_date": {
+                  "type": "string",
+                  "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                },
+                "end_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start_date",
+                "end_date",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "fees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "who": {
+                  "type": "string",
+                  "enum": [
+                    "day_use",
+                    "child",
+                    "adult",
+                    "senior",
+                    "medi_cal"
+                  ]
+                },
+                "age_min": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "age_max": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "how": {
+                  "type": "string",
+                  "enum": [
+                    "any",
+                    "cash_or_check",
+                    "card",
+                    "square"
+                  ]
+                },
+                "cents": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "who",
+                "age_min",
+                "age_max",
+                "how",
+                "cents",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "fees_from": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "date",
+                  "quote",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_fees_from": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                  },
+                  "quote": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "date",
+                  "quote",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "how": {
+                  "type": "string",
+                  "enum": [
+                    "cash",
+                    "exact_cash",
+                    "check",
+                    "card"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "how",
+                "quote",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unclear": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "hours",
+                "fees",
+                "payment"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pool",
+          "hours",
+          "holidays_closed",
+          "exceptions",
+          "fees",
+          "fees_from",
+          "next_fees_from",
+          "payment",
+          "unclear"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "pools"
+  ],
+  "additionalProperties": false
+}
