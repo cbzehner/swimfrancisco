@@ -45,6 +45,13 @@ function underHeading(text, quote) {
   return false;
 }
 
+/** Whether a sentence with two prices names them in the same order as the ways to pay. */
+function pricesInOrder(quote, one, other) {
+  const at = ({ how, cents }) => [quote.search(PAYS[how][0]), [...quote.matchAll(/\$\s?[\d,]+(?:\.\d\d)?/g)].find(([text]) => amounts(text)[0] === cents)?.index ?? -1];
+  const [[method, price], [otherMethod, otherPrice]] = [at(one), at(other)];
+  return [method, price, otherMethod, otherPrice].includes(-1) || (method < otherMethod) === (price < otherPrice);
+}
+
 /** What is wrong with one reading's evidence, for each group. */
 function problems(reading, visit, bundle) {
   const found = { hours: [], fees: [], payment: [] };
@@ -89,6 +96,8 @@ function problems(reading, visit, bundle) {
   }
   // Every price in a quote must be read, so "$12 cash or $13 by card" cannot give two prices of $12.
   if (reading.fees.some((row) => amounts(row.quote).some((cents) => !reading.fees.some((other) => other.cents === cents)))) found.fees.push("A quote prints a price that was not read");
+  const tiers = reading.fees.filter(({ how }) => how !== "any");
+  if (tiers.some((row) => tiers.some((other) => other.who === row.who && other.how !== row.how && other.cents !== row.cents && !pricesInOrder(row.quote, row, other)))) found.fees.push("A price is matched to the wrong way to pay");
   // The page itself may print a card price that neither quote includes.
   const tiered = [...pages.values()].some(([text]) => /\$\d+(?:\.\d\d)?[^.\n]{0,60}\b(?:square|cards?)\b|\bcards?\b[^.\n]{0,20}\$\d/i.test(text));
   if (reading.fees.length && tiered && !reading.fees.some(({ how }) => ["card", "square"].includes(how))) found.fees.push("The page prints a card price that was not read");
@@ -133,13 +142,13 @@ const build = {
       exceptions: datesBetween(today, until).filter((date) => now.some(({ day }) => day === weekday(date))
         && exceptions.some(({ start_date, end_date }) => start_date <= date && (!end_date || date <= end_date))) } };
   },
-  fees({ rows, readings, today, through, readOn }) {
+  fees({ rows, readings, today, through }) {
     if (new Set(rows.map(({ who, how }) => `${who} ${how}`)).size < rows.length || (rows.some(({ how }) => how === "any") && rows.some(({ how }) => how !== "any"))) return { reason: "One visitor has two prices" };
     const [from, other] = readings.map((reading) => reading.fees_from?.date);
     if (from !== other) return { reason: "The two readings give different start dates" };
     if (from > today) return { waiting: `New prices start on ${from}` };
     // One reading is enough here, because a later price list only shortens what is shown.
-    const next = readings.map((reading) => reading.next_fees_from?.date).filter((date) => date > readOn).sort()[0];
+    const next = readings.map((reading) => reading.next_fees_from?.date).filter((date) => date && (!from || date > from)).sort()[0];
     if (next <= today) return { reason: "New prices have started" };
     return { value: { through: next && addDays(next, -1) < through ? addDays(next, -1) : through, prices: rows.toSorted((a, b) => a.cents - b.cents || (a.age_min ?? 0) - (b.age_min ?? 0)) } };
   },
@@ -159,7 +168,7 @@ export function decideVisit({ visit, record, today }) {
     const [rows, other] = readings.map(facts[group]);
     if (!same(rows, other)) reasons.push("The two readings differ");
     else if (!rows.length) reasons.push("Nothing was found");
-    const { value, reason, waiting } = reasons.length ? {} : build[group]({ rows, readings, today, through: addDays(today, UNDATED_DAYS - 1), readOn: record.read_on });
+    const { value, reason, waiting } = reasons.length ? {} : build[group]({ rows, readings, today, through: addDays(today, UNDATED_DAYS - 1) });
     if (reason) reasons.push(reason);
     if (reasons.length) result.held[group] = [...new Set(reasons)];
     else if (waiting) result.waiting.push(waiting);
@@ -195,9 +204,10 @@ export function publishVisit({ visit, record, state, old = {}, today }) {
   // The source changed and nobody has read it, so what it used to say comes down.
   if (state.status === "unread" || !record) return { result, entry: {} };
   const { shown, held, waiting } = decideVisit({ visit, record, today });
-  result.notes.push(...waiting, ...Object.entries(shown).map(([group, value]) => describe(group, value)));
   result.errors.push(...Object.entries(held).map(([group, reasons]) => `${visit.id} ${group}: ${reasons.join(". ")}`));
-  return { result, entry: Object.fromEntries(Object.entries(shown).map(([group, value]) => [group, settle(old[group], value, today)])) };
+  const entry = Object.fromEntries(Object.entries(shown).map(([group, value]) => [group, settle(old[group], value, today)]));
+  result.notes.push(...waiting, ...Object.entries(entry).map(([group, value]) => describe(group, value)));
+  return { result, entry };
 }
 
 export async function loadVisits(file) {

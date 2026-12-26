@@ -47,10 +47,10 @@ const PLACES = {
 const TODAY = "2026-12-25";
 
 /** Decide with one change to the reader's answer, the checker's, or both. */
-function decide(id, { reader = () => {}, checker = () => {}, both = () => {}, text, today = TODAY, readOn = today } = {}) {
+function decide(id, { reader = () => {}, checker = () => {}, both = () => {}, text, today = TODAY } = {}) {
   const { visit, answer, text: page } = PLACES[id];
   const pools = [reader, checker].map((edit) => { const given = answer(); both(given); edit(given); return { pools: [given], other_pages: [] }; });
-  return decideVisit({ visit, today, record: { read_on: readOn, reader: pools[0], checker: pools[1], bundle: { sources: [{ id: "page", text: text ?? page }] } } });
+  return decideVisit({ visit, today, record: { reader: pools[0], checker: pools[1], bundle: { sources: [{ id: "page", text: text ?? page }] } } });
 }
 const held = (id, options) => decide(id, options).held;
 
@@ -108,6 +108,7 @@ test("one reader is enough to warn of a closed day, and none to invite", () => {
 const wrong = {
   "words that are not on the page": ["dolphin-club", "fees", (a) => { a.fees[0].quote = "Visitors pay $12.00 in cash or check"; }],
   "a price its quote does not print": ["dolphin-club", "fees", (a) => { a.fees[0].cents = 1100; }],
+  "cash and card prices the wrong way round": ["dolphin-club", "fees", (a) => { [a.fees[0].cents, a.fees[1].cents] = [1267, 1200]; }],
   "a rounded price": ["dolphin-club", "fees", (a) => { a.fees[1].cents = 1200; }],
   "only the cheaper of two prices": ["dolphin-club", "fees", (a) => { a.fees = [{ ...a.fees[0], how: "any" }]; }],
   "another club's days": ["dolphin-club", "hours", (a) => { a.hours = [row("tuesday", "09:00", "17:00", null, null, HOURS)]; }],
@@ -125,6 +126,23 @@ const wrong = {
   "a source it calls unclear": ["city-pools", "fees", (a) => { a.unclear = ["fees"]; }],
 };
 for (const [name, [id, group, both, text]] of Object.entries(wrong)) test(`both agents giving ${name} is held`, () => assert.deepEqual(Object.keys(held(id, { both, text })), [group]));
+
+test("a price before its way to pay is matched too", () => {
+  const text = "Public day users pay $12 in cash/check and deposit it in the safe OR pay $13 by Square.";
+  const tiers = (cash, square) => (answer) => { answer.fees = [["cash_or_check", cash], ["square", square]].map(([how, cents]) => ({ ...answer.fees[0], how, cents, quote: text })); };
+  assert.equal(held("dolphin-club", { text: `${DOLPHIN.split("\nAll non")[0]}\n${HOLIDAYS}\n${text}`, both: tiers(1200, 1300) }).fees, undefined);
+  assert.ok(held("dolphin-club", { text: `${DOLPHIN.split("\nAll non")[0]}\n${HOLIDAYS}\n${text}`, both: tiers(1300, 1200) }).fees);
+});
+
+test("ways to pay can share a price, and age groups can each have their own", () => {
+  const club = DOLPHIN.split("\nAll non")[0];
+  const shared = "Visitors pay $12 by cash or check, or $13 by card or Square.";
+  const three = (answer) => { answer.fees = [["cash_or_check", 1200], ["card", 1300], ["square", 1300]].map(([how, cents]) => ({ ...answer.fees[0], how, cents, quote: shared })); };
+  assert.equal(held("dolphin-club", { text: `${club}\n${shared}`, both: three }).fees, undefined);
+  const lines = { senior: "Senior drop-in: $8 cash or check, $10 card", adult: "Adult drop-in: $10 cash or check, $12 card" };
+  const groups = (answer) => { answer.fees_from = null; answer.fees = [["senior", 800, 1000], ["adult", 1000, 1200]].flatMap(([who, cash, card]) => [["cash_or_check", cash], ["card", card]].map(([how, cents]) => ({ who, age_min: null, age_max: null, how, cents, ...cite(lines[who]) }))); };
+  assert.equal(held("city-pools", { text: `${lines.senior}\n${lines.adult}\n${PAY}`, both: groups }).fees, undefined);
+});
 
 test("member hours are not visitor hours", () => {
   const text = `${DOLPHIN}\nThe club is open every Monday 5 a.m.-10 p.m. to members.`;
@@ -151,8 +169,11 @@ test("prices end the day before a printed increase, and are read again when it s
   // One reader is enough: it only shortens what is shown.
   const before = decide("city-pools", { text, reader: later, today: "2027-06-25" });
   assert.equal(before.shown.fees.through, "2027-06-30");
-  const started = decide("city-pools", { text, reader: later, readOn: "2027-06-25", today: "2027-07-01" });
+  const started = decide("city-pools", { text, reader: later, today: "2027-07-01" });
   assert.deepEqual(started.held, { fees: ["New prices have started"] });
+  // The same page, read again that day, still prints only the old prices.
+  const late = decide("city-pools", { text, both: later, today: "2027-07-01" });
+  assert.deepEqual(late.held, { fees: ["New prices have started"] });
 });
 
 test("readings that disagree on when prices start are held", () => {
@@ -186,8 +207,9 @@ test("quiet days change nothing until a week is left, and call no agent", async 
   const { world, run, file } = await place(t);
   await run(TODAY);
   const first = await file();
-  await run("2026-12-31");
+  const quiet = await run("2026-12-31");
   assert.deepEqual(await file(), first);
+  assert.match(report([quiet], "2026-12-31"), /fees through 2027-01-07/, "the report shows what the file holds");
   await run("2027-01-01");
   assert.equal((await file())["dolphin-club"].fees.through, "2027-01-14");
   assert.equal(world.calls, 2);

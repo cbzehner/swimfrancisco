@@ -17,10 +17,14 @@ printed first and last day as MM-DD. Otherwise use null for both.
 
 `holidays_closed`: the sentence that says visitors cannot come on public holidays, or null.
 
-`exceptions`: dates from today on when the usual visitor hours do not apply, for any
-reason: closed, closing early, a private event. List only dates the notice names. "Closed
-Friday, back on Monday" names Friday alone. The quote prints each date you give. Leave out dates that are already past. For one
-day, `end_date` is the same as `start_date`. Use null only for "until further notice". Holidays the place lists by date belong here.
+`exceptions`: dates when the usual visitor hours do not apply, for any reason: closed,
+closing early, a private event. Holidays the place lists by date belong here.
+
+- List only dates the notice names. "Closed Friday, back on Monday" names Friday alone.
+- Give the dates as printed, and quote each one. If a notice is still running, its start
+  date can be past. Leave out a notice that ended before today.
+- For one day, `end_date` is the same as `start_date`. Use null only for "until further
+  notice".
 
 ## Fees
 
@@ -38,7 +42,8 @@ For city pools, use only the drop-in price for recreation and lap swim.
 Use the price list in effect today. Use a later one only if no current one is printed.
 
 - `fees_from`: the start date printed for the list you used, with its quote, or null.
-- `next_fees_from`: the start date of a later price list or increase, with its quote, or null.
+- `next_fees_from`: the start date of a price list or increase after the one you used, with
+  its quote, or null. Give it even if that date has arrived and the new prices are missing.
 
 `payment`: how a visitor can pay at the door, one row each: `cash`, `exact_cash`, `check`
 or `card`.
