@@ -1163,3 +1163,51 @@ def test_llms_txt_points_agents_at_canonical_swim_pages(built_site: Path) -> Non
     assert "https://swimfrancisco.com/sitemap.xml" in llms
     assert "https://swimfrancisco.com/spots/aquatic-park/" in llms
     assert "https://swimfrancisco.com/spots/garfield-pool/" in llms
+
+
+def test_access_exceptions_only_window_omits_unverified_fallback(tmp_path: Path) -> None:
+    _require_zola()
+    site = tmp_path / "site"
+    site.mkdir()
+    shutil.copy(ROOT / "config.toml", site / "config.toml")
+    shutil.copytree(ROOT / "templates", site / "templates")
+    shutil.copytree(ROOT / "data", site / "data")
+    shutil.copytree(ROOT / "static", site / "static")
+    (site / "i18n").mkdir()
+    shutil.copy(ROOT / "i18n" / "locales.toml", site / "i18n" / "locales.toml")
+    shutil.copytree(ROOT / "content", site / "content")
+    (site / "content" / "spots" / "balboa-pool.md").write_text(
+        '+++\n'
+        'title = "Balboa Pool"\n'
+        'slug = "balboa-pool"\n'
+        '[extra]\n'
+        'type = "pool"\n'
+        'subtype = "indoor"\n'
+        'address = "1 Pool Way"\n'
+        'locale_label = "SF"\n'
+        'lat = 37.77\n'
+        'lng = -122.42\n'
+        'website = "https://example.org/pool"\n'
+        'access_mode = "public"\n'
+        'payment_model = "session"\n'
+        '[[extra.schedules]]\n'
+        'effective_start = "2027-01-11"\n'
+        'effective_end = "2027-01-13"\n'
+        'schedule_basis = "pool_hours"\n'
+        'sessions = []\n'
+        'closures = []\n'
+        '[[extra.schedules.access_exceptions]]\n'
+        'date = "2027-01-12"\n'
+        'start = "08:00"\n'
+        'end = "14:00"\n'
+        'label = "Pool hours"\n'
+        'reason = "Access hours change"\n'
+        'reason_code = "access_change"\n'
+        '+++\n'
+    )
+    out = tmp_path / "public"
+    result = subprocess.run(["zola", "build", "--output-dir", str(out), "--force"], cwd=site, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    rendered = (out / "spots" / "balboa-pool" / "index.html").read_text()
+    assert "08:00–14:00" in rendered
+    assert "Schedule not yet verified." not in rendered
