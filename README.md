@@ -9,7 +9,8 @@ Pool hours are derived from official facility sources and may be wrong. The boar
 Use [`schedules/README.md`](schedules/README.md) for the current schedule runbook:
 `content/spots/*.md` is the canonical schedule data, while `schedules/record/<publisher>/`
 retains captured sources and dual-agent readings. Run `just schedules-agents --preview`
-for a dry run and `just check` before publishing code changes. Historical pre-retirement
+to preview decisions without editing pages (it still invokes agents when readings need
+refreshing), and run `just check` before publishing code changes. Historical pre-retirement
 snapshots from the retired Python extractor are preserved at Git tag `legacy-schedules-archive`.
 [`docs/deploy.md`](docs/deploy.md) is the deployment boundary.
 
@@ -30,7 +31,7 @@ schedules/       Dual-agent JS schedule pipeline and publisher records
 scripts/         generators and smoke checks run by just/npm
 terraform/       Cloudflare KV, DNS, and custom-domain state
 tests/           Python, node:test, and real-browser suites
-docs/            spec.md, deploy.md, schedules.md, testing-webkit.md, …
+docs/            spec.md, deploy.md, testing-webkit.md, …
 ```
 
 ## Local development
@@ -68,7 +69,7 @@ repository's devenv and dependency lockfiles.
 ## Tests
 
 ```sh
-just test-python      # Python pipeline + site-render tests
+just test-python      # site-render, Worker mapping, CI and sandbox contract tests
 just test-js          # pure rules/controllers + isolated Worker HTTP contracts (node:test)
 just typecheck-worker # Worker TypeScript
 just test-browser     # WebKit + Chromium regressions and local-Worker user journeys
@@ -88,7 +89,7 @@ Pushes to `main` auto-deploy through Cloudflare Workers Builds after CI passes f
 
 ## Adding or updating spots
 
-Create a new file at `content/spots/<slug>.md` with TOML frontmatter. See `docs/spec.md` for the full schema (fields differ between `type = "pool"` and `type = "open_water"`). Rebuild with `zola build`.
+Create a new file at `content/spots/<slug>.md` with TOML frontmatter, add matching entries to `i18n/spots/*.toml`, and rebuild with `just build`. See `docs/spec.md` for the full schema (fields differ between `type = "pool"` and `type = "open_water"`).
 
 For new **open-water** spots, regenerate the committed Worker station mapping with `node scripts/generate-worker-spots.mjs` (also run by `just typecheck-worker`); `tests/test_worker_spots.py` fails if it drifts. Pools do not need worker changes.
 

@@ -7,9 +7,9 @@ swimfrancisco.com — a live-updating database of all the places to swim in San 
 
 - **Static site:** Zola served by a single Cloudflare Worker in the Workers Builds model
 - **Live data:** Cloudflare Worker (TypeScript), hourly cron, KV storage
-- **Schedule extraction:** Python (devenv + uv) with OpenAI PDF extraction, reviewed `reviewed.json`, and projection into `content/spots/*.md`
+- **Schedule extraction:** Dual-agent Node.js pipeline under `schedules/` writing verified hours into `content/spots/*.md`
 - **Domain:** swimfrancisco.com on Cloudflare
-- **Dev environment:** devenv + uv
+- **Dev environment:** devenv (Nix)
 
 ## Data
 
@@ -71,7 +71,7 @@ payment_model = "session"          # session | membership | free | ...
 effective_start = "2026-03-17"
 effective_end = "2026-06-06"       # optional; open-ended when omitted
 schedule_basis = "swim_schedule"
-last_verified_at = "2026-04-19"    # last attestation (human review or CI publish-pending)
+last_verified_at = "2026-04-19"    # last dual-agent or manual verification date
 
 [[extra.schedules.sessions]]
 day = "tuesday"
@@ -106,8 +106,8 @@ label = "Building open"
 Description of the pool.
 ```
 
-The canonical schema is `schedule-tools/src/schedules/schemas/reviewed-snapshot.json`;
-`schedule-tools` projects reviewed data into these pages.
+Pool schedule pages are maintained by the dual-agent pipeline under `schedules/`;
+see [`schedules/README.md`](../schedules/README.md).
 
 ### Data Model — Open Water
 
@@ -251,20 +251,19 @@ See `worker/src/*.ts` for exact URLs and parsers.
 
 ## Schedule Extraction
 
-The pool schedule extractor is a local and CI-runnable Python CLI under
-`schedule-tools/`. It fetches SF Rec & Park PDFs, runs OpenAI against the PDF
-with a JSON schema, stores source/provider/review artifacts under
-`data/<slug>/<date>-<sha12>/`, and projects `reviewed.json` into
-`content/spots/*.md`. Unique, unambiguous Rec & Park grids are attested by CI
-(`schedules publish-pending`); anything flagged waits for human review.
-See `docs/schedules.md`.
+Pool schedules are read and verified daily by the dual-agent JS pipeline under
+`schedules/` (`.github/workflows/schedules.yml`), which captures official
+sources into `schedules/record/<publisher>/`, requires dual-agent agreement and
+deterministic checks before publishing to `content/spots/*.md`, and promotes
+accepted commits to `main` behind exact-commit CI. See
+[`schedules/README.md`](../schedules/README.md).
 
 ## Deploy
 
 See [`docs/deploy.md`](deploy.md) for the deploy runbook; it is the single
 description of how the site ships.
 
-- **Schedules:** a weekly GitHub Action (Mondays, 16:00 UTC) extracts, verifies, and pushes accepted changes straight to `main` behind exact-commit CI. Unclear closures get a draft review PR instead. `workflow_dispatch` still runs on demand. See [`docs/schedules.md`](schedules.md).
+- **Schedules:** a daily GitHub Action (`.github/workflows/schedules.yml`) reads official sources, verifies agreement, and promotes accepted changes to `main` behind exact-commit CI. See [`schedules/README.md`](../schedules/README.md).
 
 ## Future (not v1)
 

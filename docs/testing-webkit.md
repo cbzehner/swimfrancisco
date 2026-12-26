@@ -55,6 +55,7 @@ runs**, and your test silently exercises nothing. Always rebuild with a
 local base-url:
 
 ```sh
+just i18n-artifacts
 zola build --base-url http://localhost:8923 --force
 (cd public && python3 -m http.server 8923 &)
 ```

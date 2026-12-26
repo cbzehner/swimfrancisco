@@ -52,6 +52,7 @@ jobs:
           cache: npm
 
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.scope != 'data'
         with:
           python-version: '3.13'
 

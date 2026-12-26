@@ -2,7 +2,7 @@
 
 This is an append-only historical record of dated evidence and decisions behind
 the schedule extractor. It is not a runbook; current instructions live in
-[`schedules.md`](schedules.md).
+[`schedules/README.md`](../schedules/README.md).
 
 The evidence archives many of these entries cite (`benchmarks/pdf/*.zip`) and
 the CLI commands that produced them (`schedules benchmark*`, `schedules debug

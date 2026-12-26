@@ -13,7 +13,6 @@ prompts for the value; do not put values in command arguments or chat.
 
 ```sh
 secretspec set TYPESAFE_API_KEY --provider keyring --profile jev
-secretspec set OPENAI_API_KEY --provider keyring --profile extraction
 ```
 
 Infrastructure is optional. Store a dedicated Cloudflare API token and the
@@ -37,26 +36,27 @@ Restart existing shells or reload direnv to discard previously loaded values.
 
 ## Grant API access to a sandbox
 
-Create a [project sandbox](sandboxes.md), then grant only the needed service:
+Create a [project sandbox](sandboxes.md), then grant the optional Jev closure-check key if needed:
 
 ```sh
 just sandbox-grant swimfrancisco jev
-just sandbox-grant swimfrancisco extraction
 ```
 
-These commands register a host SecretSpec resolver at that sandbox's scope.
+This command registers a host SecretSpec resolver at that sandbox's scope.
 The proxy resolves only the selected key, refreshes it every ten minutes,
-and replaces the guest placeholder only on requests to `api.typesafe.ai` or
-`api.openai.com`, respectively. The real API key is not copied into guest
-files or environment variables. Domain access does not limit the key's API
-permissions or spend; use a suitably scoped provider key.
+and replaces the guest placeholder only on requests to `api.typesafe.ai`.
+The real API key is not copied into guest files or environment variables.
+Domain access does not limit the key's API permissions or spend; use a
+suitably scoped provider key.
 
-Then run the [Jev trial](jev-trial.md) or schedule extraction through
+Local schedule runs (`just schedules-agents`) use logged-in `codex` and `claude`
+commands (see [`schedules/README.md`](../schedules/README.md)). Run them through
 `just sandbox-exec <name> devenv shell -- <command>`, or open a new session
 with `just sandbox-attach <name>`. These helpers read only registered placeholder
 metadata and pass it to the new guest process. Plain `sbx exec` and already
-open shells do not pick up newly granted placeholders. The grant supplies `TYPESAFE_API_KEY` or
-`OPENAI_API_KEY` as a proxy placeholder. Paid calls remain explicit.
+open shells do not pick up newly granted placeholders. When the `jev` grant is
+active (`TYPESAFE_API_KEY` is set), `schedules/run.mjs` automatically enables
+paid Jev closure checks, including during `--preview`.
 
 To replace the sandbox's default host Wrangler login with the dedicated
 Cloudflare token from the infrastructure profile:
@@ -105,8 +105,8 @@ Set the production Worker secret `REVIEW_TO` to one verified owner address with
 prompt. Keep it out of Git, local development and preview configuration.
 Removing the secret stops the schedule digest, schedule update emails and visitor
 feedback. The feedback form then tells visitors that their message did not send.
-The agent publisher and the older extraction job have `id-token: write`. Each requests
-a short-lived GitHub identity for each notification. No email address or
-persistent notification token is stored in GitHub. Cloudflare Email Service manages the
-sending subdomain `review.swimfrancisco.com`. The Worker uses its native
-`EMAIL` binding and needs no email API token.
+The `schedules.yml` publish job has `id-token: write` and requests a short-lived
+GitHub identity for each notification. No email address or persistent notification
+token is stored in GitHub. Cloudflare Email Service manages the sending subdomain
+`review.swimfrancisco.com`. The Worker uses its native `EMAIL` binding and needs no
+email API token.

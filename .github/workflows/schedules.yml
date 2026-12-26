@@ -1,7 +1,7 @@
 name: schedules
 
 # Agents read what each publisher prints, and code publishes what they agree on.
-# See docs/schedules.md. The jobs are separate on purpose: `read` runs agents over
+# See schedules/README.md. The jobs are separate on purpose: `read` runs agents over
 # untrusted pages and can only leave a record behind. `publish` runs no agent and is
 # the only job that can push.
 

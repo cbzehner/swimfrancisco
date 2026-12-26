@@ -34,8 +34,10 @@ an ellipsis between them. Include multiple programs only if the cell gives them 
   ("opens 30 minutes after", "closes 30 minutes before") alongside building hours,
   apply that rule to the building hours and use `pool_hours`. If another page
   prints conflicting explicit pool hours, prefer the branch page's offset rule
-  when it is narrower (later open or earlier close) so swimmers are not sent to a
-  closed pool, and note the conflict in `uncertain`.
+  only when the offset interval falls entirely within the explicit hours (and
+  note the conflict in `uncertain`). If the two intervals cross or the explicit
+  hours are narrower, omit that weekday from both `weekly` and `closed_days`
+  and explain the conflict in `uncertain`.
 
 A cell shared by several programs gets one row for each. If one program ends early
 ("lap until 4pm"), use that time for that program only.

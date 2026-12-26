@@ -52,11 +52,12 @@ function findFreePort() {
   });
 }
 
-async function waitForServer(url, child, timeoutMs = 60_000) {
+async function waitForServer(url, child, logTail, timeoutMs = 60_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     if (child.exitCode !== null) {
-      throw new Error(`wrangler dev exited early with code ${child.exitCode}`);
+      const tail = logTail().trim();
+      throw new Error(`wrangler dev exited early with code ${child.exitCode}${tail ? `\n${tail}` : ""}`);
     }
     try {
       const res = await fetch(url);
@@ -64,7 +65,8 @@ async function waitForServer(url, child, timeoutMs = 60_000) {
     } catch {}
     await new Promise((r) => setTimeout(r, 200));
   }
-  throw new Error(`wrangler dev did not become ready at ${url} within ${timeoutMs}ms`);
+  const tail = logTail().trim();
+  throw new Error(`wrangler dev did not become ready at ${url} within ${timeoutMs}ms${tail ? `\n${tail}` : ""}`);
 }
 
 before(async () => {
@@ -103,12 +105,19 @@ before(async () => {
     ],
     {
       cwd: ROOT,
-      stdio: "ignore",
+      stdio: ["ignore", "pipe", "pipe"],
       env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
     },
   );
+  let workerLog = Buffer.alloc(0);
+  const appendLog = (chunk) => {
+    const next = Buffer.concat([workerLog, Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)]);
+    workerLog = next.length > 8192 ? next.subarray(next.length - 8192) : next;
+  };
+  worker.stdout?.on("data", appendLog);
+  worker.stderr?.on("data", appendLog);
   const startup = await Promise.allSettled([
-    waitForServer(`${baseURL}/`, worker),
+    waitForServer(`${baseURL}/`, worker, () => workerLog.toString("utf8")),
     ...[["webkit", webkit], ["chromium", chromium]].map(async ([name, engine]) => {
       const raw =
         name === "chromium"
@@ -134,7 +143,7 @@ after(async () => {
   if (worker && worker.exitCode === null) {
     const closed = new Promise((r) => worker.once("exit", r));
     worker.kill("SIGTERM");
-    await Promise.race([closed, new Promise((r) => setTimeout(r, 5000))]);
+    await Promise.race([closed, new Promise((r) => setTimeout(r, 5000).unref())]);
     if (worker.exitCode === null) worker.kill("SIGKILL");
   }
   if (outDir) rmSync(outDir, { recursive: true, force: true });
@@ -1483,7 +1492,6 @@ async function journeyPage(t, target) {
   const page = await context.newPage();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(`const NativeDate = Date; const clockOffset = NativeDate.parse('${journeyThursday.iso}T09:00:00Z') - NativeDate.now(); window.Date = class extends NativeDate { constructor(...args) { if (args.length) super(...args); else super(NativeDate.now() + clockOffset); } static now() { return NativeDate.now() + clockOffset; } };`);
-  await page.route("**/ingest/**", (route) => route.fulfill({ status: 204, body: "" }));
   await page.route("https://*.basemaps.cartocdn.com/**", (route) => route.abort());
   const press = (locator) => (target.hasTouch ? locator.tap() : locator.click());
   return { page, press };

@@ -1,6 +1,5 @@
-// Only publishers can call this. The agent workflow isolates its read job.
-// The older extraction job already owns promotion and runs this in the
-// checked worktree. Neither workflow chooses the recipient.
+// Only the schedules.yml publish job can call this; the read job is isolated
+// and neither job chooses the recipient.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
