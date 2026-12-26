@@ -1088,8 +1088,17 @@ test("an excluded session cannot sort as open before the next swim", () => {
 });
 
 test("Rossi's training exception shortens only December 13 lap swim", () => {
-  const source = new URL("../../data/rossi-pool/2026-12-22-ecd93796d100/reviewed.json", import.meta.url);
-  const schedule = { schedules: [JSON.parse(readFileSync(source, "utf8")).payload] };
+  const schedule = {
+    schedules: [{
+      effective_start: "2026-12-01",
+      effective_end: "2026-12-31",
+      sessions: [
+        { day: "sunday", type: "lap_swim", start: "07:30", end: "09:00", excluded_dates: ["2026-12-20", "2026-12-27"] },
+        { day: "sunday", type: "lap_swim", start: "07:30", end: "09:30", excluded_dates: ["2026-12-13"] },
+      ],
+      closures: [],
+    }],
+  };
   for (const [day, end] of [[13, 540], [20, 570], [27, 570]]) {
     const morning = new Date(2026, 11, day, 8);
     assert.equal(computeDetailStatus(schedule, morning).activeUntil, end);

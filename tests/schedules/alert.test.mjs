@@ -41,7 +41,7 @@ test("the job that runs agents cannot push, and the job that pushes runs no agen
   assert.match(read, /schedules\/run\.mjs read/);
   assert.doesNotMatch(publish, /ANTHROPIC|OPENAI|CODEX|run\.mjs read|claude|codex/);
   assert.match(publish, /schedules\/run\.mjs publish/);
-  assert.match(workflow, /group: schedules-extract\n/);
+  assert.match(workflow, /group: schedules\n/);
   // A failed staging step must stop the job instead of reading as "unchanged".
   assert.match(publish, /staged="\$\(node scripts\/check-build-ci\.mjs stage\)"/);
   // A run for one publisher knows nothing about the others, so it may not close their alert.

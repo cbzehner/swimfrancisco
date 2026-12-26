@@ -106,8 +106,7 @@ test("a small clock difference permits fresh tokens only", async () => {
   assert.equal(sent.length, 1);
 });
 
-test("the independent extraction publisher may send receipts from main", async () => {
-  const { send, sent } = harness();
-  await send(live, { workflow_ref: claims.workflow_ref.replace("schedules.yml", "schedules-extract.yml") });
-  assert.equal(sent.length, 1);
+test("retired extraction workflow cannot send receipts", async () => {
+  const { send } = harness();
+  await assert.rejects(send(live, { workflow_ref: claims.workflow_ref.replace("schedules.yml", "schedules-extract.yml") }), /Receipt rejected/);
 });

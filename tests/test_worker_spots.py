@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
-
-import tomlkit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,7 +11,7 @@ def _frontmatter(path: Path) -> dict:
     text = path.read_text()
     match = re.match(r"^\+\+\+\n(.*?)\n\+\+\+\n", text, flags=re.S)
     assert match is not None, f"{path} is missing TOML frontmatter"
-    return tomlkit.parse(match.group(1))
+    return tomllib.loads(match.group(1))
 
 
 def _content_open_water() -> dict[str, dict]:

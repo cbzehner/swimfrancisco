@@ -144,11 +144,12 @@ For a new audience or activity, review the schema, calendar, page mapping, filte
 and translations together. Add a test that follows the new session to the displayed
 schedule. Keep simultaneous sessions distinct, as with lap swim and Parent and Tot.
 
-The older workflow skips live pools during browser capture, bulk extraction,
-publication and pruning. It keeps their previous snapshots for rollback.
+The legacy Python schedule pipeline was retired at Git tag `legacy-schedules-archive`.
+Publishers without `live = true` (currently `ymca`, `equinox`, `pomeroy`, and `usf-koret`)
+are still read in preview mode for verification, but do not auto-publish; their pages stay
+static and fall back to `CHECK` with official links once their current windows expire until
+they are promoted to `live = true`.
 
-To take a publisher off the agents, remove `live = true`. Its pages then stay as they
-are, and the older pipeline may update them again.
-
-To correct wrong hours now, remove `live = true`, fix `content/spots/<pool>.md`, and
-push. Then find out which rule should have caught it.
+To pause a publisher, remove `live = true` from `schedules/publishers.toml`, fix
+`content/spots/<pool>.md` (or clear its schedules to show `CHECK`), and push. Then fix the
+underlying rule in `PLAYBOOK.md` or `decide.mjs`, replay the record, and re-enable `live = true`.

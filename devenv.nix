@@ -16,7 +16,7 @@
   ];
 
   languages.python.enable = true;
-  languages.python.uv.enable = true;
+  languages.python.package = pkgs.python3.withPackages (ps: [ ps.pytest ]);
 
   languages.javascript.enable = true;
   languages.javascript.npm.enable = true;

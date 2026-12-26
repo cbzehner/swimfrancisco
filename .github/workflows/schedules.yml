@@ -18,8 +18,7 @@ on:
 permissions: {}
 
 concurrency:
-  # Shared with the older workflow, so the two never publish at the same time.
-  group: schedules-extract
+  group: schedules
   cancel-in-progress: false
 
 env:

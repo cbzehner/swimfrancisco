@@ -40,9 +40,6 @@ release:
     npm run generate-bulletin
     just check
 
-sync:
-    uv --project schedule-tools sync
-
 dev:
     devenv up
 
@@ -55,7 +52,7 @@ serve:
 # The site, the worker, and every schedule are Pacific; pinning TZ keeps a
 # test that reads the local clock from passing only on a Pacific machine.
 test-python:
-    TZ=America/Los_Angeles uv --project schedule-tools run pytest tests
+    TZ=America/Los_Angeles pytest tests
 
 test-js:
     TZ=America/Los_Angeles node --test tests/js/*.test.mjs tests/schedules/*.test.mjs
@@ -81,8 +78,6 @@ check: test test-browser build
 # What a commit of published schedules must pass. CI runs this instead of
 # `check` when only generated schedule data changed.
 check-data: test-i18n
-    uv --project schedule-tools run python -c 'from schedules.registry import load_registry; load_registry()'
-    uv --project schedule-tools run pytest tests/test_reviewed_data.py
     npm run build
 
 smoke-production *args:
@@ -96,15 +91,3 @@ refresh-conditions:
 # See schedules/README.md. Add --preview to change no page.
 schedules-agents *args:
     node schedules/run.mjs "$@"
-
-schedules *args:
-    uv --project schedule-tools run schedules "$@"
-
-schedules-extract *args:
-    uv --project schedule-tools run schedules extract "$@"
-
-schedules-review *args:
-    uv --project schedule-tools run schedules review "$@"
-
-schedules-eval *args:
-    uv --project schedule-tools run schedules eval "$@"

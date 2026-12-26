@@ -6,22 +6,12 @@ Pool hours are derived from official facility sources and may be wrong. The boar
 
 ## Operator entry point
 
-Use [`docs/schedules.md`](docs/schedules.md) for the current schedule runbook:
-`content/spots/*.md` is the canonical schedule data, while `data/<slug>/...`
-retains source and attestation evidence. The normal local checks are
-`just schedules-extract --direct` for free sources, optional
-`just schedules-extract --provider openai` for PDF extraction, and `just check`
-before a content change is published. Current blocking decisions are listed by
-After discovery, current blocking decisions are listed by
-`just schedules discover-blocking`; captures still awaiting human review are
-listed by `just schedules pending-reviews`.
-
-Use `just schedules-review` for an explicit correction, then
-`just schedules project <slug>` when a reviewed snapshot needs projection.
-Follow the exact source, review, and deployment evidence in the schedules
-runbook; [`docs/deploy.md`](docs/deploy.md) is the deployment boundary and
-labels the pending production-release design separately from the current
-Workers Builds path.
+Use [`schedules/README.md`](schedules/README.md) for the current schedule runbook:
+`content/spots/*.md` is the canonical schedule data, while `schedules/record/<publisher>/`
+retains captured sources and dual-agent readings. Run `just schedules-agents --preview`
+for a dry run and `just check` before publishing code changes. Historical pre-retirement
+snapshots from the retired Python extractor are preserved at Git tag `legacy-schedules-archive`.
+[`docs/deploy.md`](docs/deploy.md) is the deployment boundary.
 
 ## Architecture
 
@@ -36,7 +26,7 @@ data/i18n/       generated runtime/Zola localization artifacts
 templates/       Zola/Tera templates (base, index, spots/page)
 static/          plain JS (app, board, conditions, detail, map), main.css
 worker/          Cloudflare Worker source (TypeScript)
-schedule-tools/  uv-managed Python pool schedule extractor
+schedules/       Dual-agent JS schedule pipeline and publisher records
 scripts/         generators and smoke checks run by just/npm
 terraform/       Cloudflare KV, DNS, and custom-domain state
 tests/           Python, node:test, and real-browser suites
@@ -102,7 +92,7 @@ Create a new file at `content/spots/<slug>.md` with TOML frontmatter. See `docs/
 
 For new **open-water** spots, regenerate the committed Worker station mapping with `node scripts/generate-worker-spots.mjs` (also run by `just typecheck-worker`); `tests/test_worker_spots.py` fails if it drifts. Pools do not need worker changes.
 
-For pool schedule refreshes, use the local extractor in `docs/schedules.md`. It lives in `schedule-tools/`, is `uv`-managed, uses explicitly granted [SecretSpec credentials](docs/secrets.md), saves raw review artifacts under `data/<slug>/<date>-<sha12>/`, and locks reviewed payloads via a committed `reviewed.json` in the same directory. Git keeps the source snapshot (`source.pdf` / `source.html` / `source.xlsx` / `source.csv`), `source.sha256`, provider JSON, and `reviewed.json`. `npm run build` and `just build` refresh `data/bulletin.json`; when published pool schedules in `content/spots/` change, the visible bulletin number bumps automatically.
+For pool schedule refreshes, use the dual-agent pipeline in [`schedules/README.md`](schedules/README.md). `npm run build` and `just build` refresh `data/bulletin.json`; when published pool schedules in `content/spots/` change, the visible bulletin number bumps automatically.
 
 ## Adding or updating translations
 
@@ -131,7 +121,7 @@ Do not hand-edit generated localized pages for translation changes. Run `npm run
 
 ## Tech stack
 
-Zola, plain JS (no build step for frontend), Leaflet (map pages only), Cloudflare Workers Builds + KV, devenv/Nix for the dev shell, uv/Python for the local schedule extractor.
+Zola, plain JS (no build step for frontend), Leaflet (map pages only), Cloudflare Workers Builds + KV, devenv/Nix for the dev shell, Node.js for the dual-agent schedule pipeline.
 
 ## Known gaps
 
@@ -149,7 +139,7 @@ GPL-3.0-only. See [`LICENSE`](LICENSE). Leaflet and the bundled fonts keep their
 ## Links
 
 - [`docs/spec.md`](docs/spec.md) — product spec and content schema
-- [`docs/schedules.md`](docs/schedules.md) — pool schedule extraction workflow
-- [`docs/schedules-decision-log.md`](docs/schedules-decision-log.md) — dated evidence behind that workflow
+- [`schedules/README.md`](schedules/README.md) — dual-agent pool schedule workflow
+- [`docs/schedules-decision-log.md`](docs/schedules-decision-log.md) — dated evidence behind schedule rules
 - [`docs/deploy.md`](docs/deploy.md) — deploy runbook
 - [`worker/README.md`](worker/README.md) — Worker-specific notes

@@ -55,11 +55,6 @@ jobs:
         with:
           python-version: '3.13'
 
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-          cache-dependency-glob: schedule-tools/uv.lock
-
       - name: Cache just + zola
         id: bin-cache
         uses: actions/cache@v4
@@ -84,8 +79,9 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
-      - name: Sync schedule-tools deps
-        run: uv --project schedule-tools sync --locked
+      - name: Install pytest
+        if: steps.scope.outputs.scope != 'data'
+        run: python3 -m pip install --quiet pytest==8.3.5
 
       - name: Resolve browser cache identity
         if: steps.scope.outputs.scope != 'data'

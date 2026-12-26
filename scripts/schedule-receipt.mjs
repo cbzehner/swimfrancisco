@@ -3,7 +3,7 @@
 // checked worktree. Neither workflow chooses the recipient.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { splitFrontMatter } from "./lib/spot-frontmatter.mjs";
 import { scheduleChanges } from "../schedules/receipt.mjs";
@@ -105,12 +105,7 @@ export async function deliver(payload, env = process.env, request = fetch) {
 
 async function main(stage) {
   if (stage === "probe") return deliver({ stage });
-  if (process.env.GITHUB_WORKFLOW === "schedules-extract") {
-    // Promotion may retry on a newer base. Compare only the final candidate.
-    const processed = new Date(git("show", "-s", "--format=%cI", "HEAD"));
-    mkdirSync("tmp/schedule-run", { recursive: true });
-    writeFileSync(file, JSON.stringify(await prepare(pacificToday(processed)), null, 2));
-  } else if (stage === "attention") {
+  if (stage === "attention") {
     const { today } = JSON.parse(readFileSync("tmp/schedule-run/results.json", "utf8"));
     writeFileSync(file, JSON.stringify(await prepare(today), null, 2));
   }

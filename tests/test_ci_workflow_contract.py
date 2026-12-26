@@ -36,7 +36,6 @@ def test_browser_download_is_skipped_only_for_an_exact_cache_hit():
     assert "cache-hit" not in dependencies  # Binaries are cached, system packages are not.
     assert "install-deps webkit chromium" in dependencies
     assert "--with-deps" not in CI  # Do not invoke apt again.
-    assert "uv --project schedule-tools sync --locked" in CI
 
 
 def test_both_browsers_launch_before_the_expensive_suite():
@@ -61,6 +60,10 @@ def test_every_push_runs_exactly_one_kind_of_check():
         assert "steps.scope.outputs.scope != 'data'" in step(name)
     justfile = (Path(__file__).parents[1] / "justfile").read_text()
     recipe = justfile.split("\ncheck-data:", 1)[1].split("\n\n", 1)[0]
-    assert "load_registry()" in recipe  # Automation also publishes registry.toml.
+    assert "npm run build" in recipe
     choose = step("Choose checks")
     assert '[ "$GITHUB_EVENT_NAME" = push ] || base=""' in choose  # Pull requests always run everything.
+
+
+def test_ci_runs_on_automation_branches_promotion_waits_for():
+    assert "auto/schedules/**" in CI.split("\npermissions:", 1)[0]
