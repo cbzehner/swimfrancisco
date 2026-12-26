@@ -14,37 +14,23 @@ hazards = [ "không có nhân viên cứu hộ", "nước lạnh quanh năm", "t
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
 access = "Vé ngày cho công chúng"
-hours = "Thứ Ba / Năm / Bảy 09:00-18:00"
-fee = "$12 tiền mặt/séc hoặc $13 bằng thẻ"
-note = "Vé ngày cho công chúng có vào thứ Ba, thứ Năm và thứ Bảy. Hãy ký sổ khách và giấy miễn trừ trách nhiệm, rồi trả tiền ở lối vào."
 source_url = "https://serc.com/faq"
+note = "Hãy ký sổ khách và giấy miễn trừ trách nhiệm, rồi trả tiền ở lối vào."
+visit = "south-end"
 
 [[extra.clubs]]
 name = "Dolphin Swimming & Boating Club"
 url = "https://dolphinclub.org/swimming/"
 access = "Vé ngày cho công chúng"
-hours = "Thứ Hai / Tư / Sáu 08:00-17:00 tháng 5-tháng 10; 09:00-17:00 tháng 11-tháng 4"
-fee = "$12 tiền mặt/séc hoặc $12,67 bằng thẻ"
-note = "Không có vé ngày cho công chúng vào ngày lễ liên bang hoặc tiểu bang. Vé ngày gồm phòng thay đồ, vòi sen, sauna, sân hiên và phòng sinh hoạt; thuyền không dành cho người không phải hội viên."
 source_url = "https://dolphinclub.org/swimming/"
+note = "Vé ngày gồm phòng thay đồ, vòi sen, sauna, sân hiên và phòng sinh hoạt; thuyền không dành cho người không phải hội viên."
+visit = "dolphin-club"
 
 [[extra.pricing]]
 label = "Vịnh công cộng"
 price = "Miễn phí"
 note = "Không cần hội viên câu lạc bộ để bơi từ bãi biển công cộng."
 url = "https://www.nps.gov/safr/index.htm"
-
-[[extra.pricing]]
-label = "South End Rowing Club"
-price = "Vé ngày"
-note = "Vé ngày cho công chúng Thứ Ba / Năm / Bảy, 09:00-18:00."
-url = "https://serc.com/faq"
-
-[[extra.pricing]]
-label = "Dolphin Club"
-price = "Vé ngày"
-note = "Vé ngày cho công chúng Thứ Hai / Tư / Sáu, với giờ theo mùa và đóng cửa ngày lễ."
-url = "https://dolphinclub.org/swimming/"
 +++
 
 Aquatic Park là một vịnh nhỏ được che chắn ở khu bờ nước phía bắc và là nơi bơi trong vịnh nổi tiếng nhất của thành phố. Nơi này êm hơn vịnh mở, nhưng nước lạnh, có thủy triều và không có nhân viên cứu hộ. [South End Rowing Club](https://serc.com/) và [Dolphin Club](https://dolphinclub.org/) có nhà câu lạc bộ trên bãi và thường xuyên tổ chức các buổi bơi cho hội viên.

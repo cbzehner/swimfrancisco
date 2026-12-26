@@ -153,6 +153,7 @@ id = "37.81,-122.43"
 [[extra.clubs]]
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
+visit = "south-end"  # hours and fees come from data/visits.json
 +++
 
 Description of the spot.

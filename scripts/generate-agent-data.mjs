@@ -2,7 +2,7 @@
 // Generates agent-readable JSON from canonical content/spots/*.md into
 // static/agent (gitignored) so Zola copies it to /agent/* on every build.
 
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join, relative } from "node:path";
 import { listCanonicalSpotFiles, parseOpenWaterStations } from "./lib/spot-frontmatter.mjs";
@@ -10,6 +10,7 @@ import { listCanonicalSpotFiles, parseOpenWaterStations } from "./lib/spot-front
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..");
 const spotsDir = join(repoRoot, "content/spots");
+const visitsFile = join(repoRoot, "data/visits.json");
 const defaultOutputDir = join(repoRoot, "static/agent");
 const siteUrl = "https://swimfrancisco.com";
 const agentDataVersion = 2;
@@ -114,7 +115,13 @@ function pick(extra, keys) {
   );
 }
 
-export function buildSpotRecord(front, body, label) {
+/** Visitor hours and prices for a page. Each group is good through its `through` date. */
+export function visitorFacts(extra, visits) {
+  const ids = [extra.visit, ...(extra.clubs || []).map((club) => club.visit)].filter((id) => id && visits[id]);
+  return ids.length ? { visitor_facts: Object.fromEntries(ids.map((id) => [id, visits[id]])) } : {};
+}
+
+export function buildSpotRecord(front, body, label, visits = {}) {
   const extra = front.extra || {};
   const slug = front.slug;
   const type = extra.type;
@@ -145,6 +152,7 @@ export function buildSpotRecord(front, body, label) {
       schedule_effective: collectScheduleEffectiveAt(extra),
     },
     sources: collectSources(extra),
+    ...visitorFacts(extra, visits),
   };
 
   if (type === "pool") {
@@ -182,12 +190,12 @@ export function buildSpotRecord(front, body, label) {
   throw new Error(`${slug}: extra.type must be "pool" or "open_water", got ${JSON.stringify(type)}`);
 }
 
-function readCanonicalSpot({ filePath, front, body }) {
+function readCanonicalSpot({ filePath, front, body }, visits) {
   const extra = front.extra || {};
   if (!front.title || !front.slug || !extra.type) {
     throw new Error(`${filePath}: missing title, slug, or extra.type`);
   }
-  return buildSpotRecord(front, body, filePath);
+  return buildSpotRecord(front, body, filePath, visits);
 }
 
 function buildIndex(spots, generatedAt) {
@@ -238,9 +246,10 @@ export async function generateAgentData({
 } = {}) {
   generatedAt = generatedAt || defaultGeneratedAt();
 
+  const visits = JSON.parse(await readFile(visitsFile, "utf8"));
   const spots = [];
   for (const file of await listCanonicalSpotFiles(spotsDir)) {
-    spots.push(readCanonicalSpot(file));
+    spots.push(readCanonicalSpot(file, visits));
   }
   if (spots.length === 0) {
     throw new Error("Found zero canonical spots - refusing to write agent data");

@@ -1330,12 +1330,8 @@ table.weekly-grid tr { display: contents; }
   color: var(--red);
   font-weight: 700;
 }
-.club-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 18px;
-  margin: 10px 0 0;
-}
+.club-meta { margin: 10px 0 0; }
+.club-meta dl { margin: 0; }
 .club-meta div {
   display: grid;
   grid-template-columns: 8rem 1fr;
@@ -1352,6 +1348,10 @@ table.weekly-grid tr { display: contents; }
   margin: 10px 0 0;
   color: var(--muted);
 }
+.club-card .visit-exceptions { color: var(--red); font-weight: 700; }
+.drop-in-prices p { margin: 10px 0 0; color: var(--ink-2); }
+.drop-in-prices .visit-checked { color: var(--muted); }
+.drop-in-prices a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .club-links {
   display: flex;
   flex-wrap: wrap;
@@ -1950,9 +1950,6 @@ body.map-page .site-footer {
   }
   .filters .filter-group {
     display: contents;
-  }
-  .club-meta {
-    grid-template-columns: 1fr;
   }
   .club-meta div {
     grid-template-columns: 1fr;

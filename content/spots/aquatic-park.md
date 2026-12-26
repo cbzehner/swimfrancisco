@@ -39,19 +39,17 @@ id = "37.81,-122.43"
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
 access = "Public day-use"
-hours = "Tue / Thu / Sat 09:00-18:00"
-fee = "$12 cash/check or $13 card"
-note = "Public day-use is available Tuesday, Thursday, and Saturday. Sign the guest book and waiver, and pay at the entrance."
 source_url = "https://serc.com/faq"
+note = "Sign the guest book and waiver, and pay at the entrance."
+visit = "south-end"
 
 [[extra.clubs]]
 name = "Dolphin Swimming & Boating Club"
 url = "https://dolphinclub.org/swimming/"
 access = "Public day-use"
-hours = "Mon / Wed / Fri 08:00-17:00 May-Oct; 09:00-17:00 Nov-Apr"
-fee = "$12 cash/check or $12.67 card"
-note = "No public day-use on federal or state holidays. Day-use covers locker rooms, shower, sauna, deck, and lounge; boats are not available to non-members."
 source_url = "https://dolphinclub.org/swimming/"
+note = "Day use covers the locker rooms, shower, sauna, deck and lounge. Boats are not available to non-members."
+visit = "dolphin-club"
 
 [[extra.pricing]]
 label = "Public cove"
@@ -60,22 +58,6 @@ note = "No club membership required to swim from the public beach."
 url = "https://www.nps.gov/safr/index.htm"
 access_mode = "public"
 payment_model = "free"
-
-[[extra.pricing]]
-label = "South End Rowing Club"
-price = "Day pass"
-note = "Public day-use Tue / Thu / Sat, 09:00-18:00."
-url = "https://serc.com/faq"
-access_mode = "limited_public"
-payment_model = "day_pass"
-
-[[extra.pricing]]
-label = "Dolphin Club"
-price = "Day pass"
-note = "Public day-use Mon / Wed / Fri, with seasonal hours and holiday closures."
-url = "https://dolphinclub.org/swimming/"
-access_mode = "limited_public"
-payment_model = "day_pass"
 +++
 
 Aquatic Park is a sheltered cove on the northern waterfront and the city's best-known place to swim in the bay. It is calmer than the open bay, but the water is cold and tidal, and there are no lifeguards. The [South End Rowing Club](https://serc.com/) and [Dolphin Club](https://dolphinclub.org/) have clubhouses on the beach and run regular swims for their members.

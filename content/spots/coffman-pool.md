@@ -13,6 +13,7 @@ website = "https://sfrecpark.org/facilities/facility/details/Coffman-Pool-213"
 setpoint_label = "80–82°F"
 access_mode = "public"
 payment_model = "session"
+visit = "city-pools"
 
 [[extra.schedules]]
 effective_start = "2026-08-18"

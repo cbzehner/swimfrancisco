@@ -151,6 +151,7 @@ pools = [
 
 [[visit]]
 id = "south-end"
+live = true
 name = "South End Rowing Club"
 groups = ["hours", "fees"]
 not = "dolphin"
@@ -159,6 +160,7 @@ pages = ["https://serc.com/faq", "https://serc.com/"]
 
 [[visit]]
 id = "dolphin-club"
+live = true
 name = "Dolphin Club"
 groups = ["hours", "fees"]
 not = "south end"
@@ -167,6 +169,7 @@ pages = ["https://dolphinclub.org/swimming/", "https://dolphinclub.org/"]
 
 [[visit]]
 id = "city-pools"
+live = true
 name = "San Francisco Recreation and Parks, city pools"
 groups = ["fees", "payment"]
 domains = ["recpark.sf.gov", "sfrecpark.org"]

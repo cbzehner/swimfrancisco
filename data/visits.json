@@ -1,0 +1,126 @@
+{
+ "south-end": {
+  "hours": {
+   "checked": "2026-12-25",
+   "through": "2027-01-07",
+   "open": [
+    {
+     "days": [
+      "tuesday",
+      "thursday",
+      "saturday"
+     ],
+     "from": "09:00",
+     "to": "18:00"
+    }
+   ],
+   "closed_on_holidays": false,
+   "exceptions": []
+  },
+  "fees": {
+   "checked": "2026-12-25",
+   "through": "2027-01-07",
+   "prices": [
+    {
+     "who": "day_use",
+     "age_min": null,
+     "age_max": null,
+     "how": "cash_or_check",
+     "cents": 1200
+    },
+    {
+     "who": "day_use",
+     "age_min": null,
+     "age_max": null,
+     "how": "square",
+     "cents": 1300
+    }
+   ]
+  }
+ },
+ "dolphin-club": {
+  "hours": {
+   "checked": "2026-12-25",
+   "through": "2027-01-07",
+   "open": [
+    {
+     "days": [
+      "monday",
+      "wednesday",
+      "friday"
+     ],
+     "from": "09:00",
+     "to": "17:00"
+    }
+   ],
+   "closed_on_holidays": true,
+   "exceptions": [
+    "2026-12-25"
+   ]
+  },
+  "fees": {
+   "checked": "2026-12-25",
+   "through": "2027-01-07",
+   "prices": [
+    {
+     "who": "day_use",
+     "age_min": null,
+     "age_max": null,
+     "how": "cash_or_check",
+     "cents": 1200
+    },
+    {
+     "who": "day_use",
+     "age_min": null,
+     "age_max": null,
+     "how": "card",
+     "cents": 1267
+    }
+   ]
+  }
+ },
+ "city-pools": {
+  "fees": {
+   "checked": "2026-12-25",
+   "through": "2027-01-07",
+   "prices": [
+    {
+     "who": "child",
+     "age_min": 0,
+     "age_max": 17,
+     "how": "any",
+     "cents": 200
+    },
+    {
+     "who": "medi_cal",
+     "age_min": null,
+     "age_max": null,
+     "how": "any",
+     "cents": 700
+    },
+    {
+     "who": "senior",
+     "age_min": 65,
+     "age_max": null,
+     "how": "any",
+     "cents": 700
+    },
+    {
+     "who": "adult",
+     "age_min": 18,
+     "age_max": 64,
+     "how": "any",
+     "cents": 800
+    }
+   ]
+  },
+  "payment": {
+   "checked": "2026-12-25",
+   "through": "2027-01-07",
+   "how": [
+    "card",
+    "exact_cash"
+   ]
+  }
+ }
+}

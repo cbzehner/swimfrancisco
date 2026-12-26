@@ -44,37 +44,23 @@ body = "Aquatic Park là một vịnh nhỏ được che chắn ở khu bờ nư
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
 access = "Vé ngày cho công chúng"
-hours = "Thứ Ba / Năm / Bảy 09:00-18:00"
-fee = "$12 tiền mặt/séc hoặc $13 bằng thẻ"
-note = "Vé ngày cho công chúng có vào thứ Ba, thứ Năm và thứ Bảy. Hãy ký sổ khách và giấy miễn trừ trách nhiệm, rồi trả tiền ở lối vào."
 source_url = "https://serc.com/faq"
+note = "Hãy ký sổ khách và giấy miễn trừ trách nhiệm, rồi trả tiền ở lối vào."
+visit = "south-end"
 
 [[spots.aquatic-park.clubs]]
 name = "Dolphin Swimming & Boating Club"
 url = "https://dolphinclub.org/swimming/"
 access = "Vé ngày cho công chúng"
-hours = "Thứ Hai / Tư / Sáu 08:00-17:00 tháng 5-tháng 10; 09:00-17:00 tháng 11-tháng 4"
-fee = "$12 tiền mặt/séc hoặc $12,67 bằng thẻ"
-note = "Không có vé ngày cho công chúng vào ngày lễ liên bang hoặc tiểu bang. Vé ngày gồm phòng thay đồ, vòi sen, sauna, sân hiên và phòng sinh hoạt; thuyền không dành cho người không phải hội viên."
 source_url = "https://dolphinclub.org/swimming/"
+note = "Vé ngày gồm phòng thay đồ, vòi sen, sauna, sân hiên và phòng sinh hoạt; thuyền không dành cho người không phải hội viên."
+visit = "dolphin-club"
 
 [[spots.aquatic-park.pricing]]
 label = "Vịnh công cộng"
 price = "Miễn phí"
 note = "Không cần hội viên câu lạc bộ để bơi từ bãi biển công cộng."
 url = "https://www.nps.gov/safr/index.htm"
-
-[[spots.aquatic-park.pricing]]
-label = "South End Rowing Club"
-price = "Vé ngày"
-note = "Vé ngày cho công chúng Thứ Ba / Năm / Bảy, 09:00-18:00."
-url = "https://serc.com/faq"
-
-[[spots.aquatic-park.pricing]]
-label = "Dolphin Club"
-price = "Vé ngày"
-note = "Vé ngày cho công chúng Thứ Hai / Tư / Sáu, với giờ theo mùa và đóng cửa ngày lễ."
-url = "https://dolphinclub.org/swimming/"
 
 [spots.baker-beach]
 title = "Baker Beach"

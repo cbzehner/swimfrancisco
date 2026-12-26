@@ -51,7 +51,9 @@ swim schedule again. The checker does not browse for these.
 ends 7 to 14 days after a run last confirmed it, or sooner if its season or price list ends.
 `checked` is the day the entry was written, so it can be a few days older. If the source changes and nobody can read it, or the
 agents disagree, the group comes down at once. A disagreement is read again the next day.
-No place is live yet, and no page uses the file yet. The report shows what would publish.
+The Aquatic Park and city pool pages show the file. A page names its place with `visit`,
+and so does each club. The next run drops a group that has ended, and until then
+`static/js/visits.js` hides it. The official link stays.
 
 ## Files
 

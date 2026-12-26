@@ -44,37 +44,23 @@ body = "Aquatic Park 是北岸一個有遮擋的海灣，也是三藩市最知�
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
 access = "公眾日票"
-hours = "週二 / 週四 / 週六 09:00-18:00"
-fee = "現金/支票 $12，刷卡 $13"
-note = "公眾日票於週二、週四、週六開放。請簽署訪客登記冊和免責聲明，並在入口付款。"
 source_url = "https://serc.com/faq"
+note = "請簽署訪客登記冊和免責聲明，並在入口付款。"
+visit = "south-end"
 
 [[spots.aquatic-park.clubs]]
 name = "Dolphin Swimming & Boating Club"
 url = "https://dolphinclub.org/swimming/"
 access = "公眾日票"
-hours = "週一 / 週三 / 週五 08:00-17:00（5月至10月）；09:00-17:00（11月至4月）"
-fee = "現金/支票 $12，刷卡 $12.67"
-note = "聯邦或州假日不開放公眾日票。日票包括更衣室、淋浴、桑拿、露台和休息室；非會員不可使用船隻。"
 source_url = "https://dolphinclub.org/swimming/"
+note = "日票包括更衣室、淋浴、桑拿、露台和休息室；非會員不可使用船隻。"
+visit = "dolphin-club"
 
 [[spots.aquatic-park.pricing]]
 label = "公共海灣"
 price = "免費"
 note = "從公共海灘下水游泳不需要泳會會員資格。"
 url = "https://www.nps.gov/safr/index.htm"
-
-[[spots.aquatic-park.pricing]]
-label = "South End Rowing Club"
-price = "日票"
-note = "公眾日票：週二 / 週四 / 週六，09:00-18:00。"
-url = "https://serc.com/faq"
-
-[[spots.aquatic-park.pricing]]
-label = "Dolphin Club"
-price = "日票"
-note = "公眾日票：週一 / 週三 / 週五，時間按季節調整，假日可能關閉。"
-url = "https://dolphinclub.org/swimming/"
 
 [spots.baker-beach]
 title = "Baker Beach"

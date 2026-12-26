@@ -14,37 +14,23 @@ hazards = [ "walang lifeguard na nakabantay", "malamig ang tubig buong taon", "t
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
 access = "Pampublikong arawang gamit"
-hours = "Martes / Huwebes / Sabado 09:00-18:00"
-fee = "$12 cash/tseke o $13 card"
-note = "May pampublikong arawang gamit tuwing Martes, Huwebes, at Sabado. Pumirma sa guest book at waiver, at magbayad sa pasukan."
 source_url = "https://serc.com/faq"
+note = "Pumirma sa guest book at waiver, at magbayad sa pasukan."
+visit = "south-end"
 
 [[extra.clubs]]
 name = "Dolphin Swimming & Boating Club"
 url = "https://dolphinclub.org/swimming/"
 access = "Pampublikong arawang gamit"
-hours = "Lunes / Miyerkules / Biyernes 08:00-17:00 Mayo-Oktubre; 09:00-17:00 Nobyembre-Abril"
-fee = "$12 cash/tseke o $12.67 card"
-note = "Walang pampublikong arawang gamit sa mga federal o state holiday. Kasama sa arawang gamit ang mga locker room, shower, sauna, deck, at lounge; hindi magagamit ng hindi miyembro ang mga bangka."
 source_url = "https://dolphinclub.org/swimming/"
+note = "Kasama sa arawang gamit ang mga locker room, shower, sauna, deck, at lounge; hindi magagamit ng hindi miyembro ang mga bangka."
+visit = "dolphin-club"
 
 [[extra.pricing]]
 label = "Pampublikong look"
 price = "Libre"
 note = "Hindi kailangan ng membership sa club para lumangoy mula sa pampublikong dalampasigan."
 url = "https://www.nps.gov/safr/index.htm"
-
-[[extra.pricing]]
-label = "South End Rowing Club"
-price = "Pass sa arawang gamit"
-note = "Pampublikong arawang gamit Martes / Huwebes / Sabado, 09:00-18:00."
-url = "https://serc.com/faq"
-
-[[extra.pricing]]
-label = "Dolphin Club"
-price = "Pass sa arawang gamit"
-note = "Pampublikong arawang gamit Lunes / Miyerkules / Biyernes, may oras na nagbabago ayon sa panahon at may pagsasara kapag holiday."
-url = "https://dolphinclub.org/swimming/"
 +++
 
 Ang Aquatic Park ay nakasilong na look sa hilagang tabing-tubig at ang pinakakilalang lugar sa lungsod para lumangoy sa bay. Mas kalmado ito kaysa sa bukas na bay, pero malamig ang tubig, may taog at kati, at walang lifeguard. May clubhouse sa dalampasigan ang [South End Rowing Club](https://serc.com/) at [Dolphin Club](https://dolphinclub.org/), at regular silang nag-oorganisa ng paglangoy para sa mga miyembro.

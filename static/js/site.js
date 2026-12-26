@@ -5,6 +5,7 @@ import { mountDetail } from "./detail.js";
 import { mountFeedback } from "./feedback.js";
 import { mountMap } from "./map.js";
 import { mountChrome } from "./chrome.js";
+import { mountVisits } from "./visits.js";
 
 // Page composition is explicit. Board and conditions updates pass values to
 // the map directly, with no globals, custom events, or DOM read-back.
@@ -24,10 +25,11 @@ export function mountSite(root = document, { now = () => new Date() } = {}) {
     } }) : null;
   const detail = root.querySelector(".detail-root, section.conditions") ? mountDetail(root, { now }) : null;
   const alerts = mountAlerts(root, { now });
+  const visits = mountVisits(root, { now });
   const chrome = mountChrome(root);
   const feedback = mountFeedback(root);
   return {
-    refresh() { for (const component of [board, feed, detail, alerts]) component?.refresh(); },
-    dispose() { for (const component of [board, feed, detail, alerts, map, chrome, feedback]) component?.dispose(); },
+    refresh() { for (const component of [board, feed, detail, alerts, visits]) component?.refresh(); },
+    dispose() { for (const component of [board, feed, detail, alerts, visits, map, chrome, feedback]) component?.dispose(); },
   };
 }

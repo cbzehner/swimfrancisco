@@ -60,21 +60,22 @@ async function resolveCommit(ref = "HEAD") {
   return stdout.trim();
 }
 
-async function expectedSpotRecord(slug, commit) {
+const runGit = async (args) => (await execFileAsync("git", args, { cwd: repoRoot })).stdout;
+
+async function expectedSpotRecord(slug, commit, visits, git) {
   const file = `content/spots/${slug}.md`;
-  const { stdout } = await execFileAsync("git", ["show", `${commit}:${file}`], { cwd: repoRoot });
-  const { front, body } = splitFrontMatter(stdout, file);
-  return buildSpotRecord(front, body, file);
+  const { front, body } = splitFrontMatter(await git(["show", `${commit}:${file}`]), file);
+  return buildSpotRecord(front, body, file, visits);
 }
 
-async function expectedSpotRecords(commit) {
-  const { stdout } = await execFileAsync("git", ["ls-tree", "-r", "--name-only", commit, "--", "content/spots/"], { cwd: repoRoot });
-  const slugs = stdout.split("\n").flatMap((path) => {
+export async function expectedSpotRecords(commit, git = runGit) {
+  const slugs = (await git(["ls-tree", "-r", "--name-only", commit, "--", "content/spots/"])).split("\n").flatMap((path) => {
     const match = /^content\/spots\/([a-z0-9-]+)\.md$/.exec(path);
     return match ? [match[1]] : [];
   });
   assert(slugs.length > 0, "expected commit has no canonical spots");
-  return Promise.all(slugs.map((slug) => expectedSpotRecord(slug, commit)));
+  const visits = JSON.parse(await git(["show", `${commit}:data/visits.json`]));
+  return Promise.all(slugs.map((slug) => expectedSpotRecord(slug, commit, visits, git)));
 }
 
 export function assertSpotMatchesContent(actual, expected) {
