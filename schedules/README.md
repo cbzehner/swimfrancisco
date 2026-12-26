@@ -177,3 +177,7 @@ are, and the older pipeline may update them again.
 
 To correct wrong hours now, remove `live = true`, fix `content/spots/<pool>.md`, and
 push. Then find out which rule should have caught it.
+
+To correct a wrong club hour or pool price now, remove `live = true` from its `[[visit]]`
+entry, correct or delete the group in `data/visits.json`, and push. A run leaves the
+entry alone while the place is not live.

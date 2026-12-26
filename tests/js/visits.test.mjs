@@ -37,8 +37,8 @@ test("a page without visitor facts mounts nothing", () => {
   assert.equal(mountVisits({ querySelectorAll: () => [] }), null);
 });
 
-test("agents get the same facts, with the day each group ends", async () => {
-  const visits = JSON.parse(await readFile(new URL("../../data/visits.json", import.meta.url), "utf8"));
+test("agents get the same facts, with the day each group ends", () => {
+  const visits = { "south-end": { fees: { through: "2027-01-07" } } };
   assert.deepEqual(visitorFacts({ clubs: [{ visit: "south-end" }, { name: "Other" }] }, visits), { visitor_facts: { "south-end": visits["south-end"] } });
   assert.deepEqual(visitorFacts({}, visits), {});
 });
@@ -51,8 +51,11 @@ test("the production check expects exactly what the build writes", async (t) => 
   // Stands in for git, reading this working tree.
   const repo = new URL("../../", import.meta.url);
   const git = async ([command, ...rest]) => (command === "show" ? readFile(new URL(rest[0].split(":")[1], repo), "utf8")
+    : rest.at(-1) === "data/visits.json" ? rest.at(-1)
     : (await readdir(new URL("content/spots/", repo))).map((name) => `content/spots/${name}`).join("\n"));
   const expected = await expectedSpotRecords("HEAD", git);
-  assert.ok(expected.some((spot) => spot.visitor_facts));
   await verifySpotRecords(await read("index.json"), expected, (slug) => read(`spots/${slug}.json`));
+  // A rollback checks a commit from before the data file existed.
+  const older = await expectedSpotRecords("HEAD", (args) => (args.at(-1).includes("visits.json") ? (args[0] === "show" ? Promise.reject(new Error("no such path")) : "") : git(args)));
+  assert.ok(older.length > 0 && older.every((spot) => !spot.visitor_facts));
 });

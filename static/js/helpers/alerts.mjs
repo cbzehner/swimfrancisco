@@ -39,10 +39,11 @@ const EVENTS = {
   "High Wind Watch": ["strong_wind", "check"],
   "Wind Advisory": ["strong_wind", "check"],
 };
-// For names outside the list, so that a new or renamed alert is not missed.
-// It shows under its official English name if it is about water or wind, or if
-// the Weather Service rates it serious. Statements and outlooks only inform.
-// The list still gives translated names and the more exact advice.
+// For names outside the list. An alert shows under its official English name if
+// its name has one of these words, or if the Weather Service rates it Severe or
+// Extreme. A statement or an outlook needs that rating. Small Craft Advisory has
+// none of these words, so it is left out. The list gives translated names and
+// more exact advice.
 const WATER_OR_WIND = /surf|rip current|tsunami|beach|coastal|marine|seas|surge|gale|wind|storm|tornado|hurricane|typhoon/i;
 const SERIOUS = new Set(["Severe", "Extreme"]);
 function match({ event, severity }) {

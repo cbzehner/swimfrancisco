@@ -633,7 +633,8 @@ def test_city_pools_show_the_drop_in_prices(built_site: Path) -> None:
         panel = panel[:panel.index("</section>")]
         assert "https://recpark.sf.gov/482/Swimming-Pools" in panel
         fees = groups.get(("city-pools", "fees"))
-        prices = re.findall(r"pricing-price[^>]*>([^<]+)<", panel)
+        # A price can be followed by how to pay it.
+        prices = re.findall(r"pricing-price[^>]*>(\$[\d.]+)", panel)
         assert sorted(prices) == sorted(_dollars(row["cents"]) for row in fees["prices"]) if fees else prices == []
     assert "Drop-in prices" not in _read(built_site, "jccsf")
 

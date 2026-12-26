@@ -74,7 +74,9 @@ export async function expectedSpotRecords(commit, git = runGit) {
     return match ? [match[1]] : [];
   });
   assert(slugs.length > 0, "expected commit has no canonical spots");
-  const visits = JSON.parse(await git(["show", `${commit}:data/visits.json`]));
+  // A commit from before visitor facts has no such file, and a rollback still has to pass.
+  const recorded = await git(["ls-tree", "--name-only", commit, "--", "data/visits.json"]);
+  const visits = recorded ? JSON.parse(await git(["show", `${commit}:data/visits.json`])) : {};
   return Promise.all(slugs.map((slug) => expectedSpotRecord(slug, commit, visits, git)));
 }
 
