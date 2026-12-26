@@ -151,10 +151,12 @@ pools = [
 # swim schedules, and data/visits.json holds what they agree on.
 #
 # groups   what to read here: "hours", "fees" or "payment".
+# page     the page to link in update emails. Every city pool shows the same prices.
 # not      another place this one's pages describe. A quote that names it is refused.
 
 [[visit]]
 id = "south-end"
+page = "aquatic-park"
 live = true
 name = "South End Rowing Club"
 groups = ["hours", "fees"]
@@ -164,6 +166,7 @@ pages = ["https://serc.com/faq", "https://serc.com/"]
 
 [[visit]]
 id = "dolphin-club"
+page = "aquatic-park"
 live = true
 name = "Dolphin Club"
 groups = ["hours", "fees"]
@@ -173,6 +176,7 @@ pages = ["https://dolphinclub.org/swimming/", "https://dolphinclub.org/"]
 
 [[visit]]
 id = "city-pools"
+page = "balboa-pool"
 live = true
 name = "San Francisco Recreation and Parks, city pools"
 groups = ["fees", "payment"]

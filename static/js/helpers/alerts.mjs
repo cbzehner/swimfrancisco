@@ -42,7 +42,7 @@ const EVENTS = {
 // For names outside the list. An alert shows under its official English name if
 // its name has one of these words, or if the Weather Service rates it Severe or
 // Extreme. A statement or an outlook needs that rating. Small Craft Advisory has
-// none of these words, so it is left out. The list gives translated names and
+// none of these words, so it needs that rating too. The list gives translated names and
 // more exact advice.
 const WATER_OR_WIND = /surf|rip current|tsunami|beach|coastal|marine|seas|surge|gale|wind|storm|tornado|hurricane|typhoon/i;
 const SERIOUS = new Set(["Severe", "Extreme"]);

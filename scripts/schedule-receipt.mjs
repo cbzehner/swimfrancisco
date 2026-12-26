@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { splitFrontMatter } from "./lib/spot-frontmatter.mjs";
 import { scheduleChanges } from "../schedules/receipt.mjs";
-import { loadPublishers, pacificToday } from "../schedules/run.mjs";
+import { loadPublishers, loadVisitPlaces, pacificToday } from "../schedules/run.mjs";
+import { visitChanges } from "../schedules/visits.mjs";
 
 const endpoint = "https://swimfrancisco.com/api/schedule-receipt";
 const file = "tmp/schedule-run/receipt.json";
@@ -33,6 +34,12 @@ export function citySheet({ review }, id, changes, readings) {
   if (covers) return next.document;
 }
 
+/** Club hours and prices that changed, shaped like the pools in the same email. */
+export function visitReceipts(places, before, after, today) {
+  return places.map(({ id, name, page, pages: [source] }) => ({ id: page, name, source, changes: visitChanges(before[id], after[id], today).sort(compare) }))
+    .filter(({ changes }) => changes.length);
+}
+
 export async function prepare(today, commit = git("rev-parse", "HEAD")) {
   const publishers = await loadPublishers();
   const pools = [];
@@ -55,10 +62,16 @@ export async function prepare(today, commit = git("rev-parse", "HEAD")) {
     }
     pools.push({ id, name: pages[0].title, source, changes });
   }
+  // A commit from before the data file existed has none.
+  const visits = (ref) => (git("ls-tree", "--name-only", ref, "--", "data/visits.json") ? JSON.parse(git("show", ref + ":data/visits.json")) : {});
+  pools.push(...visitReceipts(await loadVisitPlaces(), visits(commit + "^"), visits(commit), today));
   return { commit, processed: git("show", "-s", "--format=%cI", commit), pools: pools.sort((a, b) => compare(a.changes[0], b.changes[0])) };
 }
 
-function describe({ first, last, days, before, after }) {
+const GROUPS = { hours: "Hours", fees: "Fees", payment: "How to pay" };
+
+function describe({ group, first, last, days, before, after }) {
+  if (group) return `${GROUPS[group]}\n  ${before} → ${after}`;
   const dates = days === 1 ? first : `${days} dates from ${first} to ${last}`;
   return `${dates}\n  ${before} → ${after}`;
 }
@@ -67,16 +80,16 @@ export function message({ commit, processed, pools }, stage, now = new Date()) {
   const attention = stage === "attention";
   const selected = pools.filter(({ changes }) => !attention || changes.some(({ kind }) => ["withdrawn", "reduced"].includes(kind)));
   if (!selected.length) return null;
-  const title = selected.length === 1 ? selected[0].name : `${selected.length} pools`;
+  const title = selected.length === 1 ? selected[0].name : `${selected.length} places`;
   const lines = [
-    attention ? "This update removes hours or marks dates unverified. It may go live before you check the source."
+    attention ? "This update removes hours or prices, or marks dates unverified. It may go live before you check the source."
       : stage === "live" ? "The site is serving the update and production checks passed."
       : "Publication failed or timed out. Check the workflow before assuming these changes are live.",
     `Processed ${dateTime.format(new Date(processed))} Pacific`,
     stage === "live" ? `Verified live ${dateTime.format(now)} Pacific` : `Checked ${dateTime.format(now)} Pacific`,
   ];
   if (selected.some(({ changes }) => changes.some(({ kind }) => kind === "withdrawn"))) {
-    lines.push("Unverified means the hours could not be confirmed. The pool may still be open.");
+    lines.push("Unverified means we could not confirm it. The place may still be open.");
   }
   for (const { id, name, source, changes } of selected) {
     const rows = attention ? changes.filter(({ kind }) => ["withdrawn", "reduced"].includes(kind)) : changes;

@@ -104,8 +104,13 @@ access and closures. Expired dates and changes to verification metadata alone
 stay quiet. Each run archives grouped differences in `receipt.json` with its
 decision artifacts.
 
-- Reductions and dates that become unverified trigger an early warning before
-  promotion, without waiting for your review.
+Club hours, club fees and pool prices use the same emails. You hear about a new price,
+an announced price increase, new hours, a newly announced closed day, and a fact that
+came down. You do not hear about a fact that was only confirmed again.
+A long closure sends about one email a week, as more of its days come into view.
+
+- Swim schedule reductions, and dates or visitor facts that become unverified, trigger
+  an early warning before promotion, without waiting for your review.
 - After the production check confirms the exact commit, the owner gets one
   email summarizing all changed pools, with processing and verification times.
 - If promotion fails or production verification times out, the owner gets

@@ -4,7 +4,8 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadVisitPlaces, publishVisits, readPublisher, report, unsettled } from "../../schedules/run.mjs";
-import { decideVisit } from "../../schedules/visits.mjs";
+import { decideVisit, settle, visitChanges } from "../../schedules/visits.mjs";
+import { message, visitReceipts } from "../../scripts/schedule-receipt.mjs";
 import { scheduleProblem } from "../../schedules/alert.mjs";
 
 // The words each page printed on 2026-12-25.
@@ -169,6 +170,11 @@ test("prices end the day before a printed increase, and are read again when it s
   // One reader is enough: it only shortens what is shown.
   const before = decide("city-pools", { text, reader: later, today: "2027-06-25" });
   assert.equal(before.shown.fees.through, "2027-06-30");
+  // Months ahead, it is already recorded, and that rewrites the file on a quiet day.
+  const early = decide("city-pools", { text, reader: later, today: "2027-02-01" }).shown.fees;
+  assert.deepEqual([early.through, early.changes_on], ["2027-02-14", "2027-07-01"]);
+  const { changes_on, ...unannounced } = early;
+  assert.equal(settle(unannounced, early, "2027-02-01"), early);
   const started = decide("city-pools", { text, reader: later, today: "2027-07-01" });
   assert.deepEqual(started.held, { fees: ["New prices have started"] });
   // The same page, read again that day, still prints only the old prices.
@@ -236,7 +242,7 @@ test("a disagreement comes down, alerts, and is read again the next day", async 
   const result = await run(TODAY);
   assert.deepEqual(Object.keys((await file())["dolphin-club"]), ["hours"]);
   assert.match(report([result], TODAY), /dolphin-club fees/);
-  assert.match(report([result], TODAY), /closed on holidays; not 2026-12-25/);
+  assert.match(report([result], TODAY), /closed on holidays; usual hours do not apply 2026-12-25/);
   const alert = (results) => scheduleProblem({ results, today: TODAY, jobs: { read: "success" }, runUrl: "https://example.org/run" });
   assert.deepEqual(alert([result]).state.broken, ["dolphin-club"]);
   await run(TODAY);
@@ -244,7 +250,7 @@ test("a disagreement comes down, alerts, and is read again the next day", async 
   world.checker.fees[0].cents = 1200;
   const settled = await run("2026-12-26");
   const printed = report([settled], "2026-12-26");
-  for (const part of ["monday, wednesday, friday 09:00-17:00", "$12.00 cash_or_check", "$12.67 card"]) assert.ok(printed.includes(part), part);
+  for (const part of ["Mon, Wed, Fri 09:00–17:00", "$12.00 cash or check", "$12.67 card"]) assert.ok(printed.includes(part), part);
   assert.deepEqual([world.calls, settled.errors, alert([settled])], [4, [], null]);
   assert.deepEqual(Object.keys((await file())["dolphin-club"]), ["hours", "fees"]);
 });
@@ -276,4 +282,52 @@ test("every configured place names known groups and its own pages", async () => 
     assert.ok(pages.every((page) => domains.some((domain) => new URL(page).hostname.endsWith(domain))));
     assert.equal(pools[0].id, id);
   }
+});
+
+const club = (edit = () => {}) => {
+  const entry = { hours: { checked: "2026-12-25", through: "2027-01-07", open: [{ days: ["monday", "friday"], from: "09:00", to: "17:00" }], closed_on_holidays: true, exceptions: ["2026-12-25"] },
+    fees: { checked: "2026-12-25", through: "2027-01-07", prices: [{ who: "day_use", age_min: null, age_max: null, how: "cash_or_check", cents: 1200 }, { who: "day_use", age_min: null, age_max: null, how: "card", cents: 1267 }] } };
+  edit(entry);
+  return entry;
+};
+
+test("an email names what changed, and stays quiet about dates that only moved on", () => {
+  const changes = (edit, today = "2026-12-28") => visitChanges(club(), club(edit), today);
+  assert.deepEqual(changes((next) => { for (const group of Object.values(next)) Object.assign(group, { checked: "2027-01-01", through: "2027-01-14" }); next.hours.exceptions = []; }), []);
+  assert.deepEqual(changes((next) => { next.fees.prices[0].cents = 1500; }), [{ kind: "changed", group: "fees", before: "$12.00 cash or check; $12.67 card", after: "$15.00 cash or check; $12.67 card" }]);
+  assert.deepEqual(changes((next) => { next.hours.open[0].from = "08:00"; next.hours.exceptions = ["2027-01-01"]; }), [{ kind: "changed", group: "hours",
+    before: "Mon, Fri 09:00–17:00; closed on holidays", after: "Mon, Fri 08:00–17:00; closed on holidays; usual hours do not apply 2027-01-01" }]);
+  assert.deepEqual(changes((next) => { delete next.fees; }).map(({ kind, after }) => [kind, after]), [["withdrawn", "Unverified"]]);
+  assert.deepEqual(visitChanges({}, club(), "2026-12-28").map(({ kind, group }) => [kind, group]), [["added", "hours"], ["added", "fees"]]);
+});
+
+test("every closed day is news when it comes into view, even right after another", () => {
+  const until = (through, exceptions) => club((entry) => Object.assign(entry.hours, { through, exceptions }));
+  const [change] = visitChanges(until("2027-01-07", ["2027-01-04"]), until("2027-01-14", ["2027-01-04", "2027-01-08"]), "2027-01-01");
+  assert.match(change.after, /do not apply 2027-01-04, 2027-01-08$/);
+});
+
+test("an increase announced early is news before it starts", () => {
+  const [change] = visitChanges(club(), club((next) => { next.fees.changes_on = "2027-07-01"; }), "2026-12-28");
+  assert.deepEqual([change.kind, change.after], ["changed", "$12.00 cash or check; $12.67 card; new prices start 2027-07-01"]);
+});
+
+test("a city price names each group", () => {
+  const prices = [{ who: "adult", age_min: 18, age_max: 64, how: "any", cents: 800 }, { who: "senior", age_min: 65, age_max: null, how: "any", cents: 700 }, { who: "medi_cal", age_min: null, age_max: null, how: "any", cents: 700 }];
+  const [change] = visitChanges({}, { fees: { through: "2027-01-07", prices } }, TODAY);
+  assert.equal(change.after, "Adult 18–64 $8.00; Senior 65+ $7.00; Medi-Cal $7.00");
+});
+
+test("price and club changes join the schedule email, with their page and source", async () => {
+  const before = { "dolphin-club": club() };
+  const places = await loadVisitPlaces();
+  const raised = visitReceipts(places, before, { "dolphin-club": club((next) => { next.fees.prices[0].cents = 1500; }) }, TODAY);
+  const receipt = (pools) => ({ commit: "a".repeat(40), processed: "2026-12-25T14:00:00Z", pools });
+  const live = message(receipt(raised), "live");
+  assert.equal(live.title, "Dolphin Club");
+  for (const part of ["Fees", "$12.00 cash or check; $12.67 card → $15.00 cash or check; $12.67 card", "https://swimfrancisco.com/spots/aquatic-park/", "Source  https://dolphinclub.org/swimming/"]) assert.ok(live.text.includes(part), part);
+  assert.equal(message(receipt(raised), "attention"), null, "a new price is not an early warning");
+  const gone = visitReceipts(places, before, { "dolphin-club": {} }, TODAY);
+  assert.match(message(receipt(gone), "attention").text, /Dolphin Club\nHours\n.* → Unverified/);
+  assert.deepEqual(visitReceipts(places, before, before, TODAY), []);
 });

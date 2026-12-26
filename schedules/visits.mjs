@@ -150,7 +150,7 @@ const build = {
     // One reading is enough here, because a later price list only shortens what is shown.
     const next = readings.map((reading) => reading.next_fees_from?.date).filter((date) => date && (!from || date > from)).sort()[0];
     if (next <= today) return { reason: "New prices have started" };
-    return { value: { through: next && addDays(next, -1) < through ? addDays(next, -1) : through, prices: rows.toSorted((a, b) => a.cents - b.cents || (a.age_min ?? 0) - (b.age_min ?? 0)) } };
+    return { value: { through: next && addDays(next, -1) < through ? addDays(next, -1) : through, ...(next && { changes_on: next }), prices: rows.toSorted((a, b) => a.cents - b.cents || (a.age_min ?? 0) - (b.age_min ?? 0)) } };
   },
   payment: ({ rows, through }) => ({ value: { through, how: rows.map(({ how }) => how) } }),
 };
@@ -191,10 +191,28 @@ export function settle(old, next, today) {
   return unchanged && (old.through >= addDays(today, 7) || old.through === next.through) ? old : next;
 }
 
-/** One line for the report. Everything here is a checked date, time, amount or fixed word. */
-const describe = (group, { through, open = [], exceptions = [], closed_on_holidays: holidays, prices = [], how = [] }) => [
-  ...open.map(({ days, from, to }) => `${days.join(", ")} ${from}-${to}`), ...(holidays ? ["closed on holidays"] : []), ...(exceptions.length ? [`not ${exceptions.join(", ")}`] : []),
-  ...prices.map((row) => `${row.who} $${(row.cents / 100).toFixed(2)} ${row.how}`), ...how].join("; ").replace(/^/, `${group} through ${through}: `);
+const PAY = { any: "", cash_or_check: "cash or check", card: "card", square: "Square", exact_cash: "exact cash", cash: "cash", check: "check" };
+const VISITOR = { day_use: "", adult: "Adult", senior: "Senior", child: "Child", medi_cal: "Medi-Cal" };
+const short = (day) => day[0].toUpperCase() + day.slice(1, 3);
+const ages = ({ age_min: from, age_max: to }) => (to ? `${from ?? 0}–${to}` : from ? `${from}+` : "");
+// Plain words for the owner. Everything here is a checked date, time, amount or fixed word.
+const WORDS = {
+  hours: ({ open, exceptions, closed_on_holidays: holidays }) => [...open.map(({ days, from, to }) => `${days.map(short).join(", ")} ${from}–${to}`),
+    ...(holidays ? ["closed on holidays"] : []), ...(exceptions.length ? [`usual hours do not apply ${exceptions.join(", ")}`] : [])].join("; "),
+  fees: ({ prices, changes_on: date }) => [...prices.map((row) => [VISITOR[row.who], ages(row), `$${(row.cents / 100).toFixed(2)}`, PAY[row.how]].filter(Boolean).join(" ")),
+    ...(date ? [`new prices start ${date}`] : [])].join("; "),
+  payment: ({ how }) => how.map((way) => PAY[way]).join(", "),
+};
+
+/** What changed for one place, in plain words. Dates that only moved on are not a change. */
+export function visitChanges(before, after, today) {
+  const words = (group, value) => (value ? WORDS[group](group === "hours" ? { ...value, exceptions: value.exceptions.filter((date) => date >= today) } : value) : "Unverified");
+  return Object.keys(WORDS).flatMap((group) => {
+    const [old, next] = [before?.[group], after?.[group]];
+    const [was, is] = [words(group, old), words(group, next)];
+    return was === is ? [] : [{ kind: !next ? "withdrawn" : old ? "changed" : "added", group, before: was, after: is }];
+  });
+}
 
 /** One place's next entry in the data file, and its line in the run's results. */
 export function publishVisit({ visit, record, state, old = {}, today }) {
@@ -206,7 +224,7 @@ export function publishVisit({ visit, record, state, old = {}, today }) {
   const { shown, held, waiting } = decideVisit({ visit, record, today });
   result.errors.push(...Object.entries(held).map(([group, reasons]) => `${visit.id} ${group}: ${reasons.join(". ")}`));
   const entry = Object.fromEntries(Object.entries(shown).map(([group, value]) => [group, settle(old[group], value, today)]));
-  result.notes.push(...waiting, ...Object.entries(entry).map(([group, value]) => describe(group, value)));
+  result.notes.push(...waiting, ...Object.entries(entry).map(([group, value]) => `${group} through ${value.through}: ${WORDS[group](value)}`));
   return { result, entry };
 }
 
