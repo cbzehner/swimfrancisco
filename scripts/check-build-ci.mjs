@@ -15,7 +15,7 @@ const workflowStatuses = new Set(["queued", "in_progress", "completed", "waiting
 const automationBranch = /^auto\/schedules\/\d+-\d+-[12]$/;
 
 export function generatedSchedulePath(path) {
-  return path === "data/bulletin.json"
+  return /^data\/(?:bulletin|visits)\.json$/.test(path)
     || /^schedules\/record\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:(?:record|reader|checker)\.json|[a-z0-9]+(?:-[a-z0-9]+)*\.pdf)$/.test(path)
     || /^content\/spots\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(path);
 }

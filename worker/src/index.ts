@@ -5,10 +5,12 @@
 // - Cron (hourly): where configured, email new pool schedule questions.
 // - HTTP: GET /api/conditions → slug-keyed bulk record from KV.
 // - HTTP: GET /api/map-config → public browser map configuration.
+// - HTTP: GET /api/alerts → current National Weather Service alerts.
 // - HTTP: POST /api/feedback → email a visitor's message to the owner.
 // - HTTP: /ingest/* → PostHog reverse proxy.
 
 import recParkRecord from "../../schedules/record/rec-park/record.json" with { type: "json" };
+import { alerts } from "./alerts.ts";
 import { assembleAndPersist } from "./assemble.ts";
 import { feedback } from "./feedback.ts";
 import { readConditionsRaw } from "./kv.ts";
@@ -104,6 +106,8 @@ export default {
     }
 
     if (path === "/api/schedule-receipt") return receipt(request, env);
+
+    if (path === "/api/alerts") return alerts(request, ctx);
 
     if (path === "/api/feedback") return feedback(request, env);
 

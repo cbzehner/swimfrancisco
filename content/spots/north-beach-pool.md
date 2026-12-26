@@ -13,6 +13,7 @@ website = "https://sfrecpark.org/facilities/facility/details/North-Beach-Pool-21
 setpoint_label = "86°F warm / 76°F cool"
 access_mode = "public"
 payment_model = "session"
+visit = "city-pools"
 
 [[extra.schedules]]
 effective_start = "2026-09-01"

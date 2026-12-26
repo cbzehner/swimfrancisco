@@ -31,15 +31,41 @@ a later copy of the same schedule before treating the long session as correct.
 The agents read untrusted pages, so their job cannot push. The job that can push takes
 the evidence in `schedules/record/` and the per-publisher capture status in `state.json`.
 
+## Visitor hours and prices
+
+The same run reads when visitors can use the two Aquatic Park clubs and what one visit
+costs there and at a city pool. Each `[[visit]]` in `publishers.toml` is one place. They
+have their own playbook and schema, so a change to one never makes the agents read every
+swim schedule again. The checker does not browse for these.
+
+`visits.mjs` decides each group (`hours`, `fees`, `payment`) by itself:
+
+- **Hours and prices need both agents.** Every weekday, time, date and price must also be
+  printed in its own quote.
+- **A warning needs one agent.** A closed day or a holiday rule from either one counts.
+- **Only this season's hours are kept.** They end on the season's last printed day.
+- **Prices end the day before a later price list starts.** The run then reads it again. If
+  only a later list is printed, prices wait for its date.
+
+`data/visits.json` holds what was decided, for places marked `live = true`. A group
+ends 7 to 14 days after a run last confirmed it, or sooner if its season or price list ends.
+`checked` is the day the entry was written, so it can be a few days older. If the source changes and nobody can read it, or the
+agents disagree, the group comes down at once. A disagreement is read again the next day.
+The Aquatic Park and city pool pages show the file. A page names its place with `visit`,
+and so does each club. The next run drops a group that has ended, and until then
+`static/js/visits.js` hides it. The official link stays.
+
 ## Files
 
 | Path | What it holds |
 | --- | --- |
 | `publishers.toml` | Who prints hours and which pages to read. Written by hand |
-| `PLAYBOOK.md` | How the agents read. Settle a recurring disagreement here |
+| `PLAYBOOK.md` | How the agents read schedules. Settle a recurring disagreement here |
+| `VISITS.md` | How the agents read visitor hours and prices |
 | `record/<publisher>/` | What was printed and what each agent answered. Written by runs |
 | `calendar.mjs` | Turns facts into open times for a date |
 | `decide.mjs` | Every rule that can hold a date back |
+| `visits.mjs` | Decides visitor hours and prices, and writes `data/visits.json` |
 | `pages.mjs` | Writes `content/spots/`, and checks the result with the site's own code |
 
 ## Why a date shows CHECK
@@ -153,3 +179,7 @@ they are promoted to `live = true`.
 To pause a publisher, remove `live = true` from `schedules/publishers.toml`, fix
 `content/spots/<pool>.md` (or clear its schedules to show `CHECK`), and push. Then fix the
 underlying rule in `PLAYBOOK.md` or `decide.mjs`, replay the record, and re-enable `live = true`.
+
+To correct a wrong club hour or pool price now, remove `live = true` from its `[[visit]]`
+entry, correct or delete the group in `data/visits.json`, and push. A run leaves the
+entry alone while the place is not live.

@@ -123,12 +123,12 @@ address = "499 Jefferson St, San Francisco, CA 94109"
 locale_label = "Aquatic Park"
 lat = 37.8063
 lng = -122.4223
-website = "https://sfrecpark.org/Facilities/Facility/Details/Aquatic-Park-200"
+website = "https://www.nps.gov/safr/index.htm"
 noaa_tide_station = "9414290"
 access_mode = "public"
 payment_model = "free"
-description_short = "Protected cove, calm water, popular with swim clubs"
-hazards = ["boat traffic outside cove", "cold water year-round"]
+description_short = "Sheltered cove with swim clubs on the beach. Cold, tidal and no lifeguards"
+hazards = ["no lifeguards on duty", "cold water year-round"]
 common_distances = ["0.25mi to breakwater", "1mi loop"]
 
 # Ordered fallback chain; the Worker uses the first source that returns
@@ -153,6 +153,7 @@ id = "37.81,-122.43"
 [[extra.clubs]]
 name = "South End Rowing Club"
 url = "https://serc.com/faq"
+visit = "south-end"  # hours and fees come from data/visits.json
 +++
 
 Description of the spot.
@@ -229,6 +230,7 @@ Airport departure board aesthetic. Split-flap animation.
 - **Endpoints:**
   - `GET /api/conditions` — slug-keyed conditions for every spot (board + detail pages)
   - `GET /api/map-config` — public CARTO basemap configuration for the browser; `503` when `CARTO_BASEMAP_API_KEY` is not bound
+  - `GET /api/alerts` — current National Weather Service alerts for San Francisco, read on demand and cached for five minutes; `502` when the service cannot be read. Beach pages show alerts on a fixed list, others whose names mention water or wind, and any that the service rates severe or extreme, with fixed advice. Unlisted statements and outlooks need that rating. An alert without a translated name shows its official one. The pages never state that there are none
   - `POST /api/feedback` — emails a visitor's message to the owner. It accepts same-origin JSON up to 1,000 characters, limits each visitor to about 3 a minute, and stops at about 25 a day. The Worker stores only a daily count. Only `swimfrancisco.com` sends; previews and local development return `503`
   - `/ingest/*` — same-origin reverse proxy for PostHog analytics
   - Everything else is served from the Zola build as static assets

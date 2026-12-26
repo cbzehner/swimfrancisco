@@ -18,7 +18,7 @@ export function scheduleProblem({ results, today, jobs, runUrl }) {
   const pools = live.flatMap((result) => Object.entries(result.pools).map(([id, pool]) => ({ id, ...pool })));
   const dark = pools.filter(({ held, last }) => soon.every((date) => !last || date > last || held.some((day) => day.date === date))).map(({ id }) => id).sort();
   const ending = pools.filter(({ id, last }) => !dark.includes(id) && last && last < addDays(today, 7)).map(({ id }) => id).sort();
-  const broken = live.filter((result) => result.errors.length || result.missing.length || result.unread.length || !Object.keys(result.pools).length).map((result) => result.publisher).sort();
+  const broken = live.filter((result) => result.errors.length || result.missing.length || result.unread.length || (!result.visit && !Object.keys(result.pools).length)).map((result) => result.publisher).sort();
   // Source ids only. Whatever the source printed stays out of the issue.
   const unfamiliar = live.flatMap((result) => (result.programs ?? []).map((source) => `${result.publisher}/${source}`)).sort();
   if (!stopped.length && !dark.length && !ending.length && !broken.length && !unfamiliar.length) return null;

@@ -13,6 +13,7 @@ website = "https://sfrecpark.org/facilities/facility/details/Balboa-Pool-212"
 setpoint_label = "80–82°F"
 access_mode = "public"
 payment_model = "session"
+visit = "city-pools"
 
 [[extra.schedules]]
 effective_start = "2026-09-01"

@@ -37,6 +37,110 @@
   {% endif %}
 {% endmacro item_list %}
 
+{#- Visitor hours and prices come from data/visits.json, which the daily run writes. Each
+    group has a last day. The run drops it then, and static/js/visits.js hides it. -#}
+{% macro price(cents) -%}
+  {%- set rest = cents % 100 -%}
+  {%- set dollars = (cents - rest) / 100 -%}
+  ${{ dollars }}{% if rest > 0 %}.{% if rest < 10 %}0{% endif %}{{ rest }}{% endif %}
+{%- endmacro price %}
+
+{% macro pay_by(how, active_lang) -%}
+  {%- if how == "cash_or_check" -%}{{- trans(key='pay_cash_or_check', lang=active_lang) -}}
+  {%- elif how == "card" -%}{{- trans(key='pay_card', lang=active_lang) -}}
+  {%- elif how == "square" -%}{{- trans(key='pay_square', lang=active_lang) -}}
+  {%- elif how == "exact_cash" -%}{{- trans(key='pay_exact_cash', lang=active_lang) -}}
+  {%- elif how == "cash" -%}{{- trans(key='pay_cash', lang=active_lang) -}}
+  {%- elif how == "check" -%}{{- trans(key='pay_check', lang=active_lang) -}}
+  {%- endif -%}
+{%- endmacro pay_by %}
+
+{% macro who(who, active_lang) -%}
+  {%- if who == "day_use" -%}{{- trans(key='day_use_fee', lang=active_lang) -}}
+  {%- elif who == "adult" -%}{{- trans(key='who_adult', lang=active_lang) -}}
+  {%- elif who == "senior" -%}{{- trans(key='who_senior', lang=active_lang) -}}
+  {%- elif who == "child" -%}{{- trans(key='who_child', lang=active_lang) -}}
+  {%- elif who == "medi_cal" -%}{{- trans(key='who_medi_cal', lang=active_lang) -}}
+  {%- endif -%}
+{%- endmacro who %}
+
+{#- Who a price is for, and how to pay it if that changes the price. -#}
+{% macro price_for(row, active_lang) -%}
+  {{- self::who(who=row.who, active_lang=active_lang) -}}
+  {%- if row.age_max %} {{ row.age_min | default(value=0) }}–{{ row.age_max }}{% elif row.age_min %} {{ row.age_min }}+{% endif -%}
+{%- endmacro price_for %}
+
+{% macro amount(row, active_lang) -%}
+  {{- self::price(cents=row.cents) -}}{%- if row.how != "any" %} {{ self::pay_by(how=row.how, active_lang=active_lang) }}{% endif -%}
+{%- endmacro amount %}
+
+{% macro club_visit(id, active_lang) %}
+  {% set places = load_data(path="data/visits.json") %}
+  {% set facts = places[id] | default(value=false) %}
+  {% if facts and facts.hours %}
+    <div class="club-meta" data-through="{{ facts.hours.through }}">
+      <dl class="mono-caps">
+        <div><dt>{{ trans(key='public_hours', lang=active_lang) }}</dt>
+        <dd>{% for row in facts.hours.open %}<span>{% for day in row.days %}{{ self::day_short(day=day, active_lang=active_lang) }}{% if not loop.last %} / {% endif %}{% endfor %} {{ row.from }}–{{ row.to }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>
+      </dl>
+      {% if facts.hours.exceptions | length > 0 %}
+        <p class="visit-exceptions mono-caps" data-visit-dates>{{ trans(key='visit_exceptions', lang=active_lang) }} {% for date in facts.hours.exceptions %}<time datetime="{{ date }}">{{ self::format_iso_date(iso=date, active_lang=active_lang, with_year=false) }}</time> {% endfor %}</p>
+      {% endif %}
+      {% if facts.hours.closed_on_holidays %}<p class="mono-caps">{{ trans(key='visit_holidays', lang=active_lang) }}</p>{% endif %}
+    </div>
+  {% endif %}
+  {% if facts and facts.fees %}
+    <div class="club-meta" data-through="{{ facts.fees.through }}">
+      <dl class="mono-caps">
+        <div><dt>{{ trans(key='day_use_fee', lang=active_lang) }}</dt>
+        <dd>{% for row in facts.fees.prices %}{% if row.who != "day_use" %}{{ self::price_for(row=row, active_lang=active_lang) }} {% endif %}{{ self::amount(row=row, active_lang=active_lang) }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>
+      </dl>
+      <p class="visit-checked mono-caps">{{ self::checked(date=facts.fees.checked, active_lang=active_lang) }}</p>
+    </div>
+  {% endif %}
+{% endmacro club_visit %}
+
+{% macro checked(date, active_lang) -%}
+  {%- set day = self::format_iso_date(iso=date, active_lang=active_lang, with_year=false) -%}
+  {{- trans(key='visit_checked', lang=active_lang) | replace(from='%{date}', to=day) -}}
+{%- endmacro checked %}
+
+{% macro drop_in_prices(id, active_lang) %}
+  {% set places = load_data(path="data/visits.json") %}
+  {% set facts = places[id] | default(value=false) %}
+  <section class="access-panel drop-in-prices">
+    <h2>{{ trans(key='drop_in_prices', lang=active_lang) }}</h2>
+    {% if facts and facts.fees %}
+      <div data-through="{{ facts.fees.through }}">
+        <dl class="pricing-list">
+          {% for group in ["day_use", "adult", "senior", "child", "medi_cal"] %}
+            {% for row in facts.fees.prices | filter(attribute="who", value=group) %}
+              <div>
+                <dt class="mono-caps">{{ self::price_for(row=row, active_lang=active_lang) }}</dt>
+                <dd class="mono-caps"><span class="pricing-price">{{ self::amount(row=row, active_lang=active_lang) }}</span></dd>
+              </div>
+            {% endfor %}
+          {% endfor %}
+        </dl>
+        <p>{{ trans(key='price_covers', lang=active_lang) }}</p>
+        <p class="visit-checked mono-caps">{{ self::checked(date=facts.fees.checked, active_lang=active_lang) }}</p>
+      </div>
+    {% endif %}
+    {% if facts and facts.payment %}
+      {% set_global ways = "" %}
+      {% for how in ["exact_cash", "cash", "check", "card"] %}
+        {% if how in facts.payment.how %}
+          {% if ways %}{% set_global ways = ways ~ trans(key='word_or', lang=active_lang) %}{% endif %}
+          {% set way = self::pay_by(how=how, active_lang=active_lang) %}
+          {% set_global ways = ways ~ way %}
+        {% endif %}
+      {% endfor %}
+      <p data-through="{{ facts.payment.through }}">{{ trans(key='pay_at_entrance', lang=active_lang) | replace(from='%{ways}', to=ways) }}</p>
+    {% endif %}
+    <p><a href="https://recpark.sf.gov/482/Swimming-Pools" target="_blank" rel="noopener">{{ trans(key='official_price_list', lang=active_lang) }}</a></p>
+  </section>
+{% endmacro drop_in_prices %}
+
 {% macro club_list(items, active_lang) %}
   {% if items | length > 0 %}
     <section class="clubs">
@@ -53,16 +157,7 @@
                 {% endif %}
                 {% if item.access %}<span class="club-access mono-caps">{{ item.access }}</span>{% endif %}
               </div>
-              {% if item.hours or item.fee %}
-                <dl class="club-meta mono-caps">
-                  {% if item.hours %}
-                    <div><dt>{{ trans(key='public_hours', lang=active_lang) }}</dt><dd>{{ item.hours }}</dd></div>
-                  {% endif %}
-                  {% if item.fee %}
-                    <div><dt>{{ trans(key='day_use_fee', lang=active_lang) }}</dt><dd>{{ item.fee }}</dd></div>
-                  {% endif %}
-                </dl>
-              {% endif %}
+              {% if item.visit %}{{ self::club_visit(id=item.visit, active_lang=active_lang) }}{% endif %}
               {% if item.note %}<p class="mono-caps">{{ item.note }}</p>{% endif %}
               <div class="club-links mono-caps">
                 {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ trans(key='details', lang=active_lang) }}</a>{% endif %}
@@ -157,6 +252,17 @@
   {%- else -%}{{- day | upper -}}
   {%- endif -%}
 {%- endmacro day_full %}
+
+{% macro day_short(day, active_lang) -%}
+  {%- if day == "monday" -%}{{- trans(key='day_monday_short', lang=active_lang) -}}
+  {%- elif day == "tuesday" -%}{{- trans(key='day_tuesday_short', lang=active_lang) -}}
+  {%- elif day == "wednesday" -%}{{- trans(key='day_wednesday_short', lang=active_lang) -}}
+  {%- elif day == "thursday" -%}{{- trans(key='day_thursday_short', lang=active_lang) -}}
+  {%- elif day == "friday" -%}{{- trans(key='day_friday_short', lang=active_lang) -}}
+  {%- elif day == "saturday" -%}{{- trans(key='day_saturday_short', lang=active_lang) -}}
+  {%- elif day == "sunday" -%}{{- trans(key='day_sunday_short', lang=active_lang) -}}
+  {%- endif -%}
+{%- endmacro day_short %}
 
 {% macro closure_reason(reason, reason_code, active_lang) -%}
   {%- set dynamic_labels = load_data(path="data/i18n/dynamic-labels.json") -%}
@@ -491,6 +597,7 @@
       </section>
       {% endfor %}
       {% if schedules | length == 0 %}<p class="fallback">{{ trans(key='schedule_not_verified_sentence', lang=lang) }}</p>{% endif %}
+      {% if extra.visit %}{{ self::drop_in_prices(id=extra.visit, active_lang=lang) }}{% endif %}
       {% if page.content %}
         <section class="description">
           {{ page.content | safe }}
@@ -512,6 +619,13 @@
     {% if open_water_summary %}
       <p class="description">{{ open_water_summary }}</p>
     {% endif %}
+
+    <section class="weather-alerts" data-alerts aria-label="{{ trans(key='alerts_heading', lang=lang) }}">
+      <p class="weather-alerts-advice" data-alerts-advice role="status" hidden></p>
+      <p class="weather-alerts-heading">{{ trans(key='alerts_heading', lang=lang) }}</p>
+      <ul data-alerts-list hidden></ul>
+      <p class="weather-alerts-meta"><span data-alerts-checked hidden></span> <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">{{ trans(key='alerts_link', lang=lang) }}</a></p>
+    </section>
 
     <section class="conditions condition-slab" data-slug="{{ canonical_page.slug }}">
       <p class="condition-label">{{ trans(key='water_temperature_live', lang=lang) }}</p>

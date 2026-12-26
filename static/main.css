@@ -1330,12 +1330,8 @@ table.weekly-grid tr { display: contents; }
   color: var(--red);
   font-weight: 700;
 }
-.club-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 18px;
-  margin: 10px 0 0;
-}
+.club-meta { margin: 10px 0 0; }
+.club-meta dl { margin: 0; }
 .club-meta div {
   display: grid;
   grid-template-columns: 8rem 1fr;
@@ -1352,6 +1348,10 @@ table.weekly-grid tr { display: contents; }
   margin: 10px 0 0;
   color: var(--muted);
 }
+.club-card .visit-exceptions { color: var(--red); font-weight: 700; }
+.drop-in-prices p { margin: 10px 0 0; color: var(--ink-2); }
+.drop-in-prices .visit-checked { color: var(--muted); }
+.drop-in-prices a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .club-links {
   display: flex;
   flex-wrap: wrap;
@@ -1600,6 +1600,20 @@ body.map-page .site-footer {
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
+.weather-alerts {
+  margin: 0 14px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  font-size: 14px;
+}
+.weather-alerts.has-alerts { border: 3px solid var(--red); background: var(--paper-2); }
+.weather-alerts p { margin: 0 0 6px; }
+.weather-alerts ul { margin: 0 0 8px; padding-left: 18px; }
+.weather-alerts-advice { font-family: var(--display); font-size: 20px; color: var(--red); }
+.weather-alerts-heading { font-weight: 700; }
+.weather-alerts-meta { color: var(--ink-2); }
+.weather-alerts a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+
 .feedback {
   margin: 32px 14px 0;
   max-width: 56ch;
@@ -1936,9 +1950,6 @@ body.map-page .site-footer {
   }
   .filters .filter-group {
     display: contents;
-  }
-  .club-meta {
-    grid-template-columns: 1fr;
   }
   .club-meta div {
     grid-template-columns: 1fr;

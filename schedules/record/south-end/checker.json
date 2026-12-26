@@ -1,0 +1,63 @@
+{
+ "pools": [
+  {
+   "pool": "south-end",
+   "hours": [
+    {
+     "day": "tuesday",
+     "from": "09:00",
+     "to": "18:00",
+     "season_start": null,
+     "season_end": null,
+     "quote": "The club is available for public day use on Tuesday, Thursday, and Saturday. Hours are 9am-6pm.",
+     "source": "faq"
+    },
+    {
+     "day": "thursday",
+     "from": "09:00",
+     "to": "18:00",
+     "season_start": null,
+     "season_end": null,
+     "quote": "The club is available for public day use on Tuesday, Thursday, and Saturday. Hours are 9am-6pm.",
+     "source": "faq"
+    },
+    {
+     "day": "saturday",
+     "from": "09:00",
+     "to": "18:00",
+     "season_start": null,
+     "season_end": null,
+     "quote": "The club is available for public day use on Tuesday, Thursday, and Saturday. Hours are 9am-6pm.",
+     "source": "faq"
+    }
+   ],
+   "holidays_closed": null,
+   "exceptions": [],
+   "fees": [
+    {
+     "who": "day_use",
+     "age_min": null,
+     "age_max": null,
+     "how": "cash_or_check",
+     "cents": 1200,
+     "quote": "Pay $12 in cash/check and deposit it in the safe",
+     "source": "faq"
+    },
+    {
+     "who": "day_use",
+     "age_min": null,
+     "age_max": null,
+     "how": "square",
+     "cents": 1300,
+     "quote": "pay $13 by Square (QR code at the entrance)",
+     "source": "faq"
+    }
+   ],
+   "fees_from": null,
+   "next_fees_from": null,
+   "payment": [],
+   "unclear": []
+  }
+ ],
+ "other_pages": []
+}

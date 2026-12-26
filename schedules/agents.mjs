@@ -14,6 +14,12 @@ export const CHECKER = { name: "checker", model: "claude-sonnet-5-6" };
 export const ESCALATOR = { name: "escalation", model: "claude-opus-5-6" };
 const TIMEOUT = 12 * 60_000;
 
+// What to read by, and the shape of the answer. Visitor hours and prices have their own,
+// so a change there never makes the agents read every swim schedule again.
+const SCHEDULE = { playbook: "PLAYBOOK.md", schema: "facts.schema.json" };
+const VISIT = { playbook: "VISITS.md", schema: "visits.schema.json" };
+const guide = (publisher) => (publisher?.visit ? VISIT : SCHEDULE);
+
 // Only what each program needs to run and sign in. Agents never see deploy tokens.
 const environment = (...keys) => Object.fromEntries(["PATH", "HOME", "USER", "TMPDIR", "LANG", "CODEX_HOME", "SSL_CERT_FILE", "NIX_SSL_CERT_FILE", ...keys]
   .filter((key) => process.env[key]).map((key) => [key, process.env[key]]));
@@ -68,18 +74,19 @@ export async function proveLocked() {
 }
 
 export async function prompt({ publisher, bundle, today, note }) {
-  const playbook = await readFile(here("PLAYBOOK.md"), "utf8");
+  const playbook = await readFile(here(guide(publisher).playbook), "utf8");
   const sources = bundle.sources.map((source) => `<source id="${source.id}" url="${source.url}">\n${source.text}\n</source>`).join("\n\n");
   return `${playbook}\n## This job\n\nToday is ${today}, Pacific time. Publisher: ${publisher.name}.\n`
-    + `Return facts for exactly these pools, using these ids:\n${publisher.pools.map((pool) => `- ${pool.id}: ${pool.name}`).join("\n")}\n\n${note}\n\n${sources}\n`;
+    + (publisher.visit ? `Groups to read: ${publisher.groups.join(", ")}.\n` : "")
+    + `Return facts for exactly these ${publisher.visit ? "places" : "pools"}, using these ids:\n${publisher.pools.map((pool) => `- ${pool.id}: ${pool.name}`).join("\n")}\n\n${note}\n\n${sources}\n`;
 }
 
 async function readGroup({ publisher, bundle, today }) {
   const directory = await mkdtemp(join(tmpdir(), "swim-reader-"));
   try {
-    const text = await prompt({ publisher, bundle, today, note: "Everything you may use is below and in the attached page images. Leave `other_pages` empty." });
+    const text = await prompt({ publisher, bundle, today, note: `Everything you may use is below and in the attached page images.${publisher.visit ? "" : " Leave `other_pages` empty."}` });
     const images = bundle.sources.flatMap((source) => source.images ?? []).flatMap((image) => ["--image", image]);
-    return JSON.parse(await askReader({ directory, text, extra: ["--output-schema", here("facts.schema.json"), ...images] }));
+    return JSON.parse(await askReader({ directory, text, extra: ["--output-schema", here(guide(publisher).schema), ...images] }));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
@@ -93,17 +100,18 @@ async function checkGroup({ publisher, bundle, today }) {
       await copyFile(image, join(directory, basename(image)));
       images.push(basename(image));
     }
-    const text = await prompt({ publisher, bundle, today, note:
-      "Work as a careful swimmer checking the official website. The saved pages are below"
+    const text = await prompt({ publisher, bundle, today, note: publisher.visit
+      ? `Everything you may use is below${images.length ? `, with page images you can open: ${images.join(", ")}` : ""}.`
+      : "Work as a careful swimmer checking the official website. The saved pages are below"
       + (images.length ? `, with page images you can open: ${images.join(", ")}` : "") + ". Look at every image.\n"
       + `Then use WebFetch from ${publisher.pages[0]} to look for any current schedule, holiday hours or closure notice that is missing below. `
       + "List each one you find in `other_pages` with its URL and why it matters. Do not list pages that add nothing about public swim times." });
-    const schema = JSON.stringify(JSON.parse(await readFile(here("facts.schema.json"), "utf8")));
+    const schema = JSON.stringify(JSON.parse(await readFile(here(guide(publisher).schema), "utf8")));
     // WebFetch rules match one exact host, so name the hosts of the configured pages too.
     const hosts = new Set([...publisher.domains, ...publisher.pages.map((page) => new URL(page).hostname)]);
     const domains = [...hosts].map((host) => `WebFetch(domain:${host})`);
     const answer = JSON.parse(await run("claude", ["-p", "--model", CHECKER.model, "--output-format", "json", "--json-schema", schema,
-      "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--tools", "Read,WebFetch", "--allowedTools", ["Read(./**)", ...domains].join(","),
+      "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--tools", publisher.visit ? "Read" : "Read,WebFetch", "--allowedTools", ["Read(./**)", ...(publisher.visit ? [] : domains)].join(","),
       "--permission-mode", "dontAsk", "--max-budget-usd", "3"],
     { cwd: directory, env: environment("ANTHROPIC_API_KEY") }, text));
     if (answer.is_error || !answer.structured_output) throw Object.assign(new Error("claude returned no facts"), { stdout: JSON.stringify(answer) });
@@ -156,8 +164,9 @@ async function inGroups(ask, { publisher, ...rest }) {
 }
 
 /** Changes when the agents would be asked something different. */
-export async function instructions() {
-  return sha256(JSON.stringify([READER.model, CHECKER.model, await readFile(here("PLAYBOOK.md"), "utf8"), await readFile(here("facts.schema.json"), "utf8")]));
+export async function instructions(publisher) {
+  const { playbook, schema } = guide(publisher);
+  return sha256(JSON.stringify([READER.model, CHECKER.model, await readFile(here(playbook), "utf8"), await readFile(here(schema), "utf8")]));
 }
 
 export const read = (job) => inGroups(readGroup, job);

@@ -967,6 +967,7 @@ for (const engine of ["webkit", "chromium"]) {
     const posts = [];
     let status = 503;
     await page.route("**/ingest/**", (route) => route.abort());
+    // A late conditions failure would otherwise land among the events below.
     await page.route("**/api/conditions", (route) => route.fulfill({ json: {} }));
     await page.route("**/api/feedback", (route) => { posts.push(route.request().postDataJSON()); return route.fulfill({ status }); });
     await page.goto(`${baseURL}/es/spots/sava-pool/`);
@@ -1227,6 +1228,73 @@ for (const engine of ["webkit", "chromium"]) {
     assert.equal(requests, 3);
     assert.equal(await page.locator('[data-bay-temp-strip]').textContent(), "—");
     assert.equal(await page.locator('[data-field="water_temp"]').getAttribute("data-temp-stale"), null);
+  });
+
+  test(`[${engine}] a beach page tells swimmers to stay out, survives an outage and clears a cancelled alert`, async (t) => {
+    const context = await browsers[engine].newContext(devices["iPhone 13"]);
+    t.after(() => context.close());
+    const page = await context.newPage();
+    await page.clock.install({ time: new Date("2026-12-25T23:58:00Z") });
+    await page.clock.pauseAt(new Date("2026-12-26T00:00:00Z"));
+    const surf = { event: "High Surf Advisory", onset: "2026-12-27T00:00:00Z", ends: "2026-12-28T00:00:00Z" };
+    const beach = { event: "Beach Hazards Statement", onset: "2026-12-25T21:32:00Z", ends: "2026-12-27T00:00:00Z" };
+    let reply = { json: { checked_at: "2026-12-26T00:00:00Z", alerts: [surf, beach] } };
+    await page.route("**/ingest/**", (route) => route.abort());
+    await page.route("**/api/conditions", (route) => route.fulfill({ status: 503 }));
+    await page.route("**/api/alerts", (route) => route.fulfill(reply));
+    const block = page.locator("[data-alerts]");
+    const advice = page.locator("[data-alerts-advice]");
+    await page.goto(`${baseURL}/spots/aquatic-park/`);
+    await advice.waitFor();
+    assert.equal(await advice.textContent(), "Stay out of the water.");
+    assert.deepEqual((await page.locator("[data-alerts-list] li").allTextContents()).map((text) => text.replaceAll("\u202f", " ")), [
+      "Dangerous beach conditions until Sat, Dec 26, 4:00 PM PT",
+      "High surf from Sat, Dec 26, 4:00 PM PT until Sun, Dec 27, 4:00 PM PT",
+    ]);
+    const top = await block.evaluate((node) => node.getBoundingClientRect().top);
+    assert.ok(top < await page.locator(".conditions").evaluate((node) => node.getBoundingClientRect().top), "alerts come before the temperature");
+
+    const later = async (time) => { await page.clock.setSystemTime(new Date(time)); await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await page.waitForTimeout(150); };
+    reply = { status: 502 };
+    await later("2026-12-26T00:10:00Z");
+    assert.equal(await advice.textContent(), "Stay out of the water.", "an outage keeps the last alerts");
+    assert.match(await page.locator("[data-alerts-checked]").textContent(), /could not be loaded\. Checked Fri, Dec 25, 4:00/, "and says when they were checked");
+    reply = { json: { checked_at: "2026-12-26T00:20:00Z", alerts: [] } };
+    await later("2026-12-26T00:20:00Z");
+    assert.equal(await advice.isHidden(), true, "an early cancellation clears the advice");
+    assert.match(await block.textContent(), /See current alerts/);
+    assert.doesNotMatch(await block.textContent(), /no alerts|safe/i);
+
+    reply = { json: { checked_at: "2026-12-26T00:25:30Z", alerts: [{ event: "Meteotsunami Warning", severity: "Extreme", onset: null, ends: null }] } };
+    await later("2026-12-26T00:25:30Z");
+    assert.equal(await page.locator("[data-alerts-list] li").textContent(), "Meteotsunami Warning");
+    assert.equal(await page.locator("[data-alerts-list] [lang=en]").textContent(), "Meteotsunami Warning");
+    assert.equal(await advice.textContent(), "Stay out of the water.");
+    reply = { json: { checked_at: "2026-12-26T00:31:00Z", alerts: [] } };
+    await later("2026-12-26T00:31:00Z");
+
+    // An outage after a quiet answer must not look like another quiet answer.
+    reply = { status: 502 };
+    await later("2026-12-26T00:37:00Z");
+    assert.equal(await page.locator("[data-alerts-checked]").textContent(), "Alerts could not be loaded.");
+    await page.reload();
+    await page.locator("[data-alerts-checked]").filter({ hasText: "Alerts could not be loaded." }).waitFor();
+    assert.equal(await advice.isHidden(), true);
+
+    reply = { json: { checked_at: "2026-12-26T00:45:00Z", alerts: [{ event: "Meteotsunami Warning", severity: "Extreme", onset: null, ends: "2026-12-27T00:00:00Z" }] } };
+    await page.goto(`${baseURL}/es/spots/ocean-beach/`);
+    await page.locator("[data-alerts-list] li").waitFor();
+    assert.equal(await page.locator("[data-alerts-list] [lang=en]").textContent(), "Meteotsunami Warning", "only the official name is English");
+    assert.match(await page.locator("[data-alerts-list] li").textContent(), /^Meteotsunami Warning hasta /);
+
+    reply = { json: { checked_at: "2026-12-26T00:50:00Z", alerts: [beach] } };
+    for (const lang of ["es", "fil", "vi", "zh-Hant"]) {
+      const words = JSON.parse(readFileSync(join(ROOT, `data/i18n/${lang}.json`), "utf8"));
+      await page.goto(`${baseURL}/${lang}/spots/ocean-beach/`);
+      await advice.waitFor();
+      assert.equal(await advice.textContent(), words.alert_advice_avoid);
+      assert.doesNotMatch(await block.textContent(), /%\{|until|Dangerous/, lang);
+    }
   });
 
   test(`[${engine}] map refresh preserves markers and open popups`, async (t) => {

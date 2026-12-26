@@ -431,12 +431,9 @@ def test_open_water_item_list_sections_render(built_site: Path) -> None:
     # each section renders with its heading, class, and list items.
     html = _read(built_site, "aquatic-park")
     assert "<h2>Hazards</h2>" in html
-    assert "boat traffic outside cove" in html
+    assert "no lifeguards on duty" in html
     assert "<h2>Clubs</h2>" in html
     assert "South End Rowing Club" in html
-    assert "Tue / Thu / Sat 09:00-18:00 Jun-Nov; 08:00-17:00 Dec-May" in html
-    assert "Mon / Wed / Fri 08:00-17:00 May-Oct" in html
-    assert "$12 cash/check or $12.67 card" in html
     assert "<h2>Common distances</h2>" in html
     assert "1mi loop" in html
 
@@ -444,16 +441,16 @@ def test_open_water_item_list_sections_render(built_site: Path) -> None:
 def test_localized_spot_pages_store_translated_markdown(built_site: Path) -> None:
     aquatic = (built_site / "es" / "spots" / "aquatic-park" / "index.html").read_text()
     assert "<title>Aquatic Park condiciones de aguas abiertas y acceso — Swim Francisco</title>" in aquatic
-    assert "Natación en aguas abiertas en Aquatic Park, San Francisco: Cala protegida" in aquatic
-    assert "<p class=description>Cala protegida en la ribera norte" in aquatic
+    assert "Natación en aguas abiertas en Aquatic Park, San Francisco: Cala resguardada" in aquatic
+    assert "<p class=description>Cala resguardada con clubes de natación" in aquatic
     assert "La cala y la playa de Aquatic Park son públicas y gratuitas" in aquatic
     assert "Cala pública" in aquatic
-    assert "tráfico de embarcaciones fuera de la cala" in aquatic
+    assert "sin salvavidas de turno" in aquatic
     assert "0,25 mi hasta el rompeolas" in aquatic
-    assert "Aquatic Park es una cala protegida" in aquatic
-    assert "principal lugar de entrenamiento de aguas abiertas" in aquatic
+    assert "Aquatic Park es una cala resguardada" in aquatic
+    assert "el agua es fría, hay mareas y no hay salvavidas" in aquatic
     assert "The Aquatic Park cove and beach are public and free" not in aquatic
-    assert "boat traffic outside cove" not in aquatic
+    assert "no lifeguards on duty" not in aquatic
 
     aquatic_objects = _json_ld_objects(aquatic)
     aquatic_place = next(obj for obj in aquatic_objects if obj["@type"] == "Beach")
@@ -493,9 +490,9 @@ def test_localized_spot_pages_store_translated_markdown(built_site: Path) -> Non
     assert "PRIVATE INDOOR" not in jcc
 
     spanish_board = (built_site / "es" / "index.html").read_text()
-    assert "Cala protegida en la ribera norte" in spanish_board
+    assert "Cala resguardada con clubes de natación" in spanish_board
     assert "MEMBRESÍA CUBIERTA" in spanish_board
-    assert "Protected cove, calm water" not in spanish_board
+    assert "Sheltered cove with swim clubs" not in spanish_board
     assert "MEMBERSHIP INDOOR" not in spanish_board
 
     filipino_bakar = html.unescape((built_site / "fil" / "spots" / "ucsf-bakar" / "index.html").read_text())
@@ -562,13 +559,90 @@ def test_localized_domain_terms_are_not_left_literal() -> None:
             assert re.search(pattern, haystack, flags=re.I), f"{lang} is missing {pattern}"
 
 
+def _visit_groups() -> dict[tuple[str, str], dict[str, object]]:
+    places = json.loads((ROOT / "data" / "visits.json").read_text())
+    return {(place, name): group for place, groups in places.items() for name, group in groups.items()}
+
+
+def _dollars(cents: int) -> str:
+    return f"${cents // 100}" + (f".{cents % 100:02d}" if cents % 100 else "")
+
+
+def test_club_hours_and_fees_come_from_the_daily_reading(built_site: Path) -> None:
+    html = _read(built_site, "aquatic-park")
+    clubs = html[html.index("<h2>Clubs</h2>"):html.index("<h2>Common distances</h2>")]
+    groups = _visit_groups()
+    for place in ("south-end", "dolphin-club"):
+        if hours := groups.get((place, "hours")):
+            for row in hours["open"]:
+                days = " / ".join(day[:3].upper() for day in row["days"])
+                assert f"{days} {row['from']}–{row['to']}" in clubs
+        if fees := groups.get((place, "fees")):
+            for row in fees["prices"]:
+                assert _dollars(row["cents"]) in clubs
+    shown = clubs.count("data-through=")
+    assert shown == sum(place != "city-pools" for place, _ in groups)
+
+
+def test_every_accepted_price_shape_names_who_pays_and_how(tmp_path: Path) -> None:
+    _require_zola()
+    shutil.copy(ROOT / "config.toml", tmp_path)
+    for name in ("content", "templates", "i18n", "data"):
+        shutil.copytree(ROOT / name, tmp_path / name)
+
+    def panels(places: dict[str, object]) -> list[str]:
+        (tmp_path / "data" / "visits.json").write_text(json.dumps(places))
+        subprocess.run(["zola", "--root", str(tmp_path), "build", "--force", "--output-dir", str(tmp_path / "out")], check=True, capture_output=True)
+        text = []
+        for slug, start in (("rossi-pool", "<h2>Drop-in prices</h2>"), ("aquatic-park", "<h2>Clubs</h2>")):
+            page = _read(tmp_path / "out", slug)
+            section = page[page.index(start):]
+            text.append(" ".join(html.unescape(re.sub(r"<[^>]+>", " ", section[:section.index("</section>")])).split()))
+        return text
+
+    def fees(*rows: tuple[str, int | None, int | None, str, int]) -> dict[str, object]:
+        keys = ("who", "age_min", "age_max", "how", "cents")
+        return {"fees": {"checked": "2027-07-01", "through": "2027-07-14", "prices": [dict(zip(keys, row)) for row in rows]}}
+
+    tiered = fees(("adult", 18, 64, "cash_or_check", 1000), ("adult", 18, 64, "card", 1205), ("child", None, 17, "any", 200))
+    pool, clubs = panels({"city-pools": tiered, "south-end": tiered})
+    assert "Adult 18–64 $10 cash or check Adult 18–64 $12.05 credit card Child 0–17 $2" in pool
+    assert "Adult 18–64 $10 cash or check · Adult 18–64 $12.05 credit card · Child 0–17 $2" in clubs
+    pool, _ = panels({"city-pools": fees(("day_use", None, None, "any", 900))})
+    assert "Day use $9" in pool
+    # With nothing confirmed, no fact is left behind and the official links are.
+    pool, clubs = panels({})
+    assert "$" not in pool + clubs and "Passes and official prices" in pool and "Details" in clubs
+
+
+def test_no_club_hours_or_fees_are_typed_by_hand() -> None:
+    for path in sorted((ROOT / "i18n" / "spots").glob("*.toml")):
+        spot = tomllib.loads(path.read_text())["spots"]["aquatic-park"]
+        text = json.dumps(spot, ensure_ascii=False)
+        assert not re.search(r"\$\s?\d|\d{1,2}:\d\d", text), path.name
+
+
+def test_city_pools_show_the_drop_in_prices(built_site: Path) -> None:
+    groups = _visit_groups()
+    pages = [slug for slug, extra in _canonical_spot_extras().items() if extra.get("visit") == "city-pools"]
+    assert len(pages) == 9
+    for slug in pages:
+        html = _read(built_site, slug)
+        panel = html[html.index("<h2>Drop-in prices</h2>"):]
+        panel = panel[:panel.index("</section>")]
+        assert "https://recpark.sf.gov/482/Swimming-Pools" in panel
+        fees = groups.get(("city-pools", "fees"))
+        # A price can be followed by how to pay it.
+        prices = re.findall(r"pricing-price[^>]*>(\$[\d.]+)", panel)
+        assert sorted(prices) == sorted(_dollars(row["cents"]) for row in fees["prices"]) if fees else prices == []
+    assert "Drop-in prices" not in _read(built_site, "jccsf")
+
+
 def test_access_panel_renders_pricing_options(built_site: Path) -> None:
     html = _read(built_site, "aquatic-park")
     assert "<h2>Access</h2>" in html
     assert "Public cove" in html
     assert "clubhouses are separate" in html
-    assert "Public day-use Tue / Thu / Sat, 09:00-18:00 Jun-Nov and 08:00-17:00 Dec-May" in html
-    assert "Public day-use Mon / Wed / Fri" in html
 
     jcc = _read(built_site, "jccsf")
     assert 'class="cost-badge is-members">' in jcc
