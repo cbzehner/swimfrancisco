@@ -39,6 +39,19 @@ const EVENTS = {
   "High Wind Watch": ["strong_wind", "check"],
   "Wind Advisory": ["strong_wind", "check"],
 };
+// For names outside the list, so that a new or renamed alert is not missed.
+// It shows under its official English name if it is about water or wind, or if
+// the Weather Service rates it serious. Statements and outlooks only inform.
+// The list still gives translated names and the more exact advice.
+const WATER_OR_WIND = /surf|rip current|tsunami|beach|coastal|marine|seas|surge|gale|wind|storm|tornado|hurricane|typhoon/i;
+const SERIOUS = new Set(["Severe", "Extreme"]);
+function match({ event, severity }) {
+  if (Object.hasOwn(EVENTS, event)) return EVENTS[event];
+  if (typeof event !== "string") return null;
+  const relevant = WATER_OR_WIND.test(event) && !/(statement|outlook)$/i.test(event);
+  if (relevant && /warning$/i.test(event)) return [null, "avoid"];
+  return relevant || SERIOUS.has(severity) ? [null, "check"] : null;
+}
 const STRENGTH = ["check", "avoid", "shelter", "leave"];
 
 const instant = (value) => (value ? Date.parse(value) : NaN);
@@ -48,15 +61,17 @@ const instant = (value) => (value ? Date.parse(value) : NaN);
 // One without a known end stays until the Weather Service withdraws it.
 export function swimAlerts(alerts, now) {
   const time = now.getTime();
-  const all = (Array.isArray(alerts) ? alerts : []).flatMap(({ event, onset, ends }) => {
-    if (!Object.hasOwn(EVENTS, event) || instant(ends) <= time) return [];
-    const [hazard, action] = EVENTS[event];
+  const all = (Array.isArray(alerts) ? alerts : []).flatMap((alert) => {
+    const { event, onset, ends } = alert;
+    const found = match(alert);
+    if (!found || instant(ends) <= time) return [];
+    const [hazard, action] = found;
     const started = !(instant(onset) > time);
     return [{ event, hazard, onset: started ? null : onset, ends: ends || null, action: started ? action : "check" }];
   }).sort((a, b) => (instant(a.onset) || 0) - (instant(b.onset) || 0)
     || STRENGTH.indexOf(b.action) - STRENGTH.indexOf(a.action));
   // The bay and the coast often carry the same alert.
-  const same = (a, b) => a.hazard === b.hazard && a.onset === b.onset && a.ends === b.ends;
+  const same = (a, b) => (a.hazard ?? a.event) === (b.hazard ?? b.event) && a.onset === b.onset && a.ends === b.ends;
   const items = all.filter((item, index) => all.findIndex((other) => same(item, other)) === index);
   const advice = STRENGTH[Math.max(-1, ...items.map(({ action }) => STRENGTH.indexOf(action)))] || null;
   return { items, advice };

@@ -58,7 +58,11 @@ export function mountAlerts(document, { now = () => new Date() } = {}) {
     list.hidden = items.length === 0;
     list.replaceChildren(...items.map((item) => {
       const row = document.createElement("li");
-      row.textContent = [HAZARDS[item.hazard](), when(item)].filter(Boolean).join(" ");
+      const name = document.createElement("span");
+      name.textContent = item.hazard ? HAZARDS[item.hazard]() : item.event;
+      if (!item.hazard) name.lang = "en";
+      const times = when(item);
+      row.append(name, times && ` ${times}`);
       return row;
     }));
     const checkedAt = items.length > 0 ? t("alerts_checked", "Checked %{time}.").replace("%{time}", moment(latest.checked_at)) : "";

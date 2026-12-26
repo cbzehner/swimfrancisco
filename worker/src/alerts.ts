@@ -9,6 +9,7 @@ const CACHE_KEY = "https://swimfrancisco.com/api/alerts";
 
 export interface Alert {
   event: string;
+  severity: string | null;
   onset: string | null;
   // Null when the hazard has no known end. The message's own expiry is not one.
   ends: string | null;
@@ -35,11 +36,11 @@ export function readAlerts(body: unknown): Alert[] {
   const features = (body as { features?: unknown } | null)?.features;
   if (!Array.isArray(features)) throw new Error("alerts response has no features");
   return features.flatMap((feature) => {
-    const { event, status, messageType, onset, effective, ends } = feature?.properties ?? {};
+    const { event, severity, status, messageType, onset, effective, ends } = feature?.properties ?? {};
     // Skipping a record we cannot read could hide a warning.
     if (typeof event !== "string" || typeof status !== "string") throw new Error("alerts response has an unreadable alert");
     if (status !== "Actual" || messageType === "Cancel") return [];
-    return [{ event, onset: time(onset) ?? time(effective), ends: time(ends) }];
+    return [{ event, severity: typeof severity === "string" ? severity : null, onset: time(onset) ?? time(effective), ends: time(ends) }];
   });
 }
 

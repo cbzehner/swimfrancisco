@@ -229,7 +229,7 @@ Airport departure board aesthetic. Split-flap animation.
 - **Endpoints:**
   - `GET /api/conditions` — slug-keyed conditions for every spot (board + detail pages)
   - `GET /api/map-config` — public CARTO basemap configuration for the browser; `503` when `CARTO_BASEMAP_API_KEY` is not bound
-  - `GET /api/alerts` — current National Weather Service alerts for San Francisco, read on demand and cached for five minutes; `502` when the service cannot be read. Beach pages show the ones that matter to swimmers, with fixed advice, and never state that there are none
+  - `GET /api/alerts` — current National Weather Service alerts for San Francisco, read on demand and cached for five minutes; `502` when the service cannot be read. Beach pages show alerts about water or wind, and any that the service rates severe or extreme, with fixed advice. An alert without a translated name shows its official one. The pages never state that there are none
   - `POST /api/feedback` — emails a visitor's message to the owner. It accepts same-origin JSON up to 1,000 characters, limits each visitor to about 3 a minute, and stops at about 25 a day. The Worker stores only a daily count. Only `swimfrancisco.com` sends; previews and local development return `503`
   - `/ingest/*` — same-origin reverse proxy for PostHog analytics
   - Everything else is served from the Zola build as static assets

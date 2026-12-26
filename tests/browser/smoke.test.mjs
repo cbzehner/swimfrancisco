@@ -1207,15 +1207,29 @@ for (const engine of ["webkit", "chromium"]) {
     assert.match(await block.textContent(), /See current alerts/);
     assert.doesNotMatch(await block.textContent(), /no alerts|safe/i);
 
+    reply = { json: { checked_at: "2026-12-26T00:25:30Z", alerts: [{ event: "Meteotsunami Warning", severity: "Extreme", onset: null, ends: null }] } };
+    await later("2026-12-26T00:25:30Z");
+    assert.equal(await page.locator("[data-alerts-list] li").textContent(), "Meteotsunami Warning");
+    assert.equal(await page.locator("[data-alerts-list] [lang=en]").textContent(), "Meteotsunami Warning");
+    assert.equal(await advice.textContent(), "Stay out of the water.");
+    reply = { json: { checked_at: "2026-12-26T00:31:00Z", alerts: [] } };
+    await later("2026-12-26T00:31:00Z");
+
     // An outage after a quiet answer must not look like another quiet answer.
     reply = { status: 502 };
-    await later("2026-12-26T00:26:00Z");
+    await later("2026-12-26T00:37:00Z");
     assert.equal(await page.locator("[data-alerts-checked]").textContent(), "Alerts could not be loaded.");
     await page.reload();
     await page.locator("[data-alerts-checked]").filter({ hasText: "Alerts could not be loaded." }).waitFor();
     assert.equal(await advice.isHidden(), true);
 
-    reply = { json: { checked_at: "2026-12-26T00:40:00Z", alerts: [beach] } };
+    reply = { json: { checked_at: "2026-12-26T00:45:00Z", alerts: [{ event: "Meteotsunami Warning", severity: "Extreme", onset: null, ends: "2026-12-27T00:00:00Z" }] } };
+    await page.goto(`${baseURL}/es/spots/ocean-beach/`);
+    await page.locator("[data-alerts-list] li").waitFor();
+    assert.equal(await page.locator("[data-alerts-list] [lang=en]").textContent(), "Meteotsunami Warning", "only the official name is English");
+    assert.match(await page.locator("[data-alerts-list] li").textContent(), /^Meteotsunami Warning hasta /);
+
+    reply = { json: { checked_at: "2026-12-26T00:50:00Z", alerts: [beach] } };
     for (const lang of ["es", "fil", "vi", "zh-Hant"]) {
       const words = JSON.parse(readFileSync(join(ROOT, `data/i18n/${lang}.json`), "utf8"));
       await page.goto(`${baseURL}/${lang}/spots/ocean-beach/`);

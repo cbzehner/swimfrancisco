@@ -43,6 +43,24 @@ test("advice never disappears when an alert is upgraded", () => {
   }
 });
 
+test("a serious alert we have no wording for still shows, under its official name", () => {
+  const { items, advice } = swimAlerts([alert("Extreme Heat Warning", { severity: "Extreme" })], now);
+  assert.equal(advice, "check");
+  assert.deepEqual([items[0].hazard, items[0].event], [null, "Extreme Heat Warning"]);
+  assert.equal(pick([alert("Rip Current Statement"), alert("Extreme Heat Warning", { severity: "Severe" })])[0], "avoid");
+  for (const severity of ["Moderate", "Minor", "Unknown", undefined]) assert.deepEqual(pick([alert("Dense Fog Advisory", { severity })]), [null, []]);
+});
+
+test("a renamed water or wind alert still shows, whatever its rating", () => {
+  assert.deepEqual(pick([alert("Dangerous Surf Warning", { severity: "Moderate" })]), ["avoid", [null]]);
+  assert.deepEqual(pick([alert("Rough Surf Advisory")]), ["check", [null]]);
+  assert.deepEqual(pick([alert("Rip Current Advisory", { severity: "Minor" })]), ["check", [null]]);
+  // These inform; they do not warn. One is issued to say there is no tsunami.
+  for (const event of ["Tsunami Information Statement", "Marine Weather Statement", "Hazardous Weather Outlook", "Small Craft Advisory"]) {
+    assert.deepEqual(pick([alert(event, { severity: "Minor" })]), [null, []], event);
+  }
+});
+
 test("the same alert for the bay and the coast is listed once", () => {
   assert.deepEqual(pick([alert("Gale Warning"), alert("Gale Warning"), alert("Small Craft Advisory")]), ["avoid", ["strong_wind"]]);
   const later = alert("Gale Warning", { ends: "2026-12-28T00:00:00Z" });
@@ -65,9 +83,9 @@ test("an alert ends when the hazard does, and one without an end stays", () => {
 });
 
 test("only real, current alerts are read, and a malformed reply is an error", () => {
-  const feature = (properties) => ({ properties: { event: "High Surf Advisory", status: "Actual", messageType: "Update", effective: "2026-12-25T21:32:00Z", ...properties } });
+  const feature = (properties) => ({ properties: { event: "High Surf Advisory", severity: "Moderate", status: "Actual", messageType: "Update", effective: "2026-12-25T21:32:00Z", ...properties } });
   assert.deepEqual(readAlerts({ features: [feature({}), feature({ status: "Test" }), feature({ messageType: "Cancel" })] }),
-    [{ event: "High Surf Advisory", onset: "2026-12-25T21:32:00Z", ends: null }]);
+    [{ event: "High Surf Advisory", severity: "Moderate", onset: "2026-12-25T21:32:00Z", ends: null }]);
   assert.deepEqual(readAlerts({ features: [] }), []);
   for (const body of [null, {}, { features: "x" }, { features: [{}] }, { features: [feature({}), feature({ event: undefined })] }, { features: [feature({ status: undefined })] },
     { features: [feature({ onset: "soon" })] }, { features: [feature({ ends: 5 })] },
