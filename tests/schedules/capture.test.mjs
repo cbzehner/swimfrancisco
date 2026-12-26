@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createServer, get } from "node:https";
@@ -61,16 +61,21 @@ const plain = (url, { signal } = {}) => new Promise((resolve, reject) => {
   }).on("error", reject);
 });
 
-async function fixture(t) {
-  const directory = await mkdtemp(join(tmpdir(), "swim-capture-"));
-  const keys = await mkdtemp(join(tmpdir(), "swim-keys-"));
-  execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", join(keys, "key"), "-out", join(keys, "cert"), "-days", "1", "-subj", "/CN=localhost"], { stdio: "ignore" });
-  const credentials = { key: await readFile(join(keys, "key")), cert: await readFile(join(keys, "cert")) };
-  const hits = [];
+let sharedKeys;
+let sharedSite;
+let sharedOther;
+let sharedOrigin;
+let sharedBrowser;
+const sharedHits = [];
+
+before(async () => {
+  sharedKeys = await mkdtemp(join(tmpdir(), "swim-keys-"));
+  execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", join(sharedKeys, "key"), "-out", join(sharedKeys, "cert"), "-days", "1", "-subj", "/CN=localhost"], { stdio: "ignore" });
+  const credentials = { key: await readFile(join(sharedKeys, "key")), cert: await readFile(join(sharedKeys, "cert")) };
   const listen = (handler) => new Promise((done) => { const server = createServer(credentials, handler); server.listen(0, () => done(server)); });
-  const other = await listen((request, response) => { hits.push(request.url); response.setHeader("content-type", "text/html"); response.end(`<p>EVIL ${BODY}</p>`); });
-  const away = `https://127.0.0.1:${other.address().port}`;
-  const site = await listen((request, response) => {
+  sharedOther = await listen((request, response) => { sharedHits.push(request.url); response.setHeader("content-type", "text/html"); response.end(`<p>EVIL ${BODY}</p>`); });
+  const away = `https://127.0.0.1:${sharedOther.address().port}`;
+  sharedSite = await listen((request, response) => {
     const asBrowser = !request.headers["x-plain"];
     const html = (text) => { response.setHeader("content-type", "text/html"); response.end(text); };
     const to = (location) => { response.writeHead(302, { location }); response.end(); };
@@ -90,13 +95,25 @@ async function fixture(t) {
     if (DOCUMENTS.includes(path) || path === "/hours.pdf?version=2") { response.setHeader("content-type", "application/pdf"); return response.end("%PDF-1.4\nnot really a pdf"); }
     response.writeHead(404); return response.end();
   });
-  const origin = `https://localhost:${site.address().port}`;
-  const shared = browsers(() => chromium.launch());
-  t.after(async () => { await shared.close(); site.close(); other.close(); await rm(directory, { recursive: true, force: true }); await rm(keys, { recursive: true, force: true }); });
+  sharedOrigin = `https://localhost:${sharedSite.address().port}`;
+  sharedBrowser = browsers(() => chromium.launch());
+});
+
+after(async () => {
+  await sharedBrowser?.close();
+  sharedSite?.close();
+  sharedOther?.close();
+  if (sharedKeys) await rm(sharedKeys, { recursive: true, force: true });
+});
+
+async function fixture(t) {
+  const directory = await mkdtemp(join(tmpdir(), "swim-capture-"));
+  sharedHits.length = 0;
+  t.after(() => rm(directory, { recursive: true, force: true }));
   // The test servers use a certificate the browser would refuse. Nothing else is changed.
-  const browser = { get: async () => { const real = await shared.get(); return { newContext: (options) => real.newContext({ ...options, ignoreHTTPSErrors: true }) }; } };
-  const read = (pages, extra = {}) => capture({ publisher: { id: "x", pages: pages.map((page) => origin + page), domains: ["localhost"], ...extra }, directory, browser, fetchDocument: plain });
-  return { directory, hits, origin, read };
+  const browser = { get: async () => { const real = await sharedBrowser.get(); return { newContext: (options) => real.newContext({ ...options, ignoreHTTPSErrors: true }) }; } };
+  const read = (pages, extra = {}) => capture({ publisher: { id: "x", pages: pages.map((page) => sharedOrigin + page), domains: ["localhost"], ...extra }, directory, browser, fetchDocument: plain });
+  return { directory, hits: sharedHits, origin: sharedOrigin, read };
 }
 
 test("a page's closed sections are read, its scripts are not, and a missing page is named", async (t) => {
