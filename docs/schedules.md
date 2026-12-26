@@ -184,8 +184,8 @@ auto-publish still use `just schedules-review`.
    `content/spots/<slug>.md`, and leaves `reviewed.json` on disk.
 6. Spot-check flagged pools against the source PDF before accepting a
    content diff.
-7. Run `just release`. If the reviewed schedule fingerprint changed, the
-   visible bulletin number bumps automatically.
+7. Run `just release`. If published pool schedules in `content/spots/` changed,
+   the visible bulletin number bumps automatically.
 8. Commit `content/spots/`, `data/bulletin.json`, the registry change if
    the PDF URL moved, and the per-review directory (`source.pdf` /
    `source.html` / `source.xlsx` / `source.csv`, `source.sha256`, provider

@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import html
 import json
-import hashlib
 import os
 import re
 import shutil
@@ -833,28 +832,50 @@ def test_bulletin_strip_emits_water_body_slug_lists(built_site: Path) -> None:
         assert set(strips[0]["data-ocean-slugs"].split()) == {"ocean-beach", "baker-beach", "china-beach"}
 
 
-def test_bulletin_number_matches_reviewed_schedule_snapshots() -> None:
-    bulletin = json.loads((ROOT / "data" / "bulletin.json").read_text())
-    reviewed_paths = sorted((ROOT / "data").glob("*/*/reviewed.json"))
-    digest = hashlib.sha256()
-    for path in reviewed_paths:
-        digest.update(str(path.relative_to(ROOT)).encode())
-        digest.update(b"\0")
-        digest.update(path.read_bytes())
-        digest.update(b"\0")
-    assert bulletin["reviewed_count"] == len(reviewed_paths)
-    assert bulletin["schedule_fingerprint"] == digest.hexdigest()
-    assert "released_schedule_fingerprint" not in bulletin
-    assert bulletin["label"] == f"{bulletin['number']:02d}"
-
-
-def test_bulletin_generator_bumps_number_when_reviewed_schedules_change(tmp_path: Path) -> None:
+def test_bulletin_number_matches_published_pool_schedules(tmp_path: Path) -> None:
     if shutil.which("node") is None:
         pytest.skip("node binary not available")
 
-    reviewed = tmp_path / "data" / "balboa-pool" / "2026-05-01-a" / "reviewed.json"
-    reviewed.parent.mkdir(parents=True)
-    reviewed.write_text('{"sessions":[{"day":"monday"}]}\n')
+    committed = (ROOT / "data" / "bulletin.json").read_text()
+    bulletin = json.loads(committed)
+    canonical_pools = sorted(
+        path
+        for path in (ROOT / "content" / "spots").glob("*.md")
+        if path.name != "_index.md" and "." not in path.stem
+    )
+    pool_count = 0
+    for path in canonical_pools:
+        front = tomllib.loads(path.read_text().split("+++\n", 2)[1])
+        extra = front.get("extra", {})
+        if extra.get("type") == "pool" or "schedules" in extra:
+            pool_count += 1
+    assert bulletin["pool_count"] == pool_count
+    assert "released_schedule_fingerprint" not in bulletin
+    assert "agent_fingerprint" not in bulletin
+    assert bulletin["label"] == f"{bulletin['number']:02d}"
+
+    shutil.copytree(ROOT / "content" / "spots", tmp_path / "content" / "spots")
+    (tmp_path / "data").mkdir(parents=True)
+    (tmp_path / "data" / "bulletin.json").write_text(committed)
+    result = subprocess.run(
+        ["node", str(ROOT / "scripts" / "generate-bulletin.mjs")],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "data" / "bulletin.json").read_text() == committed
+
+
+def test_bulletin_generator_bumps_number_when_published_schedules_change(tmp_path: Path) -> None:
+    if shutil.which("node") is None:
+        pytest.skip("node binary not available")
+
+    (tmp_path / "data").mkdir(parents=True)
+    spots = tmp_path / "content" / "spots"
+    spots.mkdir(parents=True)
+    balboa = spots / "balboa-pool.md"
+    balboa.write_text('+++\nslug = "balboa-pool"\n[extra]\ntype = "pool"\nschedules = [{effective_end = "2026-06-01"}]\n+++\n')
 
     script = ROOT / "scripts" / "generate-bulletin.mjs"
 
@@ -871,13 +892,12 @@ def test_bulletin_generator_bumps_number_when_reviewed_schedules_change(tmp_path
     assert run_generator()["label"] == "00"
     assert run_generator()["label"] == "00"
 
-    reviewed.write_text('{"sessions":[{"day":"tuesday"}]}\n')
+    balboa.write_text('+++\nslug = "balboa-pool"\n[extra]\ntype = "pool"\nschedules = [{effective_end = "2026-07-01"}]\n+++\n')
     assert run_generator()["label"] == "01"
     assert run_generator()["label"] == "01"
 
-    another_reviewed = tmp_path / "data" / "coffman-pool" / "2026-05-02-b" / "reviewed.json"
-    another_reviewed.parent.mkdir(parents=True)
-    another_reviewed.write_text('{"sessions":[{"day":"wednesday"}]}\n')
+    coffman = spots / "coffman-pool.md"
+    coffman.write_text('+++\nslug = "coffman-pool"\n[extra]\ntype = "pool"\nschedules = [{effective_end = "2026-08-01"}]\n+++\n')
     assert run_generator()["label"] == "02"
     assert run_generator()["label"] == "02"
 
