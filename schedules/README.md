@@ -131,6 +131,7 @@ An issue assigned to you means one of these:
   says nothing about public swimming.
 - **A page could not be captured.** Check whether the publisher moved it.
 - **The run stopped.** Check the deployed revision and the run. Promotion can succeed before the smoke check fails.
+- **Schedule automation is not running reliably.** The daily `schedules-watchdog` workflow opens this issue if `schedules.yml` is inactive or lacks a successful scheduled `read` or `publish` job within 36 hours.
 
 - **A source may list a new swim program.** Open the publisher’s source in the record.
   Either reader can flag a new program. A separate PDF text check also looks for

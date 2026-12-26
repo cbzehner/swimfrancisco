@@ -620,17 +620,18 @@ also runs when publication is disabled, so the kill switch cannot hide an
 approaching expiry. Reports are retained for 30 days.
 
 The separate `schedules-watchdog` workflow runs daily at 20:00 UTC. It checks
-that scheduled source detection succeeded within 36 hours and a full scheduled
-extraction succeeded within eight days. Skipped jobs, reporting jobs, and manual
-runs cannot supply those heartbeats. A disabled workflow or enablement variable
-is reported explicitly in one deduplicated watchdog issue; the watchdog never
-reenables publication. Its separate trigger can detect a disabled extraction
-workflow, but cannot detect a GitHub-wide scheduler outage or its own disablement.
+that `schedules.yml` is active and that both its scheduled `read` and `publish`
+jobs succeeded within 36 hours. Skipped jobs, alert jobs, and manual runs cannot
+supply those heartbeats. A disabled workflow or overdue heartbeat is reported
+explicitly in one deduplicated watchdog issue; the watchdog never reenables
+publication. Its separate trigger can detect a disabled schedule workflow, but
+cannot detect a GitHub-wide scheduler outage or its own disablement.
 
-Membership and browser-only sources retain weekly checks; city-pool changes
-normally reach detection within a day, subject to hosted scheduling and source
-availability. Manual runs remain available and default to `extract-only`. Both modes require
-`SCHEDULES_AUTOMATION_ENABLED=true`; unset means disabled.
+`schedules.yml` reads every publisher in `schedules/publishers.toml`; `live = true`
+controls which workflow publishes each pool's hours. Only non-live publishers
+(`ymca`, `equinox`, `usf-koret`, and `pomeroy`) are not yet published by
+`schedules.yml`. Legacy manual runs remain available and default to `extract-only`.
+Both legacy modes require `SCHEDULES_AUTOMATION_ENABLED=true`; unset means disabled.
 
 Unchanged source/configuration pairs reuse cached extraction without model
 calls.

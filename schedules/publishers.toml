@@ -57,6 +57,7 @@ pools = [
 
 [[publisher]]
 id = "jccsf"
+live = true
 name = "Jewish Community Center of San Francisco"
 domains = ["jccsf.org"]
 pages = ["https://www.jccsf.org/fitness/aquatics/", "https://www.jccsf.org/hours/"]
@@ -109,6 +110,7 @@ pools = [{ id = "bay-club-gateway", name = "The Gateway" }]
 
 [[publisher]]
 id = "fitness-sf"
+live = true
 name = "Fitness SF"
 domains = ["fitnesssf.com"]
 pages = ["https://fitnesssf.com/location/fillmore", "https://fitnesssf.com/gym-and-facilities-updates"]
@@ -117,6 +119,7 @@ pools = [{ id = "fitness-sf-fillmore", name = "Fitness SF Fillmore" }]
 
 [[publisher]]
 id = "city-sports"
+live = true
 name = "City Sports Club"
 domains = ["citysportsfitness.com"]
 pages = ["https://www.citysportsfitness.com/Pages/clubhome.aspx?clubid=914"]
@@ -131,6 +134,7 @@ pools = [{ id = "equinox-sports-club-sf", name = "Equinox Sports Club San Franci
 
 [[publisher]]
 id = "24-hour-fitness"
+live = true
 name = "24 Hour Fitness"
 domains = ["24hourfitness.com"]
 pages = [
