@@ -177,6 +177,7 @@ export function buildSpotRecord(front, body, label, visits = {}) {
           "hazards",
           "common_distances",
           "clubs",
+          "guides",
         ]),
         noaa_tide_station: stations.noaa_tide_station,
         temp_sources: stations.temp_sources,

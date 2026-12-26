@@ -33,7 +33,7 @@ url = "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport"
 [spots.aquatic-park]
 title = "Aquatic Park"
 slug = "aquatic-park"
-access_notes = [ "Hiwalay ang paggamit ng club sa paglangoy sa pampublikong look.", "Kung bago ka sa paglangoy sa bay, makipag-ugnayan sa club o sa bihasang lokal na manlalangoy bago lumangoy nang mag-isa." ]
+access_notes = [ "Hiwalay ang paggamit ng club sa paglangoy sa pampublikong look.", "Kung bago ka sa paglangoy sa bay, sumama sa isang bihasang lokal na manlalangoy." ]
 access_summary = "Publiko at libre ang look at dalampasigan ng Aquatic Park. Hiwalay na boluntaryong samahan ang mga clubhouse ng South End at Dolphin; gamitin ang proseso ng bawat samahan para sa bisita o pagiging miyembro kung kailangan mo ng shower, locker, sauna, at organisadong aktibidad ng club."
 common_distances = [ "0.25mi papunta sa breakwater", "1mi loop" ]
 description_short = "Nakasilong na look na may mga samahan ng manlalangoy sa dalampasigan. Malamig, may taog at kati, at walang lifeguard."
@@ -61,6 +61,113 @@ label = "Pampublikong look"
 price = "Libre"
 note = "Hindi kailangan ng membership sa club para lumangoy mula sa pampublikong dalampasigan."
 url = "https://www.nps.gov/safr/index.htm"
+
+[[spots.aquatic-park.guides]]
+id = "first-swim"
+title = '''Ang unang paglangoy mo sa Aquatic Park'''
+body = '''
+Walang lifeguard, at walang nagbabantay sa tubig. Sumama sa taong maraming beses nang lumangoy dito, at ipaturo sa kanya ang hangganan ng look.
+
+### Kailan hindi dapat lumusong
+
+Huwag lumusong kung may babala sa pahinang ito, kung umulan nang malakas, o kung mag-isa ka lang. Inaanod ng ulan ang polusyon papunta sa bay. Sinusuri ng lungsod ang tubig sa mga dalampasigan linggo-linggo at [inilalagay ang resulta sa mapa](https://www.sfpuc.gov/programs/ocean-and-beach-monitoring). Kung may sakit ka sa puso, kumonsulta muna sa doktor bago lumangoy sa malamig na tubig.
+
+### Cold shock (biglang pagkabigla sa lamig)
+
+Maaaring mapasinghap ka at bumilis ang paghinga mo sa malamig na tubig nang dalawa o tatlong minuto, minsan ay mas matagal pa. Kapag nakalanghap ka ng tubig habang nangyayari ito, puwede kang malunod. Maaari ding hindi na gumana nang maayos ang mga braso at binti mo. Manatiling malapit sa pampang para makaahon ka agad.
+
+### Ano ang dadalhin
+
+- Matingkad na swim cap at swim buoy, para makita ka ng mga bangka at tagasagwan. Mahirap makita ang itim na cap.
+- Wetsuit o ibang gamit na angkop sa temperatura ng tubig, hindi ng hangin.
+- Tuwalya, maluwag na damit na pangginaw, at mainit-init na inumin para pagkatapos.
+
+### Sa tubig
+
+Manatili sa loob ng look. Puwedeng may dumaan na bangka anumang oras, at mas marami mula kalagitnaan ng umaga at tuwing Sabado at Linggo. Huwag lumapit sa mga seal at sea lion.
+
+Umahon ka kung nanginginig o nalilito ka, o kung bigla kang nakaramdam ng init o pakiramdam mo ay kaya mong lumangoy nang walang tigil. Mga palatandaan ito ng hypothermia.
+
+### Pagkaahon
+
+Patuloy na nawawalan ng init ang katawan mo pagkaahon. Magpatuyo, magbihis, at inumin ang mainit-init mong inumin. Umiwas muna sa mainit na shower, dahil puwedeng mapaso ang malamig na balat.
+
+### Pagbisita sa club
+
+Tumatanggap ng bisita ang Dolphin Club at ang South End Rowing Club sa mga piling araw. Pipirma ka ng waiver at magbabayad para sa isang araw na paggamit. Sa Dolphin Club, magagamit mo ang mga locker room, shower, at sauna. Magdala ng sariling tuwalya, sabon, at kandado. Kapag lumabas ka, hindi ka na makakabalik. Para sa mga miyembro lang ang mga inorganisang paglangoy ng club.
+
+Pinagmulan: [National Weather Service](https://www.weather.gov/safety/coldwater), [Dolphin Club](https://dolphinclub.org/swimming/), [South End Rowing Club](https://serc.com/faq).
+'''
+
+[[spots.aquatic-park.guides]]
+id = "how-people-swim"
+title = '''Paano lumalangoy ang mga tao rito'''
+body = '''
+### Mula buoy hanggang buoy
+
+May hanay ng mga buoy sa kahabaan ng dalampasigan, mula sa kanluran ng pantalan ng Dolphin Club hanggang sa malaki at parisukat na buoy na may bandila. "The Flag" (ang bandila) o "the Pizza Box" (kahon ng pizza) ang tawag ng mga regular sa huling buoy na iyon. Lumangoy mula buoy hanggang buoy, umikot, at bumalik. Nasa pagitan ng 1/3 at kalahating milya ang isang balikan. Dito karaniwang nagsisimula ang mga tao, at madalas mong makakasabay ang mga triathlete na nag-eensayo.
+
+### Paikot sa look
+
+Sinusundan ng mas mahabang langoy ang panloob na gilid: sa kahabaan ng mga buoy, sa tabi ng Municipal Pier, patawid sa "the Opening," at pabalik sa mga club. "The Opening" (ang bukana) ang puwang kung saan nagtatagpo ang look at ang bay, at tanaw mula roon ang Alcatraz at ang Golden Gate Bridge. "Cove swim" o "perimeter swim" ang tawag dito ng mga regular. Mga isang milya ito, at puwedeng umikot sa alinmang direksiyon, depende sa agos. Dumistansiya nang kaunti sa pier, at huwag lumangoy sa ilalim nito.
+
+Dapat manatili sa loob ng "the Opening" (huwag lumagpas sa bukana) ang mga bisita. Para sa mga bihasang miyembro na nakakaalam ng agos ang paglangoy sa labas nito.
+
+### Pakikibahagi sa tubig
+
+Nakatalikod ang mga tagasagwan sa direksiyong pinupuntahan nila, kaya huwag umasang nakikita ka nila. Nakakatulong ang matingkad na cap.
+
+### Sa mga club
+
+- Hubarin ang wetsuit at banlawan ang buhangin sa paa bago pumasok.
+- Sa Dolphin Club, mag-shower muna nang sandali, hindi sa mainit na tubig, bago mag-sauna.
+- Naka-wetsuit, naka-swimsuit, o hubad: tanggap ang lahat sa South End.
+
+### Mga salitang maririnig mo
+
+- Flood: papasok ang tubig sa bay
+- Ebb: palabas ang tubig sa karagatan
+- Polar Bear: miyembro ng Dolphin Club na lumalangoy ng 40 milya sa bay mula Disyembre 21 hanggang Marso 21
+
+Pinagmulan: [South End Rowing Club](https://serc.com/swimming-aquatic-park), [Dolphin Club](https://dolphinclub.org/swimming/), [Golden Gate Triathlon Club](https://ggtc.wildapricot.org/swimming-in-aquatic-park).
+'''
+
+[[spots.aquatic-park.guides]]
+id = "history"
+title = '''Kanino ang look na ito?'''
+body = '''
+### Ang dalampasigan sa ilalim ng mga brick
+
+Noong dekada 1860, lumalangoy na ang mga tao sa look na ito, katabi ng pagawaan ng lana at tunawan ng metal. Pagkatapos ng lindol at sunog noong 1906, ginawa itong tambakan ng lungsod. Ayon sa isang salaysay, "lubusang sinira ang magandang dalampasigang paliguan" ng 15,000 trak ng brick mula sa nawasak na Palace Hotel.
+
+Tatlong club sa paglangoy at pagsagwan ang may clubhouse doon. Noong 1909, nagsimula silang mangampanya para sa isang parke, at nagdaos sila ng mga paligsahan sa paglangoy, pagsisid, at pagsagwan na dinumog ng tao. Dalawang beses tinanggihan ng mga botante ang pondo. Pagsapit ng 1914, natabunan na ang buhangin at may riles na tumatawid sa tubig sa ibabaw ng trestle. Noong 1917, nakuha rin ng lungsod ang bahagi ng lupa sa pakikipagpalit sa kompanya ng riles.
+
+### Dalawang clubhouse na tumawid sa dalampasigan
+
+Hindi sa lugar kung saan mo sila nakikita ngayon nagsimula ang mga club. Nasa kabilang dulo sila ng dalampasigan, sa dulo ng Van Ness Avenue. Doon itinayo ng Dolphin Club ang clubhouse nito noong dekada 1890, at dinala ng dalawa pang club ang sa kanila sakay ng barge.
+
+Noong 1927, inilipat ang tatlong gusali sa kahabaan ng baybayin papunta sa dulo ng Polk Street. Noong 1938, kinailangan din ng bagong parke ang lugar na iyon, kaya muli silang lumipat, sa dulong malapit sa Hyde Street, kung saan nakatayo pa rin ang Dolphin at South End. May plano ang lungsod na bagong clubhouse para sa kanila, pero naubos ang oras at pera. Makikita sa [larawan noong 1938](https://hub.catalogit.app/dolphin-swimming-and-boating-club/folder/entry/aquatic-park-project-1938) ang mga club sa bago nilang lugar habang nasa tubig pa ang mga luma nilang pantalan.
+
+### "Private - Keep Out"
+
+Noong dekada 1930, nagtayo rito ang isang programang pantrabaho ng pederal na pamahalaan ng paliguan na may mga shower na kusang bumubukas. Binuksan ito noong Enero 1939. Pagkatapos ay ipinaupa ng lungsod ang malaking bahagi ng gusali sa mga negosyante, na nagbukas ng pribadong restaurant at nightclub. Naglagay sila ng mga karatulang "Private - Keep Out" (pribado, bawal pumasok) at pinaalis sa veranda ang mga batang lalaking estudyante na may baong tanghalian.
+
+Dalawa sa mga artist ng gusali ang ayaw makisangkot. Umalis si Sargent Johnson, at hindi pa rin tapos ang tile mosaic niya sa veranda. Binawi ni Beniamino Bufano ang mga estatwa niya. Sabi niya, mas gusto niyang paglaruan ng mga bata ang mga iyon kaysa matisuran ng mga lasing. Pagkatapos ng imbestigasyon, inalis ang mga nagpapatakbo at ikinandado ang mga pinto.
+
+### Ang tubig na hindi puwedeng languyan
+
+Noong 1948, puwedeng magpaaraw sa paliguan, pero bawal lumangoy. Mahigit sampung taon nang dinudumihan ng sewage (dumi mula sa imburnal) ang look. Noong 1952, napakarumi ng tubig kaya iminungkahi ng lungsod na magtayo rito ng indoor pool. Tumagal mula 1960 hanggang 1970 ang isa pang pagbabawal sa paglangoy.
+
+### Anim na babae laban sa dalawang club ng mga lalaki
+
+Nakatayo sa lupa ng lungsod ang mga clubhouse ng Dolphin at South End, at isang dolyar kada taon ang upa ng bawat club. Para sa mga lalaki lang ang dalawa. Si Lee Bender, isang propesor sa San Francisco State, ay lumalangoy rito tuwing umaga at saka naliligo sa napakaruming pampublikong shower. May mainit na shower ang mga lalaki sa kanilang clubhouse.
+
+Noong 1975, nagsampa ng kaso si Bender at limang iba pang babae, kabilang ang pintor na si Joan Brown. "Nasa likod ng mga lalaki ang city hall," sabi ni Bender kalaunan. "Mga homemade na cupcake ang mayroon kami." Nagdaos sila ng mga bake sale para makalikom ng pera. Nang sumunod na taon, ipinagbawal ng isang lupon ng parke na tanggihan ng mga nangungupahan sa ari-arian ng lungsod ang kababaihan, at tinanggap sila ng dalawang club.
+
+Sumali si Bender sa South End pero hindi pumunta nang maraming taon, dahil alam niyang kinamumuhian siya. Noong 2026, siya na lang ang nabubuhay sa anim, at aktibo pa rin doon. "Ang pinakamagandang club sa buong mundo," sabi niya. Mula 1979, tumatanggap na ang mga club ng publiko para sa isang araw.
+
+Pinagmulan: National Park Service ([kasaysayan](https://www.nps.gov/safr/learn/historyculture/aquatic-park-bathhouse.htm), [ulat noong 2010](https://www.nps.gov/safr/learn/management/upload/cultural_ldscape_rpt_opimized.pdf)), [San Francisco Chronicle](https://www.sfchronicle.com/bayarea/article/S-F-once-treated-Aquatic-Park-as-a-dumping-ground-6630888.php), [NBC Bay Area](https://www.nbcbayarea.com/celebrating-womens-history/women-access-san-francisco-athletic-clubs/4057288/), [Dolphin Log](https://dolphinclub.org/wp-content/uploads/2024/05/DolphinLog%E2%80%942024Spring.pdf).
+'''
 
 [spots.baker-beach]
 title = "Baker Beach"

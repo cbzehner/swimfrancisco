@@ -33,7 +33,7 @@ url = "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport"
 [spots.aquatic-park]
 title = "Aquatic Park"
 slug = "aquatic-park"
-access_notes = [ "Quyền vào câu lạc bộ tách biệt với việc bơi trong vịnh công cộng.", "Nếu bạn mới bơi trong vịnh, hãy liên hệ một câu lạc bộ hoặc người bơi địa phương có kinh nghiệm trước khi đi một mình." ]
+access_notes = [ "Quyền vào câu lạc bộ tách biệt với việc bơi trong vịnh công cộng.", "Nếu bạn mới bơi trong vịnh, hãy đi cùng một người bơi địa phương có kinh nghiệm." ]
 access_summary = "Vịnh nhỏ và bãi biển Aquatic Park là không gian công cộng và miễn phí. Nhà câu lạc bộ South End và Dolphin là các câu lạc bộ tình nguyện riêng; hãy dùng quy trình khách hoặc hội viên của từng câu lạc bộ để sử dụng vòi sen, tủ đồ, sauna và hoạt động do câu lạc bộ tổ chức."
 common_distances = [ "0,25 dặm đến đê chắn sóng", "vòng 1 dặm" ]
 description_short = "Vịnh nhỏ được che chắn, có các câu lạc bộ bơi trên bãi. Nước lạnh, có thủy triều và không có cứu hộ."
@@ -61,6 +61,113 @@ label = "Vịnh công cộng"
 price = "Miễn phí"
 note = "Không cần hội viên câu lạc bộ để bơi từ bãi biển công cộng."
 url = "https://www.nps.gov/safr/index.htm"
+
+[[spots.aquatic-park.guides]]
+id = "first-swim"
+title = '''Lần đầu bơi ở Aquatic Park'''
+body = '''
+Ở đây không có nhân viên cứu hộ, và không ai trông chừng mặt nước. Hãy đi cùng người đã bơi ở đây nhiều lần, và nhờ họ chỉ cho bạn ranh giới của vịnh nhỏ.
+
+### Khi nào không nên xuống nước
+
+Đừng xuống nước nếu trang này có cảnh báo, nếu trời vừa mưa lớn, hoặc nếu bạn chỉ có một mình. Nước mưa cuốn chất ô nhiễm xuống vịnh. Thành phố xét nghiệm nước ở các bãi biển mỗi tuần và [đăng kết quả trên bản đồ](https://www.sfpuc.gov/programs/ocean-and-beach-monitoring). Nếu bạn có bệnh tim, hãy hỏi bác sĩ trước khi bơi trong nước lạnh.
+
+### Sốc lạnh
+
+Nước lạnh có thể khiến bạn hớp hơi đột ngột và thở gấp trong hai hoặc ba phút, đôi khi lâu hơn. Nếu hít phải nước vào lúc đó, bạn có thể chết đuối. Tay và chân bạn cũng có thể không còn hoạt động tốt. Hãy ở gần bờ để có thể lên nhanh.
+
+### Mang theo gì
+
+- Nón bơi màu sáng và phao bơi kéo theo, để thuyền và người chèo thuyền nhìn thấy bạn. Nón màu đen rất khó thấy.
+- Áo lặn giữ nhiệt hoặc đồ khác chọn theo nhiệt độ nước, không phải nhiệt độ không khí.
+- Khăn tắm, quần áo ấm rộng rãi và thức uống ấm để dùng sau khi bơi.
+
+### Khi ở dưới nước
+
+Hãy ở trong vịnh nhỏ. Thuyền có thể xuất hiện bất cứ lúc nào, và nhiều hơn từ giữa buổi sáng và vào cuối tuần. Tránh xa hải cẩu và sư tử biển.
+
+Hãy lên bờ nếu bạn bị run hoặc đầu óc lơ mơ, bối rối, hoặc nếu bỗng thấy ấm hay thấy mình có thể bơi mãi. Đó là dấu hiệu hạ thân nhiệt.
+
+### Sau khi lên bờ
+
+Cơ thể vẫn tiếp tục mất nhiệt sau khi bạn rời khỏi nước. Hãy lau khô, mặc quần áo và uống thức uống ấm. Lúc đầu, tránh tắm nước nóng, vì nước nóng có thể làm phỏng da đang lạnh.
+
+### Đến câu lạc bộ
+
+Dolphin Club và South End Rowing Club nhận khách vào một số ngày. Bạn ký giấy miễn trừ trách nhiệm và trả phí theo ngày. Khách của Dolphin Club được dùng phòng thay đồ, phòng tắm vòi sen và phòng xông hơi (sauna). Khách của Dolphin Club cần tự mang theo khăn, xà bông và ổ khóa, và nếu ra ngoài thì không được quay lại. Các buổi bơi do câu lạc bộ tổ chức chỉ dành cho hội viên.
+
+Nguồn: [Cơ quan Thời tiết Quốc gia](https://www.weather.gov/safety/coldwater), [Dolphin Club](https://dolphinclub.org/swimming/), [South End Rowing Club](https://serc.com/faq).
+'''
+
+[[spots.aquatic-park.guides]]
+id = "how-people-swim"
+title = '''Mọi người bơi ở đây như thế nào'''
+body = '''
+### Từ phao này đến phao kia
+
+Một hàng phao chạy dọc bãi biển, từ ngay phía tây cầu tàu của Dolphin Club đến một chiếc phao vuông lớn có cắm cờ. Người bơi thường xuyên gọi chiếc phao cuối đó là "the Flag" (lá cờ) hoặc "the Pizza Box" (hộp pizza). Hãy bơi từ phao này đến phao kia, quay lại rồi bơi về. Một vòng dài từ một phần ba đến nửa dặm. Đây là nơi mọi người thường bắt đầu, và bạn sẽ hay gặp các vận động viên ba môn phối hợp đang tập.
+
+### Vòng quanh vịnh nhỏ
+
+Đường bơi dài hơn đi theo mép trong: dọc hàng phao, bên cạnh Municipal Pier, ngang qua "the Opening" rồi về các câu lạc bộ. "The Opening" (cửa vịnh) là khoảng hở nơi vịnh nhỏ thông ra vịnh lớn, nhìn thấy Alcatraz và cầu Golden Gate. Người bơi thường xuyên gọi đây là "cove swim" hoặc "perimeter swim". Quãng đường khoảng một dặm, và mọi người bơi theo chiều này hay chiều ngược lại, tùy vào dòng chảy. Hãy chừa khoảng cách với cầu tàu Municipal Pier, và đừng bơi bên dưới.
+
+Khách chỉ được bơi ở phía trong cửa vịnh "the Opening". Bơi ra ngoài chỉ dành cho hội viên có kinh nghiệm và hiểu dòng chảy.
+
+### Dùng chung mặt nước
+
+Người chèo thuyền ngồi quay lưng về hướng đi, vì vậy đừng nghĩ rằng họ thấy bạn. Nón bơi màu sáng sẽ giúp ích.
+
+### Tại các câu lạc bộ
+
+- Cởi áo lặn và rửa sạch cát ở chân trước khi vào trong.
+- Ở Dolphin Club, hãy tắm nhanh, không dùng nước nóng, trước khi vào phòng xông hơi (sauna).
+- Dù mặc áo lặn, đồ bơi hay khỏa thân, South End đều chào đón.
+
+### Những từ bạn sẽ nghe
+
+- Flood: nước chảy vào vịnh
+- Ebb: nước chảy ra đại dương
+- Polar Bear: hội viên Dolphin Club bơi 40 dặm trong vịnh từ ngày 21 tháng 12 đến ngày 21 tháng 3
+
+Nguồn: [South End Rowing Club](https://serc.com/swimming-aquatic-park), [Dolphin Club](https://dolphinclub.org/swimming/), [Golden Gate Triathlon Club](https://ggtc.wildapricot.org/swimming-in-aquatic-park).
+'''
+
+[[spots.aquatic-park.guides]]
+id = "history"
+title = '''Vịnh nhỏ này là của ai?'''
+body = '''
+### Bãi biển dưới lớp gạch
+
+Vào thập niên 1860, người ta đã bơi ở vịnh nhỏ này, bên cạnh một nhà máy len và một lò nấu kim loại. Sau trận động đất và hỏa hoạn năm 1906, thành phố dùng nơi này làm bãi đổ rác. Theo một tài liệu, 15.000 xe tải gạch từ khách sạn Palace Hotel bị tàn phá đã "phá hủy hoàn toàn bãi tắm đẹp".
+
+Ba câu lạc bộ bơi và chèo thuyền có nhà câu lạc bộ ở đó. Năm 1909, họ bắt đầu vận động xây công viên, và tổ chức các cuộc thi bơi, nhảy cầu và chèo thuyền thu hút đông người xem. Cử tri đã hai lần bác bỏ khoản kinh phí này. Đến năm 1914, cát đã bị vùi lấp và một tuyến đường sắt chạy qua mặt nước trên cầu giàn. Năm 1917, thành phố cuối cùng có được một phần đất nhờ trao đổi với công ty đường sắt.
+
+### Hai nhà câu lạc bộ băng qua bãi biển
+
+Ban đầu, các câu lạc bộ không ở chỗ bạn thấy bây giờ. Họ ở đầu kia của bãi biển, cuối đường Van Ness Avenue. Dolphin Club xây nhà câu lạc bộ ở đó vào thập niên 1890, còn hai câu lạc bộ kia chở nhà của mình đến bằng sà lan.
+
+Năm 1927, cả ba tòa nhà được dời dọc bờ biển đến cuối đường Polk Street. Năm 1938, công viên mới cũng cần chỗ đó, nên họ lại dời đến phía đường Hyde Street, nơi Dolphin và South End vẫn nằm cho đến nay. Thành phố từng định xây nhà câu lạc bộ mới cho họ, nhưng không đủ thời gian và tiền bạc. Một [bức ảnh năm 1938](https://hub.catalogit.app/dolphin-swimming-and-boating-club/folder/entry/aquatic-park-project-1938) cho thấy các câu lạc bộ ở chỗ mới trong khi những cầu tàu cũ vẫn còn dựng trên mặt nước.
+
+### "Private - Keep Out"
+
+Vào thập niên 1930, một chương trình việc làm của liên bang xây ở đây một nhà tắm có vòi sen tự mở. Nhà tắm mở cửa vào tháng 1 năm 1939. Sau đó thành phố cho các doanh nhân thuê phần lớn tòa nhà, và họ mở một nhà hàng kiêm hộp đêm tư nhân. Họ treo bảng "Private - Keep Out" (riêng tư, cấm vào) và đuổi các học sinh mang theo bữa trưa ra khỏi hiên.
+
+Hai nghệ sĩ trang trí tòa nhà không muốn dính líu đến chuyện đó. Sargent Johnson bỏ đi, và bức tranh ghép gạch của ông ở hiên vẫn chưa hoàn thành. Beniamino Bufano lấy lại các bức tượng của mình. Ông nói ông thà thấy trẻ em chơi trên tượng còn hơn thấy người say vấp vào tượng. Sau một cuộc điều tra, những người điều hành bị buộc rời đi và cửa bị khóa.
+
+### Vùng nước không ai bơi được
+
+Năm 1948, bạn có thể tắm nắng ở nhà tắm, nhưng bơi thì bị cấm. Nước cống đã gây ô nhiễm vịnh nhỏ suốt hơn mười năm. Năm 1952, nước ô nhiễm đến mức thành phố đề nghị xây một hồ bơi trong nhà ở đây. Một lệnh cấm bơi khác kéo dài từ năm 1960 đến năm 1970.
+
+### Sáu phụ nữ đối đầu hai câu lạc bộ của đàn ông
+
+Nhà câu lạc bộ của Dolphin và South End nằm trên đất của thành phố, và mỗi câu lạc bộ trả tiền thuê một đô la mỗi năm. Cả hai chỉ dành cho đàn ông. Lee Bender, giáo sư ở San Francisco State, bơi ở đây vào buổi sáng rồi tắm ở một phòng tắm công cộng rất dơ. Còn các hội viên nam thì có phòng tắm nước nóng trong nhà câu lạc bộ.
+
+Năm 1975, Bender và năm phụ nữ khác khởi kiện, trong đó có họa sĩ Joan Brown. "Phía đàn ông có tòa thị chính đứng sau," Bender kể lại. "Chúng tôi có bánh cupcake nhà làm." Họ bán bánh để gây quỹ. Năm sau, một hội đồng công viên cấm bên thuê đất của thành phố loại trừ phụ nữ, và cả hai câu lạc bộ đã nhận họ.
+
+Bender gia nhập South End nhưng nhiều năm không đến, vì bà biết mình bị ghét. Năm 2026, bà là người cuối cùng còn sống trong sáu người, và vẫn sinh hoạt ở đó. "Câu lạc bộ tuyệt nhất trên đời," bà nói. Từ năm 1979, các câu lạc bộ đã nhận khách theo ngày.
+
+Nguồn: Cơ quan Công viên Quốc gia ([lịch sử](https://www.nps.gov/safr/learn/historyculture/aquatic-park-bathhouse.htm), [báo cáo năm 2010](https://www.nps.gov/safr/learn/management/upload/cultural_ldscape_rpt_opimized.pdf)), [San Francisco Chronicle](https://www.sfchronicle.com/bayarea/article/S-F-once-treated-Aquatic-Park-as-a-dumping-ground-6630888.php), [NBC Bay Area](https://www.nbcbayarea.com/celebrating-womens-history/women-access-san-francisco-athletic-clubs/4057288/), [Dolphin Log](https://dolphinclub.org/wp-content/uploads/2024/05/DolphinLog%E2%80%942024Spring.pdf).
+'''
 
 [spots.baker-beach]
 title = "Baker Beach"

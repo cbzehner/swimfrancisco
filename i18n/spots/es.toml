@@ -33,7 +33,7 @@ url = "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport"
 [spots.aquatic-park]
 title = "Aquatic Park"
 slug = "aquatic-park"
-access_notes = [ "El acceso a los clubes es separado de nadar en la cala pública.", "Si eres nuevo en la natación en la bahía, contacta con un club o nadador local con experiencia antes de ir solo." ]
+access_notes = [ "El acceso a los clubes es separado de nadar en la cala pública.", "Si es tu primera vez nadando en la bahía, ve con alguien de aquí que tenga experiencia." ]
 access_summary = "La cala y la playa de Aquatic Park son públicas y gratuitas. Las casas club de South End y Dolphin son clubes voluntarios separados; usa el proceso de visitante o membresía de cada club para duchas, casilleros, sauna y actividades organizadas."
 common_distances = [ "0,25 mi hasta el rompeolas", "vuelta de 1 mi" ]
 description_short = "Cala resguardada con clubes de natación en la playa. Agua fría, con mareas y sin salvavidas."
@@ -61,6 +61,113 @@ label = "Cala pública"
 price = "Gratis"
 note = "No se requiere membresía de club para nadar desde la playa pública."
 url = "https://www.nps.gov/safr/index.htm"
+
+[[spots.aquatic-park.guides]]
+id = "first-swim"
+title = '''Tu primer nado en Aquatic Park'''
+body = '''
+No hay salvavidas y nadie vigila el agua. Ve con alguien que haya nadado aquí muchas veces y pídele que te muestre el límite de la cala.
+
+### Cuándo no entrar
+
+No entres si esta página muestra una advertencia, si ha llovido mucho o si vas a nadar sin compañía. La lluvia arrastra contaminación a la bahía. La ciudad analiza el agua de las playas cada semana y [publica los resultados en un mapa](https://www.sfpuc.gov/programs/ocean-and-beach-monitoring). Si tienes un problema del corazón, habla con tu médico antes de nadar en agua fría.
+
+### Choque por agua fría
+
+El agua fría puede hacerte jadear y respirar rápido durante dos o tres minutos, a veces más. Si aspiras agua en ese momento, puedes ahogarte. Los brazos y las piernas también pueden dejar de responderte bien. Quédate cerca de la orilla para poder salir rápido.
+
+### Qué llevar
+
+- Un gorro de natación de color brillante y una boya de natación, para que te vean las embarcaciones y los remeros. Un gorro negro es difícil de ver.
+- Un traje de neopreno u otro equipo elegido según la temperatura del agua, no la del aire.
+- Una toalla, ropa abrigada y holgada y una bebida caliente para después.
+
+### En el agua
+
+Quédate dentro de la cala. Puede aparecer una embarcación en cualquier momento, y hay más desde media mañana y los fines de semana. No te acerques a las focas ni a los leones marinos.
+
+Sal del agua si tiemblas o sientes confusión, o si de repente sientes calor o crees que podrías nadar para siempre. Son señales de hipotermia.
+
+### Al salir
+
+El cuerpo sigue perdiendo calor después de salir del agua. Sécate, vístete y toma tu bebida caliente. Evita la ducha caliente al principio, porque el agua caliente puede quemar la piel fría.
+
+### Visitar un club
+
+El Dolphin Club y el South End Rowing Club reciben visitantes ciertos días. Firmas una exención de responsabilidad y pagas una tarifa por día. En el Dolphin Club puedes usar los vestuarios, la ducha y el sauna. Lleva tu toalla, jabón y candado. Si sales, no puedes volver a entrar. Los nados organizados del club son solo para miembros.
+
+Fuentes: [Servicio Meteorológico Nacional](https://www.weather.gov/safety/coldwater), [Dolphin Club](https://dolphinclub.org/swimming/), [South End Rowing Club](https://serc.com/faq).
+'''
+
+[[spots.aquatic-park.guides]]
+id = "how-people-swim"
+title = '''Cómo se nada aquí'''
+body = '''
+### De boya en boya
+
+Una línea de boyas recorre la playa, desde justo al oeste del muelle del Dolphin Club hasta una boya grande y cuadrada con una bandera. Quienes nadan aquí seguido llaman a esa última "the Flag" (la bandera) o "the Pizza Box" (la caja de pizza). Nada de boya en boya, da la vuelta y regresa. Una vuelta completa mide entre un tercio de milla y media milla. Es el lugar habitual para empezar, y a menudo lo compartirás con triatletas que entrenan.
+
+### Alrededor de la cala
+
+El nado más largo sigue el borde interior: a lo largo de las boyas, junto a Municipal Pier, cruzando "the Opening" y de regreso a los clubes. "The Opening" (la abertura) es el espacio donde la cala se une a la bahía, con vistas de Alcatraz y del puente Golden Gate. Quienes nadan aquí seguido lo llaman "cove swim" o "perimeter swim". Mide alrededor de una milla, y se nada en un sentido o en el otro según la corriente. Deja espacio al pasar junto al muelle y no nades por debajo.
+
+Los visitantes se quedan del lado interior de "the Opening". Los nados más allá son para miembros con experiencia que conocen las corrientes.
+
+### Compartir el agua
+
+Los remeros van de espaldas a la dirección en que avanzan, así que no des por hecho que te ven. Un gorro de natación de color brillante ayuda.
+
+### En los clubes
+
+- Quítate el traje de neopreno y enjuágate la arena de los pies antes de entrar.
+- En el Dolphin Club, date una ducha rápida, que no esté caliente, antes del sauna.
+- Con traje de neopreno, con traje de baño o sin ropa: en South End todos son bienvenidos.
+
+### Palabras que oirás
+
+- Flood: el agua entra a la bahía
+- Ebb: el agua sale hacia el océano
+- Polar Bear: miembro del Dolphin Club que nada 40 millas en la bahía entre el 21 de diciembre y el 21 de marzo
+
+Fuentes: [South End Rowing Club](https://serc.com/swimming-aquatic-park), [Dolphin Club](https://dolphinclub.org/swimming/), [Golden Gate Triathlon Club](https://ggtc.wildapricot.org/swimming-in-aquatic-park).
+'''
+
+[[spots.aquatic-park.guides]]
+id = "history"
+title = '''¿De quién es la cala?'''
+body = '''
+### La playa bajo los ladrillos
+
+En la década de 1860 ya se nadaba en esta cala, junto a una fábrica de lana y una fundición de metales. Después del terremoto y el incendio de 1906, la ciudad la usó como basurero. Según un relato, 15,000 camiones cargados de ladrillos del destruido Palace Hotel "arruinaron por completo la hermosa playa para nadar".
+
+Tres clubes de natación y remo tenían allí sus casas club. En 1909 empezaron a hacer campaña por un parque y organizaron competencias de natación, clavados y remo que atraían a mucho público. Los votantes rechazaron dos veces los fondos. Para 1914 la arena ya estaba enterrada y un ferrocarril cruzaba el agua sobre un viaducto. En 1917 la ciudad obtuvo por fin parte del terreno, en un intercambio con el ferrocarril.
+
+### Dos casas club cruzan la playa
+
+Los clubes no empezaron donde los ves ahora. Estaban en el otro extremo de la playa, al final de Van Ness Avenue. El Dolphin Club construyó allí su casa club en la década de 1890, y los otros dos clubes llevaron las suyas en barcaza.
+
+En 1927 los tres edificios se trasladaron por la orilla hasta el final de Polk Street. En 1938 el nuevo parque también necesitó ese lugar, así que se mudaron otra vez, al extremo de Hyde Street, donde Dolphin y South End siguen hoy. La ciudad había planeado casas club nuevas para ellos, pero se acabaron el tiempo y el dinero. Una [foto de 1938](https://hub.catalogit.app/dolphin-swimming-and-boating-club/folder/entry/aquatic-park-project-1938) muestra los clubes en su nuevo lugar mientras sus viejos muelles siguen en el agua.
+
+### "Private - Keep Out"
+
+En la década de 1930 un programa federal de empleo construyó aquí una casa de baños con duchas que se activaban solas. Abrió en enero de 1939. Luego la ciudad alquiló la mayor parte del edificio a unos empresarios, que abrieron un restaurante y club nocturno privado. Pusieron letreros que decían "Private - Keep Out" (privado, prohibido el paso) y echaron de la terraza a unos niños de escuela que llevaban su almuerzo.
+
+Dos de los artistas del edificio no quisieron saber nada del asunto. Sargent Johnson se fue, y su mosaico de azulejos en la terraza sigue sin terminar. Beniamino Bufano retiró sus estatuas. Dijo que prefería ver a niños jugando sobre ellas que a borrachos tropezando con ellas. Tras una investigación, sacaron a los operadores y cerraron las puertas con llave.
+
+### El agua en la que nadie podía nadar
+
+En 1948 se podía tomar el sol en la casa de baños, pero estaba prohibido nadar. Las aguas residuales llevaban más de diez años ensuciando la cala. En 1952 el agua estaba tan mal que la ciudad propuso construir aquí una piscina techada. Otra prohibición de nadar duró de 1960 a 1970.
+
+### Seis mujeres contra dos clubes de hombres
+
+Las casas club de Dolphin y South End estaban en terreno de la ciudad, y cada club pagaba un dólar al año de alquiler. Ambos eran solo para hombres. Lee Bender, profesora en San Francisco State, nadaba aquí por las mañanas y luego se bañaba en una ducha pública inmunda. Los hombres tenían duchas calientes en sus casas club.
+
+En 1975 Bender y otras cinco mujeres presentaron una demanda, entre ellas la pintora Joan Brown. "Los hombres tenían el respaldo del gobierno de la ciudad", dijo Bender después. "Nosotras teníamos pastelitos caseros". Vendían pasteles para reunir dinero. Al año siguiente, una junta de parques prohibió que los inquilinos de la ciudad excluyeran a las mujeres, y ambos clubes las admitieron.
+
+Bender se hizo miembro de South End, pero no fue durante años porque sabía que la odiaban. En 2026 era la última de las seis que seguía viva, y seguía activa en el club. "El mejor club del mundo", dijo. Los clubes admiten visitantes por el día desde 1979.
+
+Fuentes: Servicio de Parques Nacionales ([historia](https://www.nps.gov/safr/learn/historyculture/aquatic-park-bathhouse.htm), [informe de 2010](https://www.nps.gov/safr/learn/management/upload/cultural_ldscape_rpt_opimized.pdf)), [San Francisco Chronicle](https://www.sfchronicle.com/bayarea/article/S-F-once-treated-Aquatic-Park-as-a-dumping-ground-6630888.php), [NBC Bay Area](https://www.nbcbayarea.com/celebrating-womens-history/women-access-san-francisco-athletic-clubs/4057288/), [Dolphin Log](https://dolphinclub.org/wp-content/uploads/2024/05/DolphinLog%E2%80%942024Spring.pdf).
+'''
 
 [spots.baker-beach]
 title = "Baker Beach"

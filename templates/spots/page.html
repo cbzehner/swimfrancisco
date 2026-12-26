@@ -653,6 +653,17 @@
         {{ page.content | safe }}
       </section>
     {% endif %}
+    {% set guides = page.extra.guides | default(value=[]) %}
+    {% if guides | length > 0 %}
+      <section class="guides">
+        {% for guide in guides %}
+          <details id="{{ guide.id }}">
+            <summary><h2>{{ guide.title }}</h2></summary>
+            <div class="guide-body">{{ guide.body | markdown | safe }}</div>
+          </details>
+        {% endfor %}
+      </section>
+    {% endif %}
 
     <footer class="meta">
       <p class="meta-source">{{ trans(key='source_noaa', lang=lang) }}</p>

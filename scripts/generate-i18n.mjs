@@ -32,6 +32,7 @@ const SPOT_TRANSLATABLE_EXTRA_FIELDS = [
   "clubs",
   "common_distances",
   "description_short",
+  "guides",
   "hazards",
   "pricing",
 ];

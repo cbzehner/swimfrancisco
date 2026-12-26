@@ -33,7 +33,7 @@ url = "https://www.24hourfitness.com/gyms/san-francisco-ca/potrero-sport"
 [spots.aquatic-park]
 title = "Aquatic Park"
 slug = "aquatic-park"
-access_notes = [ "泳會會所使用權與在公共海灣游泳是兩回事。", "如果你剛開始海灣游泳，請先聯絡泳會或有經驗的本地泳者，不要獨自下水。" ]
+access_notes = [ "泳會會所使用權與在公共海灣游泳是兩回事。", "如果你剛開始海灣游泳，請和有經驗的本地泳者一起去，不要獨自下水。" ]
 access_summary = "Aquatic Park 的海灣和海灘屬公共空間，免費開放。South End 和 Dolphin 的會所是獨立志願泳會；如需使用淋浴、儲物櫃、桑拿或參加會所活動，請按各會的訪客或會員流程辦理。"
 common_distances = [ "到防波堤約 0.25 英里", "1 英里環線" ]
 description_short = "有遮擋的海灣泳點，海灘旁設有泳會。水冷、有潮汐，沒有救生員。"
@@ -61,6 +61,113 @@ label = "公共海灣"
 price = "免費"
 note = "從公共海灘下水游泳不需要泳會會員資格。"
 url = "https://www.nps.gov/safr/index.htm"
+
+[[spots.aquatic-park.guides]]
+id = "first-swim"
+title = '''第一次在 Aquatic Park 游泳'''
+body = '''
+這裡沒有救生員，也沒有人看守水面。請和在這裡游過很多次的人一起去，並請對方指出小海灣的界線。
+
+### 什麼時候不要下水
+
+如果本頁顯示警告、近期下過大雨，或者你只有一個人，就不要下水。雨水會把污染物沖進海灣。市府每週檢驗海灘水質，並[在地圖上公布結果](https://www.sfpuc.gov/programs/ocean-and-beach-monitoring)。如果你有心臟病，在冷水中游泳前請先問醫生。
+
+### 冷水休克
+
+冷水可能令你倒抽一口氣並急促呼吸兩三分鐘，有時更久。如果這時吸入海水，你可能會溺水。手臂和雙腿也可能不聽使喚。請留在岸邊附近，以便迅速上岸。
+
+### 帶什麼
+
+- 顏色鮮豔的泳帽和游泳浮標，讓船隻和划艇的人看見你。黑色泳帽很難看見。
+- 按水溫而不是氣溫選擇的防寒泳衣或其他裝備。
+- 毛巾、寬鬆保暖的衣服，以及游完後喝的溫熱飲料。
+
+### 在水中
+
+請留在小海灣內。船隻隨時可能出現，上午中段以後和週末更多。不要靠近海豹和海獅。
+
+如果你發抖或思緒混亂，或者突然覺得暖和，或覺得自己可以一直游下去，請上岸。這些都是失溫的徵兆。
+
+### 上岸後
+
+上岸後，身體仍會繼續流失熱量。請擦乾身體，穿好衣服，喝溫熱的飲料。起初不要用熱水淋浴，因為熱水可能燙傷冰冷的皮膚。
+
+### 以訪客身分造訪泳會
+
+Dolphin Club 和 South End Rowing Club 在指定日子接待訪客。你需要簽署免責聲明並支付日票費用。Dolphin Club 的訪客可以使用更衣室、淋浴間和桑拿室。Dolphin Club 的訪客須自備毛巾、肥皂和鎖，而且中途離開後不可再次入場。該會舉辦的游泳活動只限會員參加。
+
+資料來源：[美國國家氣象局](https://www.weather.gov/safety/coldwater)、[Dolphin Club](https://dolphinclub.org/swimming/)、[South End Rowing Club](https://serc.com/faq)。
+'''
+
+[[spots.aquatic-park.guides]]
+id = "how-people-swim"
+title = '''大家在這裡怎麼游'''
+body = '''
+### 從浮標到浮標
+
+一排浮標沿著海灘排開，從 Dolphin Club 碼頭西側一直到一個插著旗的大型方形浮標。常客把最後那個浮標叫做「the Flag」（旗子）或「the Pizza Box」（披薩盒）。沿著浮標一個接一個游過去，再掉頭游回來。來回一趟約三分之一至半英里。大家通常從這裡開始，你也常會遇到來回練習的鐵人三項選手。
+
+### 繞海灣一圈
+
+較長的路線沿著海灣內側：沿浮標前進，經過 Municipal Pier 旁邊，橫過「the Opening」，再回到泳會。「The Opening」（開口）是小海灣與大海灣相接的缺口，可以看到惡魔島和金門大橋。常客把這條路線叫做「cove swim」或「perimeter swim」。全程約一英里，順時針或逆時針都可以，視水流而定。請與碼頭保持一點距離，不要從碼頭底下游過。
+
+訪客須留在「the Opening」（開口）以內游泳。到開口以外游泳只限熟悉水流、經驗豐富的會員。
+
+### 共用水面
+
+划艇的人背對前進方向，所以不要以為他們看得見你。顏色鮮豔的泳帽會有幫助。
+
+### 在泳會
+
+- 進門前請脫下防寒泳衣，並沖掉腳上的沙。
+- 在 Dolphin Club，請先快速淋浴（不要用熱水），再進桑拿室。
+- 無論穿防寒泳衣、泳衣或不穿衣服，South End 都歡迎。
+
+### 你會聽到的詞
+
+- Flood：水流進海灣
+- Ebb：水流向大海
+- Polar Bear：在 12 月 21 日至 3 月 21 日之間於海灣游滿 40 英里的 Dolphin Club 會員
+
+資料來源：[South End Rowing Club](https://serc.com/swimming-aquatic-park)、[Dolphin Club](https://dolphinclub.org/swimming/)、[Golden Gate Triathlon Club](https://ggtc.wildapricot.org/swimming-in-aquatic-park)。
+'''
+
+[[spots.aquatic-park.guides]]
+id = "history"
+title = '''這個海灣屬於誰？'''
+body = '''
+### 磚塊下的海灘
+
+早在 1860 年代，就有人在這個海灣游泳，旁邊是一間毛紡廠和一間金屬冶煉廠。1906 年大地震和火災之後，市府把這裡當作垃圾場。據一份記載，從變成廢墟的 Palace Hotel 運來的 15,000 車磚塊「徹底毀掉了這片美好的海水浴場」。
+
+當時有三個游泳和划艇會在那裡設有會所。1909 年，他們開始爭取興建公園，並舉辦游泳、跳水和划艇比賽，吸引大批觀眾。選民兩次否決撥款。到了 1914 年，沙灘已被掩埋，一條鐵路架在棧橋上橫過水面。1917 年，市府終於與鐵路公司換地，取得部分土地。
+
+### 兩座會所橫越海灘
+
+泳會最初並不在你今天看到的位置。它們原本在海灘的另一端，即 Van Ness Avenue 的盡頭。Dolphin Club 於 1890 年代在那裡建造會所，另外兩個會則用駁船把會所運過去。
+
+1927 年，三座建築沿岸遷到 Polk Street 的盡頭。1938 年，新公園也需要那塊地，於是它們再次搬遷，搬到 Hyde Street 那一端，Dolphin 和 South End 至今仍在那裡。市府曾計劃為它們興建新會所，但時間和經費都用完了。一張 [1938 年的照片](https://hub.catalogit.app/dolphin-swimming-and-boating-club/folder/entry/aquatic-park-project-1938)顯示，泳會已搬到新址，舊碼頭仍立在水中。
+
+### 「Private - Keep Out」
+
+1930 年代，一項聯邦就業計劃在這裡興建了一座浴場，裡面的淋浴設備會自動開啟。浴場於 1939 年 1 月開放。之後市府把這座建築的大部分空間租給商人，他們開設了一間私人餐廳兼夜總會。他們掛出「Private - Keep Out」（私人地方，不得進入）的牌子，還把帶著午餐的男學生趕下露台。
+
+參與這座建築創作的兩位藝術家不願與這件事扯上關係。Sargent Johnson 離開了，他在露台上的瓷磚馬賽克至今仍未完成。Beniamino Bufano 取回了自己的雕像。他說，他寧願看到孩子在雕像上玩耍，也不願看到醉漢被雕像絆倒。經過調查，經營者被取消經營權，大門也上了鎖。
+
+### 誰都不能游的水
+
+1948 年，你可以在浴場曬太陽，但禁止游泳。污水污染這個海灣已超過十年。1952 年，水質差到市府提議在這裡興建室內泳池。另一項游泳禁令從 1960 年持續到 1970 年。
+
+### 六位女性對兩個男性泳會
+
+Dolphin 和 South End 的會所都建在市府土地上，每個會每年只付一美元租金。兩個會都只收男性。三藩市州立大學教授 Lee Bender 早上在這裡游泳，然後在骯髒的公共淋浴間沖洗。男士們的會所裡則有熱水淋浴間。
+
+1975 年，Bender 和另外五位女性提出訴訟，其中包括畫家 Joan Brown。Bender 後來說：「男人背後有市政府，我們有自己做的杯子蛋糕。」她們靠義賣糕點籌款。第二年，一個公園委員會禁止市府的租戶將女性排除在外，兩個會都接納了她們。
+
+Bender 加入了 South End，但多年沒有去，因為她知道有人恨她。2026 年，六人之中只有她仍在世，而且仍在會中活躍。她說：「這是世界上最好的俱樂部。」自 1979 年起，兩個會開放公眾單日入場使用。
+
+資料來源：美國國家公園管理局（[歷史](https://www.nps.gov/safr/learn/historyculture/aquatic-park-bathhouse.htm)、[2010 年報告](https://www.nps.gov/safr/learn/management/upload/cultural_ldscape_rpt_opimized.pdf)）、[San Francisco Chronicle](https://www.sfchronicle.com/bayarea/article/S-F-once-treated-Aquatic-Park-as-a-dumping-ground-6630888.php)、[NBC Bay Area](https://www.nbcbayarea.com/celebrating-womens-history/women-access-san-francisco-athletic-clubs/4057288/)、[Dolphin Log](https://dolphinclub.org/wp-content/uploads/2024/05/DolphinLog%E2%80%942024Spring.pdf)。
+'''
 
 [spots.baker-beach]
 title = "Baker Beach"

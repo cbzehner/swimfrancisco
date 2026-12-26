@@ -31,6 +31,7 @@ TRANSLATABLE_SPOT_EXTRA_FIELDS = {
     "clubs",
     "common_distances",
     "description_short",
+    "guides",
     "hazards",
     "pricing",
 }
@@ -549,7 +550,8 @@ def test_localized_domain_terms_are_not_left_literal() -> None:
                 localized_strings.append(body)
             else:
                 localized_strings.append(text)
-        content_text_by_lang[lang] = "\n".join(localized_strings)
+        # A linked address is not translated.
+        content_text_by_lang[lang] = re.sub(r"\]\(https?://[^)\s]+\)", "]", "\n".join(localized_strings))
 
     for lang, rules in glossary.items():
         haystack = f"{translation_text_by_lang[lang]}\n{content_text_by_lang[lang]}"
@@ -613,6 +615,24 @@ def test_every_accepted_price_shape_names_who_pays_and_how(tmp_path: Path) -> No
     # With nothing confirmed, no fact is left behind and the official links are.
     pool, clubs = panels({})
     assert "$" not in pool + clubs and "Passes and official prices" in pool and "Details" in clubs
+
+
+def test_guides_have_the_same_parts_in_every_language(built_site: Path) -> None:
+    def shape(guides: list[dict[str, str]]) -> list[tuple[object, ...]]:
+        return [(guide["id"], len(re.findall(r"^### ", guide["body"], re.M)), len(re.findall(r"^- ", guide["body"], re.M)),
+                 len(re.findall(r"\n\n", guide["body"].strip())), re.findall(r"\]\((https://[^)\s]+)\)", guide["body"])) for guide in guides]
+
+    shapes = {}
+    for path in sorted((ROOT / "i18n" / "spots").glob("*.toml")):
+        guides = tomllib.loads(path.read_text())["spots"]["aquatic-park"]["guides"]
+        shapes[path.stem] = shape(guides)
+        prefix = "" if path.stem == "en" else f"{path.stem}/"
+        page = (built_site / prefix / "spots" / "aquatic-park" / "index.html").read_text()
+        assert page.count("guide-body") == len(guides) == 3
+        for guide in guides:
+            assert guide["title"] in html.unescape(page)
+        assert "](https" not in page
+    assert all(value == shapes["en"] for value in shapes.values()), shapes
 
 
 def test_no_club_hours_or_fees_are_typed_by_hand() -> None:
