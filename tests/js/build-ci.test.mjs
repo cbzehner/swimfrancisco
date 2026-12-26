@@ -7,6 +7,9 @@ import { join } from "node:path";
 
 import { changeScope, checkBuildCI, generatedSchedulePath, promoteScheduleCommit, stageScheduleChanges, waitForCommitCI } from "../../scripts/check-build-ci.mjs";
 
+// A push hook names the real repository to everything it starts. These tests build their own.
+for (const name of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"]) delete process.env[name];
+
 const commit = "a".repeat(40);
 const environment = { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main", WORKERS_CI_COMMIT_SHA: commit };
 const successfulRun = { head_sha: commit, head_branch: "main", event: "push", status: "completed", conclusion: "success" };
