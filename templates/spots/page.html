@@ -545,7 +545,7 @@
             </tbody>
           </table>
         </section>
-      {% elif closures | length == 0 and schedule_basis != "temporarily_closed" %}
+      {% elif closures | length == 0 and access_exceptions | length == 0 and schedule_basis != "temporarily_closed" %}
         <p class="fallback">{{ trans(key='schedule_not_verified_sentence', lang=lang) }}</p>
       {% endif %}
       {% set_global window_closures = [] %}
