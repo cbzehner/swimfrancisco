@@ -62,14 +62,7 @@
     "quote": "No, the Dolphin Club is closed for public-access day-use on all City, State, and Federal holidays recognized by San Francisco City and County.",
     "source": "swimming"
    },
-   "exceptions": [
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "quote": "Christmas Day: December 25, 2026",
-     "source": "swimming"
-    }
-   ],
+   "exceptions": [],
    "fees": [
     {
      "who": "day_use",
@@ -77,8 +70,8 @@
      "age_max": null,
      "how": "cash_or_check",
      "cents": 1200,
-     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
-     "source": "home"
+     "quote": "The fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "swimming"
     },
     {
      "who": "day_use",
@@ -86,8 +79,8 @@
      "age_max": null,
      "how": "card",
      "cents": 1267,
-     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
-     "source": "home"
+     "quote": "The fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "swimming"
     }
    ],
    "fees_from": null,

@@ -14,7 +14,7 @@
      "from": "05:00",
      "to": "23:00",
      "pool": null,
-     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "quote": "HOURS Mon - Thu 5:00am - 11:00pm",
      "source": "clubhome-aspx"
     },
     {
@@ -23,7 +23,7 @@
      "from": "05:00",
      "to": "23:00",
      "pool": null,
-     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "quote": "HOURS Mon - Thu 5:00am - 11:00pm",
      "source": "clubhome-aspx"
     },
     {
@@ -32,7 +32,7 @@
      "from": "05:00",
      "to": "23:00",
      "pool": null,
-     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "quote": "HOURS Mon - Thu 5:00am - 11:00pm",
      "source": "clubhome-aspx"
     },
     {
@@ -41,7 +41,7 @@
      "from": "05:00",
      "to": "23:00",
      "pool": null,
-     "quote": "Mon - Thu 5:00am - 11:00pm",
+     "quote": "HOURS Mon - Thu 5:00am - 11:00pm",
      "source": "clubhome-aspx"
     },
     {
@@ -99,32 +99,39 @@
    ],
    "not_applied": [
     {
-     "quote": "Cycle (Gordon) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
+     "quote": "Cycle (Gordon) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
      "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
+     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
      "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Yoga (Kai Tu) Cancelled 1/1 only2 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
+     "quote": "Yoga (Kai Tu) Cancelled 1/1 only2",
      "source": "clubhome-aspx",
      "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Zumba® Class (John) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
+     "quote": "Zumba® Class (John) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
      "reason": "Fitness class cancellation."
     },
     {
-     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only1 … Cancellation Reason(s): 1New Years Eve 2New Years Day",
+     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only1",
      "source": "clubhome-aspx",
      "reason": "Fitness class cancellation."
+    },
+    {
+     "quote": "Kids Klub Hours: ( Holiday hours may vary.) Monday - Sunday Closed",
+     "source": "clubhome-aspx",
+     "reason": "Kids Klub hours do not describe the pool or the building."
     }
    ],
-   "uncertain": []
+   "uncertain": [
+    "The source prints building hours but no public swim schedule or pool-specific hours."
+   ]
   }
  ],
  "other_pages": []

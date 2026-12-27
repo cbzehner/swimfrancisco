@@ -59,7 +59,7 @@
      "from": "07:00",
      "to": "19:00",
      "pool": null,
-     "quote": "Today 7:00am – 7:00pm",
+     "quote": "Saturday 7:00am – 7:00pm",
      "source": "sportsclubsanfrancisco"
     },
     {
@@ -68,7 +68,7 @@
      "from": "07:00",
      "to": "19:00",
      "pool": null,
-     "quote": "Sunday 7:00am – 7:00pm",
+     "quote": "Today 7:00am – 7:00pm",
      "source": "sportsclubsanfrancisco"
     }
    ],
@@ -76,10 +76,10 @@
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "The page prints only club building hours. It lists an indoor pool but gives no pool hours or swim sessions, so lap or open swim times are unknown. The pool may not be open for all of the building's hours.",
-    "Saturday has no labelled row. It is taken from the 'Today' row (7:00am – 7:00pm) because 2026-12-26 is a Saturday, is not treated as a holiday, and no special hours are stated for it. This assumes the page was saved today.",
-    "No holiday hours or closures are printed, including for New Year's Eve (2026-12-31) or New Year's Day (2027-01-01). Regular hours on those dates are not confirmed.",
-    "A second set of hours (Monday–Friday 9:00am – 8:00pm, Saturday and Sunday 9:00am – 5:00pm) sits in a collapsed section. It appears to be the spa's hours (next to 'SPA HOURS See All Hours'), so it was not used."
+    "No pool schedule or pool hours are printed. The times are the club building's hours, not swim sessions, so pool or lap availability within them is not confirmed.",
+    "Sunday is not labelled. The 'Today' line (7:00am – 7:00pm) was mapped to Sunday because today, 2026-12-27, is a Sunday, is not a holiday, and no special hours are stated for it.",
+    "No holiday hours or closure notices are printed, including for 2026-12-31 or 2027-01-01. This does not confirm that normal hours apply on those dates.",
+    "A second block of hours (Monday–Friday 9:00am – 8:00pm, Saturday–Sunday 9:00am – 5:00pm) appears in the closed sections without a label. It was read as the spa hours ('SPA HOURS') and not used for the pool."
    ]
   }
  ],

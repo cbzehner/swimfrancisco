@@ -75,18 +75,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "December 25 (Christmas Day): Closed",
-     "source": "2026-fitness-and-recreation-holiday-schedule"
-    },
-    {
-     "start_date": "2026-12-26",
+     "start_date": "2026-12-27",
      "end_date": "2026-12-31",
      "effect": "hours",
      "program": null,
@@ -266,31 +255,32 @@
     {
      "quote": "February 15 (Presidents' Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "March 26 (Farmworkers Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "June 18 (Juneteenth): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "November 11 (Veterans Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "December 20-22 (Winter Break): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     }
    ],
    "uncertain": [
-    "No current Millberry pool-specific hours or swim schedule were supplied; facility hours do not establish when its pool is open."
+    "No current Millberry pool hours or swim schedule are printed in the supplied text. The facility hours do not establish when the pool is open.",
+    "The referenced schedule images were not available in the supplied content."
    ]
   },
   {
@@ -368,18 +358,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "December 25 (Christmas Day): Closed",
-     "source": "2026-fitness-and-recreation-holiday-schedule"
-    },
-    {
-     "start_date": "2026-12-26",
+     "start_date": "2026-12-27",
      "end_date": "2026-12-31",
      "effect": "hours",
      "program": null,
@@ -559,33 +538,33 @@
     {
      "quote": "February 15 (Presidents' Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular facility hours."
     },
     {
      "quote": "March 26 (Farmworkers Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular facility hours."
     },
     {
      "quote": "June 18 (Juneteenth): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular facility hours."
     },
     {
      "quote": "November 11 (Veterans Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular facility hours."
     },
     {
      "quote": "December 20-22 (Winter Break): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular facility hours."
     }
    ],
    "uncertain": [
-    "The referenced indoor and outdoor pool schedule images were not available in the supplied material, so their swim sessions cannot be verified.",
-    "Holiday changes give fitness center hours, not pool-specific hours; the pool may have narrower hours.",
-    "Family Swim is available in the indoor pool when there is no aquatic programming, but the supplied text does not specify session times."
+    "The family swim page gives no fixed times: family swim is available in the indoor pool when there is no aquatic programming.",
+    "The holiday changes are facility hours; the source does not specify separate pool hours on those dates.",
+    "The referenced indoor and outdoor pool schedule images were not available in the supplied content."
    ]
   }
  ],

@@ -17,6 +17,100 @@ payment_model = "membership"
 access_notes = [ "The indoor pool reopened after renovation in June 2025; confirm current pool schedules through UCSF Fitness and Recreation." ]
 access_summary = "Bakar Fitness Center at UCSF Mission Bay is a membership fitness center with both an indoor swimming pool and an outdoor rooftop pool."
 
+[[extra.schedules]]
+effective_start = "2026-12-27"
+effective_end = "2027-01-09"
+schedule_basis = "pool_hours"
+last_verified_at = "2026-12-27"
+
+[[extra.schedules.access_hours]]
+day = "sunday"
+start = "08:00"
+end = "17:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "monday"
+start = "10:00"
+end = "20:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "tuesday"
+start = "10:00"
+end = "20:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "wednesday"
+start = "10:00"
+end = "20:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "thursday"
+start = "10:00"
+end = "20:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "friday"
+start = "10:00"
+end = "20:30"
+label = "Pool hours"
+
+[[extra.schedules.access_hours]]
+day = "saturday"
+start = "08:00"
+end = "17:30"
+label = "Pool hours"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-27"
+start = "08:00"
+end = "14:00"
+label = "Pool hours"
+reason = "Access hours change"
+reason_code = "access_change"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-28"
+start = "08:00"
+end = "14:00"
+label = "Pool hours"
+reason = "Access hours change"
+reason_code = "access_change"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-29"
+start = "08:00"
+end = "14:00"
+label = "Pool hours"
+reason = "Access hours change"
+reason_code = "access_change"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-30"
+start = "08:00"
+end = "14:00"
+label = "Pool hours"
+reason = "Access hours change"
+reason_code = "access_change"
+
+[[extra.schedules.access_exceptions]]
+date = "2026-12-31"
+start = "08:00"
+end = "14:00"
+label = "Pool hours"
+reason = "Holiday Hours"
+reason_code = "holiday_hours"
+
+[[extra.schedules.closures]]
+start = "2027-01-01"
+end = "2027-01-01"
+reason = "Holiday"
+reason_code = "holiday_closure"
+
 [[extra.pricing]]
 label = "Member"
 price = "Membership"

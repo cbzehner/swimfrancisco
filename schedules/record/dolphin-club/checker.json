@@ -9,8 +9,8 @@
      "to": "17:00",
      "season_start": "11-01",
      "season_end": "04-30",
-     "quote": "Public access day-use hours are Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
-     "source": "home"
+     "quote": "If you aren’t a guest of a member, you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
+     "source": "swimming"
     },
     {
      "day": "wednesday",
@@ -18,8 +18,8 @@
      "to": "17:00",
      "season_start": "11-01",
      "season_end": "04-30",
-     "quote": "Public access day-use hours are Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
-     "source": "home"
+     "quote": "If you aren’t a guest of a member, you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
+     "source": "swimming"
     },
     {
      "day": "friday",
@@ -27,8 +27,8 @@
      "to": "17:00",
      "season_start": "11-01",
      "season_end": "04-30",
-     "quote": "Public access day-use hours are Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
-     "source": "home"
+     "quote": "If you aren’t a guest of a member, you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
+     "source": "swimming"
     },
     {
      "day": "monday",
@@ -62,14 +62,7 @@
     "quote": "Note, the Club is closed for public access day-use on federal and state holidays.",
     "source": "swimming"
    },
-   "exceptions": [
-    {
-     "start_date": "2026-12-25",
-     "end_date": "2026-12-25",
-     "quote": "The club will be closed for public swim on Friday, December 25 for Christmas.",
-     "source": "home"
-    }
-   ],
+   "exceptions": [],
    "fees": [
     {
      "who": "day_use",
@@ -77,8 +70,8 @@
      "age_max": null,
      "how": "cash_or_check",
      "cents": 1200,
-     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
-     "source": "home"
+     "quote": "The fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "swimming"
     },
     {
      "who": "day_use",
@@ -86,8 +79,8 @@
      "age_max": null,
      "how": "card",
      "cents": 1267,
-     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
-     "source": "home"
+     "quote": "The fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "swimming"
     }
    ],
    "fees_from": null,

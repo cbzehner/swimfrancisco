@@ -9,24 +9,6 @@
    },
    "weekly": [
     {
-     "day": "saturday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Today 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Sunday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
      "day": "monday",
      "program": "access",
      "from": "05:00",
@@ -69,6 +51,24 @@
      "to": "21:00",
      "pool": null,
      "quote": "Friday 5:00am – 9:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Saturday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Today 7:00am – 7:00pm",
      "source": "sportsclubsanfrancisco"
     }
    ],

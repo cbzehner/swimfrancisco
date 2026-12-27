@@ -86,20 +86,9 @@
      "source": "holiday-hours"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Christmas Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Reopening at the usual time does not change the printed Saturday hours."
-    },
-    {
-     "quote": "New Year’s Eve Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Reopening at the usual time does not change the printed Friday hours."
-    }
-   ],
+   "not_applied": [],
    "uncertain": [
-    "Pool-specific hours are not printed. The holiday page says most locations follow these hours and some gyms have alternate hours; it does not confirm Potrero's December 31 hours."
+    "Pool-specific hours are not printed. The holiday notice says most locations follow these hours and some gyms have alternate hours."
    ]
   },
   {
@@ -188,21 +177,10 @@
      "source": "holiday-hours"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Christmas Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Both stated reopening alternatives match the printed Saturday opening time."
-    },
-    {
-     "quote": "New Year’s Eve Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "The applicable reopening time is unclear because Friday normally begins at midnight and the club is not open around the clock all week."
-    }
-   ],
+   "not_applied": [],
    "uncertain": [
-    "Pool-specific hours are not printed. The holiday page says most locations follow these hours and some gyms have alternate hours; it does not confirm Ocean's December 31 hours.",
-    "The January 1 reopening time is unclear: Friday's usual opening is midnight, while the holiday notice specifies 5am for a 24/7 club."
+    "Pool-specific hours are not printed. The holiday notice says most locations follow these hours and some gyms have alternate hours.",
+    "On 2027-01-01, the reopening time is unclear: the notice says the usual time or 5am for a 24/7 club, while Ocean's usual Friday hours start at midnight and its weekly hours are not continuously 24/7."
    ]
   }
  ],

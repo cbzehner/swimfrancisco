@@ -18,9 +18,9 @@ access_summary = "24 Hour Fitness Potrero is a gym pool. The official club page 
 
 [[extra.schedules]]
 effective_start = "2026-12-27"
-effective_end = "2026-12-31"
+effective_end = "2026-12-30"
 schedule_basis = "facility_hours"
-last_verified_at = "2026-12-26"
+last_verified_at = "2026-12-27"
 
 [[extra.schedules.access_hours]]
 day = "sunday"
@@ -46,25 +46,11 @@ start = "05:00"
 end = "22:00"
 label = "Facility hours"
 
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "05:00"
-end = "22:00"
-label = "Facility hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-12-31"
-start = "05:00"
-end = "18:00"
-label = "Facility hours"
-reason = "Holiday Hours"
-reason_code = "holiday_hours"
-
 [[extra.schedules]]
 effective_start = "2027-01-02"
-effective_end = "2027-01-08"
+effective_end = "2027-01-09"
 schedule_basis = "facility_hours"
-last_verified_at = "2026-12-26"
+last_verified_at = "2026-12-27"
 
 [[extra.schedules.access_hours]]
 day = "sunday"
