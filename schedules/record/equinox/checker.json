@@ -14,7 +14,7 @@
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "Monday 5:00am – 10:00pm",
+     "quote": "Today 5:00am – 10:00pm",
      "source": "sportsclubsanfrancisco"
     },
     {
@@ -68,7 +68,7 @@
      "from": "07:00",
      "to": "19:00",
      "pool": null,
-     "quote": "Today 7:00am – 7:00pm",
+     "quote": "Sunday 7:00am – 7:00pm",
      "source": "sportsclubsanfrancisco"
     }
    ],
@@ -76,10 +76,10 @@
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "No pool schedule or pool hours are printed. The times are the club building's hours, not swim sessions, so pool or lap availability within them is not confirmed.",
-    "Sunday is not labelled. The 'Today' line (7:00am – 7:00pm) was mapped to Sunday because today, 2026-12-27, is a Sunday, is not a holiday, and no special hours are stated for it.",
-    "No holiday hours or closure notices are printed, including for 2026-12-31 or 2027-01-01. This does not confirm that normal hours apply on those dates.",
-    "A second block of hours (Monday–Friday 9:00am – 8:00pm, Saturday–Sunday 9:00am – 5:00pm) appears in the closed sections without a label. It was read as the spa hours ('SPA HOURS') and not used for the pool."
+    "No pool hours or swim schedule is printed. The page only says the club has an indoor pool, so these rows are building hours, not confirmed pool or swim times.",
+    "Monday's hours come from the line labeled 'Today', read as Monday 2026-12-28 (not a holiday, and no special hours are stated).",
+    "No holiday hours are printed for Thursday 2026-12-31 (New Year's Eve) or Friday 2027-01-01 (New Year's Day). The usual weekly hours may not apply on those dates, so check with the club at (415) 633-3900.",
+    "A second set of weekday hours (9:00am – 8:00pm weekdays, 9:00am – 5:00pm weekends) appears under closed sections, apparently the spa hours. It was not used."
    ]
   }
  ],

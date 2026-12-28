@@ -115,12 +115,14 @@
     {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time. This is no change from the weekly hours."
+     "reason": "Potrero is not a 24/7 club, so it reopens at its usual Friday time (5 a.m.). This matches the weekly row."
     }
    ],
    "uncertain": [
-    "No pool hours or swim schedule is printed. The access rows are building hours, and lap pool availability within them is not stated.",
-    "2026-12-31 and 2027-01-01: the holiday page says hours are subject to change and some gyms have alternate hours, so confirm with the club."
+    "Only gym hours are printed. The page lists an Indoor Lap Pool but no pool hours or swim sessions, so these times do not guarantee the pool or a lap lane is available.",
+    "Amenity access, including the pool, depends on membership type.",
+    "2026-12-31: the 6 p.m. close comes from the chain-wide holiday page. The 5 a.m. opening is the usual Thursday time. The page says hours are subject to change and some gyms have alternate hours.",
+    "2027-01-01: no closing time is printed for the holiday. The usual Friday close of 9 p.m. is assumed."
    ]
   },
   {
@@ -248,9 +250,10 @@
     }
    ],
    "uncertain": [
-    "No pool hours or swim schedule is printed. The access rows are building hours, and lap pool availability within them, including overnight, is not stated.",
-    "2027-01-01: Ocean is open around the clock only part of the week, and the notice does not say whether it counts as a 24/7 club. Its usual Friday start is midnight, but it closes at 6 p.m. on December 31, so a 05:00 reopening is an interpretation. Confirm with the club.",
-    "2026-12-31 and 2027-01-01: the holiday page says hours are subject to change and some gyms have alternate hours."
+    "Only gym hours are printed. The page lists an Indoor Lap Pool but no pool hours or swim sessions, so these times, including overnight, do not guarantee the pool or a lap lane is available.",
+    "Amenity access, including the pool, depends on membership type.",
+    "2027-01-01: Ocean's usual Friday opening is 12:00 AM, but it is not open 24 hours every day. It is treated here as a 24/7 club for that night, reopening at 5 a.m. after the New Year's Eve close. The 9 p.m. close is the usual Friday time. Confirm with the club.",
+    "2026-12-31: the 6 p.m. close comes from the chain-wide holiday page, and the midnight start is the usual Thursday time. The page says hours are subject to change and some gyms have alternate hours."
    ]
   }
  ],

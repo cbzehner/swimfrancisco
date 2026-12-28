@@ -9,7 +9,7 @@
      "to": "17:00",
      "season_start": "11-01",
      "season_end": "04-30",
-     "quote": "If you aren’t a guest of a member, you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
+     "quote": "you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
      "source": "swimming"
     },
     {
@@ -18,7 +18,7 @@
      "to": "17:00",
      "season_start": "11-01",
      "season_end": "04-30",
-     "quote": "If you aren’t a guest of a member, you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
+     "quote": "you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
      "source": "swimming"
     },
     {
@@ -27,7 +27,7 @@
      "to": "17:00",
      "season_start": "11-01",
      "season_end": "04-30",
-     "quote": "If you aren’t a guest of a member, you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
+     "quote": "you are welcome to visit the club on a day-basis during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’)",
      "source": "swimming"
     },
     {
@@ -36,8 +36,8 @@
      "to": "17:00",
      "season_start": "05-01",
      "season_end": "10-31",
-     "quote": "Public access day-use hours are Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’) and the hours of 8:00 a.m. and 5 p.m. from May 1 to October 31 (‘Summer Season’).",
-     "source": "home"
+     "quote": "during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’) and the hours of 8:00 a.m. and 5 p.m. from May 1 to October 31 (‘Summer Season’)",
+     "source": "swimming"
     },
     {
      "day": "wednesday",
@@ -45,8 +45,8 @@
      "to": "17:00",
      "season_start": "05-01",
      "season_end": "10-31",
-     "quote": "Public access day-use hours are Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’) and the hours of 8:00 a.m. and 5 p.m. from May 1 to October 31 (‘Summer Season’).",
-     "source": "home"
+     "quote": "during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’) and the hours of 8:00 a.m. and 5 p.m. from May 1 to October 31 (‘Summer Season’)",
+     "source": "swimming"
     },
     {
      "day": "friday",
@@ -54,8 +54,8 @@
      "to": "17:00",
      "season_start": "05-01",
      "season_end": "10-31",
-     "quote": "Public access day-use hours are Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’) and the hours of 8:00 a.m. and 5 p.m. from May 1 to October 31 (‘Summer Season’).",
-     "source": "home"
+     "quote": "during our public access hours, Monday/Wednesday/Friday between the hours of 9 a.m. and 5 p.m from November 1 to April 30 (‘Winter Season’) and the hours of 8:00 a.m. and 5 p.m. from May 1 to October 31 (‘Summer Season’)",
+     "source": "swimming"
     }
    ],
    "holidays_closed": {

@@ -9,15 +9,6 @@
    },
    "weekly": [
     {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "20:00",
-     "pool": null,
-     "quote": "Sun: 7:00 am - 8:00 pm",
-     "source": "thegateway"
-    },
-    {
      "day": "monday",
      "program": "access",
      "from": "06:00",
@@ -70,6 +61,15 @@
      "pool": null,
      "quote": "Sat: 7:00 am - 8:00 pm",
      "source": "thegateway"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Sun: 7:00 am - 8:00 pm",
+     "source": "thegateway"
     }
    ],
    "closed_days": [],
@@ -109,7 +109,9 @@
      "reason": "The date has passed."
     }
    ],
-   "uncertain": []
+   "uncertain": [
+    "The source does not print pool-specific hours or swim sessions."
+   ]
   }
  ],
  "other_pages": []

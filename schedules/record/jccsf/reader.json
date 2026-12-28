@@ -122,7 +122,7 @@
      "from": "07:00",
      "to": "08:00",
      "pool": "Rec Pool",
-     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm. … *3rd Sunday of the Month: 7:00 am – 6:00 pm",
+     "quote": "REC POOL HOURS RECREATION & FAMILY SWIM … Saturday & Sunday: 7:00 – 8:00 am, 2:00 – 6:45 pm … Pool capacity is 50 swimmers. Space limited from 5:30 – 7:15 pm.",
      "source": "aquatics"
     },
     {
@@ -361,9 +361,9 @@
     }
    ],
    "uncertain": [
-    "UNFAMILIAR PUBLIC SWIM aquatics: Adult Swim is listed Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm; it does not identify a matching program category.",
-    "The Aquatics Center closes at 18:00 on the third Sunday of each month, limiting both lap swim and afternoon family swim. No schedule end date is printed for expanding the recurring exception.",
-    "The supplied image for the remaining PDF pages could not be read; Friday and weekend lane-specific layouts cannot be verified from the extracted text."
+    "UNFAMILIAR PUBLIC SWIM aquatics: Adult Swim is listed Monday, Wednesday and Friday noon–1:30 pm and Tuesday 11:30 am–12:30 pm; it is not identified as lap, senior or therapy swim.",
+    "The Aquatics Center closes at 6:00 pm every third Sunday, including 2027-01-17; the printed schedule has no end date, so the recurring exception cannot be expanded to a finite set of dates.",
+    "The detailed lap-lane timetable limits lane availability during classes and lessons; at least one lap lane remains available in the visible Monday–Thursday pages. Friday–Sunday lane boundaries are not visible in the supplied images."
    ]
   }
  ],
