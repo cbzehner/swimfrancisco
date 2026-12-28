@@ -17,14 +17,15 @@ sandboxOptions:
   template: "${{ env.args.template }}"
   cpus: 4
   memory: 8g
-  shareSkills: false
+  skills: "off"
 env:
   CLOUDFLARE_ACCOUNT_ID: d985f954e272a26b858d9f8c5fc53217
-secrets:
-  swimfrancisco-cloudflare:
-    command: python3 ../scripts/sandbox.py credential
-    refresh: 10m
-bindings:
-  swimfrancisco-cloudflare:
-    apiKey:
-      domains: [api.cloudflare.com]
+  DISPLAY: ":99"
+  PLAYWRIGHT_BROWSERS_PATH: /opt/ms-playwright
+  # Nix's ldd cannot resolve Debian's browser libraries; install --with-deps
+  # supplies them, and the project's browser tests verify they actually run.
+  PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS: "1"
+  GSETTINGS_SCHEMA_DIR: /usr/share/glib-2.0/schemas
+  NIX_SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+  WRANGLER_SEND_METRICS: "false"
+  SWIMFRANCISCO_DEV_HOST: 0.0.0.0

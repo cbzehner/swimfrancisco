@@ -54,14 +54,11 @@ def grant(name, profile):
                          executable, "--file", str(ROOT / "secretspec.toml"),
                          "get", key, "--provider", "keyring", "--profile", secret_profile])
     # sbx consumes resolver stdout. Never resolve a real value in this launcher.
-    if profile == "cloudflare":
-        run(SBX, "secret", "set", "swimfrancisco-cloudflare", "--sandbox", name,
-            "--command", source, "--refresh", "10m")
-    else:
-        existing = proxy_environment(name).get(key)
-        run(SBX, "secret", "set-custom", "--sandbox", name, "--host", domain,
-            "--env", key, "--command", source, "--refresh", "10m",
-            *(["--placeholder", existing] if existing else []))
+    existing = proxy_environment(name).get(key)
+    run(SBX, "secret", "set-custom", "--sandbox", name, "--host", domain,
+        "--env", key, "--command", source, "--refresh", "10m",
+        *(["--header", "Authorization"] if profile == "cloudflare" else []),
+        *(["--placeholder", existing] if existing else []))
     run(SBX, "policy", "allow", "network", domain + ":443", "--sandbox", name)
     print(f"Granted {profile} to {name}; only proxy placeholders enter the guest")
 
@@ -83,7 +80,7 @@ os.dup2(fd, 0)
 os.close(fd)
 os.execvp("terraform", ["terraform", "-chdir=terraform"] + sys.argv[1:])
 '''
-    for domain in ("registry.terraform.io", "releases.hashicorp.com",
+    for domain in ("api.cloudflare.com", "registry.terraform.io", "releases.hashicorp.com",
                    "d985f954e272a26b858d9f8c5fc53217.r2.cloudflarestorage.com"):
         run(SBX, "policy", "allow", "network", domain + ":443", "--sandbox", name)
     run(SBX, "exec", "-i", "-w", WORKSPACE, name, "devenv", "shell", "--",
@@ -161,7 +158,7 @@ else:
     raise SystemExit("Browser desktop did not start; inspect /tmp/swim-browser.log inside the sandbox")
 ''')
     print(f"Ready: just sandbox-attach {name}")
-    run(SBX, "ports", name)
+    run(SBX, "port", "ls", name)
 
 
 def export(name):
@@ -189,7 +186,7 @@ def export(name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["create", "seed", "attach", "exec", "export", "remove", "credential", "grant", "terraform"])
+    parser.add_argument("action", choices=["create", "seed", "attach", "exec", "export", "remove", "grant", "terraform"])
     parser.add_argument("name", nargs="?", default="swimfrancisco")
     parser.add_argument("--agent", choices=["codex", "claude", "shell"], default="codex")
     parser.add_argument("--template")
@@ -199,14 +196,8 @@ def main():
         parser.error("name must use lowercase letters, digits, periods, and hyphens")
     if command and args.action not in ("exec", "terraform"):
         parser.error(f"unexpected arguments: {' '.join(command)}")
-    if args.action == "credential":
-        credential = json.loads(output("devenv", "--quiet", "shell", "--",
-                                       "./node_modules/.bin/wrangler", "auth", "token", "--json"))
-        token = credential.get("token", "")
-        if credential.get("type") not in ("oauth", "api_token") or not token or any(c.isspace() for c in token):
-            raise RuntimeError("Wrangler did not return a usable OAuth or API token")
-        print(token)
-        return
+    if output(SBX, "settings", "get", "ssh.agentForwardingEnabled").strip() != b"false":
+        raise SystemExit("Disable SSH forwarding with sbx settings set ssh.agentForwardingEnabled false")
     template = args.template or ""
     state = ROOT / ".sandbox" / f"{args.name}.json"
     if args.action in ("grant", "terraform") and not state.exists():
@@ -225,10 +216,10 @@ def main():
     if args.action == "create":
         if state.exists():
             parser.error("this sandbox already has local state; attach or remove it first")
-        existing = json.loads(output(SBX, "ls", "--json"))["sandboxes"]
+        existing = json.loads(output(SBX, "ls", "--json"))
         if any(sandbox["name"] == args.name for sandbox in existing):
             parser.error("this sandbox already exists; attach to it instead")
-        run(SBX, "env", "create", *environment_args(args.name, args.agent, template), "--auto-approve")
+        run(SBX, "env", "create", *environment_args(args.name, args.agent, template), "--force")
         seed(args.name, args.agent, template)
     elif args.action == "seed":
         seed(args.name, args.agent, template)

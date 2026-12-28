@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# The sandbox proxy blocks plain HTTP package downloads.
+sources=/etc/apt/sources.list.d/debian.sources
+if [[ -f "$sources" ]]; then
+  sed -i 's|http://deb.debian.org/|https://deb.debian.org/|g' "$sources"
+fi
+
 if ! command -v Xvfb > /dev/null; then
   apt-get update
   DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \

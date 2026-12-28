@@ -1,0 +1,90 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: swimfrancisco
+build: |
+  FROM scratch
+  COPY --chown=1000:1000 files/home/ /home/agent/
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow:
+          - deb.debian.org:443
+          - releases.nixos.org
+          - cache.nixos.org
+          - devenv.cachix.org
+          - cachix.cachix.org
+          - github.com
+          - api.github.com
+          - codeload.github.com
+          - release-assets.githubusercontent.com
+      runtime:
+        allow:
+          - deb.debian.org:443
+          - releases.nixos.org
+          - cache.nixos.org
+          - devenv.cachix.org
+          - cachix.cachix.org
+          - github.com
+          - api.github.com
+          - codeload.github.com
+          - release-assets.githubusercontent.com
+          - registry.npmjs.org
+          - cdn.playwright.dev
+          - playwright.download.prss.microsoft.com
+          - storage.googleapis.com
+          - download.docker.com
+          - pypi.org
+          - files.pythonhosted.org
+          - waterservices.usgs.gov
+          - api.tidesandcurrents.noaa.gov
+          - www.ndbc.noaa.gov
+          - coastwatch.pfeg.noaa.gov
+          - erddap.sensors.ioos.us
+          - swimfrancisco.com
+          - '*.basemaps.cartocdn.com'
+          - us-assets.i.posthog.com
+          - us.i.posthog.com
+  - type: com.docker.sandbox/port@1
+    config:
+      container: 8787
+      name: app
+  - type: com.docker.sandbox/port@1
+    config:
+      container: 6080
+      name: browser
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: bash /home/agent/.local/lib/swim-sandbox/install.sh
+          user: "0"
+          env: [NIX_SSL_CERT_FILE]
+          description: Install Nix, devenv, and a browser with human takeover
+      startup:
+        - command: [bash, /home/agent/.local/lib/swim-sandbox/desktop.sh]
+          background: true
+          description: Start the private browser desktop
+  - type: com.docker.sandbox/agent-context@2
+    config:
+      delivery: inline
+      content: |
+        The project is in /home/agent/workspace. Read its AGENTS.md before work.
+        Use `devenv shell` for commands
+        and `devenv up` for the local app on port 8787. Run `just check` inside
+        devenv before delivering code changes.
+
+        Use the project's locked playwright-core package inside devenv.
+        A visible Chromium session is available at http://127.0.0.1:9222.
+        Control that session with Playwright's chromium.connectOverCDP.
+        The user can view and control it through the published browser port.
+        For a password or MFA prompt, pause browser automation and ask the user
+        to sign in there. Resume after they say they are done. Never ask them
+        to paste passwords into chat, and do not inspect or export credentials.
+
+        Cloudflare access requires an explicit host grant. Never run
+        wrangler login in this workspace or deploy without authorization.
+
+        This workspace and browser profile are disposable. Tell the user when
+        changes are ready to export before removing the sandbox.

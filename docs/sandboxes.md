@@ -8,22 +8,21 @@ exported first.
 
 ## Host setup
 
-Install [standalone sbx](https://docs.docker.com/ai/sandboxes/install/) and
-run `sbx login`. For hosts with Nix-managed Homebrew taps, Docker also
-publishes a macOS tar archive. Keep its `bin` and `libexec` directories
-together and put `bin/sbx` on PATH.
+Install [standalone sbx](https://docs.docker.com/ai/sandboxes/install/)
+0.57.0 and run `sbx login` in your macOS desktop session. Export your work
+from older guests before upgrading. This project uses a local v3 kit.
+Docker builds it in its own builder sandbox on first use. Custom templates
+must provide a compatible Debian base and HTTPS package sources.
 
-The initial trial uses sbx 0.42.1. Initialize its network policy once with
-`sbx policy init balanced`. The kit adds the package registries and public
-data APIs needed by this project. Browser access to other sites may need
-a per-sandbox network rule. SSH agent forwarding is unnecessary for this
-workflow and can be disabled through sbx settings.
+On a new host, run `sbx policy init balanced`. Disable SSH agent forwarding
+with `sbx settings set ssh.agentForwardingEnabled false`. Check global
+grants with `sbx secret ls`. Global grants can authenticate guest requests
+to allowed hosts. Use a host without unrelated global grants. The kit permits
+package downloads and public data APIs. Other sites may need a network
+rule scoped to the guest.
 
-Wrangler must be authenticated on the host. Check with:
-
-```sh
-devenv shell -- ./node_modules/.bin/wrangler whoami
-```
+Run the host commands from a signed-in desktop session. macOS can deny
+Keychain access over SSH even when `sbx ls` works.
 
 ## Create and use a workspace
 
@@ -37,23 +36,6 @@ just sandbox-attach swimfrancisco
 Use another name to create an independent workspace. The agent argument
 also accepts `claude` and `shell`. A cold launch downloads the tools and
 may compile Terraform from source; allow at least ten minutes.
-
-On the pilot host, the prepared Codex template reuses the installed Nix
-tools and browsers:
-
-```sh
-just sandbox swimfrancisco codex swimfrancisco-dev:20260908
-```
-
-This local template was prepared before user work or website logins, with
-the checkout, browser profile, and agent session files removed. New
-workspaces import current source and receive their own sbx credentials.
-Use the default template for Claude. Templates are local to this host;
-list them with `sbx template ls`.
-The pilot created a fresh workspace from this template in 61 seconds.
-Preparing the template itself is a separate, slow operation for this
-Nix toolchain; its runnable shell closures were kept while unused build
-inputs were garbage-collected before the snapshot.
 
 The launcher copies Git history, current tracked changes, and non-ignored
 untracked files into the guest. It does not mount your checkout, home
@@ -72,14 +54,14 @@ For a command from a second host terminal:
 
 ```sh
 just sandbox-exec swimfrancisco devenv shell -- just check
-sbx ports swimfrancisco
+sbx port ls swimfrancisco
 ```
 
 Keep the agent or a foreground command attached while using the browser.
 sbx stops the VM about 30 seconds after its last CLI session disconnects,
 even when guest background processes exist. To keep the app running from
 another host terminal, use `just sandbox-exec swimfrancisco devenv up`.
-Run `sbx ports swimfrancisco` again after a restart: host ports can change.
+Run `sbx port ls swimfrancisco` again after a restart: host ports can change.
 
 The published `app` port forwards to the local Worker on guest port 8787.
 Use `http://localhost:8787` in the shared guest browser for the full site;
@@ -91,15 +73,14 @@ on host loopback. The agent and user share the Chromium session shown
 there. The browser's debugging port 9222 stays inside the guest.
 
 Agents can use the project's `playwright-core` package inside devenv with
-`chromium.connectOverCDP('http://127.0.0.1:9222')`. Playwright 1.61.1 is
-required for the Ubuntu 26.04 ARM browser builds used by the base image.
+`chromium.connectOverCDP('http://127.0.0.1:9222')`.
 The image bootstraps Nix, devenv, and display services. Project tools and
 libraries come from `devenv.nix`, `devenv.lock`, and `package-lock.json`. Setup pins the browser's Node package from that
 environment, so browser startup can run alongside other devenv commands.
 Browser binaries and system libraries are installed
 by the project's locked Playwright CLI during source setup.
-The kit supplies Ubuntu's GSettings schema path and disables Playwright's
-preflight library check because Nix's `ldd` misidentifies Ubuntu libraries.
+The kit supplies Debian's GSettings schema path and disables Playwright's
+preflight library check because Nix's `ldd` misidentifies Debian libraries.
 The browser suite verifies both engines actually run. The visible browser
 uses Chromium's process sandbox and trusts sbx's proxy CA through Chromium's
 NSS database; TLS verification stays enabled.
@@ -110,31 +91,15 @@ For TypeSafe (Jev), dedicated Cloudflare tokens, and Terraform R2 keys, use
 [Task credentials](secrets.md). These are explicit task grants; normal
 sandbox creation does not require those SecretSpec keys.
 
-Cloudflare requests use the host's existing Wrangler authentication.
-`sandbox/sbxenv.yaml` registers the host project's devenv-managed
-`wrangler auth token` as a dynamic secret
-source at this sandbox's scope. sbx stores that source in macOS Keychain,
-refreshes its resolved value every ten minutes, and injects it only into
-requests to `api.cloudflare.com`. `CLOUDFLARE_API_TOKEN` inside the guest is
-a placeholder. The host Wrangler login remains in its existing storage;
-this setup does not migrate or copy that login file.
+The launcher leaves Wrangler signed out and never reads the host's
+Wrangler login. For Cloudflare API access, grant a dedicated token on
+the host with `just sandbox-grant swimfrancisco cloudflare`. The sandbox
+proxy substitutes the token for a placeholder in the Authorization header
+only at `api.cloudflare.com`. The token's permissions determine what the
+guest can do. The account ID in the environment only selects the account.
+This grant excludes R2 signing keys. A token with Workers Scripts edit
+access can deploy code. Get explicit approval before deploying.
 
-The credential retains the host login's permissions. The account ID in
-the environment selects the Swimfrancisco account; it is not a security
-boundary limiting access to this Worker. Use a separately scoped API token
-if that restriction is needed. No deployment or Terraform apply is part
-of sandbox setup. R2's S3 credentials for Terraform state are not forwarded
-by this Cloudflare HTTP API integration.
-
-To supply a dedicated Cloudflare token, run this on the host and enter it
-at the terminal's secret prompt:
-
-```sh
-sbx secret set swimfrancisco-cloudflare --sandbox swimfrancisco
-```
-
-This replaces the running sandbox's dynamic source with a Keychain-stored
-token. Creating a new environment applies the configured source again.
 Use sbx's supported agent login flow for Codex or Claude; host agent home
 directories are not mounted.
 
@@ -163,7 +128,7 @@ checkout that may have changed since creation.
 
 Removal stops the sandbox, exports again, then deletes the guest and its
 scoped credentials. It keeps exports on the host. If creation fails before
-source import, clean up its provisioned credentials with:
+source import, confirm the guest contains no work before removing it with
 
 ```sh
 sbx env rm sandbox/sbxenv.yaml --env-arg name=swimfrancisco
@@ -190,12 +155,13 @@ just sandbox-exec swim-validation devenv up
 Keep the last command attached and use another host terminal for inspection.
 Verify the complete workflow:
 
-- Open the shared browser using `sbx ports swim-validation`; check the site
+- Open the shared browser using `sbx port ls swim-validation`; check the site
   at guest `http://localhost:8787`, live conditions, HTTPS, and keyboard
   takeover with harmless input. Leave real password and MFA entry to the user.
 - Confirm the guest has no host directory or SSH-agent mounts, no copied
-  ignored `.env`, and only a placeholder Cloudflare token. Exercise a
-  read-only Cloudflare API request without logging credentials.
+  ignored `.env`, and no Cloudflare or TypeSafe key. Test proxy grants with
+  synthetic values in a separate disposable guest. Verify that only the
+  intended host receives the substituted header.
 - Stop the test instance with `sbx stop swim-validation`, then run
   `just sandbox-exec swim-validation devenv up` again. Check browser startup
   while running a second devenv command; rediscover the forwarded ports.

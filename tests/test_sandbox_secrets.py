@@ -32,8 +32,13 @@ def test_proxy_grants_are_scoped_and_resolve_only_one_host_key(monkeypatch, prof
     launcher.grant("isolated-test", profile)
     command = calls[0]
     assert command[command.index("--sandbox") + 1] == "isolated-test"
+    assert command[1:3] == ("secret", "set-custom")
+    if profile == "cloudflare":
+        assert command[command.index("--header") + 1] == "Authorization"
     resolver = shlex.split(command[command.index("--command") + 1])
     selected_profile, key, domain = launcher.SECRET_PROFILES[profile]
+    assert command[command.index("--host") + 1] == domain
+    assert command[command.index("--env") + 1] == key
     assert resolver[0] == "env"
     assert resolver[2] == "/a path/secretspec"
     assert resolver[resolver.index("--file") + 1] == str(ROOT / "secretspec.toml")
@@ -63,6 +68,8 @@ def test_terraform_transports_only_expected_keys_over_stdin(monkeypatch, tmp_pat
     calls = []
     monkeypatch.setattr(launcher, "run", lambda *args, **kwargs: calls.append((args, kwargs)))
     launcher.terraform("test", ["version"])
+    assert any(args[1:] == ("policy", "allow", "network", "api.cloudflare.com:443",
+                            "--sandbox", "test") for args, _ in calls)
     command, options = calls[-1]
     assert json.loads(options["input"]) == credentials
     assert all(value not in str(command) for value in credentials.values())

@@ -3,7 +3,7 @@ set positional-arguments
 default:
     @just --list
 
-# Disposable Linux workspace, browser, and host-proxied Cloudflare access.
+# Disposable Linux workspace and browser. Grant API access separately.
 sandbox name="swimfrancisco" agent="codex" template="":
     python3 scripts/sandbox.py create "$1" --agent "$2" --template "$3"
 

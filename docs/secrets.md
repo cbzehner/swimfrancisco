@@ -64,17 +64,17 @@ Inside a sandbox, `just sandbox-exec <name> devenv shell -- <command>` or
 `just sandbox-attach <name>` picks up newly granted placeholders (plain `sbx exec`
 and already open shells do not).
 
-To replace the sandbox's default host Wrangler login with the dedicated
-Cloudflare token from the infrastructure profile:
+To grant a sandbox Cloudflare API access, use the dedicated token from
+the infrastructure profile.
 
 ```sh
 just sandbox-grant swimfrancisco cloudflare
 ```
 
 This resolves only `CLOUDFLARE_API_TOKEN`; R2 keys are not required for this
-grant. Creating a new sandbox uses Wrangler authentication again until you
-explicitly grant the dedicated token. Removing the sandbox removes its scoped
-proxy credentials; the original SecretSpec Keychain entries remain on the host.
+grant. New guests start without this grant. Removing the sandbox removes
+its scoped proxy credentials. SecretSpec keeps the original Keychain
+entries on the host.
 
 ## Terraform with R2 signing
 
@@ -94,9 +94,10 @@ command-line argument is created. Other guest processes with sufficient
 permissions can inspect that process while it runs; use a trusted disposable
 guest for infrastructure work. The wrapper clears inherited model keys and
 Terraform trace logging, disables interactive input, and then executes
-Terraform in `terraform/`. It grants network access to the pinned state
-endpoint and Terraform registries. Apply remains an explicit operator action;
-use a reviewed saved plan as described in the Terraform runbook.
+Terraform in `terraform/`. The launcher grants the guest network access
+to the Cloudflare API, the pinned state endpoint, and Terraform registries.
+These rules persist for the guest's lifetime. Apply requires explicit
+authorization and a reviewed saved plan as described in the Terraform runbook.
 
 ## References
 
