@@ -85,7 +85,23 @@
    ],
    "fees_from": null,
    "next_fees_from": null,
-   "payment": [],
+   "payment": [
+    {
+     "how": "cash",
+     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "home"
+    },
+    {
+     "how": "check",
+     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "home"
+    },
+    {
+     "how": "card",
+     "quote": "The day-use fee can be paid either in cash or by check ($12.00), or by credit card ($12.67.)",
+     "source": "home"
+    }
+   ],
    "unclear": []
   }
  ],

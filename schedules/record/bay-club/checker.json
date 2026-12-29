@@ -101,23 +101,18 @@
     {
      "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
      "source": "thegateway",
-     "reason": "The date is before today (2026-12-26)."
+     "reason": "The date is before today (2026-12-28)."
     },
     {
      "quote": "Christmas Day (Fri, Dec 25): CLOSED",
      "source": "thegateway",
-     "reason": "The date is before today (2026-12-26)."
-    },
-    {
-     "quote": "CANCELLED Location: placeholder Instructor: placeholder",
-     "source": "thegateway",
-     "reason": "Unfilled page template with no date or activity, so it is not a real cancellation notice."
+     "reason": "The date is before today (2026-12-28)."
     }
    ],
    "uncertain": [
-    "Only club (building) hours are printed. No pool hours, lap swim or family swim times are given for either of the two heated pools, so the access rows do not confirm that the pools are open or swimmable for all of those hours.",
-    "The page does not say whether the holiday hours on Dec 31 and Jan 1 apply to the pools differently from the building.",
-    "A fetch of the live club page on 2026-12-26 (a Saturday) reported a header of 'Open today 5:00 am – 9:00 pm', which conflicts with the printed Saturday hours of 7:00 am - 8:00 pm. The saved page shows 'OPEN TODAY 7:00 am – 8:00 pm'. The printed Saturday hours were used."
+    "The page prints only club hours. It gives no pool hours, lap swim or family swim times, so the two heated pools may not be open for all of the listed hours.",
+    "The page does not say whether the two pools differ in hours or access.",
+    "A fetch of the live club page on 2026-12-28 (Monday) reported an 'Open today' banner of 5:00 am – 9:00 pm. This conflicts with the saved page's 6:00 am – 9:00 pm banner and the printed Monday hours of 6:00 am - 9:00 pm, which are used here."
    ]
   }
  ],

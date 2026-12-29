@@ -75,6 +75,17 @@
    "closed_days": [],
    "changes": [
     {
+     "start_date": "2026-10-02",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Pool Pool Lane Schedule Pool Closure 10/2/26 - 12/31/26",
+     "source": "building-updates"
+    },
+    {
      "start_date": "2026-12-21",
      "end_date": "2027-01-03",
      "effect": "closed",
@@ -95,17 +106,6 @@
      "pool": null,
      "quote": "Winter Closure Monday, 12/21/26 - Sunday, 1/3/27 CLOSED",
      "source": "hours"
-    },
-    {
-     "start_date": "2026-10-02",
-     "end_date": "2026-12-31",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Pool Pool Lane Schedule Pool Closure 10/2/26 - 12/31/26",
-     "source": "building-updates"
     },
     {
      "start_date": "2027-01-04",
@@ -332,24 +332,23 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "The notice has no dates; the dated pool and winter closures are recorded separately."
+     "reason": "The notice gives no dates; its relationship to the dated pool closure is unclear."
     },
     {
-     "quote": "Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
+     "quote": "All facilities are subject to availability. Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
      "source": "facilities",
-     "reason": "No specific dates are provided."
+     "reason": "The notice does not specify dates or times."
     },
     {
      "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
      "source": "hours",
-     "reason": "March 13, 2027 is Saturday, and the notice conflicts with the separately printed Saturday hours; its intended date is unclear."
+     "reason": "March 13, 2027 is Saturday, and the page separately gives different Saturday hours; the intended date is unclear."
     }
    ],
    "uncertain": [
-    "The indoor-swimming page says lap lanes are open during all pool hours, with limited lanes on weekdays from 4–6 p.m.; it does not print timed lap sessions.",
-    "On March 13, 2027, the hours page prints both a Friday notice for 6:00 a.m.–8:00 p.m. and a Saturday notice for 10:00 a.m.–5:00 p.m. The intended date of the Friday notice is unclear.",
-    "The special hours are building hours; the source does not specify separate pool hours for those dates.",
-    "The undated '*Pool CLOSED' notice does not establish whether the closure continues beyond the dated pool closure."
+    "Lap lanes are stated to be open during all pool hours, but no timed lap-swim sessions are printed; lane availability varies.",
+    "The pool's own hours during the 2027 building special-hours periods are not specified.",
+    "The Spring Break notice says Friday, 3/13, but March 13, 2027 is Saturday and another notice gives different hours for that date."
    ]
   }
  ],
