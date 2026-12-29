@@ -360,7 +360,7 @@ Run `dig +short www.swimfrancisco.com`. If a record exists, stop and
 review its ownership and the proposed import or replacement before continuing.
 
 Follow the [first apply](../terraform/README.md#first-apply-two-phases)
-through `just infra output`. Save the two KV namespace IDs.
+through `./operator infra output`. Save the two KV namespace IDs.
 
 ### 4. Wire the KV IDs into `worker/wrangler.toml`
 
@@ -443,10 +443,11 @@ has real KV IDs and the `swimfrancisco` script name.
 
 ### 6. Terraform — phase 2 (apex custom domain)
 
-From the reviewed checkout, run `just infra plan -out=apex.tfplan`.
+Retire the bootstrap plan as described in the [Terraform runbook](../terraform/README.md#saved-plans).
+Run `./operator infra plan`, then `./operator infra show`.
 Expect only `cloudflare_workers_custom_domain.apex` to be added, with
 no changes or deletions. Stop and investigate any other difference.
-After approval, run `just infra apply apex.tfplan` to bind
+After approval, run `./operator infra apply` to bind
 `swimfrancisco.com` to the Worker.
 
 ### CARTO basemap key
@@ -536,7 +537,7 @@ wrangler tail --format pretty
   `npx wrangler rollback <version-id> --config worker/wrangler.toml`, then run
   `just smoke-production --expected-commit=<target-sha> --browser`.
 - **Bad infra.** Revert the relevant change in `terraform/` and follow the
-  [saved-plan procedure](../terraform/README.md#first-apply-two-phases).
+  [saved-plan procedure](../terraform/README.md#saved-plans).
   Review the rollback plan and obtain approval before applying it.
 
 ### Cron health

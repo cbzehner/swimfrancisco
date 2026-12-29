@@ -6,8 +6,11 @@
 - Global principles & blueprint (workstation-local): `~/Developer/cbzehner/config/PRINCIPLES.md` and `~/Developer/cbzehner/config/docs/repo-blueprint.md`.
 
 Local secrets: keep [live tasks](docs/secrets.md) on a trusted operator Mac.
-`just infra` uses the infrastructure profile and the backend or infrastructure
-scope. `just schedules-jev` uses the jev profile and requires spending approval.
+`./operator infra init|output` uses the infrastructure profile and backend
+scope. `bootstrap-plan`, `plan` and `apply` use the infrastructure scope.
+`show` needs no vault access. Review the exact saved plan and obtain approval
+before applying. `./operator jev [--preview] [--only publisher-list]` uses
+the jev profile and requires spending approval even for previews.
 Guest checks use no project credentials.
 
 Zola static site with plain JavaScript, a Cloudflare Worker, and a Node.js dual-agent schedule pipeline. See [README.md](README.md) for layout and commands.

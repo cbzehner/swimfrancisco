@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Run from a reviewed checkout with a trusted PATH on the operator Mac.
+set +x
+set -eu
+umask 077
+cd -- "${BASH_SOURCE[0]%/*}"
+
+usage() {
+  echo 'Usage: ./operator infra init|output|bootstrap-plan|plan|show|apply
+       ./operator jev [--preview] [--only publisher-list]
+Jev can charge even in preview. Obtain spending approval first.' >&2
+  exit 2
+}
+
+[[ $(uname -s) == Darwin ]] || { echo 'Run on the operator Mac.' >&2; exit 1; }
+clean=(/usr/bin/env -i HOME="$HOME" PATH="$PATH")
+resolve=(secretspec run --file secretspec.toml --provider onepassword://cbzehner)
+
+validate_jev() {
+  if [[ ${1:-} == --preview ]]; then shift; fi
+  if (( $# )); then
+    [[ $# == 2 && $1 == --only && $2 =~ ^[a-z0-9][a-z0-9-]*(,[a-z0-9][a-z0-9-]*)*$ ]] || usage
+  fi
+}
+
+if [[ ${1:-} == jev ]]; then
+  shift
+  validate_jev "$@"
+  # shellcheck disable=SC2016
+  exec "${clean[@]}" "${resolve[@]}" --profile jev --reason "Check Swim Francisco closures with Jev" -- bash -ec '
+    [[ ${TYPESAFE_API_KEY:-} =~ [^[:space:]] ]] || { echo "Missing Jev key" >&2; exit 1; }
+    exec node schedules/run.mjs "$@"
+  ' jev "$@"
+fi
+
+[[ $# == 2 && $1 == infra ]] || usage
+action=$2
+scope=infrastructure
+clean+=(TF_INPUT=0)
+set --
+case $action in
+  init) scope=backend; set -- -lockfile=readonly ;;
+  output) scope=backend ;;
+  plan|bootstrap-plan)
+    if [[ -e terraform/changes.tfplan || -L terraform/changes.tfplan ]]; then
+      echo 'Retire terraform/changes.tfplan before planning.' >&2
+      exit 1
+    fi
+    if [[ $action == bootstrap-plan ]]; then
+      set -- -target=cloudflare_workers_kv_namespace.conditions \
+        -target=cloudflare_workers_kv_namespace.conditions_preview \
+        -target=cloudflare_dns_record.www -target=cloudflare_ruleset.www_redirect
+    fi
+    action=plan ;;
+  show|apply)
+    [[ -f terraform/changes.tfplan && ! -L terraform/changes.tfplan ]] || {
+      echo 'Expected a regular file at terraform/changes.tfplan.' >&2
+      exit 1
+    }
+    set -- changes.tfplan
+    if [[ $action == show ]]; then
+      exec "${clean[@]}" terraform -chdir=terraform show "$@"
+    fi ;;
+  *) usage ;;
+esac
+
+# Validate the resolved values in the child, never in the parent shell.
+# shellcheck disable=SC2016
+exec "${clean[@]}" "${resolve[@]}" --profile infrastructure --scope "$scope" \
+  --reason "Swim Francisco Terraform $action" -- bash -ec '
+    require() {
+      local key
+      for key do
+        [[ ${!key} =~ [^[:space:]] ]] || { echo "Missing $key" >&2; exit 1; }
+      done
+    }
+    require AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+    case $1 in plan|apply) require CLOUDFLARE_API_TOKEN ;; esac
+    if [[ $1 != plan ]]; then exec terraform -chdir=terraform "$@"; fi
+
+    # Publish only a complete plan. A concurrent plan cannot replace it.
+    tmp=$(mktemp -d "$PWD/terraform/.plan.XXXXXX")
+    cleanup() {
+      rm -f "$tmp/changes.tfplan"
+      rmdir "$tmp"
+    }
+    trap cleanup EXIT
+    terraform -chdir=terraform "$@" -out="$tmp/changes.tfplan"
+    ln "$tmp/changes.tfplan" terraform/changes.tfplan
+  ' infra "$action" "$@"

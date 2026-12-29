@@ -7,12 +7,16 @@ granting access. Never run a guest patch with credentials before review.
 
 ## Operator setup
 
-Install the 1Password desktop app, its CLI and SecretSpec 0.21 on the Mac.
-Enable the desktop app’s CLI integration. Enter `devenv shell` from the
-repository root. Check `op --version` and `secretspec --version` there.
-Start with a clean environment. SecretSpec passes unrelated variables to
-children. The operator recipes select the `cbzehner` vault and require an
-explicit profile. They do not consult Keychain or load `.env`.
+Install the 1Password desktop app and CLI on the Mac. Enable the desktop
+app’s CLI integration. Enter `devenv shell` from the reviewed repository
+root. Check `op --version` and `secretspec --version` there. The shell
+provides SecretSpec 0.21.1. Confirm the account and `cbzehner` vault.
+
+Use a trusted PATH and home directory. `./operator` passes only HOME and
+PATH to SecretSpec and disables interactive input for Terraform. It
+selects this repo’s manifest, vault and task profile explicitly. Programs
+can still read your home directory and signed-in sessions. Never run
+these tasks in an agent workspace.
 
 Before setting a value, confirm ownership, the account and the destination
 item. Obtain approval for that credential. To enter a new value, run
@@ -30,18 +34,24 @@ Use `just schedules-agents --preview` for a [local schedule run](../schedules/RE
 without Jev. This recipe clears any inherited Jev key. It still runs the
 signed-in agent CLIs.
 
-**Jev can charge even in preview.** Only after approval for the paid check,
-run `just schedules-jev --preview`. This selects the `jev` profile. Calling
-`node schedules/run.mjs` directly with a TypeSafe key in the environment also
-enables Jev. The protected schedule workflow uses its own credentials.
+**Jev can charge even in preview.** Obtain spending approval first. Run
+`./operator jev --preview` to use the `jev` profile. Append
+`--only rec-park,ymca` to limit the publishers. Preview skips page updates.
+It can still replace tracked publisher records and writes a local report.
+Protect any local changes before running it.
+
+Calling `node schedules/run.mjs` directly with a TypeSafe key in the
+environment also enables Jev. The protected schedule workflow uses its
+own credentials.
 
 ## Terraform
 
 Follow the [operator runbook](../terraform/README.md) for token permissions,
 bootstrap and saved plans. The `infrastructure` profile has two scopes.
-`just infra init` and `just infra output` request only the R2 backend pair.
-Plan and apply also request the Cloudflare token. Keep state and plan files
-private. Plan approval does not authorize an apply.
+`./operator infra init` and `./operator infra output` request only the R2
+backend pair. Both plan commands and apply also request the Cloudflare
+token. `./operator infra show` reads the saved plan without a vault lookup.
+Keep state and plan files private. Plan approval does not authorize an apply.
 
 ## Existing guests
 

@@ -80,6 +80,16 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
+      - name: Install SecretSpec 0.21.1 for operator tests
+        if: steps.scope.outputs.scope != 'data'
+        run: |
+          archive=secretspec-x86_64-unknown-linux-musl
+          curl -fsSL "https://github.com/cachix/secretspec/releases/download/v0.21.1/$archive.tar.xz" -o "$RUNNER_TEMP/cli.tar.xz"
+          cd "$RUNNER_TEMP"
+          echo "4751041b7035868cea41974abfebad8a72ebb8046e9115179c2c1faae35691e9  cli.tar.xz" | sha256sum -c -
+          tar -xJf cli.tar.xz "$archive/secretspec"
+          echo "$RUNNER_TEMP/$archive" >> "$GITHUB_PATH"
+
       - name: Install pytest
         if: steps.scope.outputs.scope != 'data'
         run: python3 -m pip install --quiet pytest==8.3.5

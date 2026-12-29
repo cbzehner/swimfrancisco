@@ -7,6 +7,7 @@
     pkgs.zola
     pkgs.watchexec
     pkgs.terraform
+    inputs.operator-tools.legacyPackages.${pkgs.stdenv.hostPlatform.system}.secretspec
     # Node ≥22.18 — unflagged TS type stripping for `node --test` against
     # `worker/src/*.ts`. nixpkgs currently ships 22.22+, which clears the bar.
     pkgs.nodejs_22

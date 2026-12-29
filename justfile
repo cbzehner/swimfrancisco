@@ -87,10 +87,3 @@ refresh-conditions:
 # See schedules/README.md. Add --preview to change no page.
 schedules-agents *args:
     unset CODEX_API_KEY ANTHROPIC_API_KEY CLOUDFLARE_BROWSER_API_TOKEN TYPESAFE_API_KEY CLOUDFLARE_API_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; node schedules/run.mjs "$@"
-
-# Explicit operator tasks. Jev can charge even in preview.
-schedules-jev *args:
-    bash scripts/operator.sh jev "$@"
-
-infra +args:
-    bash scripts/operator.sh infra "$@"

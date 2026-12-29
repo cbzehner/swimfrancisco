@@ -2,6 +2,9 @@
 inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
+  # The site toolchain still ships SecretSpec 0.8.2, before scopes.
+  operator-tools:
+    url: github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30
   git-hooks:
     url: github:cachix/git-hooks.nix
     inputs:
