@@ -14,7 +14,7 @@
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "GYM HOURS … Monday - Thursday 05:00 AM - 10:00 PM",
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -23,7 +23,7 @@
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "GYM HOURS … Monday - Thursday 05:00 AM - 10:00 PM",
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -32,7 +32,7 @@
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "GYM HOURS … Monday - Thursday 05:00 AM - 10:00 PM",
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -41,7 +41,7 @@
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "GYM HOURS … Monday - Thursday 05:00 AM - 10:00 PM",
+     "quote": "Monday - Thursday 05:00 AM - 10:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -50,7 +50,7 @@
      "from": "05:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS … Friday 05:00 AM - 09:00 PM",
+     "quote": "Friday 05:00 AM - 09:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -59,7 +59,7 @@
      "from": "06:00",
      "to": "20:00",
      "pool": null,
-     "quote": "GYM HOURS … Saturday - Sunday 06:00 AM - 08:00 PM",
+     "quote": "Saturday - Sunday 06:00 AM - 08:00 PM",
      "source": "potrero-sport"
     },
     {
@@ -68,7 +68,7 @@
      "from": "06:00",
      "to": "20:00",
      "pool": null,
-     "quote": "GYM HOURS … Saturday - Sunday 06:00 AM - 08:00 PM",
+     "quote": "Saturday - Sunday 06:00 AM - 08:00 PM",
      "source": "potrero-sport"
     }
    ],
@@ -90,12 +90,12 @@
     {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Reopening at the usual time does not change Potrero's Friday hours."
+     "reason": "The usual Friday opening time is already reflected in the weekly hours."
     }
    ],
    "uncertain": [
-    "The holiday page says most locations follow these hours and some gyms have alternate hours; Potrero's specific December 31 holiday hours are not confirmed.",
-    "Pool-specific hours are not printed."
+    "Pool-specific hours are not printed; the weekly rows are gym hours.",
+    "The holiday page says most locations have reduced hours and some gyms have alternate hours."
    ]
   },
   {
@@ -112,7 +112,7 @@
      "from": "05:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS … Monday 05:00 AM - 11:59 PM",
+     "quote": "Monday 05:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -121,7 +121,7 @@
      "from": "00:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS … Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -130,7 +130,7 @@
      "from": "00:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS … Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -139,7 +139,7 @@
      "from": "00:00",
      "to": "23:59",
      "pool": null,
-     "quote": "GYM HOURS … Tuesday - Thursday 12:00 AM - 11:59 PM",
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM",
      "source": "ocean-sport"
     },
     {
@@ -148,7 +148,7 @@
      "from": "00:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS … Friday 12:00 AM - 09:00 PM",
+     "quote": "Friday 12:00 AM - 09:00 PM",
      "source": "ocean-sport"
     },
     {
@@ -157,7 +157,7 @@
      "from": "05:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS … Saturday - Sunday 05:00 AM - 09:00 PM",
+     "quote": "Saturday - Sunday 05:00 AM - 09:00 PM",
      "source": "ocean-sport"
     },
     {
@@ -166,7 +166,7 @@
      "from": "05:00",
      "to": "21:00",
      "pool": null,
-     "quote": "GYM HOURS … Saturday - Sunday 05:00 AM - 09:00 PM",
+     "quote": "Saturday - Sunday 05:00 AM - 09:00 PM",
      "source": "ocean-sport"
     }
    ],
@@ -180,7 +180,7 @@
      "from": "00:00",
      "to": "18:00",
      "pool": null,
-     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
+     "quote": "Tuesday - Thursday 12:00 AM - 11:59 PM … New Year’s Eve Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours"
     }
    ],
@@ -188,13 +188,12 @@
     {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "The applicable reopening time is unclear because Ocean normally remains open through midnight into Friday."
+     "reason": "The usual Friday opening time is already reflected in the weekly hours."
     }
    ],
    "uncertain": [
-    "The holiday page says most locations follow these hours and some gyms have alternate hours; Ocean's specific December 31 holiday hours are not confirmed.",
-    "The January 1 reopening time is unclear: Ocean normally remains open through midnight into Friday, but is not open 24 hours every day.",
-    "Pool-specific hours are not printed."
+    "Pool-specific hours are not printed; the weekly rows are gym hours.",
+    "The holiday page says most locations have reduced hours and some gyms have alternate hours."
    ]
   }
  ],

@@ -12,7 +12,7 @@
      "age_max": 17,
      "how": "any",
      "cents": 200,
-     "quote": "Children - (0-17) … Rec Swim and Lap Swim Drop-in $2",
+     "quote": "Children - (0-17) … Rec Swim and Lap Swim Drop-in                                                    $2",
      "source": "document-aquatic-fee-increases-effective-july-1-2026"
     },
     {
@@ -21,7 +21,7 @@
      "age_max": 64,
      "how": "any",
      "cents": 800,
-     "quote": "Adult - (18-64) … Rec Swim and Lap Swim Drop-in $8",
+     "quote": "Adult - (18-64) … Rec Swim and Lap Swim Drop-in                                                   $8",
      "source": "document-aquatic-fee-increases-effective-july-1-2026"
     },
     {
@@ -30,7 +30,7 @@
      "age_max": null,
      "how": "any",
      "cents": 700,
-     "quote": "Seniors (65+) … Rec Swim and Lap Swim Drop-in $7",
+     "quote": "Seniors (65+) … Rec Swim and Lap Swim Drop-in                                                    $7",
      "source": "document-aquatic-fee-increases-effective-july-1-2026"
     },
     {
@@ -39,7 +39,7 @@
      "age_max": null,
      "how": "any",
      "cents": 700,
-     "quote": "Economic Need (Medi-Cal recipients) … Rec Swim and Lap Swim Drop-in $7",
+     "quote": "Economic Need (Medi-Cal recipients) … Rec Swim and Lap Swim Drop-in                                                    $7",
      "source": "document-aquatic-fee-increases-effective-july-1-2026"
     }
    ],

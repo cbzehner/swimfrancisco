@@ -14,8 +14,8 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Monday 5:30 am – 8:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Monday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
     },
     {
      "day": "tuesday",
@@ -23,8 +23,8 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Tuesday 5:30 am – 8:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Tuesday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
     },
     {
      "day": "wednesday",
@@ -32,8 +32,8 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Wednesday 5:30 am – 8:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Wednesday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
     },
     {
      "day": "thursday",
@@ -41,8 +41,8 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Thursday 5:30 am – 8:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Thursday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
     },
     {
      "day": "friday",
@@ -50,8 +50,8 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Friday 5:30 am – 8:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Friday 5:30 am – 8:30 pm",
+     "source": "letterman-pool-gym"
     },
     {
      "day": "saturday",
@@ -59,8 +59,8 @@
      "from": "07:00",
      "to": "16:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Saturday 7:00 am – 4:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Saturday 7:00 am – 4:30 pm",
+     "source": "letterman-pool-gym"
     },
     {
      "day": "sunday",
@@ -68,8 +68,8 @@
      "from": "07:00",
      "to": "16:30",
      "pool": null,
-     "quote": "LETTERMAN POOL HOURS … Sunday 7:00 am – 4:30 pm",
-     "source": "presidio-community-ymca"
+     "quote": "Sunday 7:00 am – 4:30 pm",
+     "source": "letterman-pool-gym"
     }
    ],
    "closed_days": [],
@@ -154,65 +154,135 @@
    ],
    "not_applied": [
     {
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the timed pool notice on the Presidio page is used."
+     "quote": "Friday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "Past date (2026)."
     },
     {
-     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the Presidio page's pool notice is used."
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "Past date."
     },
     {
-     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the Presidio page's pool notice is used."
+     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "Past date. Printed in both the Funston and Letterman lists."
     },
     {
-     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the Presidio page's pool notice is used."
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "presidio-community-ymca",
+     "reason": "Past date. Printed in both lists."
     },
     {
-     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the Presidio page's pool notice is used."
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "Past date. Printed in both lists."
     },
     {
-     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the Presidio page's pool notice is used."
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "Past date. Printed in both lists."
     },
     {
-     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours without a pool closing time; the Presidio page's pool notice is used."
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "Past date. Printed in both lists."
     },
     {
-     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "hours",
-     "reason": "Past dates."
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "presidio-community-ymca",
+     "reason": "Past date. Printed in both lists."
     },
     {
-     "quote": "The Letterman Aquatics Center will be closed for annual facility maintenance from Saturday, 08/22/2026, through Sunday, 09/13/2026.",
+     "quote": "Letterman Aquatics Center Closure Notice: The Letterman Aquatics Center will be closed for annual facility maintenance from Saturday, 08/22/2026, through Sunday, 09/13/2026.",
      "source": "hours",
      "reason": "Past closure."
     },
     {
-     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "presidio-community-ymca",
-     "reason": "Past dates (printed in both holiday lists on this page)."
+     "quote": "Thursday 5:30 am – 9:00 pm Letterman Pool 7:00 am – 1:30 pm",
+     "source": "hours",
+     "reason": "Conflicts with the branch pages' usual 5:30 am – 8:30 pm; looks like holiday-week hours. See uncertain."
     },
     {
-     "quote": "Friday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m. Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
-     "source": "presidio-community-ymca",
-     "reason": "Past dates."
+     "quote": "Friday 5:30 am – 9:00 pm Letterman Pool 7:00 am – 1:30 pm",
+     "source": "hours",
+     "reason": "Conflicts with the branch pages' usual 5:30 am – 8:30 pm and with the Jan 1 holiday hours. See uncertain."
+    },
+    {
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; the branch page's 1:30 p.m. pool close is used."
+    },
+    {
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; the branch page's 3:30 p.m. pool close is used."
+    },
+    {
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; branch page used."
+    },
+    {
+     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; branch page used."
+    },
+    {
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; branch page used."
+    },
+    {
+     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; branch page used."
+    },
+    {
+     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours without the pool closing time; branch page used."
     }
    ],
    "uncertain": [
-    "Thursday and Friday access: the Hours page lists Letterman Pool 7:00 am – 1:30 pm, but the Presidio and Letterman pages list 5:30 am – 8:30 pm. The branch pages are used. The shorter times look like holiday-week hours, but the source does not say so.",
-    "2026-12-31 and 2027-01-01: the pool closing times come from the holiday list; opening times are taken from the building's holiday opening time.",
-    "No drop-in lap or family swim sessions are printed. These are pool open hours only, and the linked pool schedule pages showed no schedule."
+    "Thursday and Friday open hours: the hours page prints Letterman Pool 7:00 am – 1:30 pm, but the Letterman and Presidio pages print 5:30 am – 8:30 pm. The branch pages are used for the usual week. It may be a holiday-week update, so check for Thursday Dec 31 and later Thursdays and Fridays.",
+    "Friday Jan 1 open hours: the hours page's Friday row (7:00 am – 1:30 pm) also differs from the holiday listing (pool closes 3:30 pm, building opens 10:00 am). The dated holiday listing is used.",
+    "No lap, family or other drop-in swim session times are printed. These are pool open hours only."
    ]
   },
   {
@@ -229,7 +299,7 @@
      "from": "05:30",
      "to": "21:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS Hours Monday 5:30 am – 9:00 pm",
+     "quote": "Monday 5:30 am – 9:00 pm",
      "source": "stonestown-family-ymca"
     },
     {
@@ -238,7 +308,7 @@
      "from": "05:30",
      "to": "21:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS … Tuesday 5:30 am – 9:00 pm",
+     "quote": "Tuesday 5:30 am – 9:00 pm",
      "source": "stonestown-family-ymca"
     },
     {
@@ -247,7 +317,7 @@
      "from": "05:30",
      "to": "21:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS … Wednesday 5:30 am – 9:00 pm",
+     "quote": "Wednesday 5:30 am – 9:00 pm",
      "source": "stonestown-family-ymca"
     },
     {
@@ -256,7 +326,7 @@
      "from": "05:30",
      "to": "21:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS … Thursday 5:30 am – 9:00 pm",
+     "quote": "Thursday 5:30 am – 9:00 pm",
      "source": "stonestown-family-ymca"
     },
     {
@@ -265,7 +335,7 @@
      "from": "05:30",
      "to": "21:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS … Friday 5:30 am – 9:00 pm",
+     "quote": "Friday 5:30 am – 9:00 pm",
      "source": "stonestown-family-ymca"
     },
     {
@@ -274,7 +344,7 @@
      "from": "07:00",
      "to": "17:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS … Saturday 7:00 am – 5:00 pm",
+     "quote": "Saturday 7:00 am – 5:00 pm",
      "source": "stonestown-family-ymca"
     },
     {
@@ -283,7 +353,7 @@
      "from": "07:00",
      "to": "17:00",
      "pool": null,
-     "quote": "FITNESS CENTER HOURS … Sunday 7:00 am – 5:00 pm",
+     "quote": "Sunday 7:00 am – 5:00 pm",
      "source": "stonestown-family-ymca"
     }
    ],
@@ -369,59 +439,184 @@
    ],
    "not_applied": [
     {
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Saturday, July 4 (Independence Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool; past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building; past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex copy; past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building; past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building; past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building; past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex copy; past date."
+    },
+    {
+     "quote": "Thursday, December 31 (New Year’s Eve) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Friday, January 1 (New Year’s Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Saturday, February 6 (Lunar New Year) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Sunday, March 28 (Easter Sunday) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Monday, May 31 (Memorial Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Saturday, June 19 (Juneteenth) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "Annex building, not the pool building."
+    },
+    {
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
      "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
+     "reason": "Duplicate of the branch page entry already applied."
     },
     {
      "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
+     "reason": "Duplicate of the branch page entry already applied."
     },
     {
      "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
+     "reason": "Duplicate of the branch page entry already applied."
     },
     {
      "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
+     "reason": "Duplicate of the branch page entry already applied."
     },
     {
      "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
+     "reason": "Duplicate of the branch page entry already applied."
     },
     {
      "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
+     "reason": "Duplicate of the branch page entry already applied."
     },
     {
      "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Duplicate of the branch page notice."
-    },
-    {
-     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "Past dates."
-    },
-    {
-     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "hours",
-     "reason": "Past dates."
-    },
-    {
-     "quote": "ANNEX HOURS … Saturday, July 4 (Independence Day) CLOSED Monday, September 7 (Labor Day) CLOSED Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) CLOSED Friday, November 27 (Holiday Hours) CLOSED Thursday, December 24 (Christmas Eve) CLOSED Friday, December 25 (Christmas Day) CLOSED Thursday, December 31 (New Year’s Eve) CLOSED Friday, January 1 (New Year’s Day) CLOSED Monday, January 18 (Martin Luther King Jr. Day) CLOSED Saturday, February 6 (Lunar New Year) CLOSED Sunday, March 28 (Easter Sunday) CLOSED Monday, May 31 (Memorial Day) CLOSED Saturday, June 19 (Juneteenth) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "These closures are for the Annex, a separate building from the main YMCA."
+     "reason": "Duplicate of the branch page entry already applied."
     }
    ],
    "uncertain": [
-    "No pool hours or drop-in swim sessions are printed for Stonestown. The times given are building (fitness center) hours, so the pool's actual hours, including on holidays, may be shorter.",
-    "Recreation swim is mentioned in the youth guidelines, but no times are printed."
+    "No pool hours or swim schedule are printed for Stonestown. The times are fitness center (building) hours, so the pool may open later, close earlier or have gaps on any day.",
+    "Recreation swim is mentioned in the youth guidelines, but no days or times are given."
    ]
   },
   {
@@ -432,15 +627,6 @@
     "end": null
    },
    "weekly": [
-    {
-     "day": "tuesday",
-     "program": "access",
-     "from": "06:00",
-     "to": "20:30",
-     "pool": null,
-     "quote": "Tuesday 5:30 am – 9:00 pm … Pool Hours Opens 30 min after, closes 30 min before facility.",
-     "source": "embarcadero-ymca"
-    },
     {
      "day": "wednesday",
      "program": "access",
@@ -481,20 +667,20 @@
    "closed_days": [
     {
      "day": "sunday",
-     "quote": "Sunday Closed … Pool Hours Opens 30 min after, closes 30 min before facility.",
+     "quote": "Sunday Closed",
      "source": "embarcadero-ymca"
     }
    ],
    "changes": [
     {
-     "start_date": "2026-12-28",
+     "start_date": "2026-12-29",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "ANNUAL MAINTENANCE Pool Closed Dec. 28 – Jan. 3",
+     "quote": "Pool Closed Dec. 28 – Jan. 3",
      "source": "embarcadero-ymca"
     },
     {
@@ -557,57 +743,12 @@
     {
      "quote": "Pool Closed December 28 – January 3",
      "source": "embarcadero-ymca",
-     "reason": "Header copy of the maintenance closure already recorded."
+     "reason": "Header copy of the maintenance closure already applied."
     },
     {
      "quote": "Pool Closure Monday, December 28 – Sunday, January 3 Annual maintenance. The pool reopens Monday, January 4.",
      "source": "hours",
-     "reason": "Same closure as recorded from the branch page."
-    },
-    {
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
-     "source": "embarcadero-ymca",
-     "reason": "The pool is closed for maintenance that day."
-    },
-    {
-     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Closes at 3:30 p.m.",
-     "source": "embarcadero-ymca",
-     "reason": "The pool is closed for maintenance that day."
-    },
-    {
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the pool is closed for maintenance that day."
-    },
-    {
-     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the pool is closed for maintenance that day."
-    },
-    {
-     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the branch page's pool notice is used."
-    },
-    {
-     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the branch page's pool notice is used."
-    },
-    {
-     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the branch page's pool notice is used."
-    },
-    {
-     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the branch page's pool notice is used."
-    },
-    {
-     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
-     "source": "hours",
-     "reason": "Building hours; the branch page's pool notice is used."
+     "reason": "Duplicate of the maintenance closure already applied."
     },
     {
      "quote": "Fitness Floor Closed Jan. 11 – Jan. 17",
@@ -615,22 +756,128 @@
      "reason": "Affects the fitness floor, not the pool."
     },
     {
-     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m. Friday, December 25 (Christmas Day) CLOSED",
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
      "source": "embarcadero-ymca",
-     "reason": "Past dates."
+     "reason": "The pool is closed for maintenance that day; the closure wins."
     },
     {
-     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Friday, December 25 (Christmas Day) CLOSED",
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Closes at 3:30 p.m.",
+     "source": "embarcadero-ymca",
+     "reason": "The pool is closed for maintenance that day; the closure wins."
+    },
+    {
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "embarcadero-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Past dates."
+     "reason": "Past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours; the pool is closed for maintenance."
+    },
+    {
+     "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
+     "source": "hours",
+     "reason": "Building hours; the pool is closed for maintenance."
+    },
+    {
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "No pool closing time; the branch page entry is used."
+    },
+    {
+     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "No pool closing time; the branch page entry is used."
+    },
+    {
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "No pool closing time; the branch page entry is used."
+    },
+    {
+     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "No pool closing time; the branch page entry is used."
+    },
+    {
+     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "No pool closing time; the branch page entry is used."
     }
    ],
    "uncertain": [
-    "Monday access: the Hours page says 'Monday - Pool Closed', while the branch page's offset rule gives 6:00 am – 8:30 pm. Monday is left out of both the weekly hours and closed days. The Hours page entry may only reflect the Dec. 28 maintenance closure.",
-    "Tuesday–Friday access: the Hours page lists pool hours of 5:30 am – 8:30 pm, but the branch page rule gives 6:00 am – 8:30 pm. The narrower branch rule is used.",
-    "Saturday access: the Hours page lists 7:00 am – 4:30 pm, but the branch page rule gives 7:30 am – 4:30 pm. The branch rule is used.",
-    "Holiday opening time of 7:30 am (2027-01-18 onward) is derived from the offset rule; the holiday list states only the pool closing time.",
-    "No drop-in lap or family swim sessions are printed."
+    "Monday and Tuesday open hours: the branch page's offset rule gives 6:00 am – 8:30 pm, but the hours page prints Pool Closed for both days. This may reflect this week's maintenance (Dec 28–29), but it isn't dated, so both weekdays are omitted. Check before going on Mondays and Tuesdays from Jan 4.",
+    "Wednesday to Saturday: the hours page prints the pool as 5:30 am – 8:30 pm (Saturday 7:00 am – 4:30 pm). The narrower branch page offset times are used.",
+    "Wednesday Dec 30 to Friday Jan 1: the hours page's usual rows show pool hours, but the dated maintenance closure through Jan 3 is applied.",
+    "Holiday opening time (Jan 18, Feb 6, Mar 28, May 31, Jun 19): only the pool's closing time is printed. 7:30 am comes from the usual opens-30-minutes-after rule.",
+    "Sunday Mar 28: the building is normally closed Sundays, but the Easter listing prints special hours.",
+    "No lap, family or other drop-in swim session times are printed."
    ]
   },
   {
@@ -647,7 +894,7 @@
      "from": "08:00",
      "to": "13:00",
      "pool": null,
-     "quote": "POOL HOURS Hours Monday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Monday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -656,7 +903,7 @@
      "from": "14:30",
      "to": "19:30",
      "pool": null,
-     "quote": "POOL HOURS Hours Monday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Monday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -665,7 +912,7 @@
      "from": "08:00",
      "to": "13:00",
      "pool": null,
-     "quote": "POOL HOURS … Tuesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Tuesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -674,7 +921,7 @@
      "from": "14:30",
      "to": "19:30",
      "pool": null,
-     "quote": "POOL HOURS … Tuesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Tuesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -683,7 +930,7 @@
      "from": "08:00",
      "to": "13:00",
      "pool": null,
-     "quote": "POOL HOURS … Wednesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Wednesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -692,7 +939,7 @@
      "from": "14:30",
      "to": "19:30",
      "pool": null,
-     "quote": "POOL HOURS … Wednesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Wednesday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -701,7 +948,7 @@
      "from": "08:00",
      "to": "13:00",
      "pool": null,
-     "quote": "POOL HOURS … Thursday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Thursday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -710,7 +957,7 @@
      "from": "14:30",
      "to": "19:30",
      "pool": null,
-     "quote": "POOL HOURS … Thursday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Thursday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -719,7 +966,7 @@
      "from": "08:00",
      "to": "13:00",
      "pool": null,
-     "quote": "POOL HOURS … Friday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Friday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -728,7 +975,7 @@
      "from": "14:30",
      "to": "19:30",
      "pool": null,
-     "quote": "POOL HOURS … Friday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
+     "quote": "Friday 8:00 am – 1:00 pm, 2:30 pm – 7:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -737,7 +984,7 @@
      "from": "08:00",
      "to": "15:30",
      "pool": null,
-     "quote": "POOL HOURS … Saturday 8:00 am – 3:30 pm",
+     "quote": "Saturday 8:00 am – 3:30 pm",
      "source": "chinatown-ymca"
     },
     {
@@ -746,7 +993,7 @@
      "from": "08:00",
      "to": "15:30",
      "pool": null,
-     "quote": "POOL HOURS … Sunday 8:00 am – 3:30 pm",
+     "quote": "Sunday 8:00 am – 3:30 pm",
      "source": "chinatown-ymca"
     }
    ],
@@ -760,7 +1007,7 @@
      "from": "08:00",
      "to": "13:30",
      "pool": null,
-     "quote": "Thursday, December 31 (New Year’s Eve) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
      "source": "chinatown-ymca"
     },
     {
@@ -782,7 +1029,7 @@
      "from": "08:00",
      "to": "13:30",
      "pool": null,
-     "quote": "Monday, January 18 (Martin Luther King Jr. Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
      "source": "chinatown-ymca"
     },
     {
@@ -793,7 +1040,7 @@
      "from": "08:00",
      "to": "13:30",
      "pool": null,
-     "quote": "Saturday, February 6 (Lunar New Year) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
      "source": "chinatown-ymca"
     },
     {
@@ -815,7 +1062,7 @@
      "from": "08:00",
      "to": "13:30",
      "pool": null,
-     "quote": "Monday, May 31 (Memorial Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
      "source": "chinatown-ymca"
     },
     {
@@ -826,65 +1073,180 @@
      "from": "08:00",
      "to": "13:30",
      "pool": null,
-     "quote": "Saturday, June 19 (Juneteenth) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
      "source": "chinatown-ymca"
     }
    ],
    "not_applied": [
     {
+     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Annual Facility Closure Monday, August 31 – Monday, September 7 The facility will reopen at 6:30 am on Tuesday, September 8",
+     "source": "chinatown-ymca",
+     "reason": "Past closure. Printed in both the building and pool lists."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) CLOSED Pool Hours: CLOSED",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "chinatown-ymca",
+     "reason": "Past date. Printed in both lists."
+    },
+    {
+     "quote": "Friday, August 21 Pool Hours: Closed",
+     "source": "chinatown-ymca",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Monday, September 7 (Labor Day) Pool Hours: Closed",
+     "source": "chinatown-ymca",
+     "reason": "Pool list copy; past date."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) Closed",
+     "source": "chinatown-ymca",
+     "reason": "Pool list copy; past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list copy; past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list copy; past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list copy; past date."
+    },
+    {
+     "quote": "Thursday, December 31 (New Year’s Eve) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list duplicate of the applied entry."
+    },
+    {
+     "quote": "Friday, January 1 (New Year’s Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Omits the building's 10:00 a.m. opening; the fuller entry is used."
+    },
+    {
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list duplicate of the applied entry."
+    },
+    {
+     "quote": "Saturday, February 6 (Lunar New Year) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list duplicate of the applied entry."
+    },
+    {
+     "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Second (pool list) copy of the applied entry."
+    },
+    {
+     "quote": "Monday, May 31 (Memorial Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list duplicate of the applied entry."
+    },
+    {
+     "quote": "Saturday, June 19 (Juneteenth) Pool Hours: 8:00 a.m. – 1:30 p.m.",
+     "source": "chinatown-ymca",
+     "reason": "Pool list duplicate of the applied entry."
+    },
+    {
+     "quote": "Wednesday, November 11 (All Staff Training) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m.",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Friday, December 25 (Christmas Day) CLOSED",
+     "source": "hours",
+     "reason": "Past date."
+    },
+    {
      "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; the branch page gives the pool its own hours."
+     "reason": "Building hours only; the branch page's pool hours are used."
     },
     {
      "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; used only through the matching branch page notice, which limits the pool to a 10:00 start."
+     "reason": "Building hours only; the branch page entry is used."
     },
     {
      "quote": "Monday, January 18 (Martin Luther King Jr. Day) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; the branch page gives the pool its own hours."
+     "reason": "Building hours only; the branch page's pool hours are used."
     },
     {
      "quote": "Saturday, February 6 (Lunar New Year) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; the branch page gives the pool its own hours."
+     "reason": "Building hours only; the branch page's pool hours are used."
     },
     {
      "quote": "Sunday, March 28 (Easter Sunday) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; the branch page gives the pool its own hours."
+     "reason": "Building hours only; the branch page's pool hours are used."
     },
     {
      "quote": "Monday, May 31 (Memorial Day) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; the branch page gives the pool its own hours."
+     "reason": "Building hours only; the branch page's pool hours are used."
     },
     {
      "quote": "Saturday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
      "source": "hours",
-     "reason": "Building hours; the branch page gives the pool its own hours."
-    },
-    {
-     "quote": "Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "hours",
-     "reason": "Past dates."
-    },
-    {
-     "quote": "Saturday, July 4 (Independence Day) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Annual Facility Closure Monday, August 31 – Monday, September 7 The facility will reopen at 6:30 am on Tuesday, September 8 Monday, September 7 (Labor Day) CLOSED Pool Hours: CLOSED Wednesday, November 11 (All Staff Training) CLOSED Thursday, November 26 (Thanksgiving) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, November 27 (Holiday Hours) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Thursday, December 24 (Christmas Eve) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "chinatown-ymca",
-     "reason": "Past dates (facility holiday list)."
-    },
-    {
-     "quote": "Friday, August 21 Pool Hours: Closed Annual Facility Closure Monday, August 31 – Monday, September 7 The facility will reopen at 6:30 am on Tuesday, September 8 Monday, September 7 (Labor Day) Pool Hours: Closed Wednesday, November 11 (All Staff Training) Closed Thursday, November 26 (Thanksgiving) Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, November 27 (Holiday Hours) Pool Hours: 8:00 a.m. – 1:30 p.m. Thursday, December 24 (Christmas Eve) Pool Hours: 8:00 a.m. – 1:30 p.m. Friday, December 25 (Christmas Day) CLOSED",
-     "source": "chinatown-ymca",
-     "reason": "Past dates (pool holiday list)."
+     "reason": "Building hours only; the branch page's pool hours are used."
     }
    ],
    "uncertain": [
-    "2027-01-01: the pool hours are printed as 8:00 a.m. – 1:30 p.m., but the building is open only 10:00 a.m. – 4:00 p.m. The pool is recorded as 10:00–13:30; confirm with the branch.",
-    "No drop-in lap or family swim sessions are printed. These are pool open hours only."
+    "Friday Jan 1 open hours: the pool is listed as 8:00 am – 1:30 pm, but the building is open only 10:00 am – 4:00 pm. 10:00 am – 1:30 pm is recorded.",
+    "No lap, family or other drop-in swim session times are printed. These are pool open hours only."
    ]
   }
  ],
