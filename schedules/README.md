@@ -78,7 +78,9 @@ and so does each club. The next run drops a group that has ended, and until then
 - Jev sees a possible closure that neither agent reported.
 - The source changed and could not be read. Its old hours come down.
 
-Jev is optional. The report says when its key is absent. If Jev fails, the
+Jev is optional. Local `just schedules-agents` runs omit Jev even with an
+inherited key. The [paid operator command](../docs/secrets.md#schedule-checks)
+requires approval even in preview. The report says when its key is absent. If Jev fails, the
 next run retries it without asking both readers to start over.
 
 An unreachable site is different. Verified dates stay until they run out.

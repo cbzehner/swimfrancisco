@@ -18,11 +18,10 @@ binding. State lives in a Cloudflare R2 bucket (`swimfrancisco-tfstate`).
      `swimfrancisco.com`
 
    Store it as `CLOUDFLARE_API_TOKEN` in that same profile.
-4. **Create a project sandbox** using [the sandbox workflow](../docs/sandboxes.md).
-   Run Terraform through `just sandbox-terraform <name> <command>` on the host.
-   Credentials reach only that guest Terraform process; ordinary shells do not
-   load them. Use `just sandbox-terraform <name> version` to test transport
-   without making infrastructure changes.
+4. **Use the operator Mac.** Follow [Task credentials](../docs/secrets.md).
+   Work from the reviewed repository root. Run `terraform version` for a
+   credential-free tool check. Never forward signing keys to a sandbox.
+   Use a new plan filename for each review and keep it in `terraform/`.
 
 ## First apply (two phases)
 
@@ -31,17 +30,17 @@ before it can bind the apex. The Worker is created by the first Workers
 Builds deploy (dashboard-connected to the GitHub repo). Apply in two phases:
 
 ```sh
-just sandbox-terraform swimfrancisco init
+just infra init
 
 # Phase 1 — create infra the Worker does NOT depend on.
-just sandbox-terraform swimfrancisco plan -out=bootstrap.tfplan \
+just infra plan -out=bootstrap.tfplan \
   -target=cloudflare_workers_kv_namespace.conditions \
   -target=cloudflare_workers_kv_namespace.conditions_preview \
   -target=cloudflare_dns_record.www \
   -target=cloudflare_ruleset.www_redirect
 # Review the saved plan before applying.
-just sandbox-terraform swimfrancisco apply bootstrap.tfplan
-just sandbox-terraform swimfrancisco output
+just infra apply bootstrap.tfplan
+just infra output
 ```
 
 Paste the KV IDs into `worker/wrangler.toml`, commit, push. The push
@@ -49,14 +48,14 @@ triggers the first Workers Builds deploy.
 
 ```sh
 # Phase 2 — attach the apex now that the Worker exists.
-just sandbox-terraform swimfrancisco plan -out=reviewed.tfplan
+just infra plan -out=reviewed.tfplan
 # Review the saved plan before applying.
-just sandbox-terraform swimfrancisco apply reviewed.tfplan
+just infra apply reviewed.tfplan
 ```
 
-Subsequent changes use `just sandbox-terraform swimfrancisco plan -out=reviewed.tfplan`,
-review the plan, then `just sandbox-terraform swimfrancisco apply reviewed.tfplan`.
-The wrapper disables interactive input; a saved plan is the preferred apply path.
+Subsequent changes use `just infra plan -out=reviewed.tfplan`,
+review the plan, then `just infra apply reviewed.tfplan`.
+The wrapper disables interactive input. Apply only the exact saved plan after approval.
 
 ## Outputs
 

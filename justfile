@@ -3,7 +3,7 @@ set positional-arguments
 default:
     @just --list
 
-# Disposable Linux workspace and browser. Grant API access separately.
+# Disposable Linux workspace and browser. Keep project credentials on the operator Mac.
 sandbox name="swimfrancisco" agent="codex" template="":
     python3 scripts/sandbox.py create "$1" --agent "$2" --template "$3"
 
@@ -12,14 +12,6 @@ sandbox-attach name="swimfrancisco":
 
 sandbox-exec name="swimfrancisco" *command:
     sandbox_name="$1"; shift; python3 scripts/sandbox.py exec "$sandbox_name" -- "$@"
-
-# Host Keychain -> sandbox proxy; profile is jev or cloudflare.
-sandbox-grant name profile:
-    python3 scripts/sandbox.py grant "$1" --profile "$2"
-
-# R2 signing requires real credentials, sent only to this Terraform process.
-sandbox-terraform name +args:
-    sandbox_name="$1"; shift; SECRETSPEC_REASON="Run Swim Francisco Terraform" secretspec run --provider keyring --profile infrastructure -- python3 scripts/sandbox.py terraform "$sandbox_name" -- "$@"
 
 sandbox-export name="swimfrancisco":
     python3 scripts/sandbox.py export "$1"
@@ -94,4 +86,11 @@ refresh-conditions:
 # Read every publisher with the agents and decide what the site shows.
 # See schedules/README.md. Add --preview to change no page.
 schedules-agents *args:
-    node schedules/run.mjs "$@"
+    unset CODEX_API_KEY ANTHROPIC_API_KEY CLOUDFLARE_BROWSER_API_TOKEN TYPESAFE_API_KEY CLOUDFLARE_API_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; node schedules/run.mjs "$@"
+
+# Explicit operator tasks. Jev can charge even in preview.
+schedules-jev *args:
+    bash scripts/operator.sh jev "$@"
+
+infra +args:
+    bash scripts/operator.sh infra "$@"

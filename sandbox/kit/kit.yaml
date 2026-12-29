@@ -83,8 +83,9 @@ capabilities:
         to sign in there. Resume after they say they are done. Never ask them
         to paste passwords into chat, and do not inspect or export credentials.
 
-        Cloudflare access requires an explicit host grant. Never run
-        wrangler login in this workspace or deploy without authorization.
+        Keep project credentials out of this workspace. Run Terraform, Cloudflare
+        operations and paid Jev checks on the operator Mac. Never run wrangler
+        login or deploy from this guest.
 
         This workspace and browser profile are disposable. Tell the user when
         changes are ready to export before removing the sandbox.

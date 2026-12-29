@@ -18,7 +18,9 @@ class SandboxTests(unittest.TestCase):
         self.run_command = self.enterContext(patch.object(sandbox, "run"))
         self.output = self.enterContext(patch.object(sandbox, "output"))
         self.output.side_effect = lambda _, command, *args: (
-            b"false\n" if command == "settings" else b'[{"name": "trial-two"}]')
+            b"false\n" if command == "settings" else
+            b'{"secrets":[],"custom_secrets":[]}' if command == "secret" else
+            b'[{"name": "trial-two"}]')
 
     def test_refuse_forwarded_ssh_agent(self):
         self.output.side_effect = lambda _, command, *args: (
@@ -27,6 +29,20 @@ class SandboxTests(unittest.TestCase):
                 self.assertRaisesRegex(SystemExit, "ssh.agentForwardingEnabled"):
             sandbox.main()
         self.run_command.assert_not_called()
+
+    def test_existing_grants_block_exec_but_allow_export(self):
+        for grants in (b'{"custom_secrets":[{"scope":"trial"}],"secrets":[]}',
+                       b'{"custom_secrets":[],"secrets":[{"scope":"global"}]}'):
+            self.output.side_effect = lambda _, command, *args: (
+                b"false" if command == "settings" else grants)
+            with patch.object(sys, "argv", ["sandbox.py", "exec", "trial", "--", "true"]), \
+                    self.assertRaisesRegex(SystemExit, "grants"):
+                sandbox.main()
+            self.run_command.assert_not_called()
+            with patch.object(sys, "argv", ["sandbox.py", "export", "trial"]), \
+                    patch.object(sandbox, "export") as export:
+                sandbox.main()
+                export.assert_called_once_with("trial")
 
     def test_create(self):
         with patch.object(sys, "argv", ["sandbox.py", "create", "trial"]), patch.object(sandbox, "seed"):

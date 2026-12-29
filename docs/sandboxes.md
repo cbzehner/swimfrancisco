@@ -17,7 +17,7 @@ must provide a compatible Debian base and HTTPS package sources.
 On a new host, run `sbx policy init balanced`. Disable SSH agent forwarding
 with `sbx settings set ssh.agentForwardingEnabled false`. Check global
 grants with `sbx secret ls`. Global grants can authenticate guest requests
-to allowed hosts. Use a host without unrelated global grants. The kit permits
+to allowed hosts. Use a host without global grants. The kit permits
 package downloads and public data APIs. Other sites may need a network
 rule scoped to the guest.
 
@@ -87,18 +87,15 @@ NSS database; TLS verification stays enabled.
 
 ## Credentials and login prompts
 
-For TypeSafe (Jev), dedicated Cloudflare tokens, and Terraform R2 keys, use
-[Task credentials](secrets.md). These are explicit task grants; normal
-sandbox creation does not require those SecretSpec keys.
+The launcher checks for global grants and guest-specific custom grants before
+creating, seeding, attaching or executing. Export and removal remain available
+for existing guests with grants. Export work before arranging retirement of
+any old guest or grant. The launcher does not revoke credentials. Check the
+host separately for old network rules or other access.
 
-The launcher leaves Wrangler signed out and never reads the host's
-Wrangler login. For Cloudflare API access, grant a dedicated token on
-the host with `just sandbox-grant swimfrancisco cloudflare`. The sandbox
-proxy substitutes the token for a placeholder in the Authorization header
-only at `api.cloudflare.com`. The token's permissions determine what the
-guest can do. The account ID in the environment only selects the account.
-This grant excludes R2 signing keys. A token with Workers Scripts edit
-access can deploy code. Get explicit approval before deploying.
+Use the [operator Mac](secrets.md) for Terraform or paid Jev checks. Keep
+Wrangler signed out of the guest. The launcher neither registers proxy
+credentials nor forwards the operator’s environment.
 
 Use sbx's supported agent login flow for Codex or Claude; host agent home
 directories are not mounted.
@@ -159,9 +156,9 @@ Verify the complete workflow:
   at guest `http://localhost:8787`, live conditions, HTTPS, and keyboard
   takeover with harmless input. Leave real password and MFA entry to the user.
 - Confirm the guest has no host directory or SSH-agent mounts, no copied
-  ignored `.env`, and no Cloudflare or TypeSafe key. Test proxy grants with
-  synthetic values in a separate disposable guest. Verify that only the
-  intended host receives the substituted header.
+  ignored `.env`, and no Cloudflare, R2 or TypeSafe key.
+  Verify that `sbx secret ls --sandbox swim-validation` lists no project grants.
+  Run the launcher and operator tests with synthetic commands only.
 - Stop the test instance with `sbx stop swim-validation`, then run
   `just sandbox-exec swim-validation devenv up` again. Check browser startup
   while running a second devenv command; rediscover the forwarded ports.

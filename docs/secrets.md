@@ -1,109 +1,54 @@
 # Task credentials
 
-`secretspec.toml` declares the keys; the host macOS Keychain stores their
-values through SecretSpec's `keyring` provider. `devenv.nix` supplies the CLI.
-There is no default profile. Ordinary development, tests, and builds do not
-resolve credentials. Existing `.env` files stay ignored but are no longer
-loaded by devenv or the schedule recipes.
+Development, checks and builds require no project credentials. Use a fresh
+[project sandbox](sandboxes.md) for that work. Keep live tasks on a trusted
+operator Mac. Review the checkout, including any exported changes, before
+granting access. Never run a guest patch with credentials before review.
 
-## Enter keys on the host
+## Operator setup
 
-From the repository root, run the commands for the tasks you use. Each command
-prompts for the value; do not put values in command arguments or chat.
+Install the 1Password desktop app, its CLI and SecretSpec 0.21 on the Mac.
+Enable the desktop app’s CLI integration. Enter `devenv shell` from the
+repository root. Check `op --version` and `secretspec --version` there.
+Start with a clean environment. SecretSpec passes unrelated variables to
+children. The operator recipes select the `cbzehner` vault and require an
+explicit profile. They do not consult Keychain or load `.env`.
 
-```sh
-secretspec set TYPESAFE_API_KEY --provider keyring --profile jev
-```
+Before setting a value, confirm ownership, the account and the destination
+item. Obtain approval for that credential. To enter a new value, run
+`secretspec set --provider onepassword://cbzehner --profile PROFILE --reason "Configure Swim Francisco" KEY`
+using the profile and key from `secretspec.toml`. Enter the value at the
+prompt. Moving an existing Keychain or dotenv value requires separate
+approval. Restart any shell that inherited old values from direnv.
+Verify the destination and recovery path before retiring the old
+entry. If a key is lost, restore access to the vault or arrange replacement
+with the provider.
 
-Infrastructure is optional. Store a dedicated Cloudflare API token and the
-R2 state bucket's key pair together in its profile:
+## Schedule checks
 
-```sh
-secretspec set CLOUDFLARE_API_TOKEN --provider keyring --profile infrastructure
-secretspec set AWS_ACCESS_KEY_ID --provider keyring --profile infrastructure
-secretspec set AWS_SECRET_ACCESS_KEY --provider keyring --profile infrastructure
-```
+Use `just schedules-agents --preview` for a [local schedule run](../schedules/README.md)
+without Jev. This recipe clears any inherited Jev key. It still runs the
+signed-in agent CLIs.
 
-If SecretSpec asks for an access reason, add `--reason "Configure Swim Francisco credentials"`.
-Approve macOS Keychain access directly when prompted. Wrangler OAuth, GitHub,
-and coding-agent logins remain managed by their existing tools. GitHub Actions
-continues using its existing repository secrets.
+**Jev can charge even in preview.** Only after approval for the paid check,
+run `just schedules-jev --preview`. This selects the `jev` profile. Calling
+`node schedules/run.mjs` directly with a TypeSafe key in the environment also
+enables Jev. The protected schedule workflow uses its own credentials.
 
-Copy existing values from your private `.env` into these prompts yourself.
-After validating the relevant task, remove those entries from `.env`. The
-setup does not read, migrate, delete, or rotate your existing secret values.
-Restart existing shells or reload direnv to discard previously loaded values.
+## Terraform
 
-## Grant API access to a sandbox
+Follow the [operator runbook](../terraform/README.md) for token permissions,
+bootstrap and saved plans. The `infrastructure` profile has two scopes.
+`just infra init` and `just infra output` request only the R2 backend pair.
+Plan and apply also request the Cloudflare token. Keep state and plan files
+private. Plan approval does not authorize an apply.
 
-Create a [project sandbox](sandboxes.md), then grant the optional Jev closure-check key if needed:
+## Existing guests
 
-```sh
-just sandbox-grant swimfrancisco jev
-```
-
-This command registers a host SecretSpec resolver at that sandbox's scope.
-The proxy resolves only the selected key, refreshes it every ten minutes,
-and replaces the guest placeholder only on requests to `api.typesafe.ai`.
-The real API key is not copied into guest files or environment variables.
-Domain access does not limit the key's API permissions or spend; use a
-suitably scoped provider key.
-
-Local schedule runs (`just schedules-agents`) run on the host with logged-in
-`codex` and `claude` commands (see [`schedules/README.md`](../schedules/README.md));
-the default sandbox installs only one agent CLI and does not allowlist publisher
-domains. To include the optional paid Jev closure check on the host, run:
-
-```sh
-secretspec run --provider keyring --profile jev -- just schedules-agents --preview
-```
-
-When `TYPESAFE_API_KEY` is present in the environment, `schedules/run.mjs`
-automatically enables paid Jev closure checks, including during `--preview`.
-Inside a sandbox, `just sandbox-exec <name> devenv shell -- <command>` or
-`just sandbox-attach <name>` picks up newly granted placeholders (plain `sbx exec`
-and already open shells do not).
-
-To grant a sandbox Cloudflare API access, use the dedicated token from
-the infrastructure profile.
-
-```sh
-just sandbox-grant swimfrancisco cloudflare
-```
-
-This resolves only `CLOUDFLARE_API_TOKEN`; R2 keys are not required for this
-grant. New guests start without this grant. Removing the sandbox removes
-its scoped proxy credentials. SecretSpec keeps the original Keychain
-entries on the host.
-
-## Terraform with R2 signing
-
-R2 uses S3 request signatures, which require the actual key pair. A bearer
-header proxy cannot substitute for the signing secret. Use the host command:
-
-```sh
-just sandbox-terraform swimfrancisco version
-just sandbox-terraform swimfrancisco init
-just sandbox-terraform swimfrancisco plan
-```
-
-SecretSpec resolves the infrastructure profile on the host. The launcher
-passes exactly its three values over stdin to a guest wrapper, which installs
-them only in the Terraform process environment. No credential file or secret
-command-line argument is created. Other guest processes with sufficient
-permissions can inspect that process while it runs; use a trusted disposable
-guest for infrastructure work. The wrapper clears inherited model keys and
-Terraform trace logging, disables interactive input, and then executes
-Terraform in `terraform/`. The launcher grants the guest network access
-to the Cloudflare API, the pinned state endpoint, and Terraform registries.
-These rules persist for the guest's lifetime. Apply requires explicit
-authorization and a reviewed saved plan as described in the Terraform runbook.
-
-## References
-
-- [SecretSpec profiles](https://secretspec.dev/concepts/profiles/)
-- [Keyring provider](https://secretspec.dev/providers/keyring/)
-- [Sandbox custom secrets](https://docs.docker.com/reference/cli/sbx/secret/set-custom/)
+Removing the previous launch commands does not revoke grants. Export work
+first. Check global and sandbox registrations on the host and arrange
+approved retirement separately. Use a new guest on a host without global
+grants. Never copy credentials or saved plans into it.
 
 ## Owner email
 

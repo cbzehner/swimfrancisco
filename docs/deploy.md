@@ -342,14 +342,11 @@ measurements rather than an assumed saving.
 
 Follow in this order. Each step depends on the previous.
 
-### 1. `.env` setup
+### 1. Prepare the operator Mac
 
-Create the root `.env` file from `.env.example`. Fill in:
-
-- `CLOUDFLARE_API_TOKEN` — token with the scopes listed in `terraform/README.md`.
-- `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` — R2 credentials for the
-  Terraform state bucket. (These ARE R2 credentials; the `AWS_` naming is a
-  Terraform S3 backend quirk.)
+Follow [Task credentials](secrets.md) in a trusted checkout. Keep the R2
+and Cloudflare credentials in the operator vault and out of `.env`. Use
+the [Terraform runbook](../terraform/README.md) for the required permissions.
 
 ### 2. R2 state bucket for Terraform
 
@@ -359,36 +356,11 @@ with Object Read & Write.
 
 ### 3. Terraform — phase 1 (KV + DNS + redirect)
 
-Preflight: if a `www` CNAME already exists in the zone, Terraform's create
-will fail. Check and clean up first:
+Run `dig +short www.swimfrancisco.com`. If a record exists, stop and
+review its ownership and the proposed import or replacement before continuing.
 
-```sh
-dig +short www.swimfrancisco.com
-```
-
-If anything returns, delete it in Dashboard → DNS → Records OR
-`terraform import cloudflare_dns_record.www <zone_id>/<record_id>` before
-continuing.
-
-```sh
-devenv shell
-cd terraform
-terraform init
-terraform plan \
-  -target=cloudflare_workers_kv_namespace.conditions \
-  -target=cloudflare_workers_kv_namespace.conditions_preview \
-  -target=cloudflare_dns_record.www \
-  -target=cloudflare_ruleset.www_redirect
-# Review the plan, then apply the same targets:
-terraform apply \
-  -target=cloudflare_workers_kv_namespace.conditions \
-  -target=cloudflare_workers_kv_namespace.conditions_preview \
-  -target=cloudflare_dns_record.www \
-  -target=cloudflare_ruleset.www_redirect
-terraform output
-```
-
-Save the two KV namespace IDs.
+Follow the [first apply](../terraform/README.md#first-apply-two-phases)
+through `just infra output`. Save the two KV namespace IDs.
 
 ### 4. Wire the KV IDs into `worker/wrangler.toml`
 
@@ -471,23 +443,10 @@ has real KV IDs and the `swimfrancisco` script name.
 
 ### 6. Terraform — phase 2 (apex custom domain)
 
-With the Worker now existing:
-
-```sh
-cd terraform
-terraform plan
-```
-
-Expected plan diff: exactly one resource to add
-(`cloudflare_workers_custom_domain.apex`); zero to change, zero to destroy.
-If anything else shows up, stop and investigate — phase-1 resources should
-already be in the state and unchanged.
-
-```sh
-terraform apply
-```
-
-This creates `cloudflare_workers_custom_domain.apex`, binding
+From the reviewed checkout, run `just infra plan -out=apex.tfplan`.
+Expect only `cloudflare_workers_custom_domain.apex` to be added, with
+no changes or deletions. Stop and investigate any other difference.
+After approval, run `just infra apply apex.tfplan` to bind
 `swimfrancisco.com` to the Worker.
 
 ### CARTO basemap key
@@ -576,8 +535,9 @@ wrangler tail --format pretty
 - **Bad Worker code.** Use Workers deployment history or
   `npx wrangler rollback <version-id> --config worker/wrangler.toml`, then run
   `just smoke-production --expected-commit=<target-sha> --browser`.
-- **Bad infra.** `git revert` the relevant commit in `terraform/` and
-  `terraform apply`.
+- **Bad infra.** Revert the relevant change in `terraform/` and follow the
+  [saved-plan procedure](../terraform/README.md#first-apply-two-phases).
+  Review the rollback plan and obtain approval before applying it.
 
 ### Cron health
 

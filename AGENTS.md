@@ -5,6 +5,11 @@
 - Preview mode: `provider` (Cloudflare Workers Builds branch previews; locally run `devenv up` for `http://localhost:8787`).
 - Global principles & blueprint (workstation-local): `~/Developer/cbzehner/config/PRINCIPLES.md` and `~/Developer/cbzehner/config/docs/repo-blueprint.md`.
 
+Local secrets: keep [live tasks](docs/secrets.md) on a trusted operator Mac.
+`just infra` uses the infrastructure profile and the backend or infrastructure
+scope. `just schedules-jev` uses the jev profile and requires spending approval.
+Guest checks use no project credentials.
+
 Zola static site with plain JavaScript, a Cloudflare Worker, and a Node.js dual-agent schedule pipeline. See [README.md](README.md) for layout and commands.
 
 - Keep tools in `devenv.nix` and dependencies in project lockfiles. Use TOML for authored config and JSON for generated data.

@@ -62,8 +62,8 @@ npm run dev           # wrangler dev
 npm run typecheck     # tsc --noEmit
 ```
 
-For a disposable Linux workspace with a shared browser and optional Cloudflare
-access, see [Project sandboxes](docs/sandboxes.md). The sandbox uses this
+For a disposable Linux workspace with a shared browser,
+see [Project sandboxes](docs/sandboxes.md). The sandbox uses this
 repository's devenv and dependency lockfiles.
 
 ## Tests
