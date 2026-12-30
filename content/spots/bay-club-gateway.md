@@ -17,133 +17,68 @@ access_notes = [ "Use the official club page or class calendar before going; lan
 access_summary = "Bay Club Gateway is a private club in the San Francisco Campus with an outdoor aquatic center and two heated pools. Access depends on Bay Club membership, guest privileges, or a scheduled club visit."
 
 [[extra.schedules]]
-sessions = []
-closures = []
-effective_start = "2026-11-29"
+effective_start = "2026-12-30"
+effective_end = "2027-01-12"
 schedule_basis = "facility_hours"
-effective_end = "2026-12-12"
-last_verified_at = "2026-11-29"
-
-[[extra.schedules.access_hours]]
-day = "monday"
-start = "06:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "tuesday"
-start = "06:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "wednesday"
-start = "06:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "thursday"
-start = "06:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "friday"
-start = "06:00"
-end = "21:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "saturday"
-start = "07:00"
-end = "20:00"
-label = "Club hours"
+last_verified_at = "2026-12-30"
 
 [[extra.schedules.access_hours]]
 day = "sunday"
 start = "07:00"
 end = "20:00"
-label = "Club hours"
-
-[[extra.schedules]]
-sessions = []
-effective_start = "2026-12-23"
-schedule_basis = "facility_hours"
-effective_end = "2027-01-05"
-last_verified_at = "2026-12-23"
+label = "Facility hours"
 
 [[extra.schedules.access_hours]]
 day = "monday"
 start = "06:00"
 end = "21:00"
-label = "Club hours"
+label = "Facility hours"
 
 [[extra.schedules.access_hours]]
 day = "tuesday"
 start = "06:00"
 end = "21:00"
-label = "Club hours"
+label = "Facility hours"
 
 [[extra.schedules.access_hours]]
 day = "wednesday"
 start = "06:00"
 end = "21:00"
-label = "Club hours"
+label = "Facility hours"
 
 [[extra.schedules.access_hours]]
 day = "thursday"
 start = "06:00"
 end = "21:00"
-label = "Club hours"
+label = "Facility hours"
 
 [[extra.schedules.access_hours]]
 day = "friday"
 start = "06:00"
 end = "21:00"
-label = "Club hours"
+label = "Facility hours"
 
 [[extra.schedules.access_hours]]
 day = "saturday"
 start = "07:00"
 end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_hours]]
-day = "sunday"
-start = "07:00"
-end = "20:00"
-label = "Club hours"
-
-[[extra.schedules.access_exceptions]]
-date = "2026-12-24"
-start = "06:00"
-end = "14:00"
-label = "Club hours"
-reason = "Christmas Eve"
-reason_code = "holiday_hours"
+label = "Facility hours"
 
 [[extra.schedules.access_exceptions]]
 date = "2026-12-31"
 start = "06:00"
 end = "17:00"
-label = "Club hours"
-reason = "New Year's Eve"
+label = "Facility hours"
+reason = "Holiday Hours"
 reason_code = "holiday_hours"
 
 [[extra.schedules.access_exceptions]]
 date = "2027-01-01"
 start = "07:00"
 end = "20:00"
-label = "Club hours"
-reason = "New Year's Day"
+label = "Facility hours"
+reason = "Holiday Hours"
 reason_code = "holiday_hours"
-
-[[extra.schedules.closures]]
-start = "2026-12-25"
-end = "2026-12-25"
-reason = "Christmas Day"
-reason_code = "holiday_closure"
 
 [[extra.pricing]]
 label = "Member"

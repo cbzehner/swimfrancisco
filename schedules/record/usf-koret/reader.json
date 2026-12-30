@@ -75,7 +75,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-29",
+     "start_date": "2026-12-30",
      "end_date": "2026-12-31",
      "effect": "closed",
      "program": null,
@@ -86,7 +86,7 @@
      "source": "building-updates"
     },
     {
-     "start_date": "2026-12-29",
+     "start_date": "2026-12-30",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -97,7 +97,7 @@
      "source": "koret"
     },
     {
-     "start_date": "2026-12-29",
+     "start_date": "2026-12-30",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -343,18 +343,18 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "No dates are given; the dated pool and building closures are recorded separately."
+     "reason": "The notice does not give dates; the dated pool closure is recorded from building-updates."
     },
     {
-     "quote": "Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
+     "quote": "All facilities are subject to availability. Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
      "source": "facilities",
-     "reason": "This general notice gives no specific dates."
+     "reason": "No specific closure dates are supplied."
     }
    ],
    "uncertain": [
-    "On 2027-03-13, the hours page gives conflicting special hours and calls the date both Friday and Saturday. Both notices are recorded; the date is a Saturday.",
-    "Special hours on the hours page are building hours; actual pool hours on those dates are not separately stated.",
-    "Lap lanes are stated to be available during pool hours, but no timed lap-swim sessions are printed."
+    "On 2027-03-13, hours gives conflicting spring break building hours: 06:00–20:00 and 10:00–17:00. The first notice calls March 13 Friday, but it is Saturday.",
+    "The special hours on the hours page are building hours; specific pool hours on those dates are not stated.",
+    "Lap lanes are said to be open during all pool hours, with limited availability, but no separately timed lap swim schedule is printed."
    ]
   }
  ],

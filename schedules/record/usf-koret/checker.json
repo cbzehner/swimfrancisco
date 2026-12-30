@@ -75,7 +75,18 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-29",
+     "start_date": "2026-12-30",
+     "end_date": "2026-12-31",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Pool Pool Lane Schedule Pool Closure 10/2/26 - 12/31/26",
+     "source": "building-updates"
+    },
+    {
+     "start_date": "2026-12-30",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -86,7 +97,7 @@
      "source": "koret"
     },
     {
-     "start_date": "2026-12-29",
+     "start_date": "2026-12-30",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -97,19 +108,30 @@
      "source": "hours"
     },
     {
-     "start_date": "2026-12-29",
-     "end_date": "2026-12-31",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Pool Closure 10/2/26 - 12/31/26",
-     "source": "building-updates"
-    },
-    {
      "start_date": "2027-01-04",
      "end_date": "2027-01-08",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-11",
+     "end_date": "2027-01-15",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-19",
+     "end_date": "2027-01-22",
      "effect": "hours",
      "program": null,
      "from": "07:00",
@@ -130,19 +152,19 @@
      "source": "hours"
     },
     {
-     "start_date": "2027-01-11",
-     "end_date": "2027-01-15",
+     "start_date": "2027-01-16",
+     "end_date": "2027-01-17",
      "effect": "hours",
      "program": null,
-     "from": "07:00",
-     "to": "19:00",
+     "from": "10:00",
+     "to": "17:00",
      "pool": null,
-     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
+     "quote": "January Intersession 2027 (Weekends) Monday, 1/4 - Sunday, 1/24 Weekends 10:00 a.m. - 5:00 p.m.",
      "source": "hours"
     },
     {
-     "start_date": "2027-01-16",
-     "end_date": "2027-01-17",
+     "start_date": "2027-01-23",
+     "end_date": "2027-01-24",
      "effect": "hours",
      "program": null,
      "from": "10:00",
@@ -163,28 +185,6 @@
      "source": "hours"
     },
     {
-     "start_date": "2027-01-19",
-     "end_date": "2027-01-22",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-01-23",
-     "end_date": "2027-01-24",
-     "effect": "hours",
-     "program": null,
-     "from": "10:00",
-     "to": "17:00",
-     "pool": null,
-     "quote": "January Intersession 2027 (Weekends) Monday, 1/4 - Sunday, 1/24 Weekends 10:00 a.m. - 5:00 p.m.",
-     "source": "hours"
-    },
-    {
      "start_date": "2027-02-15",
      "end_date": "2027-02-15",
      "effect": "hours",
@@ -193,6 +193,17 @@
      "to": "19:00",
      "pool": null,
      "quote": "President's Day Monday, 2/15 7:00 a.m. - 7:00 p.m.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-03-13",
+     "end_date": "2027-03-13",
+     "effect": "hours",
+     "program": null,
+     "from": "06:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
      "source": "hours"
     },
     {
@@ -332,27 +343,12 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "No date or time is printed, and the asterisk's reference is unclear. The dated closures are recorded separately."
-    },
-    {
-     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
-     "source": "hours",
-     "reason": "3/13/2027 is a Saturday, not a Friday, and the weekend notice gives 10-5 for that date. The intended date is unclear."
+     "reason": "Undated and without stated scope; the dated pool closure and winter closure are recorded separately."
     },
     {
      "quote": "Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
      "source": "facilities",
-     "reason": "General policy with no dates or times."
-    },
-    {
-     "quote": "during all swim lesson programs the shallow lanes will be closed to anyone other than those enrolled in the lessons",
-     "source": "indoor-swimming",
-     "reason": "Lane restriction during lessons; the pool stays open."
-    },
-    {
-     "quote": "There is only ONE shallow lane at the Koret Center pool. This lane is often blocked for swim lessons, trainings, or programs.",
-     "source": "indoor-swimming",
-     "reason": "Occasional lane blocking with no dates or times."
+     "reason": "General notice with no dates or times."
     },
     {
      "quote": "Racquetball Court Closed Indefinitely",
@@ -412,64 +408,63 @@
     {
      "quote": "5/24 - 8/23 Weekdays, Monday - Friday 7:00 a.m. - 7:00 p.m. pool closes at 7:00 p.m.",
      "source": "hours",
-     "reason": "Past summer period."
+     "reason": "Past summer 2026 period."
     },
     {
      "quote": "5/24 - 8/23 Weekends, Saturday 8:00 a.m. - 5:00 p.m. pool closes at 4:00 p.m.",
      "source": "hours",
-     "reason": "Past summer period."
+     "reason": "Past summer 2026 period."
     },
     {
      "quote": "5/24 - 8/23 Weekends, Sunday CLOSED",
      "source": "hours",
-     "reason": "Past summer period."
+     "reason": "Past summer 2026 period."
     },
     {
      "quote": "Memorial Day Monday, 5/25 CLOSED",
      "source": "hours",
-     "reason": "Past date (summer 2026)."
+     "reason": "Past summer 2026 date."
     },
     {
      "quote": "Juneteenth Friday, 6/19 CLOSED",
      "source": "hours",
-     "reason": "Past date."
+     "reason": "Past summer 2026 date."
     },
     {
      "quote": "4th of July Saturday, 7/4 CLOSED",
      "source": "hours",
-     "reason": "Past date."
+     "reason": "Past summer 2026 date."
     },
     {
      "quote": "Koret Power Outages Saturday, 7/11 CLOSED",
      "source": "hours",
-     "reason": "Past date."
+     "reason": "Past summer 2026 date."
     },
     {
      "quote": "Koret Power Outages Wednesday, 7/15 CLOSED",
      "source": "hours",
-     "reason": "Past date."
+     "reason": "Past summer 2026 date."
     }
    ],
    "uncertain": [
-    "The center is closed today (2026-12-29) through 2027-01-03. The weekly pool hours are the standard printed hours and do not apply during the closure.",
-    "Building Updates prints 'Pool Closure 10/2/26 - 12/31/26', while the hours page lists fall 2026 pool hours inside that period. Only 12/29-12/31 is affected now, and the winter closure covers those dates anyway.",
-    "The undated '*Pool CLOSED' on the Koret home page may refer to a current pool closure. Confirm the pool has reopened before visiting on or after 2027-01-04.",
-    "January Intersession (1/4-1/24/2027) and the spring 2027 special hours are printed as general Koret hours, not separate pool hours. They are applied to the pool, but the pool could close earlier.",
-    "'Spring Break Friday, 3/13' (6 a.m.-8 p.m.) has a weekday that does not match the date; Friday in 2027 is 3/12. Hours for 3/12 and 3/13 should be confirmed.",
-    "The Pool Lane Schedule (Google Sheets) could not be read because the fetch was denied. Drop-in lap times, lane closures and any pool-specific notices there are unchecked.",
-    "Lap lanes are said to be open during all pool hours, with limited lanes 4-6 p.m. Monday-Friday. No separate lap swim session times are printed.",
-    "UNFAMILIAR PUBLIC SWIM building-updates: 'Aqua Fit Shallow End Reserved on M/W/F @ 10-11am for Senior Hour (No Instructor)'. It may be self-guided water exercise or a senior swim; no row was added."
+    "UNFAMILIAR PUBLIC SWIM building-updates: 'Aqua Fit Shallow End Reserved on M/W/F @ 10-11am for Senior Hour (No Instructor)'. It is unclear whether this is a drop-in senior swim or exercise time, or whether it is current.",
+    "2027-01-04 onward: the building-updates pool closure ends 12/31/26, and the winter closure ends 1/3/27. No page read confirms that the pool actually reopens on 1/4.",
+    "The koret page shows an undated '*Pool CLOSED'. It may mean the pool is still closed beyond the printed dates.",
+    "January Intersession (1/4-1/24) and other special dates: the hours page gives building hours without separate pool hours, so they are applied to the pool. The pool may close earlier than the building.",
+    "2027-03-13: the hours page says 'Friday, 3/13' 6 a.m.-8 p.m., but 3/13/27 is a Saturday, also listed as a 10 a.m.-5 p.m. weekend. Both are recorded. The Friday entry may be meant for 3/12.",
+    "The hours page's summer section is headed 'SUMMER SEMESTER 2026 2025 HOURS', so its year labelling is inconsistent.",
+    "Regular weekly hours have no printed effective dates. The Pool Lane Schedule could not be read, so lane availability and any lap-swim sessions are unconfirmed. The indoor pool page says lanes are limited 4-6 p.m. Monday-Friday."
    ]
   }
  ],
  "other_pages": [
   {
    "url": "https://docs.google.com/spreadsheets/d/1PcFSl3ndScM2-SZnubwDvBlbhpmbFsVjEPK-yGilZU0/edit?pli=1&gid=1958899859#gid=1958899859",
-   "why": "Pool Lane Schedule linked from the indoor swimming page, which says to check it before each visit for lane closures and events. It was NOT read: the fetch was denied by the permission mode, so its contents are unverified."
+   "why": "Pool Lane Schedule linked from the Koret pages, which tell swimmers to check it before visiting. Not read: WebFetch permission was denied, so its contents are unknown."
   },
   {
    "url": "https://docs.google.com/spreadsheets/d/1VBKi1B9Fndo6WAB8Eg1b4jxHi-AASjwxElkt7QfEepk/edit?usp=sharing",
-   "why": "A second Pool Lane Schedule, linked under 'Lap Swim Reservations' on Building Updates. It may differ from the first. Not read: I did not try it after the other Google Sheet was denied."
+   "why": "A second, different Pool Lane Schedule link on the building-updates page (Lap Swim Reservations row). Not opened after access to the other Google Sheet was denied, so its contents and currency are unknown."
   }
  ]
 }

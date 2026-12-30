@@ -99,132 +99,92 @@
    ],
    "not_applied": [
     {
-     "quote": "Holiday Hours Mon - Thu: 5 am - 12 am Fri: 5 am - 11 pm Sat - Sun: 7 am - 8 pm",
+     "quote": "Holiday Hours Holiday Hours Mon - Thu: 5 am - 12 am Fri: 5 am - 11 pm Sat - Sun: 7 am - 8 pm",
      "source": "fillmore",
-     "reason": "Headed Holiday Hours but gives no dates and repeats the regular hours, so it is not a dated change."
+     "reason": "Headed 'Holiday Hours' but gives no date and repeats the regular hours. The dated New Year hours on the updates page are used instead."
     },
     {
      "quote": "Labor Day Hours Monday, September 1st Embarcadero: CLOSED All Other Gyms: 7 am - 8 pm **No Group Fitness Classes",
      "source": "gym-and-facilities-updates",
-     "reason": "Past date; also concerns group classes."
+     "reason": "Past holiday notice."
     },
     {
      "quote": "EXTENDED Hours See our Locations for our Extended Summer Hours in Marin, Castro, Fillmore, & SOMA.",
      "source": "gym-and-facilities-updates",
-     "reason": "Old summer notice with no dates or times."
+     "reason": "Undated summer notice that gives no times. It is not current in December."
     },
     {
-     "quote": "Labor day hours - Monday, 9/7 Embarcadero CLOSED All Other Gyms 7 AM - 8 PM **Group Classes will be limited from 9/4 - 9/7. Please check the schedule.",
+     "quote": "Labor day hours - Monday, 9/7 Embarcadero CLOSED ‍All Other Gyms 7 AM - 8 PM **Group Classes will be limited from 9/4 - 9/7. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past date; class limits are not swim sessions."
+     "reason": "Past holiday notice."
     },
     {
-     "quote": "Thursday, November 26 Thanksgiving Day Embarcadero: CLOSED All Other Locations: 7 AM - 2 PM",
+     "quote": "THanksgiving Holiday Hours Updated as of 11/23/26 ‍ Thursday, November 26 Thanksgiving Day Embarcadero: CLOSED All Other Locations: 7 AM - 2 PM Friday, November 27 Black Friday Embarcadero: 7 AM - 8 PM All Other Locations: Normal Hours ‍ **Limited Group Fitness Classes 11/26 - 11/29. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past date."
+     "reason": "Past holiday notice."
     },
     {
-     "quote": "Friday, November 27 Black Friday Embarcadero: 7 AM - 8 PM All Other Locations: Normal Hours",
+     "quote": "FITNESS SF Polk (updated 12/30/26) • Parking garage is closed until further notice due to a damaged gate. The club is open. Parking is available at Fillmore, SoMa, and Embarcadero.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past date."
-    },
-    {
-     "quote": "**Limited Group Fitness Classes 11/26 - 11/29. Please check the schedule.",
-     "source": "gym-and-facilities-updates",
-     "reason": "Past dates; group classes only."
-    },
-    {
-     "quote": "Sunday, December 20 FITNESS SF Employee Holiday Party Marin, Oakland, & Polk: 7 am - 3:30 pm All Other Gyms: 7 am - 4 pm",
-     "source": "gym-and-facilities-updates",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Thursday, December 24 Christmas Eve All Gyms: 7 am - 5 pm",
-     "source": "gym-and-facilities-updates",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Friday, December 25 Christmas Day Embarcadero & Mid Market: CLOSED All Other Gyms: 10 am - 2 pm",
-     "source": "gym-and-facilities-updates",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Due to the forecasted rain this week, we’re making an important change to keep your fitness routine uninterrupted. Moving forward, all Salesforce Park classes (with the exception of Saturday's MetCon class) will now be relocated inside the FITNESS SF Transbay gym rather than the Grand Hall.",
-     "source": "gym-and-facilities-updates",
-     "reason": "Class relocation at another site; not the Fillmore pool."
+     "reason": "Polk parking garage only. It does not affect the Fillmore pool."
     },
     {
      "quote": "SOMA - Updated as of 8/1/26 The women's steam room is temporarily unavailable while we await replacement parts.",
      "source": "gym-and-facilities-updates",
-     "reason": "Another location and not a pool."
-    },
-    {
-     "quote": "FILLMORE - Updated as of 9/16/26 ‍ Locker Rooms are now OPEN.",
-     "source": "gym-and-facilities-updates",
-     "reason": "Reopening of locker rooms; no effect on hours."
+     "reason": "SOMA steam room only."
     },
     {
      "quote": "Davis Street Entry and Exit lanes will be closed following the reopening of Front Street.",
      "source": "gym-and-facilities-updates",
-     "reason": "Embarcadero parking garage, past project."
+     "reason": "Embarcadero parking garage work, dated around July and August 2026."
     },
     {
-     "quote": "August 3 – August 7: Davis Street lanes closed",
+     "quote": "Mid Market - Updated as of 04/06/26 ‍ Water will be off Wed, April 8 from 9:30 AM – 11 AM. Restrooms available in the building across the courtyard.",
      "source": "gym-and-facilities-updates",
-     "reason": "Embarcadero parking garage, past dates."
-    },
-    {
-     "quote": "Mid Market - Updated as of 04/06/26 ‍ Water will be off Wed, April 8 from 9:30 AM – 11 AM.",
-     "source": "gym-and-facilities-updates",
-     "reason": "Another location, past date."
+     "reason": "Past notice for Mid Market."
     },
     {
      "quote": "MARIN - Updated as of 1/5/26 ‍ Scheduled to reopen Monday, January 5th at 5 PM.",
      "source": "gym-and-facilities-updates",
-     "reason": "Another location, past date."
+     "reason": "Past notice for Marin."
     },
     {
-     "quote": "At times during the transition, check-in, payments, the app, or other systems may be temporarily unavailable.",
+     "quote": "Improvements are coming to the Men’s Locker Room, starting Monday, November 17th. - The space will remain open, but 1/3 of the locker room will be closed at a time for renovations.",
      "source": "gym-and-facilities-updates",
-     "reason": "July 2026 software upgrade; past and not a pool closure."
-    },
-    {
-     "quote": "Men's Locker Room - Improvements are coming to the Men’s Locker Room, starting Monday, November 17th. - The space will remain open, but 1/3 of the locker room will be closed at a time for renovations.",
-     "source": "gym-and-facilities-updates",
-     "reason": "Castro locker room, not the Fillmore pool."
+     "reason": "Castro locker room only."
     },
     {
      "quote": "Due to ongoing construction being performed by the Town of Corte Madera, the driveway near our gym’s front entrance will be temporarily closed.",
      "source": "gym-and-facilities-updates",
-     "reason": "Marin driveway, not the Fillmore pool."
+     "reason": "Corte Madera (Marin) driveway only."
     },
     {
      "quote": "**During this time, there will be limited or no use of the men's lockers until the end of the day on Friday, February 23rd.",
      "source": "gym-and-facilities-updates",
-     "reason": "Old locker notice at another location."
-    },
-    {
-     "quote": "Sauna and Steam Room will not be available for use.",
-     "source": "gym-and-facilities-updates",
-     "reason": "Old COVID-era text; not the pool."
+     "reason": "Old locker notice tied to the Corte Madera section. Not about the Fillmore pool."
     },
     {
      "quote": "Pool (Fillmore Only) We will continue to follow state and local guidelines to ensure your safety. • Open swim and lessons will be added back consistent with state and local guidelines. • Capacity restrictions will be implemented in all aquatics areas. One person per lane. • Hourly sanitation of all high touch surfaces with registered, virus-killing disinfectant. • New sanitation stations will be located within the locker rooms and pool deck. • Discontinued use of shared equipment. • Hot Tub will remain closed.",
      "source": "gym-and-facilities-updates",
-     "reason": "Undated COVID-era guidance with no times; it sits beside 2022 mask rules and the current location page lists a Hot Tub/Spa."
+     "reason": "Undated COVID-era guidance that gives no times or dates. The current Fillmore page lists a Hot Tub/Spa amenity, so this appears outdated."
     },
     {
-     "quote": "All cafes will be closed until further notice.",
+     "quote": "• All cafes will be closed until further notice.",
      "source": "gym-and-facilities-updates",
-     "reason": "Old COVID-era cafe notice; not the pool."
+     "reason": "COVID-era cafe closure, unrelated to the pool."
+    },
+    {
+     "quote": "• Sauna and Steam Room will not be available for use.",
+     "source": "gym-and-facilities-updates",
+     "reason": "COVID-era guidance, unrelated to the pool."
     }
    ],
    "uncertain": [
-    "No pool hours or drop-in swim times are printed for Fillmore. The weekly rows are building hours, so they do not guarantee that the pool or a lane is free at those times.",
-    "The location page mentions an Aqua Fit class but gives no class times, so it is unknown when the class takes up the pool.",
-    "The class schedule linked from the location page (portal.fitnesssf.com/our-classes) and the Help Center (help.fitnesssf.com) could not be checked because fetching them was denied.",
-    "The December 31 and January 1 notices print no year. They are read as 2026-12-31 and 2027-01-01, which matches the printed weekdays.",
-    "The COVID-era pool note says open swim will be added back, but no open swim times are printed."
+    "No pool hours or drop-in swim schedule (lap or family) is printed. The weekly rows are building hours only, so they do not show that the pool or a lane is available at those times, including during Aqua Fit classes.",
+    "No pool-specific hours are given for Dec 31, 2026 or Jan 1, 2027. The all-gym holiday hours are applied to the pool.",
+    "The class schedule linked from the site (https://portal.fitnesssf.com/our-classes) could not be read because fetch permission was denied. It may show when classes occupy the pool.",
+    "The help center (https://help.fitnesssf.com/) could not be read because fetch permission was denied, so any pool or holiday article there is unchecked.",
+    "The undated COVID-era section says open swim would be added back, but no current open swim times are printed."
    ]
   }
  ],
