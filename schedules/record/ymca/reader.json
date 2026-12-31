@@ -14,7 +14,7 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "Monday Letterman Pool 5:30 am – 8:30 pm",
+     "quote": "Monday 5:30 am – 9:00 pm Letterman Pool 5:30 am – 8:30 pm",
      "source": "hours"
     },
     {
@@ -23,7 +23,7 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "Tuesday Letterman Pool 5:30 am – 8:30 pm",
+     "quote": "Tuesday 5:30 am – 9:00 pm Letterman Pool 5:30 am – 8:30 pm",
      "source": "hours"
     },
     {
@@ -32,7 +32,7 @@
      "from": "05:30",
      "to": "20:30",
      "pool": null,
-     "quote": "Wednesday Letterman Pool 5:30 am – 8:30 pm",
+     "quote": "Wednesday 5:30 am – 9:00 pm Letterman Pool 5:30 am – 8:30 pm",
      "source": "hours"
     },
     {
@@ -41,7 +41,7 @@
      "from": "07:00",
      "to": "16:30",
      "pool": null,
-     "quote": "Saturday Letterman Pool 7:00 am – 4:30 pm",
+     "quote": "Saturday 7:00 am – 5:00 pm Letterman Pool 7:00 am – 4:30 pm",
      "source": "hours"
     },
     {
@@ -50,7 +50,7 @@
      "from": "07:00",
      "to": "16:30",
      "pool": null,
-     "quote": "Sunday Letterman Pool 7:00 am – 4:30 pm",
+     "quote": "Sunday 7:00 am – 5:00 pm Letterman Pool 7:00 am – 4:30 pm",
      "source": "hours"
     }
    ],
@@ -134,15 +134,9 @@
      "source": "presidio-community-ymca"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Letterman Aquatics Center Closure Notice: The Letterman Aquatics Center will be closed for annual facility maintenance from Saturday, 08/22/2026, through Sunday, 09/13/2026.",
-     "source": "hours",
-     "reason": "The closure is past."
-    }
-   ],
+   "not_applied": [],
    "uncertain": [
-    "Thursday and Friday: hours lists Letterman Pool 7:00 am – 1:30 pm, while presidio-community-ymca and letterman-pool-gym list 5:30 am – 8:30 pm. The regular hours cannot be resolved."
+    "Thursday and Friday pool hours conflict: hours lists 7:00 am–1:30 pm, while presidio-community-ymca lists 5:30 am–8:30 pm. Neither weekday is included."
    ]
   },
   {
@@ -297,45 +291,9 @@
      "source": "stonestown-family-ymca"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "ANNEX HOURS … Thursday, December 31 (New Year’s Eve) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    },
-    {
-     "quote": "ANNEX HOURS … Friday, January 1 (New Year’s Day) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    },
-    {
-     "quote": "ANNEX HOURS … Monday, January 18 (Martin Luther King Jr. Day) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    },
-    {
-     "quote": "ANNEX HOURS … Saturday, February 6 (Lunar New Year) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    },
-    {
-     "quote": "ANNEX HOURS … Sunday, March 28 (Easter Sunday) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    },
-    {
-     "quote": "ANNEX HOURS … Monday, May 31 (Memorial Day) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    },
-    {
-     "quote": "ANNEX HOURS … Saturday, June 19 (Juneteenth) CLOSED",
-     "source": "stonestown-family-ymca",
-     "reason": "The annex is separate from the pool facility."
-    }
-   ],
+   "not_applied": [],
    "uncertain": [
-    "The supplied text does not print a drop-in pool schedule or regular pool hours. Facility hours do not establish when swimming is available."
+    "Facility hours do not establish the hours when the pool is available."
    ]
   },
   {
@@ -346,15 +304,6 @@
     "end": null
    },
    "weekly": [
-    {
-     "day": "thursday",
-     "program": "access",
-     "from": "06:00",
-     "to": "20:30",
-     "pool": null,
-     "quote": "Thursday 5:30 am – 9:00 pm … Pool Hours Opens 30 min after, closes 30 min before facility.",
-     "source": "embarcadero-ymca"
-    },
     {
      "day": "friday",
      "program": "access",
@@ -382,17 +331,6 @@
     }
    ],
    "changes": [
-    {
-     "start_date": "2026-12-28",
-     "end_date": "2027-01-03",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Pool Closed December 28 – January 3",
-     "source": "embarcadero-ymca"
-    },
     {
      "start_date": "2026-12-28",
      "end_date": "2027-01-03",
@@ -475,22 +413,22 @@
     {
      "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
      "source": "embarcadero-ymca",
-     "reason": "The pool is closed for maintenance that day."
+     "reason": "Pool maintenance closure overrides these hours."
     },
     {
      "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Closes at 3:30 p.m.",
      "source": "embarcadero-ymca",
-     "reason": "The pool is closed for maintenance that day."
+     "reason": "Pool maintenance closure overrides these hours."
     },
     {
-     "quote": "ANNUAL MAINTENANCE Fitness Floor Closed Jan. 11 – Jan. 17",
+     "quote": "Fitness Floor Closed Jan. 11 – Jan. 17",
      "source": "embarcadero-ymca",
-     "reason": "The notice closes the fitness floor, not the pool or building."
+     "reason": "The notice concerns the fitness floor, not the pool."
     }
    ],
    "uncertain": [
-    "Monday through Wednesday: hours says the pool is closed, while the branch page gives an offset from facility hours. The listed closures may reflect the December 28–January 3 maintenance period; regular hours are unclear.",
-    "Thursday and Friday: the branch offset gives 6:00 am – 8:30 pm, within the explicit 5:30 am – 8:30 pm in hours. Saturday: the offset gives 7:30 am – 4:30 pm, within the explicit 7:00 am – 4:30 pm."
+    "Monday through Thursday: hours says the pool is closed, while embarcadero-ymca gives an opening offset from facility hours. The closure may reflect the maintenance week; usual hours are unclear.",
+    "Friday and Saturday: the offset-derived intervals are within the explicit pool hours on hours, which start 30 minutes earlier."
    ]
   },
   {
@@ -690,15 +628,9 @@
      "source": "chinatown-ymca"
     }
    ],
-   "not_applied": [
-    {
-     "quote": "Friday, January 1 (New Year’s Day) Pool Hours: 8:00 a.m. – 1:30 p.m.",
-     "source": "chinatown-ymca",
-     "reason": "The facility does not open until 10:00 a.m.; the earlier pool opening cannot apply."
-    }
-   ],
+   "not_applied": [],
    "uncertain": [
-    "January 1: the page lists pool hours beginning at 8:00 a.m. but facility hours beginning at 10:00 a.m.; the pool cannot open before the facility."
+    "January 1: printed pool hours begin at 8:00 am, but the facility opens at 10:00 am; the reported interval is limited to when both are open."
    ]
   }
  ],

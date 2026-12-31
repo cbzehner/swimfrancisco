@@ -9,39 +9,12 @@
    },
    "weekly": [
     {
-     "day": "monday",
-     "program": "access",
-     "from": "05:00",
-     "to": "22:00",
-     "pool": null,
-     "quote": "Monday 5:00am – 10:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "tuesday",
-     "program": "access",
-     "from": "05:00",
-     "to": "22:00",
-     "pool": null,
-     "quote": "Tuesday 5:00am – 10:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "wednesday",
-     "program": "access",
-     "from": "05:00",
-     "to": "22:00",
-     "pool": null,
-     "quote": "Today 5:00am – 10:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
      "day": "thursday",
      "program": "access",
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "Thursday 5:00am – 10:00pm",
+     "quote": "Today 5:00am – 10:00pm",
      "source": "sportsclubsanfrancisco"
     },
     {
@@ -70,17 +43,43 @@
      "pool": null,
      "quote": "Sunday 7:00am – 7:00pm",
      "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Monday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Tuesday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Wednesday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
     }
    ],
    "closed_days": [],
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "Only building hours are printed. No pool hours, lap swim times or rule for when the pool opens or closes relative to the building are given, so these rows are not swim sessions.",
-    "Wednesday comes from the row labelled 'Today' (2026-12-30, not a holiday, with no special hours stated).",
-    "No holiday hours are printed for Thursday 2026-12-31 (New Year's Eve) or Friday 2027-01-01 (New Year's Day). The listed Thursday 5:00am – 10:00pm and Friday 5:00am – 9:00pm may be the usual week and not reflect holiday hours; check with the club at (415) 633-3900.",
-    "The page also prints 9:00am – 8:00pm weekdays and 9:00am – 5:00pm weekends in a closed section. These appear to be spa hours (the page has a separate 'SPA HOURS' heading), so they were not used.",
-    "No schedule start or end dates are printed."
+    "The source prints only building hours. It gives no pool hours, swim sessions or rule offsetting pool hours from building hours, so these rows do not confirm when the pool itself is open.",
+    "Thursday comes from the 'Today' row, read as Thursday 2026-12-31. It is New Year's Eve, and the page states no special hours for it.",
+    "Friday 2027-01-01 is New Year's Day. The page shows 'Friday 5:00am – 9:00pm' without saying whether these are holiday or usual Friday hours, so no dated change was recorded. Check with the club at (415) 633-3900.",
+    "The collapsed list showing Monday–Friday 9:00am – 8:00pm and Saturday–Sunday 9:00am – 5:00pm has no label in the saved text. It appears to be spa hours (the page has a 'SPA HOURS' heading) and was not used."
    ]
   }
  ],

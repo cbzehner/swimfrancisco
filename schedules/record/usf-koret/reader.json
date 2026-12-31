@@ -75,7 +75,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-30",
+     "start_date": "2026-10-02",
      "end_date": "2026-12-31",
      "effect": "closed",
      "program": null,
@@ -86,7 +86,7 @@
      "source": "building-updates"
     },
     {
-     "start_date": "2026-12-30",
+     "start_date": "2026-12-21",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -97,7 +97,7 @@
      "source": "koret"
     },
     {
-     "start_date": "2026-12-30",
+     "start_date": "2026-12-21",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -153,17 +153,6 @@
     },
     {
      "start_date": "2027-01-18",
-     "end_date": "2027-01-18",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Martin Luther King Jr. Day Monday, 1/18 CLOSED",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-01-19",
      "end_date": "2027-01-22",
      "effect": "hours",
      "program": null,
@@ -171,6 +160,17 @@
      "to": "19:00",
      "pool": null,
      "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-18",
+     "end_date": "2027-01-18",
+     "effect": "closed",
+     "program": null,
+     "from": null,
+     "to": null,
+     "pool": null,
+     "quote": "Martin Luther King Jr. Day Monday, 1/18 CLOSED",
      "source": "hours"
     },
     {
@@ -193,17 +193,6 @@
      "to": "19:00",
      "pool": null,
      "quote": "President's Day Monday, 2/15 7:00 a.m. - 7:00 p.m.",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-03-13",
-     "end_date": "2027-03-13",
-     "effect": "hours",
-     "program": null,
-     "from": "06:00",
-     "to": "20:00",
-     "pool": null,
-     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
      "source": "hours"
     },
     {
@@ -343,18 +332,18 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "The notice does not give dates; the dated pool closure is recorded from building-updates."
+     "reason": "The notice gives no dates, so its duration cannot be established."
     },
     {
-     "quote": "All facilities are subject to availability. Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
-     "source": "facilities",
-     "reason": "No specific closure dates are supplied."
+     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
+     "source": "hours",
+     "reason": "March 13, 2027 is Saturday, and the separate weekend notice gives different hours. The intended date is unclear."
     }
    ],
    "uncertain": [
-    "On 2027-03-13, hours gives conflicting spring break building hours: 06:00–20:00 and 10:00–17:00. The first notice calls March 13 Friday, but it is Saturday.",
-    "The special hours on the hours page are building hours; specific pool hours on those dates are not stated.",
-    "Lap lanes are said to be open during all pool hours, with limited availability, but no separately timed lap swim schedule is printed."
+    "Lap lanes are stated to be open during all pool hours, subject to lane availability, but no timed drop-in lap sessions are printed.",
+    "The hours page gives conflicting building hours for March 13, 2027: 6:00 a.m.–8:00 p.m. labeled Friday and 10:00 a.m.–5:00 p.m. labeled Saturday.",
+    "Special building hours do not specify pool hours; the listed changes apply the building hours to the pool as instructed."
    ]
   }
  ],

@@ -2,16 +2,80 @@
  "pools": [
   {
    "pool": "ucsf-millberry",
-   "basis": "unknown",
+   "basis": "facility_hours",
    "window": {
     "start": null,
     "end": null
    },
-   "weekly": [],
+   "weekly": [
+    {
+     "day": "monday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Facility Hours: Monday-Friday, 6:00 am-9:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    },
+    {
+     "day": "tuesday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Facility Hours: Monday-Friday, 6:00 am-9:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    },
+    {
+     "day": "wednesday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Facility Hours: Monday-Friday, 6:00 am-9:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Facility Hours: Monday-Friday, 6:00 am-9:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    },
+    {
+     "day": "friday",
+     "program": "access",
+     "from": "06:00",
+     "to": "21:00",
+     "pool": null,
+     "quote": "Facility Hours: Monday-Friday, 6:00 am-9:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "08:00",
+     "to": "16:00",
+     "pool": null,
+     "quote": "Saturday-Sunday, 8:00 am-4:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "08:00",
+     "to": "16:00",
+     "pool": null,
+     "quote": "Saturday-Sunday, 8:00 am-4:00 pm",
+     "source": "millberry-fitness-center-ucsf-parnassus"
+    }
+   ],
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-27",
+     "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "hours",
      "program": null,
@@ -201,12 +265,12 @@
     {
      "quote": "February 16 (Presidents Day): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "March 27 (Cesar Chavez Holiday): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "May 25 (Memorial Day): Closed",
@@ -216,7 +280,7 @@
     {
      "quote": "June 19 (Juneteenth): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "July 3 (Independence Day UCSF recognized): 6:00 am-2:00 pm",
@@ -236,7 +300,7 @@
     {
      "quote": "November 11 (Veterans Day): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "November 26 (Thanksgiving Day): Closed",
@@ -251,7 +315,7 @@
     {
      "quote": "December 21-23 (Winter Holiday): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past dates; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "December 24 (Christmas Eve): Closed",
@@ -262,36 +326,6 @@
      "quote": "December 25 (Christmas Day): Closed",
      "source": "2026-fitness-and-recreation-holiday-schedule",
      "reason": "Past date."
-    },
-    {
-     "quote": "December 24 (Christmas Eve): Closed",
-     "source": "winter-holiday-hours",
-     "reason": "2025 notice; past date."
-    },
-    {
-     "quote": "December 25 (Christmas Day): Closed",
-     "source": "winter-holiday-hours",
-     "reason": "2025 notice; past date."
-    },
-    {
-     "quote": "December 26-31(Winter Holiday): 8:00 am-2:00 pm",
-     "source": "winter-holiday-hours",
-     "reason": "2025 notice; past dates."
-    },
-    {
-     "quote": "January 1, 2026 (New Year's Day): Closed",
-     "source": "winter-holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "January 2, 2026: Regular hours, 6:00 am-9:00 pm",
-     "source": "winter-holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Member Services will be closed from December 24, 2025, to January 1, 2026, and will reopen on Friday, January 2, 2026.",
-     "source": "winter-holiday-hours",
-     "reason": "Past, and concerns Member Services, not the pool."
     },
     {
      "quote": "February 15 (Presidents' Day): Open Regular Hours*",
@@ -317,12 +351,42 @@
      "quote": "December 20-22 (Winter Break): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
      "reason": "Regular hours, so no change."
+    },
+    {
+     "quote": "December 24 (Christmas Eve): Closed",
+     "source": "winter-holiday-hours",
+     "reason": "2025 notice (posted December 3, 2025); past."
+    },
+    {
+     "quote": "December 25 (Christmas Day): Closed",
+     "source": "winter-holiday-hours",
+     "reason": "2025 notice; past."
+    },
+    {
+     "quote": "December 26-31(Winter Holiday): 8:00 am-2:00 pm",
+     "source": "winter-holiday-hours",
+     "reason": "2025 notice; past."
+    },
+    {
+     "quote": "January 1, 2026 (New Year's Day): Closed",
+     "source": "winter-holiday-hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "January 2, 2026: Regular hours, 6:00 am-9:00 pm",
+     "source": "winter-holiday-hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Member Services will be closed from December 24, 2025, to January 1, 2026, and will reopen on Friday, January 2, 2026.",
+     "source": "winter-holiday-hours",
+     "reason": "Past, and concerns Member Services rather than the pool."
     }
    ],
    "uncertain": [
-    "No current Millberry pool schedule or pool hours are printed. The Millberry page lists no pool among its amenities, and the Aquatics page heads its hours 'Pool Hours (Mission Bay only)'. The FAQ does give a lap count 'At Parnassus', so whether Millberry has an open pool is unclear. Confirm with the center before going to swim.",
-    "Building hours printed for Millberry are Monday-Friday 6:00 am-9:00 pm and Saturday-Sunday 8:00 am-4:00 pm. They are not reported as swim or pool hours.",
-    "The listed holiday changes are building-wide notices and do not show that a pool is open on those dates. The schedules say they are subject to change."
+    "No pool hours or swim sessions are printed for Millberry; these are building hours only and do not show when the pool is open.",
+    "The Millberry page does not list a pool among its amenities and the schedules page lists no Millberry pool schedule. The aquatics FAQ mentions lap distances at Parnassus, so whether a pool is currently open there is unconfirmed.",
+    "Holiday schedules say 'Schedule is subject to change.'"
    ]
   },
   {
@@ -400,7 +464,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-27",
+     "start_date": "2026-12-31",
      "end_date": "2026-12-31",
      "effect": "hours",
      "program": null,
@@ -590,12 +654,12 @@
     {
      "quote": "February 16 (Presidents Day): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "March 27 (Cesar Chavez Holiday): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "May 25 (Memorial Day): Closed",
@@ -605,7 +669,7 @@
     {
      "quote": "June 19 (Juneteenth): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "July 3 (Independence Day UCSF recognized): 6:00 am-2:00 pm",
@@ -625,7 +689,7 @@
     {
      "quote": "November 11 (Veterans Day): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past date; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "November 26 (Thanksgiving Day): Closed",
@@ -640,7 +704,7 @@
     {
      "quote": "December 21-23 (Winter Holiday): Open Regular Hours",
      "source": "2026-fitness-and-recreation-holiday-schedule",
-     "reason": "Past dates; regular hours."
+     "reason": "Past date."
     },
     {
      "quote": "December 24 (Christmas Eve): Closed",
@@ -651,36 +715,6 @@
      "quote": "December 25 (Christmas Day): Closed",
      "source": "2026-fitness-and-recreation-holiday-schedule",
      "reason": "Past date."
-    },
-    {
-     "quote": "December 24 (Christmas Eve): Closed",
-     "source": "winter-holiday-hours",
-     "reason": "2025 notice; past date."
-    },
-    {
-     "quote": "December 25 (Christmas Day): Closed",
-     "source": "winter-holiday-hours",
-     "reason": "2025 notice; past date."
-    },
-    {
-     "quote": "December 26-31(Winter Holiday): 8:00 am-2:00 pm",
-     "source": "winter-holiday-hours",
-     "reason": "2025 notice; past dates."
-    },
-    {
-     "quote": "January 1, 2026 (New Year's Day): Closed",
-     "source": "winter-holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "January 2, 2026: Regular hours, 6:00 am-9:00 pm",
-     "source": "winter-holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Member Services will be closed from December 24, 2025, to January 1, 2026, and will reopen on Friday, January 2, 2026.",
-     "source": "winter-holiday-hours",
-     "reason": "Past, and concerns Member Services, not the pool."
     },
     {
      "quote": "February 15 (Presidents' Day): Open Regular Hours*",
@@ -706,21 +740,45 @@
      "quote": "December 20-22 (Winter Break): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
      "reason": "Regular hours, so no change."
+    },
+    {
+     "quote": "December 24 (Christmas Eve): Closed",
+     "source": "winter-holiday-hours",
+     "reason": "2025 notice (posted December 3, 2025); past."
+    },
+    {
+     "quote": "December 25 (Christmas Day): Closed",
+     "source": "winter-holiday-hours",
+     "reason": "2025 notice; past."
+    },
+    {
+     "quote": "December 26-31(Winter Holiday): 8:00 am-2:00 pm",
+     "source": "winter-holiday-hours",
+     "reason": "2025 notice; past."
+    },
+    {
+     "quote": "January 1, 2026 (New Year's Day): Closed",
+     "source": "winter-holiday-hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "January 2, 2026: Regular hours, 6:00 am-9:00 pm",
+     "source": "winter-holiday-hours",
+     "reason": "Past date."
+    },
+    {
+     "quote": "Member Services will be closed from December 24, 2025, to January 1, 2026, and will reopen on Friday, January 2, 2026.",
+     "source": "winter-holiday-hours",
+     "reason": "Past, and concerns Member Services rather than the pool."
     }
    ],
    "uncertain": [
-    "The indoor and outdoor pool schedules are linked from the Aquatics and Schedules pages but were not among the saved pages, and I could not retrieve them. Lap and family swim session times are therefore unknown.",
-    "The pool hours are 'subject to change availability around swim lessons'. The wording does not make clear whether this applies only to weekends, and no lesson times are given.",
-    "Holiday hours of 8:00 am-2:00 pm are building hours. On weekdays, including December 28-31, 2026, the usual pool opening is 10:00 am, so the pool may not open at 8:00. It may also close before 2:00 pm (the usual pool closing is 30 minutes before the building's).",
-    "Family Swim is described as allowed in the indoor pool's 2.5 foot area 'at all hours when there is no aquatic programming', but no times are printed. The FAQ also calls family swim 'a designated time'.",
-    "The holiday schedules say they are subject to change."
+    "2026-12-31 and other special-hours dates: the holiday schedules give building hours, not pool hours. The pool may open later or close earlier than 8:00 am-2:00 pm.",
+    "The schedules page names separate indoor and outdoor pool schedules, but their contents were not available, so lap and family swim session times are unknown.",
+    "Family swim: children may use the 2.5 foot area of the indoor pool when there is no aquatic programming, but no times are printed.",
+    "Saturday and Sunday pool hours are 'subject to change availability around swim lessons'."
    ]
   }
  ],
- "other_pages": [
-  {
-   "url": "https://campuslifeserviceshome.ucsf.edu/fitness-and-recreation/news/winter-holiday-hours",
-   "why": "May concern winter holiday hours. It returned only \"Loading...\", so its year and contents are unknown."
-  }
- ]
+ "other_pages": []
 }

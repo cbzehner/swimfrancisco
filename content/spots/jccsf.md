@@ -17,6 +17,186 @@ payment_model = "membership"
 access_notes = [ "Check the current lap-lane schedule before going; peak time is listed as 4:00–7:00 pm daily." ]
 access_summary = "Gallanter Family Aquatics Center access is tied to JCCSF Fitness Center membership. The official aquatics page lists lap-pool access for members and member pricing for swim school."
 
+[[extra.schedules]]
+effective_start = "2027-01-01"
+effective_end = "2027-01-13"
+schedule_basis = "swim_schedule"
+last_verified_at = "2026-12-31"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
+start = "07:00"
+end = "08:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "lap_swim"
+start = "07:00"
+end = "18:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "sunday"
+type = "family_swim"
+start = "14:00"
+end = "18:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "monday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "monday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "monday"
+type = "family_swim"
+start = "13:30"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "family_swim"
+start = "05:30"
+end = "11:30"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "tuesday"
+type = "family_swim"
+start = "14:00"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "wednesday"
+type = "family_swim"
+start = "13:30"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "thursday"
+type = "family_swim"
+start = "14:00"
+end = "21:45"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "05:30"
+end = "12:00"
+pool = "rec"
+excluded_dates = [ "2027-01-01" ]
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "lap_swim"
+start = "05:30"
+end = "21:45"
+pool = "lap"
+excluded_dates = [ "2027-01-01" ]
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "07:00"
+end = "12:00"
+pool = "rec"
+excluded_dates = [ "2027-01-08" ]
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "lap_swim"
+start = "07:00"
+end = "15:00"
+pool = "lap"
+excluded_dates = [ "2027-01-08" ]
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "13:30"
+end = "21:45"
+pool = "rec"
+excluded_dates = [ "2027-01-01" ]
+
+[[extra.schedules.sessions]]
+day = "friday"
+type = "family_swim"
+start = "13:30"
+end = "15:00"
+pool = "rec"
+excluded_dates = [ "2027-01-08" ]
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "07:00"
+end = "08:00"
+pool = "rec"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "lap_swim"
+start = "07:00"
+end = "18:45"
+pool = "lap"
+
+[[extra.schedules.sessions]]
+day = "saturday"
+type = "family_swim"
+start = "14:00"
+end = "18:45"
+pool = "rec"
+
 [[extra.pricing]]
 label = "Fitness Center member"
 price = "Included"

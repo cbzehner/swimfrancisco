@@ -1,43 +1,5 @@
 {
- "south-end": {
-  "hours": {
-   "checked": "2026-12-25",
-   "through": "2027-01-07",
-   "open": [
-    {
-     "days": [
-      "tuesday",
-      "thursday",
-      "saturday"
-     ],
-     "from": "09:00",
-     "to": "18:00"
-    }
-   ],
-   "closed_on_holidays": false,
-   "exceptions": []
-  },
-  "fees": {
-   "checked": "2026-12-25",
-   "through": "2027-01-07",
-   "prices": [
-    {
-     "who": "day_use",
-     "age_min": null,
-     "age_max": null,
-     "how": "cash_or_check",
-     "cents": 1200
-    },
-    {
-     "who": "day_use",
-     "age_min": null,
-     "age_max": null,
-     "how": "square",
-     "cents": 1300
-    }
-   ]
-  }
- },
+ "south-end": {},
  "dolphin-club": {
   "hours": {
    "checked": "2026-12-25",

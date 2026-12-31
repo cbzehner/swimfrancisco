@@ -88,38 +88,14 @@
    ],
    "not_applied": [
     {
-     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Friday, December 25 - CLOSED",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "The usual Friday opening time is 5 a.m.; no change to the printed Friday hours."
+     "reason": "Reopening at the usual Friday time does not change the printed weekly hours."
     }
    ],
    "uncertain": [
-    "The holiday page says some gyms have alternate hours; it does not confirm Potrero's holiday hours."
+    "The December 31 holiday notice says most locations follow these hours and some have alternate hours; confirm with the gym.",
+    "The page prints gym hours, not separate pool hours."
    ]
   },
   {
@@ -210,39 +186,15 @@
    ],
    "not_applied": [
     {
-     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Friday, December 25 - CLOSED",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
-     "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
-     "source": "holiday-hours",
-     "reason": "Past date."
-    },
-    {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "The page does not establish which reopening rule applies to Ocean."
+     "reason": "The applicable reopening time is unclear because the usual Friday hours begin at midnight and the page does not identify Ocean as a 24/7 club."
     }
    ],
    "uncertain": [
-    "On January 1, Ocean's reopening time is unclear: its usual Friday hours start at midnight, but the holiday page gives 5 a.m. for a 24/7 club and does not identify Ocean's classification.",
-    "The holiday page says some gyms have alternate hours; it does not confirm Ocean's holiday hours."
+    "The December 31 holiday notice says most locations follow these hours and some have alternate hours; confirm with the gym.",
+    "The January 1 reopening time is unclear.",
+    "The page prints gym hours, not separate pool hours."
    ]
   }
  ],
