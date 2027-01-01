@@ -2,8 +2,8 @@
  "south-end": {},
  "dolphin-club": {
   "hours": {
-   "checked": "2026-12-25",
-   "through": "2027-01-07",
+   "checked": "2027-01-01",
+   "through": "2027-01-14",
    "open": [
     {
      "days": [
@@ -16,13 +16,11 @@
     }
    ],
    "closed_on_holidays": true,
-   "exceptions": [
-    "2026-12-25"
-   ]
+   "exceptions": []
   },
   "fees": {
-   "checked": "2026-12-25",
-   "through": "2027-01-07",
+   "checked": "2027-01-01",
+   "through": "2027-01-14",
    "prices": [
     {
      "who": "day_use",
@@ -43,8 +41,8 @@
  },
  "city-pools": {
   "fees": {
-   "checked": "2026-12-25",
-   "through": "2027-01-07",
+   "checked": "2027-01-01",
+   "through": "2027-01-14",
    "prices": [
     {
      "who": "child",
@@ -77,8 +75,8 @@
    ]
   },
   "payment": {
-   "checked": "2026-12-25",
-   "through": "2027-01-07",
+   "checked": "2027-01-01",
+   "through": "2027-01-14",
    "how": [
     "card",
     "exact_cash"

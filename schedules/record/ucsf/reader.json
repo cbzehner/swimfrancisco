@@ -75,14 +75,14 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
      "program": null,
-     "from": "08:00",
-     "to": "14:00",
+     "from": null,
+     "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2026 holiday schedule listed below: … December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+     "quote": "January 1 (2027 New Year's Day): Closed",
      "source": "2026-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -93,18 +93,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2026 holiday schedule listed below: … January 1 (2027 New Year's Day): Closed",
-     "source": "2026-fitness-and-recreation-holiday-schedule"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … January 1 (2027 New Year's Day): Closed",
+     "quote": "January 1 (2027 New Year's Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -115,7 +104,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … January 18 (MLK Jr. Holiday): 8:00 am-2:00 pm",
+     "quote": "January 18 (MLK Jr. Holiday): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -126,7 +115,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … May 31 (Memorial Day): Closed",
+     "quote": "May 31 (Memorial Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -137,7 +126,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … July 4 (Independence Day): Closed",
+     "quote": "July 4 (Independence Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -148,7 +137,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … July 5 (Independence Day UCSF recognized): 8:00 am-2:00 pm",
+     "quote": "July 5 (Independence Day UCSF recognized): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -159,7 +148,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … September 6 (Labor Day): Closed",
+     "quote": "September 6 (Labor Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -170,7 +159,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … November 25 (Thanksgiving Day): Closed",
+     "quote": "November 25 (Thanksgiving Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -181,7 +170,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … November 26 (Post-Thanksgiving Day): 8:00 am-2:00 pm",
+     "quote": "November 26 (Post-Thanksgiving Day): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -192,7 +181,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 23 (Winter Holiday): 8:00 am-2:00 pm",
+     "quote": "December 23 (Winter Holiday): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -203,7 +192,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 24 (Christmas Eve): Closed",
+     "quote": "December 24 (Christmas Eve): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -214,7 +203,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 25 (Christmas Day): Closed",
+     "quote": "December 25 (Christmas Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -225,7 +214,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 26-30 (Winter Break): 8:00 am-2:00 pm",
+     "quote": "December 26-30 (Winter Break): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -236,7 +225,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 31 (New Year's Eve): 8:00 am-2:00 pm",
+     "quote": "December 31 (New Year's Eve): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -247,7 +236,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … January 1 (2028 New Year's Day): Closed",
+     "quote": "January 1 (2028 New Year's Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     }
    ],
@@ -255,36 +244,31 @@
     {
      "quote": "February 15 (Presidents' Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "March 26 (Farmworkers Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "June 18 (Juneteenth): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "November 11 (Veterans Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "December 20-22 (Winter Break): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
-    },
-    {
-     "quote": "Member Services will be closed from December 24, 2025, to January 1, 2026, and will reopen on Friday, January 2, 2026.",
-     "source": "winter-holiday-hours",
-     "reason": "Past notice for member services."
+     "reason": "Regular hours."
     }
    ],
    "uncertain": [
-    "The supplied text gives building hours but no current Millberry pool schedule or pool hours."
+    "No current Millberry pool-specific hours or timed swim sessions are printed in the supplied text."
    ]
   },
   {
@@ -362,14 +346,14 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
+     "start_date": "2027-01-01",
+     "end_date": "2027-01-01",
+     "effect": "closed",
      "program": null,
-     "from": "08:00",
-     "to": "14:00",
+     "from": null,
+     "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2026 holiday schedule listed below: … December 26-31 (Winter Holiday): 8:00 am-2:00 pm",
+     "quote": "January 1 (2027 New Year's Day): Closed",
      "source": "2026-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -380,18 +364,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2026 holiday schedule listed below: … January 1 (2027 New Year's Day): Closed",
-     "source": "2026-fitness-and-recreation-holiday-schedule"
-    },
-    {
-     "start_date": "2027-01-01",
-     "end_date": "2027-01-01",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … January 1 (2027 New Year's Day): Closed",
+     "quote": "January 1 (2027 New Year's Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -402,7 +375,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … January 18 (MLK Jr. Holiday): 8:00 am-2:00 pm",
+     "quote": "January 18 (MLK Jr. Holiday): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -413,7 +386,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … May 31 (Memorial Day): Closed",
+     "quote": "May 31 (Memorial Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -424,7 +397,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … July 4 (Independence Day): Closed",
+     "quote": "July 4 (Independence Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -435,7 +408,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … July 5 (Independence Day UCSF recognized): 8:00 am-2:00 pm",
+     "quote": "July 5 (Independence Day UCSF recognized): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -446,7 +419,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … September 6 (Labor Day): Closed",
+     "quote": "September 6 (Labor Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -457,7 +430,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … November 25 (Thanksgiving Day): Closed",
+     "quote": "November 25 (Thanksgiving Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -468,7 +441,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … November 26 (Post-Thanksgiving Day): 8:00 am-2:00 pm",
+     "quote": "November 26 (Post-Thanksgiving Day): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -479,7 +452,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 23 (Winter Holiday): 8:00 am-2:00 pm",
+     "quote": "December 23 (Winter Holiday): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -490,7 +463,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 24 (Christmas Eve): Closed",
+     "quote": "December 24 (Christmas Eve): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -501,7 +474,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 25 (Christmas Day): Closed",
+     "quote": "December 25 (Christmas Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -512,7 +485,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 26-30 (Winter Break): 8:00 am-2:00 pm",
+     "quote": "December 26-30 (Winter Break): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -523,7 +496,7 @@
      "from": "08:00",
      "to": "14:00",
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … December 31 (New Year's Eve): 8:00 am-2:00 pm",
+     "quote": "December 31 (New Year's Eve): 8:00 am-2:00 pm",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     },
     {
@@ -534,7 +507,7 @@
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "UCSF Fitness and Recreation Centers are observing the 2027 holiday schedule listed below: … January 1 (2028 New Year's Day): Closed",
+     "quote": "January 1 (2028 New Year's Day): Closed",
      "source": "2027-fitness-and-recreation-holiday-schedule"
     }
    ],
@@ -542,38 +515,33 @@
     {
      "quote": "February 15 (Presidents' Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "March 26 (Farmworkers Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "June 18 (Juneteenth): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "November 11 (Veterans Day): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
+     "reason": "Regular hours."
     },
     {
      "quote": "December 20-22 (Winter Break): Open Regular Hours*",
      "source": "2027-fitness-and-recreation-holiday-schedule",
-     "reason": "Regular hours; no change."
-    },
-    {
-     "quote": "Member Services will be closed from December 24, 2025, to January 1, 2026, and will reopen on Friday, January 2, 2026.",
-     "source": "winter-holiday-hours",
-     "reason": "Past notice for member services."
+     "reason": "Regular hours."
     }
    ],
    "uncertain": [
-    "The supplied text refers to indoor and outdoor pool schedules, but their timetable contents were not available here.",
-    "Family swim is allowed in the indoor pool when there is no aquatic programming, but exact times are not printed in the family-swim text.",
-    "The holiday notices give building hours; actual pool hours on those dates may be narrower."
+    "Family Swim is available in the indoor pool when there is no aquatic programming, but the supplied text does not specify its session times.",
+    "The holiday hours are fitness center hours; pool-specific holiday hours are not stated.",
+    "The referenced indoor and outdoor pool schedule images were not available in the supplied text."
    ]
   }
  ],

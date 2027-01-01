@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "06:00",
-     "to": "17:00",
-     "pool": null,
-     "quote": "New Year's Eve (Thu, Dec 31): 6:00 am - 5:00 pm",
-     "source": "thegateway"
-    },
-    {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
      "effect": "hours",
@@ -101,18 +90,23 @@
     {
      "quote": "Christmas Eve (Thu, Dec 24): 6:00 am - 2:00 pm",
      "source": "thegateway",
-     "reason": "The date is before today (2026-12-28)."
+     "reason": "Date (2026-12-24) is before today."
     },
     {
      "quote": "Christmas Day (Fri, Dec 25): CLOSED",
      "source": "thegateway",
-     "reason": "The date is before today (2026-12-28)."
+     "reason": "Date (2026-12-25) is before today."
+    },
+    {
+     "quote": "New Year's Eve (Thu, Dec 31): 6:00 am - 5:00 pm",
+     "source": "thegateway",
+     "reason": "Date (2026-12-31) is before today."
     }
    ],
    "uncertain": [
-    "The page prints only club hours. It gives no pool hours, lap swim or family swim times, so the two heated pools may not be open for all of the listed hours.",
-    "The page does not say whether the two pools differ in hours or access.",
-    "A fetch of the live club page on 2026-12-28 (Monday) reported an 'Open today' banner of 5:00 am – 9:00 pm. This conflicts with the saved page's 6:00 am – 9:00 pm banner and the printed Monday hours of 6:00 am - 9:00 pm, which are used here."
+    "No drop-in swim schedule or separate pool hours are printed. The weekly rows and the 2027-01-01 hours are building hours, so lap and family swim times are unknown.",
+    "The page mentions two heated pools but gives no hours or names for either one.",
+    "A live fetch of the club page on 2027-01-01 showed 'OPEN TODAY 5:00 am – 9:00 pm'. The saved copy shows 6:00 am – 9:00 pm. Both differ from the New Year's Day (Fri, Jan 1) hours of 7:00 am - 8:00 pm, which were used for that date."
    ]
   }
  ],

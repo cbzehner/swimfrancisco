@@ -75,18 +75,7 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-10-02",
-     "end_date": "2026-12-31",
-     "effect": "closed",
-     "program": null,
-     "from": null,
-     "to": null,
-     "pool": null,
-     "quote": "Pool Pool Lane Schedule Pool Closure 10/2/26 - 12/31/26",
-     "source": "building-updates"
-    },
-    {
-     "start_date": "2026-12-21",
+     "start_date": "2027-01-01",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -97,7 +86,7 @@
      "source": "koret"
     },
     {
-     "start_date": "2026-12-21",
+     "start_date": "2027-01-01",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -153,17 +142,6 @@
     },
     {
      "start_date": "2027-01-18",
-     "end_date": "2027-01-22",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
-     "source": "hours"
-    },
-    {
-     "start_date": "2027-01-18",
      "end_date": "2027-01-18",
      "effect": "closed",
      "program": null,
@@ -171,6 +149,17 @@
      "to": null,
      "pool": null,
      "quote": "Martin Luther King Jr. Day Monday, 1/18 CLOSED",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-01-19",
+     "end_date": "2027-01-22",
+     "effect": "hours",
+     "program": null,
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "January Intersession 2027 (Weekdays) Monday, 1/4 - Sunday, 1/24 Weekdays 7:00 a.m. - 7:00 p.m..",
      "source": "hours"
     },
     {
@@ -193,6 +182,17 @@
      "to": "19:00",
      "pool": null,
      "quote": "President's Day Monday, 2/15 7:00 a.m. - 7:00 p.m.",
+     "source": "hours"
+    },
+    {
+     "start_date": "2027-03-13",
+     "end_date": "2027-03-13",
+     "effect": "hours",
+     "program": null,
+     "from": "06:00",
+     "to": "20:00",
+     "pool": null,
+     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
      "source": "hours"
     },
     {
@@ -332,18 +332,24 @@
     {
      "quote": "*Pool CLOSED",
      "source": "koret",
-     "reason": "The notice gives no dates, so its duration cannot be established."
+     "reason": "No dates are given; its relationship to the dated winter and earlier pool closures is unclear."
     },
     {
-     "quote": "Spring Break Friday, 3/13 6:00 a.m. - 8:00 p.m.",
-     "source": "hours",
-     "reason": "March 13, 2027 is Saturday, and the separate weekend notice gives different hours. The intended date is unclear."
+     "quote": "Pool Pool Lane Schedule Pool Closure 10/2/26 - 12/31/26",
+     "source": "building-updates",
+     "reason": "The dated closure ended before today."
+    },
+    {
+     "quote": "All facilities are subject to availability. Koret Health and Recreation Center will be closed during University holidays. In addition, maintenance closures will occur throughout the year to ensure the safety, cleanliness, and quality of our facilities. (Please check with the Front Desk for specific dates and times. Hours are subject to change without further notice.)",
+     "source": "facilities",
+     "reason": "No specific dates or times are given."
     }
    ],
    "uncertain": [
-    "Lap lanes are stated to be open during all pool hours, subject to lane availability, but no timed drop-in lap sessions are printed.",
-    "The hours page gives conflicting building hours for March 13, 2027: 6:00 a.m.–8:00 p.m. labeled Friday and 10:00 a.m.–5:00 p.m. labeled Saturday.",
-    "Special building hours do not specify pool hours; the listed changes apply the building hours to the pool as instructed."
+    "The undated '*Pool CLOSED' notice on koret does not establish when the pool reopens.",
+    "On 2027-03-13, hours gives conflicting spring break hours of 06:00–20:00 and 10:00–17:00; it also labels March 13 both Friday and Saturday. March 13 is Saturday.",
+    "Special hours are building hours; the source does not specify pool hours for those dates.",
+    "Lap lanes are described as open during all pool hours, but no timed lap swim schedule is printed."
    ]
   }
  ],

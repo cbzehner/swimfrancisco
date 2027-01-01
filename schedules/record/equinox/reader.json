@@ -9,33 +9,6 @@
    },
    "weekly": [
     {
-     "day": "friday",
-     "program": "access",
-     "from": "05:00",
-     "to": "21:00",
-     "pool": null,
-     "quote": "Friday 5:00am – 9:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "saturday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Saturday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Sunday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
      "day": "monday",
      "program": "access",
      "from": "05:00",
@@ -61,13 +34,40 @@
      "pool": null,
      "quote": "Wednesday 5:00am – 10:00pm",
      "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Thursday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Saturday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Sunday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
     }
    ],
    "closed_days": [],
    "changes": [],
    "not_applied": [],
    "uncertain": [
-    "Thursday's regular hours are unclear: the page labels December 31, New Year's Eve, as Today, so its hours cannot be mapped to a regular weekday."
+    "Friday's usual hours are unclear: January 1, 2027 is a holiday, so the 'Today 5:00am – 9:00pm' entry cannot be mapped to the usual Friday schedule."
    ]
   }
  ],

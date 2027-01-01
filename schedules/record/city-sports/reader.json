@@ -50,7 +50,7 @@
      "from": "05:00",
      "to": "22:00",
      "pool": null,
-     "quote": "Fri 5:00am - 10:00pm",
+     "quote": "HOURS Fri 5:00am - 10:00pm",
      "source": "clubhome-aspx"
     },
     {
@@ -59,7 +59,7 @@
      "from": "08:00",
      "to": "20:00",
      "pool": null,
-     "quote": "Sat - Sun 8:00am - 8:00pm",
+     "quote": "HOURS Sat - Sun 8:00am - 8:00pm",
      "source": "clubhome-aspx"
     },
     {
@@ -68,23 +68,12 @@
      "from": "08:00",
      "to": "20:00",
      "pool": null,
-     "quote": "Sat - Sun 8:00am - 8:00pm",
+     "quote": "HOURS Sat - Sun 8:00am - 8:00pm",
      "source": "clubhome-aspx"
     }
    ],
    "closed_days": [],
    "changes": [
-    {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "08:00",
-     "to": "17:00",
-     "pool": null,
-     "quote": "Special Club Hours - New Years Eve DATE 12/31/2026 CLUB HOURS 8:00 AM - 5:00 PM",
-     "source": "clubhome-aspx"
-    },
     {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
@@ -99,38 +88,13 @@
    ],
    "not_applied": [
     {
-     "quote": "Cycle (Gordon) Cancelled 12/31 only1",
+     "quote": "Yoga (Kai Tu) Cancelled 1/1 only1 … Cancellation Reason(s): 1New Years Day",
      "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation."
-    },
-    {
-     "quote": "Mat Pilates (Kai Tu) Cancelled 12/31 only1",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation."
-    },
-    {
-     "quote": "Yoga (Kai Tu) Cancelled 1/1 only2",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation."
-    },
-    {
-     "quote": "Zumba® Class (John) Cancelled 12/31 only1",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation."
-    },
-    {
-     "quote": "Body Works Plus Abs (Yukari) Cancelled 12/31 only1",
-     "source": "clubhome-aspx",
-     "reason": "Fitness class cancellation."
-    },
-    {
-     "quote": "Kids Klub Hours: ( Holiday hours may vary.) Monday - Sunday Closed",
-     "source": "clubhome-aspx",
-     "reason": "Kids Klub hours do not describe the pool or the building."
+     "reason": "The cancellation concerns a class, not a public swim session."
     }
    ],
    "uncertain": [
-    "The source prints building hours but no public swim schedule or pool-specific hours."
+    "The source prints club hours but does not specify pool hours."
    ]
   }
  ],

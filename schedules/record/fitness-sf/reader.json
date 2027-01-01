@@ -75,17 +75,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "17:00",
-     "pool": null,
-     "quote": "Holiday Hours‍ Thursday, December 31 New Years Eve All Gyms: 7 am - 5 pm",
-     "source": "gym-and-facilities-updates"
-    },
-    {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
      "effect": "hours",
@@ -101,21 +90,27 @@
     {
      "quote": "Labor Day Hours Monday, September 1st Embarcadero: CLOSED All Other Gyms: 7 am - 8 pm **No Group Fitness Classes",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday notice."
+     "reason": "The dated holiday has passed."
     },
     {
-     "quote": "Labor day hours - Monday, 9/7 Embarcadero CLOSED ‍All Other Gyms 7 AM - 8 PM **Group Classes will be limited from 9/4 - 9/7. Please check the schedule.",
+     "quote": "Labor day hours - Monday, 9/7 Embarcadero CLOSED All Other Gyms 7 AM - 8 PM **Group Classes will be limited from 9/4 - 9/7. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday notice."
+     "reason": "The dated holiday has passed."
     },
     {
      "quote": "THanksgiving Holiday Hours Updated as of 11/23/26 Thursday, November 26 Thanksgiving Day Embarcadero: CLOSED All Other Locations: 7 AM - 2 PM Friday, November 27 Black Friday Embarcadero: 7 AM - 8 PM All Other Locations: Normal Hours **Limited Group Fitness Classes 11/26 - 11/29. Please check the schedule.",
      "source": "gym-and-facilities-updates",
-     "reason": "Past holiday notice."
+     "reason": "The dated holiday has passed."
+    },
+    {
+     "quote": "Thursday, December 31 New Years Eve All Gyms: 7 am - 5 pm",
+     "source": "gym-and-facilities-updates",
+     "reason": "The dated holiday has passed."
     }
    ],
    "uncertain": [
-    "The source prints facility hours but no current pool hours or drop-in swim times."
+    "The publisher does not print current pool-specific hours or a swim schedule. Facility hours do not establish that the pool is open throughout those hours.",
+    "The Fillmore page labels a link 'Holiday Hours' but gives no dates or special hours alongside it."
    ]
   }
  ],

@@ -57,17 +57,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "13:30",
-     "pool": null,
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
-     "source": "presidio-community-ymca"
-    },
-    {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
      "effect": "hours",
@@ -134,9 +123,22 @@
      "source": "presidio-community-ymca"
     }
    ],
-   "not_applied": [],
+   "not_applied": [
+    {
+     "quote": "Letterman Aquatics Center Closure Notice: The Letterman Aquatics Center will be closed for annual facility maintenance from Saturday, 08/22/2026, through Sunday, 09/13/2026.",
+     "source": "hours",
+     "reason": "The closure is in the past."
+    },
+    {
+     "quote": "Friday, June 19 (Juneteenth) 7:00 a.m. – 2:00 p.m.",
+     "source": "presidio-community-ymca",
+     "reason": "The weekday conflicts with June 19, 2027; the adjacent Saturday notice gives different, pool-specific hours."
+    }
+   ],
    "uncertain": [
-    "Thursday and Friday pool hours conflict: hours lists 7:00 am–1:30 pm, while presidio-community-ymca lists 5:30 am–8:30 pm. Neither weekday is included."
+    "Thursday and Friday pool hours conflict: hours prints 7:00 am – 1:30 pm, while letterman-pool-gym and presidio-community-ymca print 5:30 am – 8:30 pm. Both days are omitted.",
+    "The future holiday notices other than January 1 print weekdays that do not match their dates in 2027; their intended year is uncertain.",
+    "No page images were available in the supplied conversation, so any sessions printed only in those images could not be checked."
    ]
   },
   {
@@ -214,17 +216,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "07:00",
-     "to": "14:00",
-     "pool": null,
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m.",
-     "source": "stonestown-family-ymca"
-    },
-    {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
      "effect": "hours",
@@ -291,9 +282,42 @@
      "source": "stonestown-family-ymca"
     }
    ],
-   "not_applied": [],
+   "not_applied": [
+    {
+     "quote": "Friday, January 1 (New Year’s Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "This notice is for the annex, not the pool building."
+    },
+    {
+     "quote": "Monday, January 18 (Martin Luther King Jr. Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "This notice is for the annex."
+    },
+    {
+     "quote": "Saturday, February 6 (Lunar New Year) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "This notice is for the annex."
+    },
+    {
+     "quote": "Sunday, March 28 (Easter Sunday) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "This notice is for the annex."
+    },
+    {
+     "quote": "Monday, May 31 (Memorial Day) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "This notice is for the annex."
+    },
+    {
+     "quote": "Saturday, June 19 (Juneteenth) CLOSED",
+     "source": "stonestown-family-ymca",
+     "reason": "This notice is for the annex."
+    }
+   ],
    "uncertain": [
-    "Facility hours do not establish the hours when the pool is available."
+    "Facility hours do not establish when the pool is available.",
+    "The future holiday notices other than January 1 print weekdays that do not match their dates in 2027; their intended year is uncertain.",
+    "No page images were available in the supplied conversation, so any sessions printed only in those images could not be checked."
    ]
   },
   {
@@ -304,15 +328,6 @@
     "end": null
    },
    "weekly": [
-    {
-     "day": "friday",
-     "program": "access",
-     "from": "06:00",
-     "to": "20:30",
-     "pool": null,
-     "quote": "Friday 5:30 am – 9:00 pm … Pool Hours Opens 30 min after, closes 30 min before facility.",
-     "source": "embarcadero-ymca"
-    },
     {
      "day": "saturday",
      "program": "access",
@@ -332,18 +347,18 @@
    ],
    "changes": [
     {
-     "start_date": "2026-12-28",
+     "start_date": "2027-01-01",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
      "from": null,
      "to": null,
      "pool": null,
-     "quote": "ANNUAL MAINTENANCE Pool Closed Dec. 28 – Jan. 3",
+     "quote": "Pool Closed December 28 – January 3",
      "source": "embarcadero-ymca"
     },
     {
-     "start_date": "2026-12-28",
+     "start_date": "2027-01-01",
      "end_date": "2027-01-03",
      "effect": "closed",
      "program": null,
@@ -411,24 +426,21 @@
    ],
    "not_applied": [
     {
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Closes at 1:30 p.m.",
-     "source": "embarcadero-ymca",
-     "reason": "Pool maintenance closure overrides these hours."
-    },
-    {
      "quote": "Friday, January 1 (New Year’s Day) 10:00 a.m. – 4:00 p.m. Pool Closes at 3:30 p.m.",
      "source": "embarcadero-ymca",
-     "reason": "Pool maintenance closure overrides these hours."
+     "reason": "The annual pool maintenance closure covers January 1."
     },
     {
      "quote": "Fitness Floor Closed Jan. 11 – Jan. 17",
      "source": "embarcadero-ymca",
-     "reason": "The notice concerns the fitness floor, not the pool."
+     "reason": "The notice closes the fitness floor, not the pool or building."
     }
    ],
    "uncertain": [
-    "Monday through Thursday: hours says the pool is closed, while embarcadero-ymca gives an opening offset from facility hours. The closure may reflect the maintenance week; usual hours are unclear.",
-    "Friday and Saturday: the offset-derived intervals are within the explicit pool hours on hours, which start 30 minutes earlier."
+    "Monday through Friday: hours says the pool is closed, conflicting with the branch page's offset pool hours; those weekdays are omitted.",
+    "Saturday: the offset gives 7:30 am – 4:30 pm, contained within the explicit 7:00 am – 4:30 pm printed by hours.",
+    "The future holiday notices other than January 1 print weekdays that do not match their dates in 2027; their intended year is uncertain.",
+    "No page images were available in the supplied conversation, so any sessions printed only in those images could not be checked."
    ]
   },
   {
@@ -551,17 +563,6 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "08:00",
-     "to": "13:30",
-     "pool": null,
-     "quote": "Thursday, December 31 (New Year’s Eve) 7:00 a.m. – 2:00 p.m. Pool Hours: 8:00 a.m. – 1:30 p.m.",
-     "source": "chinatown-ymca"
-    },
-    {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
      "effect": "hours",
@@ -630,7 +631,9 @@
    ],
    "not_applied": [],
    "uncertain": [
-    "January 1: printed pool hours begin at 8:00 am, but the facility opens at 10:00 am; the reported interval is limited to when both are open."
+    "January 1: the printed pool hours start at 8:00 am, before the building opens at 10:00 am; the reported interval is limited by the building hours.",
+    "The future holiday notices other than January 1 print weekdays that do not match their dates in 2027; their intended year is uncertain.",
+    "No page images were available in the supplied conversation, so any sessions printed only in those images could not be checked."
    ]
   }
  ],

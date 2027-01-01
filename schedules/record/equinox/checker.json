@@ -9,42 +9,6 @@
    },
    "weekly": [
     {
-     "day": "thursday",
-     "program": "access",
-     "from": "05:00",
-     "to": "22:00",
-     "pool": null,
-     "quote": "Today 5:00am – 10:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "friday",
-     "program": "access",
-     "from": "05:00",
-     "to": "21:00",
-     "pool": null,
-     "quote": "Friday 5:00am – 9:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "saturday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Saturday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
-     "day": "sunday",
-     "program": "access",
-     "from": "07:00",
-     "to": "19:00",
-     "pool": null,
-     "quote": "Sunday 7:00am – 7:00pm",
-     "source": "sportsclubsanfrancisco"
-    },
-    {
      "day": "monday",
      "program": "access",
      "from": "05:00",
@@ -70,16 +34,50 @@
      "pool": null,
      "quote": "Wednesday 5:00am – 10:00pm",
      "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "thursday",
+     "program": "access",
+     "from": "05:00",
+     "to": "22:00",
+     "pool": null,
+     "quote": "Thursday 5:00am – 10:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "saturday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Saturday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
+    },
+    {
+     "day": "sunday",
+     "program": "access",
+     "from": "07:00",
+     "to": "19:00",
+     "pool": null,
+     "quote": "Sunday 7:00am – 7:00pm",
+     "source": "sportsclubsanfrancisco"
     }
    ],
    "closed_days": [],
    "changes": [],
-   "not_applied": [],
+   "not_applied": [
+    {
+     "quote": "Today 5:00am – 9:00pm",
+     "source": "sportsclubsanfrancisco",
+     "reason": "Today is Friday 2027-01-01, New Year's Day. The page does not label this as holiday or special hours, and does not say whether it is the usual Friday schedule. It is not used as a weekly Friday row or as a dated change."
+    }
+   ],
    "uncertain": [
-    "The source prints only building hours. It gives no pool hours, swim sessions or rule offsetting pool hours from building hours, so these rows do not confirm when the pool itself is open.",
-    "Thursday comes from the 'Today' row, read as Thursday 2026-12-31. It is New Year's Eve, and the page states no special hours for it.",
-    "Friday 2027-01-01 is New Year's Day. The page shows 'Friday 5:00am – 9:00pm' without saying whether these are holiday or usual Friday hours, so no dated change was recorded. Check with the club at (415) 633-3900.",
-    "The collapsed list showing Monday–Friday 9:00am – 8:00pm and Saturday–Sunday 9:00am – 5:00pm has no label in the saved text. It appears to be spa hours (the page has a 'SPA HOURS' heading) and was not used."
+    "Friday: the weekday list has no Friday label, only 'Today 5:00am – 9:00pm'. Because today (2027-01-01) is New Year's Day, it was not mapped to Friday. Friday is listed as neither open nor closed.",
+    "2027-01-01 (New Year's Day): the page shows 'Today 5:00am – 9:00pm' but no holiday notice. Confirm today's hours with the club, (415) 633-3900.",
+    "No pool hours or swim schedule are printed. The rows are building hours, so actual pool or lap availability may differ.",
+    "The page also prints a second, unlabeled list (Monday–Friday 9:00am – 8:00pm, Saturday–Sunday 9:00am – 5:00pm) in its closed sections. It appears to be the spa hours under 'SPA HOURS' and was not used for the pool.",
+    "The Equinox member policies page says access to pools may require reservations and be restricted by club, date, time or duration. It also says use of a club must cease in advance of closing."
    ]
   }
  ],

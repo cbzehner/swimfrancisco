@@ -73,54 +73,47 @@
     }
    ],
    "closed_days": [],
-   "changes": [
-    {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "05:00",
-     "to": "18:00",
-     "pool": null,
-     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m. … Monday - Thursday 05:00 AM - 10:00 PM",
-     "source": "holiday-hours"
-    }
-   ],
+   "changes": [],
    "not_applied": [
     {
      "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Potrero's usual Friday opening is 5:00 AM, so this matches the normal week."
+     "reason": "Today. Potrero is not a 24/7 club, so it reopens at its usual Friday time (5am). This is no change from the usual week."
     },
     {
-     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m.",
+     "quote": "Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
+    },
+    {
+     "quote": "Thursday, November 26 - Closes at 2 p.m.",
+     "source": "holiday-hours",
+     "reason": "The date is past."
     },
     {
      "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     },
     {
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m.",
+     "quote": "Thursday, December 24 - Closes at 2 p.m.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     },
     {
      "quote": "Friday, December 25 - CLOSED",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     },
     {
      "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     }
    ],
    "uncertain": [
-    "No pool hours or swim schedule is printed. These are building hours, so lap pool access may differ.",
-    "2026-12-31 and 2027-01-01: the holiday page says some gyms have alternate hours and that hours are subject to change. The Potrero page does not confirm its own holiday hours."
+    "No pool hours or swim sessions are printed. The 'access' rows are building hours for a gym that lists an 'Indoor Lap Pool', so actual pool or lap swim times may differ.",
+    "2027-01-01 (today): the holiday page is headed as 2026 holiday hours and says 'Hours subject to change' and that some gyms have alternate hours. Confirm with the club (415) 437-4188."
    ]
   },
   {
@@ -198,59 +191,53 @@
    "closed_days": [],
    "changes": [
     {
-     "start_date": "2026-12-31",
-     "end_date": "2026-12-31",
-     "effect": "hours",
-     "program": null,
-     "from": "00:00",
-     "to": "18:00",
-     "pool": null,
-     "quote": "New Year’s Eve Thursday, December 31 - Closes at 6 p.m. … Tuesday - Thursday 12:00 AM - 11:59 PM",
-     "source": "holiday-hours"
-    },
-    {
      "start_date": "2027-01-01",
      "end_date": "2027-01-01",
-     "effect": "hours",
+     "effect": "closed",
      "program": null,
-     "from": "05:00",
-     "to": "21:00",
+     "from": null,
+     "to": "05:00",
      "pool": null,
-     "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club. … Friday 12:00 AM - 09:00 PM",
+     "quote": "Friday, January 1 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours"
     }
    ],
    "not_applied": [
     {
-     "quote": "Thanksgiving Thursday, November 26 - Closes at 2 p.m.",
+     "quote": "Thursday, December 31 - Closes at 6 p.m.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
+    },
+    {
+     "quote": "Thursday, November 26 - Closes at 2 p.m.",
+     "source": "holiday-hours",
+     "reason": "The date is past."
     },
     {
      "quote": "Friday, November 27 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     },
     {
-     "quote": "Christmas Thursday, December 24 - Closes at 2 p.m.",
+     "quote": "Thursday, December 24 - Closes at 2 p.m.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     },
     {
      "quote": "Friday, December 25 - CLOSED",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     },
     {
      "quote": "Saturday, December 26 - Reopens at usual time or 5am for 24/7 club.",
      "source": "holiday-hours",
-     "reason": "Date is before today."
+     "reason": "The date is past."
     }
    ],
    "uncertain": [
-    "No pool hours or swim schedule is printed. These are building hours, so lap pool access may differ.",
-    "2027-01-01: Ocean is not labelled a 24/7 club. It is open around the clock only part of the week, and its usual Friday opening is 12:00 AM. The 5:00 AM reopening assumes the 24/7 rule applies, so check with the club before going early.",
-    "2026-12-31 and 2027-01-01: the holiday page says some gyms have alternate hours and that hours are subject to change. The Ocean page does not confirm its own holiday hours."
+    "No pool hours or swim sessions are printed. The 'access' rows are building hours for a gym that lists an 'Indoor Lap Pool', so the pool may not be open all those hours, especially overnight.",
+    "2027-01-01 (today): Ocean is not open 24 hours every day, and the holiday page does not say which clubs count as '24/7'. It was treated as one, closed until 05:00, because its usual Friday opening is midnight and clubs closed at 6 p.m. on December 31. The usual 21:00 Friday close is assumed to apply.",
+    "2027-01-01: the holiday page is headed as 2026 holiday hours and says 'Hours subject to change' and that some gyms have alternate hours. Confirm with the club (415) 334-1400."
    ]
   }
  ],

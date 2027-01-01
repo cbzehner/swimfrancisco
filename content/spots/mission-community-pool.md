@@ -16,14 +16,14 @@ payment_model = "session"
 visit = "city-pools"
 
 [[extra.schedules]]
-effective_start = "2026-12-25"
-effective_end = "2027-01-07"
+effective_start = "2027-01-01"
+effective_end = "2027-01-14"
 schedule_basis = "temporarily_closed"
-last_verified_at = "2026-12-25"
+last_verified_at = "2027-01-01"
 
 [[extra.schedules.closures]]
-start = "2026-12-25"
-end = "2027-01-07"
+start = "2027-01-01"
+end = "2027-01-14"
 reason = "Scheduled closure"
 reason_code = "other"
 +++
